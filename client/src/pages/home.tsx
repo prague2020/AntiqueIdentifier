@@ -27,10 +27,11 @@ export default function Home() {
       formData.append('image', file);
       
       const response = await apiRequest('POST', '/api/search/identify', formData);
-      console.log('RAW RESPONSE FROM BACKEND:', response);
-      console.log('Response type:', typeof response);
-      console.log('Response keys:', Object.keys(response || {}));
-      return response as IdentificationResult;
+      const data = await response.json();
+      console.log('RAW RESPONSE FROM BACKEND:', data);
+      console.log('Response type:', typeof data);
+      console.log('Response keys:', Object.keys(data || {}));
+      return data as IdentificationResult;
     },
     onSuccess: (data) => {
       console.log('onSuccess received data:', data);
