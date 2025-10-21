@@ -1,38 +1,146 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import {
+  users,
+  antiques,
+  antPrices,
+  histAuctions,
+  searchHistory,
+  type User,
+  type UpsertUser,
+  type Antique,
+  type InsertAntique,
+  type AntPrice,
+  type InsertAntPrice,
+  type HistAuction,
+  type InsertHistAuction,
+  type SearchHistory,
+  type InsertSearchHistory,
+  type AntiqueWithDetails,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
+  // User operations (Replit Auth required)
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Antique operations
+  getAntique(id: number): Promise<AntiqueWithDetails | undefined>;
+  getAntiqueByCategory(category: string): Promise<Antique[]>;
+  searchAntiquesByDescription(query: string): Promise<Antique[]>;
+  createAntique(antique: InsertAntique): Promise<Antique>;
+  
+  // Price operations
+  getAntiquePrice(antiqueId: number): Promise<AntPrice | undefined>;
+  createAntiquePrice(price: InsertAntPrice): Promise<AntPrice>;
+  
+  // Auction history operations
+  getAntiqueAuctions(antiqueId: number): Promise<HistAuction[]>;
+  createAuctionHistory(auction: InsertHistAuction): Promise<HistAuction>;
+  
+  // Search history operations
+  getUserSearchHistory(userId: string): Promise<SearchHistory[]>;
+  createSearchHistory(search: InsertSearchHistory): Promise<SearchHistory>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
+  // User operations
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Antique operations
+  async getAntique(id: number): Promise<AntiqueWithDetails | undefined> {
+    const [antique] = await db.select().from(antiques).where(eq(antiques.id, id));
+    if (!antique) return undefined;
+
+    const prices = await db.select().from(antPrices).where(eq(antPrices.antiqueId, id));
+    const auctions = await db
+      .select()
+      .from(histAuctions)
+      .where(eq(histAuctions.antiqueId, id))
+      .orderBy(desc(histAuctions.saleDate));
+
+    return {
+      ...antique,
+      prices,
+      auctions,
+    };
+  }
+
+  async getAntiqueByCategory(category: string): Promise<Antique[]> {
+    return await db.select().from(antiques).where(eq(antiques.category, category));
+  }
+
+  async searchAntiquesByDescription(query: string): Promise<Antique[]> {
+    // Simple search implementation - can be enhanced with full-text search
+    return await db
+      .select()
+      .from(antiques)
+      .where(eq(antiques.descr, query))
+      .limit(10);
+  }
+
+  async createAntique(antiqueData: InsertAntique): Promise<Antique> {
+    const [antique] = await db.insert(antiques).values(antiqueData).returning();
+    return antique;
+  }
+
+  // Price operations
+  async getAntiquePrice(antiqueId: number): Promise<AntPrice | undefined> {
+    const [price] = await db.select().from(antPrices).where(eq(antPrices.antiqueId, antiqueId));
+    return price;
+  }
+
+  async createAntiquePrice(priceData: InsertAntPrice): Promise<AntPrice> {
+    const [price] = await db.insert(antPrices).values(priceData).returning();
+    return price;
+  }
+
+  // Auction history operations
+  async getAntiqueAuctions(antiqueId: number): Promise<HistAuction[]> {
+    return await db
+      .select()
+      .from(histAuctions)
+      .where(eq(histAuctions.antiqueId, antiqueId))
+      .orderBy(desc(histAuctions.saleDate));
+  }
+
+  async createAuctionHistory(auctionData: InsertHistAuction): Promise<HistAuction> {
+    const [auction] = await db.insert(histAuctions).values(auctionData).returning();
+    return auction;
+  }
+
+  // Search history operations
+  async getUserSearchHistory(userId: string): Promise<SearchHistory[]> {
+    return await db
+      .select()
+      .from(searchHistory)
+      .where(eq(searchHistory.userId, userId))
+      .orderBy(desc(searchHistory.searchedAt))
+      .limit(50);
+  }
+
+  async createSearchHistory(searchData: InsertSearchHistory): Promise<SearchHistory> {
+    const [search] = await db.insert(searchHistory).values(searchData).returning();
+    return search;
+  }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
