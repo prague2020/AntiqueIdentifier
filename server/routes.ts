@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { nyckelClient } from "./nyckelClient";
+import { nyckelClient, extractLabel } from "./nyckelClient";
 import multer from "multer";
 import { z } from "zod";
 
@@ -69,14 +69,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get the top result
       const topResult = nyckelResponse.searchResults[0];
+      const label = extractLabel(topResult);
       
       // Try to find the antique by category or description
-      const antiquesByCategory = await storage.getAntiqueByCategory(topResult.labelName);
+      const antiquesByCategory = await storage.getAntiqueByCategory(label);
       let matchedAntique = antiquesByCategory[0];
 
       if (!matchedAntique) {
         // Try searching by description
-        const antiquesByDesc = await storage.searchAntiquesByDescription(topResult.labelName);
+        const antiquesByDesc = await storage.searchAntiquesByDescription(label);
         matchedAntique = antiquesByDesc[0];
       }
 
@@ -86,8 +87,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           message: "Nyckel identified the item but it's not in our database yet",
           nyckelResults: nyckelResponse.searchResults,
           topMatch: {
-            label: topResult.labelName,
-            confidence: topResult.confidence,
+            label,
+            distance: topResult.distance,
+            sampleId: topResult.sampleId,
           }
         });
       }

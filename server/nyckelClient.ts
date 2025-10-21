@@ -1,12 +1,24 @@
 interface NyckelSearchResult {
-  labelName: string;
-  confidence: number;
+  sampleId: string;
+  distance: number;
+  externalId?: string;
 }
 
 interface NyckelResponse {
   searchResults?: NyckelSearchResult[];
   error?: string;
 }
+
+// Helper to extract label from externalId
+export function extractLabel(result: NyckelSearchResult): string {
+  if (result.externalId) {
+    const match = result.externalId.match(/label=(.+)$/);
+    if (match) return match[1];
+  }
+  return result.sampleId;
+}
+
+export type { NyckelSearchResult, NyckelResponse };
 
 export class NyckelClient {
   private clientId: string;
@@ -91,7 +103,11 @@ export class NyckelClient {
 
       const data = await response.json();
       console.log(`Nyckel search results:`, JSON.stringify(data, null, 2));
-      return data;
+      
+      // Transform response to include searchResults array
+      return {
+        searchResults: Array.isArray(data) ? data : [data]
+      };
     } catch (error) {
       console.error('Nyckel API error:', error);
       throw error;
