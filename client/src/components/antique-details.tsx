@@ -2,20 +2,59 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock } from "lucide-react";
+import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info } from "lucide-react";
 import { format } from "date-fns";
 
+type IdentificationResult = AntiqueWithDetails & {
+  nyckelResults?: Array<{ labelName: string; confidence: number }>;
+  topMatch?: { label: string; confidence: number };
+  message?: string;
+};
+
 interface AntiqueDetailsProps {
-  antique: AntiqueWithDetails;
+  antique: IdentificationResult;
 }
 
 export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
+  // Check if this is just Nyckel results without a database match
+  const isNyckelOnly = !antique.id && antique.topMatch;
+  
   const price = antique.prices?.[0];
   const auctions = antique.auctions || [];
 
   return (
     <div className="space-y-6">
+      {/* Nyckel Results Alert (if no database match) */}
+      {isNyckelOnly && antique.topMatch && (
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertTitle>Item Recognized by AI</AlertTitle>
+          <AlertDescription className="space-y-2">
+            <p>
+              Nyckel identified this as: <strong>{antique.topMatch.label}</strong> with{' '}
+              <strong>{(antique.topMatch.confidence * 100).toFixed(1)}%</strong> confidence.
+            </p>
+            <p className="text-sm">
+              This item is not yet in our antiques database. The information below is based on AI recognition.
+            </p>
+            {antique.nyckelResults && antique.nyckelResults.length > 1 && (
+              <div className="mt-3">
+                <p className="text-sm font-medium mb-1">Other possible matches:</p>
+                <div className="flex flex-wrap gap-2">
+                  {antique.nyckelResults.slice(1, 4).map((result, idx) => (
+                    <Badge key={idx} variant="secondary" className="text-xs">
+                      {result.labelName} ({(result.confidence * 100).toFixed(1)}%)
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Header Card */}
       <Card>
         <CardHeader>

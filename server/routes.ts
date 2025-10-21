@@ -38,34 +38,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Image identification endpoint
-  app.post('/api/search/identify', isAuthenticated, upload.single('image'), async (req: any, res) => {
+  app.post('/api/search/identify', upload.single('image'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No image file provided" });
       }
 
-      const userId = req.user.claims.sub;
+      const userId = req.isAuthenticated() ? req.user.claims.sub : null;
 
       // Call Nyckel API to identify the image
       const nyckelResponse = await nyckelClient.searchImage(req.file.buffer);
+      
+      console.log("Nyckel response:", JSON.stringify(nyckelResponse, null, 2));
 
+      // Save search history
+      await storage.createSearchHistory({
+        userId,
+        imageUrl: null,
+        nyckelResponse: nyckelResponse as any,
+        matchedAntiqueId: null,
+      });
+
+      // Check if Nyckel returned results
       if (!nyckelResponse.searchResults || nyckelResponse.searchResults.length === 0) {
-        // Save search history even if no match
-        await storage.createSearchHistory({
-          userId,
-          imageUrl: null,
-          nyckelResponse: nyckelResponse as any,
-          matchedAntiqueId: null,
+        return res.status(404).json({ 
+          message: "No matching antique found",
+          nyckelResponse 
         });
-
-        return res.status(404).json({ message: "No matching antique found" });
       }
 
       // Get the top result
       const topResult = nyckelResponse.searchResults[0];
       
       // Try to find the antique by category or description
-      // The labelName from Nyckel should match our category or description
       const antiquesByCategory = await storage.getAntiqueByCategory(topResult.labelName);
       let matchedAntique = antiquesByCategory[0];
 
@@ -76,21 +81,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       if (!matchedAntique) {
-        // Save search history with no match
-        await storage.createSearchHistory({
-          userId,
-          imageUrl: null,
-          nyckelResponse: nyckelResponse as any,
-          matchedAntiqueId: null,
+        // Return Nyckel results even if we don't have a match in our database
+        return res.json({
+          message: "Nyckel identified the item but it's not in our database yet",
+          nyckelResults: nyckelResponse.searchResults,
+          topMatch: {
+            label: topResult.labelName,
+            confidence: topResult.confidence,
+          }
         });
-
-        return res.status(404).json({ message: "No matching antique found in database" });
       }
 
       // Get full antique details with pricing and auction history
       const antiqueDetails = await storage.getAntique(matchedAntique.id);
 
-      // Save search history
+      // Update search history with matched antique
       await storage.createSearchHistory({
         userId,
         imageUrl: null,
@@ -98,16 +103,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         matchedAntiqueId: matchedAntique.id,
       });
 
-      res.json(antiqueDetails);
+      res.json({
+        ...antiqueDetails,
+        nyckelResults: nyckelResponse.searchResults,
+      });
     } catch (error) {
       console.error("Error identifying image:", error);
-      res.status(500).json({ message: "Failed to identify image" });
+      res.status(500).json({ message: "Failed to identify image", error: (error as Error).message });
     }
   });
 
   // Get user's search history
-  app.get('/api/search/history', isAuthenticated, async (req: any, res) => {
+  app.get('/api/search/history', async (req: any, res) => {
     try {
+      if (!req.isAuthenticated()) {
+        return res.json([]);
+      }
       const userId = req.user.claims.sub;
       const history = await storage.getUserSearchHistory(userId);
       res.json(history);
@@ -118,7 +129,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get antique by ID
-  app.get('/api/antiques/:id', isAuthenticated, async (req, res) => {
+  app.get('/api/antiques/:id', async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
@@ -138,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin endpoints for managing antiques (you can add admin role checks later)
-  app.post('/api/antiques', isAuthenticated, async (req, res) => {
+  app.post('/api/antiques', async (req, res) => {
     try {
       const antiqueData = req.body;
       const antique = await storage.createAntique(antiqueData);
@@ -149,7 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/antiques/:id/price', isAuthenticated, async (req, res) => {
+  app.post('/api/antiques/:id/price', async (req, res) => {
     try {
       const antiqueId = parseInt(req.params.id);
       if (isNaN(antiqueId)) {
@@ -169,7 +180,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/antiques/:id/auction', isAuthenticated, async (req, res) => {
+  app.post('/api/antiques/:id/auction', async (req, res) => {
     try {
       const antiqueId = parseInt(req.params.id);
       if (isNaN(antiqueId)) {

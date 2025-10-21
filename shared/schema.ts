@@ -89,7 +89,7 @@ export const histAuctions = pgTable("hist_auction", {
 // Search history for users
 export const searchHistory = pgTable("search_history", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").references(() => users.id, { onDelete: 'cascade' }),
   imageUrl: text("image_url"),
   nyckelResponse: jsonb("nyckel_response"),
   matchedAntiqueId: integer("matched_antique_id").references(() => antiques.id),

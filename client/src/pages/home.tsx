@@ -1,21 +1,24 @@
 import { useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, LogOut, AlertCircle } from "lucide-react";
+import { Search, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
+type IdentificationResult = AntiqueWithDetails & {
+  nyckelResults?: Array<{ labelName: string; confidence: number }>;
+  topMatch?: { label: string; confidence: number };
+  message?: string;
+};
+
 export default function Home() {
-  const { user } = useAuth();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [identifiedAntique, setIdentifiedAntique] = useState<AntiqueWithDetails | null>(null);
+  const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
   const { toast } = useToast();
 
   const analyzeImage = useMutation({
@@ -24,14 +27,21 @@ export default function Home() {
       formData.append('image', file);
       
       const response = await apiRequest('POST', '/api/search/identify', formData);
-      return response as AntiqueWithDetails;
+      return response as IdentificationResult;
     },
     onSuccess: (data) => {
       setIdentifiedAntique(data);
-      toast({
-        title: "Antique Identified",
-        description: "Successfully identified the antique item.",
-      });
+      if (data.id) {
+        toast({
+          title: "Antique Identified",
+          description: "Successfully identified the antique item in our database.",
+        });
+      } else if (data.topMatch) {
+        toast({
+          title: "Item Recognized",
+          description: `Nyckel identified this as: ${data.topMatch.label} (${(data.topMatch.confidence * 100).toFixed(1)}% confidence)`,
+        });
+      }
     },
     onError: (error: Error) => {
       toast({
@@ -53,16 +63,6 @@ export default function Home() {
     setIdentifiedAntique(null);
   };
 
-  const getUserInitials = () => {
-    if (user?.firstName && user?.lastName) {
-      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
-    }
-    if (user?.email) {
-      return user.email[0].toUpperCase();
-    }
-    return 'U';
-  };
-
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -72,31 +72,8 @@ export default function Home() {
             <Search className="h-7 w-7 text-primary" />
             <h1 className="text-2xl font-bold text-foreground">Antique Identifier</h1>
           </div>
-          <div className="flex items-center gap-4">
-            {user && (
-              <div className="flex items-center gap-3">
-                <Avatar className="h-9 w-9">
-                  <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || 'User'} />
-                  <AvatarFallback>{getUserInitials()}</AvatarFallback>
-                </Avatar>
-                <div className="hidden sm:block">
-                  <div className="text-sm font-medium text-foreground" data-testid="text-user-name">
-                    {user.firstName && user.lastName 
-                      ? `${user.firstName} ${user.lastName}` 
-                      : user.email}
-                  </div>
-                </div>
-              </div>
-            )}
-            <Button
-              variant="outline"
-              onClick={() => window.location.href = '/api/logout'}
-              data-testid="button-logout"
-              size="default"
-            >
-              <LogOut className="h-4 w-4 sm:mr-2" />
-              <span className="hidden sm:inline">Log Out</span>
-            </Button>
+          <div className="text-sm text-muted-foreground hidden sm:block">
+            Powered by Nyckel AI
           </div>
         </div>
       </header>
