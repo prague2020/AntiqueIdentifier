@@ -142,6 +142,43 @@ export class NyckelClient {
       throw error;
     }
   }
+
+  async uploadTrainingSample(imageUrl: string, label: string, externalId?: string): Promise<string> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const samplesUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples`;
+      
+      const body: any = {
+        data: imageUrl,
+        annotation: label,
+      };
+
+      if (externalId) {
+        body.externalId = externalId;
+      }
+
+      const response = await fetch(samplesUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel upload error: ${errorText}`);
+        throw new Error(`Failed to upload sample: ${response.status} - ${errorText}`);
+      }
+
+      const data = await response.json();
+      return data.id || data.sampleId;
+    } catch (error) {
+      console.error('Error uploading to Nyckel:', error);
+      throw error;
+    }
+  }
 }
 
 export const nyckelClient = new NyckelClient();

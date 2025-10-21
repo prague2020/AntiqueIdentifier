@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
+import { importService } from "./importService";
 import multer from "multer";
 import { z } from "zod";
 
@@ -213,6 +214,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating auction history:", error);
       res.status(500).json({ message: "Failed to create auction history" });
+    }
+  });
+
+  // Import endpoints
+  app.post('/api/import/start', async (req, res) => {
+    try {
+      if (importService.isImportRunning()) {
+        return res.status(409).json({ 
+          message: "Import is already running",
+          progress: importService.getProgress()
+        });
+      }
+
+      const { maxItems = 100, batchSize = 20 } = req.body;
+
+      // Start import in background
+      importService.importSmithsonianData({ maxItems, batchSize })
+        .catch(error => {
+          console.error('Background import error:', error);
+        });
+
+      res.json({ 
+        message: "Import started",
+        progress: importService.getProgress()
+      });
+    } catch (error) {
+      console.error("Error starting import:", error);
+      res.status(500).json({ message: "Failed to start import" });
+    }
+  });
+
+  app.get('/api/import/progress', async (req, res) => {
+    try {
+      const progress = importService.getProgress();
+      res.json(progress);
+    } catch (error) {
+      console.error("Error fetching import progress:", error);
+      res.status(500).json({ message: "Failed to fetch import progress" });
     }
   });
 
