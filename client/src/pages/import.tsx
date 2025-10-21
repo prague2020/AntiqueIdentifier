@@ -15,6 +15,7 @@ interface ImportProgress {
   processed: number;
   successful: number;
   failed: number;
+  duplicates: number;
   errors: string[];
   currentItem?: string;
   isComplete: boolean;
@@ -62,7 +63,7 @@ export default function ImportPage() {
         <div>
           <h1 className="text-3xl font-bold mb-2" data-testid="heading-import">Import Smithsonian Data</h1>
           <p className="text-muted-foreground">
-            Import Eastern art objects from the Smithsonian's Freer & Sackler Galleries into your database and Nyckel search function.
+            Import Eastern art objects from the Smithsonian's Freer & Sackler Galleries into your database and Nyckel search function. Duplicates are automatically skipped.
           </p>
         </div>
 
@@ -88,7 +89,7 @@ export default function ImportPage() {
                   data-testid="input-max-items"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Number of items to import (1-1000)
+                  Number of NEW items to import (1-1000)
                 </p>
               </div>
 
@@ -164,13 +165,21 @@ export default function ImportPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-3 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-green-600" />
-                    <span className="text-sm font-medium">Successful</span>
+                    <span className="text-sm font-medium">New Items</span>
                   </div>
                   <p className="text-2xl font-bold" data-testid="text-successful-count">{progress.successful}</p>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 text-yellow-600" />
+                    <span className="text-sm font-medium">Duplicates</span>
+                  </div>
+                  <p className="text-2xl font-bold" data-testid="text-duplicates-count">{progress.duplicates}</p>
                 </div>
 
                 <div className="space-y-1">
@@ -187,7 +196,8 @@ export default function ImportPage() {
                   <CheckCircle2 className="h-4 w-4" />
                   <AlertTitle>Import Complete</AlertTitle>
                   <AlertDescription>
-                    Successfully imported {progress.successful} items. 
+                    Successfully imported {progress.successful} new items.
+                    {progress.duplicates > 0 && ` ${progress.duplicates} duplicates were skipped.`}
                     {progress.failed > 0 && ` ${progress.failed} items failed.`}
                   </AlertDescription>
                 </Alert>
