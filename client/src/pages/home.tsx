@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PhotoUpload } from "@/components/photo-upload";
@@ -7,7 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle } from "lucide-react";
+import { Search, AlertCircle, Database } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
@@ -80,8 +81,16 @@ export default function Home() {
             <Search className="h-7 w-7 text-primary" />
             <h1 className="text-2xl font-bold text-foreground">Antique Identifier</h1>
           </div>
-          <div className="text-sm text-muted-foreground hidden sm:block">
-            Powered by Nyckel AI
+          <div className="flex items-center gap-4">
+            <Link href="/import">
+              <Button variant="outline" size="sm" data-testid="link-import">
+                <Database className="h-4 w-4 mr-2" />
+                Import Data
+              </Button>
+            </Link>
+            <div className="text-sm text-muted-foreground hidden sm:block">
+              Powered by Nyckel AI
+            </div>
           </div>
         </div>
       </header>
