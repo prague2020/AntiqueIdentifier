@@ -2,12 +2,14 @@ import { nyckelClient } from './nyckelClient';
 import { db } from './db';
 import { antiques, type InsertAntique } from '@shared/schema';
 import { fetchAllEasternArt, type ProcessedSmithsonianItem } from './smithsonianClient';
+import { eq } from 'drizzle-orm';
 
 export interface ImportProgress {
   total: number;
   processed: number;
   successful: number;
   failed: number;
+  duplicates: number;
   errors: string[];
   currentItem?: string;
   isComplete: boolean;
@@ -17,6 +19,7 @@ export interface ImportResult {
   smithsonianId: string;
   itemName: string;
   success: boolean;
+  isDuplicate?: boolean;
   error?: string;
   nyckelSampleId?: string;
   databaseId?: number;
@@ -28,6 +31,7 @@ export class ImportService {
     processed: 0,
     successful: 0,
     failed: 0,
+    duplicates: 0,
     errors: [],
     isComplete: false,
   };
@@ -48,9 +52,14 @@ export class ImportService {
       processed: 0,
       successful: 0,
       failed: 0,
+      duplicates: 0,
       errors: [],
       isComplete: false,
     };
+  }
+
+  private async sleep(ms: number): Promise<void> {
+    return new Promise(resolve => setTimeout(resolve, ms));
   }
 
   async importSmithsonianData(options: {
@@ -68,14 +77,30 @@ export class ImportService {
     this.progress.total = maxItems;
 
     console.log(`Starting Smithsonian import: maxItems=${maxItems}, batchSize=${batchSize}`);
+    console.log('Goal: Import NEW items only, skipping duplicates');
 
     try {
-      for await (const items of fetchAllEasternArt({ maxItems, batchSize })) {
+      // Keep fetching until we have enough NEW items
+      // Set a reasonable limit to avoid infinite loops (fetch up to 10x the target to find new items)
+      const maxFetchAttempts = maxItems * 10;
+      let itemsFetched = 0;
+
+      for await (const items of fetchAllEasternArt({ maxItems: maxFetchAttempts, batchSize })) {
         console.log(`Processing batch of ${items.length} items`);
 
         // Process items sequentially to avoid overwhelming Nyckel API
         for (const item of items) {
-          if (this.progress.processed >= maxItems) {
+          itemsFetched++;
+          
+          // Stop if we've successfully imported enough NEW items
+          if (this.progress.successful >= maxItems) {
+            console.log(`Reached target of ${maxItems} new items imported`);
+            break;
+          }
+
+          // Safety check: stop if we've processed way too many items
+          if (itemsFetched >= maxFetchAttempts) {
+            console.log(`Reached safety limit of ${maxFetchAttempts} items fetched`);
             break;
           }
 
@@ -84,8 +109,15 @@ export class ImportService {
 
           this.progress.processed++;
 
-          if (result.success) {
+          if (result.isDuplicate) {
+            this.progress.duplicates++;
+            console.log(`Skipped duplicate: ${item.itemName}`);
+          } else if (result.success) {
             this.progress.successful++;
+            console.log(`Imported new item ${this.progress.successful}/${maxItems}: ${item.itemName}`);
+            
+            // Add delay after successful import to avoid rate limiting
+            await this.sleep(500);
           } else {
             this.progress.failed++;
             if (result.error) {
@@ -93,16 +125,16 @@ export class ImportService {
             }
           }
 
-          console.log(`Progress: ${this.progress.processed}/${this.progress.total} (${this.progress.successful} successful, ${this.progress.failed} failed)`);
+          console.log(`Progress: ${this.progress.successful} new, ${this.progress.duplicates} duplicates, ${this.progress.failed} failed (${this.progress.processed} total processed)`);
         }
 
-        if (this.progress.processed >= maxItems) {
+        if (this.progress.successful >= maxItems || itemsFetched >= maxFetchAttempts) {
           break;
         }
       }
 
       this.progress.isComplete = true;
-      console.log(`Import complete: ${this.progress.successful} successful, ${this.progress.failed} failed`);
+      console.log(`Import complete: ${this.progress.successful} new items imported, ${this.progress.duplicates} duplicates skipped, ${this.progress.failed} failed`);
     } catch (error) {
       console.error('Import error:', error);
       this.progress.errors.push(`Fatal error: ${error instanceof Error ? error.message : String(error)}`);
@@ -118,9 +150,23 @@ export class ImportService {
       smithsonianId: item.recordId,
       itemName: item.itemName,
       success: false,
+      isDuplicate: false,
     };
 
     try {
+      // Check if this item already exists in the database by SKU (recordId)
+      const existing = await db
+        .select()
+        .from(antiques)
+        .where(eq(antiques.sku, item.recordId))
+        .limit(1);
+
+      if (existing.length > 0) {
+        result.isDuplicate = true;
+        result.success = false;
+        return result;
+      }
+
       // Use first image for Nyckel training
       const primaryImage = item.images[0];
       
