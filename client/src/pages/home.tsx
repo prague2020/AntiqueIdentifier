@@ -11,8 +11,8 @@ import { Search, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
-  nyckelResults?: Array<{ labelName: string; confidence: number }>;
-  topMatch?: { label: string; confidence: number };
+  nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
+  topMatch?: { label: string; distance: number; sampleId: string; matchedImageUrl?: string };
   message?: string;
 };
 
@@ -37,9 +37,12 @@ export default function Home() {
           description: "Successfully identified the antique item in our database.",
         });
       } else if (data.topMatch) {
+        const matchScore = data.topMatch.distance !== undefined 
+          ? ((1 - data.topMatch.distance) * 100).toFixed(1)
+          : 'high';
         toast({
           title: "Item Recognized",
-          description: `Nyckel identified this as: ${data.topMatch.label} (${(data.topMatch.confidence * 100).toFixed(1)}% confidence)`,
+          description: `Nyckel identified this as: ${data.topMatch.label} (${matchScore}% match)`,
         });
       }
     },

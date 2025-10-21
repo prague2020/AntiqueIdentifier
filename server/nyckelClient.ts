@@ -72,6 +72,35 @@ export class NyckelClient {
     return this.accessToken!;
   }
 
+  async getSample(sampleId: string): Promise<any> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const sampleUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples/${sampleId}`;
+      
+      console.log(`Fetching Nyckel sample: ${sampleUrl}`);
+      
+      const response = await fetch(sampleUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel sample fetch error: ${errorText}`);
+        throw new Error(`Failed to fetch sample: ${response.status}`);
+      }
+
+      const sampleData = await response.json();
+      console.log(`Nyckel sample data:`, JSON.stringify(sampleData, null, 2));
+      return sampleData;
+    } catch (error) {
+      console.error('Error fetching Nyckel sample:', error);
+      throw error;
+    }
+  }
+
   async searchImage(imageBuffer: Buffer, mimeType: string = 'image/jpeg'): Promise<NyckelResponse> {
     try {
       const base64Image = imageBuffer.toString('base64');

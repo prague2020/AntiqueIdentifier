@@ -8,8 +8,8 @@ import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info } from
 import { format } from "date-fns";
 
 type IdentificationResult = AntiqueWithDetails & {
-  nyckelResults?: Array<{ labelName: string; confidence: number }>;
-  topMatch?: { label: string; confidence: number };
+  nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
+  topMatch?: { label: string; distance: number; sampleId: string; matchedImageUrl?: string };
   message?: string;
 };
 
@@ -33,24 +33,14 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           <AlertTitle>Item Recognized by AI</AlertTitle>
           <AlertDescription className="space-y-2">
             <p>
-              Nyckel identified this as: <strong>{antique.topMatch.label}</strong> with{' '}
-              <strong>{(antique.topMatch.confidence * 100).toFixed(1)}%</strong> confidence.
+              Nyckel identified this as: <strong>{antique.topMatch.label}</strong>
+              {antique.topMatch.distance !== undefined && (
+                <> (match score: {(1 - antique.topMatch.distance).toFixed(3)})</>
+              )}
             </p>
             <p className="text-sm">
-              This item is not yet in our antiques database. The information below is based on AI recognition.
+              This item is not yet in our antiques database. The matched image and information are from Nyckel's database.
             </p>
-            {antique.nyckelResults && antique.nyckelResults.length > 1 && (
-              <div className="mt-3">
-                <p className="text-sm font-medium mb-1">Other possible matches:</p>
-                <div className="flex flex-wrap gap-2">
-                  {antique.nyckelResults.slice(1, 4).map((result, idx) => (
-                    <Badge key={idx} variant="secondary" className="text-xs">
-                      {result.labelName} ({(result.confidence * 100).toFixed(1)}%)
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
           </AlertDescription>
         </Alert>
       )}
@@ -61,11 +51,11 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex-1">
               <CardTitle className="text-2xl sm:text-3xl mb-2" data-testid="text-antique-name">
-                {antique.descr || "Unidentified Antique"}
+                {antique.descr || antique.topMatch?.label || "Unidentified Antique"}
               </CardTitle>
-              {antique.category && (
+              {(antique.category || (isNyckelOnly && !antique.category)) && (
                 <Badge variant="secondary" className="text-sm" data-testid="badge-category">
-                  {antique.category}
+                  {antique.category || "Unidentified Antique"}
                 </Badge>
               )}
             </div>
@@ -78,11 +68,11 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Image */}
-          {(antique.imgsrc || antique.smallimg) && (
+          {(antique.imgsrc || antique.smallimg || (isNyckelOnly && antique.topMatch?.matchedImageUrl)) && (
             <div className="aspect-video rounded-lg overflow-hidden bg-muted border border-card-border">
               <img
-                src={antique.imgsrc || antique.smallimg || ''}
-                alt={antique.descr || 'Antique item'}
+                src={antique.imgsrc || antique.smallimg || antique.topMatch?.matchedImageUrl || ''}
+                alt={antique.descr || antique.topMatch?.label || 'Antique item'}
                 className="w-full h-full object-contain"
                 data-testid="img-antique"
               />

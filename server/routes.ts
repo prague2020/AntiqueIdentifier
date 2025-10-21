@@ -82,6 +82,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       if (!matchedAntique) {
+        // Fetch the matched image from Nyckel
+        let matchedImageUrl = null;
+        try {
+          const sampleData = await nyckelClient.getSample(topResult.sampleId);
+          matchedImageUrl = sampleData.data; // This will be a URL or data URI
+        } catch (error) {
+          console.error('Failed to fetch Nyckel sample image:', error);
+        }
+
         // Return Nyckel results even if we don't have a match in our database
         return res.json({
           message: "Nyckel identified the item but it's not in our database yet",
@@ -90,6 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             label,
             distance: topResult.distance,
             sampleId: topResult.sampleId,
+            matchedImageUrl,
           }
         });
       }
