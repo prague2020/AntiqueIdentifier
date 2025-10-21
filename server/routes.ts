@@ -47,7 +47,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.isAuthenticated() ? req.user.claims.sub : null;
 
       // Call Nyckel API to identify the image
-      const nyckelResponse = await nyckelClient.searchImage(req.file.buffer);
+      const nyckelResponse = await nyckelClient.searchImage(req.file.buffer, req.file.mimetype);
       
       console.log("Nyckel response:", JSON.stringify(nyckelResponse, null, 2));
 

@@ -60,10 +60,10 @@ export class NyckelClient {
     return this.accessToken!;
   }
 
-  async searchImage(imageBuffer: Buffer): Promise<NyckelResponse> {
+  async searchImage(imageBuffer: Buffer, mimeType: string = 'image/jpeg'): Promise<NyckelResponse> {
     try {
       const base64Image = imageBuffer.toString('base64');
-      const dataUri = `data:image/jpeg;base64,${base64Image}`;
+      const dataUri = `data:${mimeType};base64,${base64Image}`;
       const accessToken = await this.getAccessToken();
 
       const searchUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/invoke`;
