@@ -16,11 +16,18 @@ export class NyckelClient {
   constructor() {
     this.clientId = process.env.NYCKEL_CLIENT_ID!;
     this.secret = process.env.NYCKEL_SECRET!;
-    this.functionId = process.env.NYCKEL_FUNCTION_ID!;
+    const rawFunctionId = process.env.NYCKEL_FUNCTION_ID!;
+    
+    // Add "function_" prefix if not already present
+    this.functionId = rawFunctionId.startsWith('function_') 
+      ? rawFunctionId 
+      : `function_${rawFunctionId}`;
 
     if (!this.clientId || !this.secret || !this.functionId) {
       throw new Error("Missing Nyckel API credentials");
     }
+    
+    console.log(`Nyckel client initialized with function ID: ${this.functionId}`);
   }
 
   async searchImage(imageBuffer: Buffer): Promise<NyckelResponse> {
