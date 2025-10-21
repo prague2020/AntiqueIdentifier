@@ -2,7 +2,13 @@
 
 ## Overview
 
-An AI-powered web application for identifying and valuing antique items through image recognition. Users can upload photos of antiques to receive instant identification, detailed information, pricing data, and historical auction records. The application leverages the Nyckel image recognition API to analyze uploaded images and match them against a database of catalogued antiques.
+An AI-powered web application for identifying and valuing antique items through image recognition using a three-tier identification system:
+
+1. **Nyckel AI** - Primary image search against catalogued database (function ID: 966ipc2u57dqbcv0)
+2. **Google Lens** - Fallback visual search when Nyckel confidence < 70%
+3. **GPT-4 Analysis** - AI-generated descriptions, historical context, maker identification, and price estimates
+
+Users can upload photos of antiques to receive instant identification with detailed information, AI-generated historical context, pricing estimates, visual matches, and auction records.
 
 ## User Preferences
 
@@ -38,9 +44,18 @@ Preferred communication style: Simple, everyday language.
 
 **API Design**: RESTful API endpoints under `/api` prefix with the following structure:
 - `/api/auth/*` - Authentication endpoints (handled by Replit Auth)
-- `/api/search/identify` - Image identification endpoint (POST with multipart/form-data)
+- `/api/search/identify` - Enhanced image identification endpoint (POST with multipart/form-data)
+  - Accepts: image file, optional skipNyckel boolean for testing
+  - Returns: antique data, gptAnalysis, googleLensResults, source indicator, confidence scores
 - `/api/import/start` - Start Smithsonian data import (POST)
 - `/api/import/progress` - Poll import progress (GET)
+
+**Enhanced Search Service**: Orchestrates three-tier identification system:
+- `EnhancedSearchService` - Coordinates Nyckel → Google Lens → GPT-4 pipeline
+- `SerpApiClient` - Google Lens API integration for visual matches
+- `OpenAIClient` - GPT-4 integration via Replit AI Integrations
+- Automatic fallback to Google Lens when Nyckel confidence < 70%
+- GPT-4 analyzes visual matches to generate structured data (description, history, maker, period, price estimates)
 
 **Request Processing**:
 - Express middleware for JSON and URL-encoded body parsing
@@ -98,13 +113,27 @@ Preferred communication style: Simple, everyday language.
 
 ### External Dependencies
 
-**Image Recognition Service**: 
-- **Nyckel API** - AI-powered image search and classification
+**Primary Image Recognition**: 
+- **Nyckel API** - AI-powered image search and classification (function: 966ipc2u57dqbcv0)
 - Authentication via OAuth 2.0 (client_credentials grant with Bearer tokens)
-- Endpoint: `https://www.nyckel.com/v1/search-functions/{functionId}/search` (for search functions)
+- Endpoint: `https://www.nyckel.com/v1/functions/{functionId}/invoke`
 - Image submission as data URI format: `data:image/jpeg;base64,{base64data}`
 - Returns search results with sampleId and distance scores
 - Tokens cached for 50 minutes (valid for 1 hour)
+- Confidence threshold: 70% (triggers fallback if below)
+
+**Fallback Visual Search**:
+- **Google Lens via SerpApi** - Visual similarity search when Nyckel confidence is low
+- Endpoint: `https://serpapi.com/search?engine=google_lens`
+- Returns visual matches with thumbnails, titles, sources, and prices
+- Used as input for GPT-4 analysis to generate structured antique data
+
+**AI Analysis & Enrichment**:
+- **OpenAI GPT-4** - Analyzes Google Lens results to generate structured antique data
+- Integrated via Replit AI Integrations (no API key required, uses Replit credits)
+- Generates: item descriptions, historical context, maker identification, date/period, culture, price estimates
+- Structured output with confidence scores
+- Results saved to antiques and ant_prices database tables
 
 **Authentication Provider**:
 - **Replit Auth** - OpenID Connect provider for user authentication
@@ -143,9 +172,60 @@ Preferred communication style: Simple, everyday language.
 - `DATABASE_URL` - PostgreSQL connection string (required)
 - `NYCKEL_CLIENT_ID` - Nyckel API client identifier (required)
 - `NYCKEL_SECRET` - Nyckel API secret key (required)
-- `NYCKEL_FUNCTION_ID` - Nyckel function/model identifier (required)
+- `NYCKEL_FUNCTION_ID` - Nyckel function/model identifier: 966ipc2u57dqbcv0 (required)
+- `SERPAPI_KEY` - SerpApi key for Google Lens visual search (required)
+- `AI_INTEGRATIONS_OPENAI_BASE_URL` - OpenAI base URL via Replit integration (auto-configured)
+- `AI_INTEGRATIONS_OPENAI_API_KEY` - OpenAI API key via Replit integration (auto-configured)
 - `SMITHSONIAN_API_KEY` - Smithsonian Open Access API key from api.data.gov (required)
 - `SESSION_SECRET` - Secret for session encryption (required)
 - `REPL_ID` - Replit deployment identifier (required for auth)
 - `ISSUER_URL` - OpenID Connect issuer URL (defaults to https://replit.com/oidc)
 - `REPLIT_DOMAINS` - Allowed domains for Replit deployment (required)
+
+## Key Features
+
+### Three-Tier Identification System
+
+**Tier 1: Nyckel AI Search**
+- Fast primary identification against catalogued database
+- Returns confidence scores and matched images
+- Proceeds to Tier 2 if confidence < 70%
+
+**Tier 2: Google Lens Visual Search**
+- Fallback for low-confidence Nyckel results
+- Searches across the web for visually similar items
+- Returns up to 10 visual matches with sources and prices
+- Can be forced via testing checkbox on upload form
+
+**Tier 3: GPT-4 Analysis**
+- Analyzes Google Lens visual matches
+- Generates structured antique data:
+  - Item name and detailed description
+  - Historical context and provenance
+  - Artist/maker identification
+  - Date/period attribution
+  - Cultural origin
+  - Category classification
+  - Estimated value range (min/max)
+- Saves enriched data to database for future searches
+
+### Frontend Display
+
+**Source Indicators**: Alert showing which system identified the item (Nyckel, Google Lens, or hybrid)
+
+**AI-Generated Analysis Card**: Displays GPT-4 generated content:
+- Description
+- Historical context
+- Maker/artist
+- Date/period
+- Culture/origin
+- Category
+- Estimated value range
+
+**Visual Matches Grid**: Shows Google Lens results with:
+- Thumbnail images
+- Titles and sources
+- Prices (when available)
+- Clickable links to source websites
+
+**Testing Mode**: Checkbox on upload form to skip Nyckel and force Google Lens + GPT-4 analysis for testing
