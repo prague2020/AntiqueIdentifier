@@ -10,6 +10,30 @@ import { format } from "date-fns";
 type IdentificationResult = AntiqueWithDetails & {
   nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
   topMatch?: { label: string; distance: number; sampleId: string; matchedImageUrl?: string };
+  googleLensResults?: {
+    visual_matches?: Array<{
+      position: number;
+      title: string;
+      link: string;
+      source?: string;
+      thumbnail?: string;
+      price?: { value: string; extracted_value: number; currency: string };
+    }>;
+  };
+  gptAnalysis?: {
+    itemName: string;
+    description: string;
+    history?: string;
+    maker?: string;
+    dateCreated?: string;
+    culture?: string;
+    category?: string;
+    estimatedValueMin?: number;
+    estimatedValueMax?: number;
+    confidence: number;
+  };
+  source?: string;
+  usedFallback?: boolean;
   message?: string;
 };
 
@@ -20,15 +44,19 @@ interface AntiqueDetailsProps {
 export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
   // Check if this is just Nyckel results without a database match
   const isNyckelOnly = !antique.id && antique.topMatch;
+  const hasGptAnalysis = !!antique.gptAnalysis;
+  const hasGoogleLens = !!antique.googleLensResults?.visual_matches;
   
   // Debug logging
   console.log('AntiqueDetails received:', antique);
   console.log('isNyckelOnly:', isNyckelOnly);
-  console.log('topMatch:', antique.topMatch);
-  console.log('matchedImageUrl:', antique.topMatch?.matchedImageUrl);
+  console.log('hasGptAnalysis:', hasGptAnalysis);
+  console.log('hasGoogleLens:', hasGoogleLens);
+  console.log('source:', antique.source);
   
   const price = antique.prices?.[0];
   const auctions = antique.auctions || [];
+  const visualMatches = antique.googleLensResults?.visual_matches || [];
 
   return (
     <div className="space-y-6">
@@ -52,8 +80,40 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
         </CardContent>
       </Card>
 
-      {/* Nyckel Results Alert (if no database match) */}
-      {isNyckelOnly && antique.topMatch && (
+      {/* Source Indicator Alert */}
+      {antique.source && (
+        <Alert variant={hasGptAnalysis ? "default" : "default"}>
+          <Info className="h-4 w-4" />
+          <AlertTitle>
+            {antique.source === 'google_lens' ? 'Identified by Google Lens + GPT-4' : 
+             antique.usedFallback ? 'Enhanced with Google Lens + GPT-4' : 
+             'Identified by Nyckel AI'}
+          </AlertTitle>
+          <AlertDescription className="space-y-2">
+            {hasGptAnalysis && antique.gptAnalysis && (
+              <p>
+                AI Confidence: <strong>{antique.gptAnalysis.confidence}%</strong>
+              </p>
+            )}
+            {antique.topMatch && (
+              <p>
+                Nyckel identified this as: <strong>{antique.topMatch.label}</strong>
+                {antique.topMatch.distance !== undefined && (
+                  <> (match score: {((1 - antique.topMatch.distance) * 100).toFixed(1)}%)</>
+                )}
+              </p>
+            )}
+            {antique.usedFallback && (
+              <p className="text-sm">
+                This result was enhanced using Google Lens visual search and GPT-4 analysis for more detailed information.
+              </p>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {/* Nyckel-only Results Alert (legacy, if no database match and no GPT) */}
+      {isNyckelOnly && antique.topMatch && !hasGptAnalysis && (
         <Alert>
           <Info className="h-4 w-4" />
           <AlertTitle>Item Recognized by AI</AlertTitle>
@@ -61,7 +121,7 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
             <p>
               Nyckel identified this as: <strong>{antique.topMatch.label}</strong>
               {antique.topMatch.distance !== undefined && (
-                <> (match score: {(1 - antique.topMatch.distance).toFixed(3)})</>
+                <> (match score: {((1 - antique.topMatch.distance) * 100).toFixed(1)}%)</>
               )}
             </p>
             <p className="text-sm">
@@ -175,6 +235,146 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* GPT Analysis Card */}
+      {hasGptAnalysis && antique.gptAnalysis && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Info className="h-5 w-5 text-primary" />
+              AI-Generated Analysis
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {antique.gptAnalysis.description && (
+              <div>
+                <h4 className="font-semibold mb-2">Description</h4>
+                <p className="text-muted-foreground leading-relaxed" data-testid="text-gpt-description">
+                  {antique.gptAnalysis.description}
+                </p>
+              </div>
+            )}
+
+            {antique.gptAnalysis.history && (
+              <>
+                <Separator />
+                <div>
+                  <h4 className="font-semibold mb-2">Historical Context</h4>
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line" data-testid="text-gpt-history">
+                    {antique.gptAnalysis.history}
+                  </p>
+                </div>
+              </>
+            )}
+
+            <Separator />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {antique.gptAnalysis.maker && (
+                <div className="flex items-start gap-3">
+                  <User className="h-5 w-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-sm text-muted-foreground">Artist/Maker</div>
+                    <div className="font-medium" data-testid="text-gpt-maker">{antique.gptAnalysis.maker}</div>
+                  </div>
+                </div>
+              )}
+              {antique.gptAnalysis.dateCreated && (
+                <div className="flex items-start gap-3">
+                  <Calendar className="h-5 w-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-sm text-muted-foreground">Date/Period</div>
+                    <div className="font-medium" data-testid="text-gpt-date">{antique.gptAnalysis.dateCreated}</div>
+                  </div>
+                </div>
+              )}
+              {antique.gptAnalysis.culture && (
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-sm text-muted-foreground">Culture/Origin</div>
+                    <div className="font-medium" data-testid="text-gpt-culture">{antique.gptAnalysis.culture}</div>
+                  </div>
+                </div>
+              )}
+              {antique.gptAnalysis.category && (
+                <div className="flex items-start gap-3">
+                  <Tag className="h-5 w-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-sm text-muted-foreground">Category</div>
+                    <div className="font-medium" data-testid="text-gpt-category">{antique.gptAnalysis.category}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {(antique.gptAnalysis.estimatedValueMin || antique.gptAnalysis.estimatedValueMax) && (
+              <>
+                <Separator />
+                <div className="flex items-start gap-3">
+                  <DollarSign className="h-5 w-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-sm text-muted-foreground">Estimated Value</div>
+                    <div className="font-medium text-lg" data-testid="text-gpt-value">
+                      ${antique.gptAnalysis.estimatedValueMin?.toLocaleString() || '?'} - ${antique.gptAnalysis.estimatedValueMax?.toLocaleString() || '?'}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Based on AI analysis of visual matches and historical data
+                    </p>
+                  </div>
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Google Lens Visual Matches */}
+      {hasGoogleLens && visualMatches.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Visual Matches from Google Lens</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {visualMatches.slice(0, 8).map((match, index) => (
+                <a
+                  key={index}
+                  href={match.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                  data-testid={`link-visual-match-${index}`}
+                >
+                  <div className="aspect-square rounded-lg overflow-hidden bg-muted border border-card-border hover-elevate active-elevate-2">
+                    {match.thumbnail && (
+                      <img
+                        src={match.thumbnail}
+                        alt={match.title}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="mt-2 space-y-1">
+                    <p className="text-xs font-medium line-clamp-2 group-hover:text-primary">
+                      {match.title}
+                    </p>
+                    {match.source && (
+                      <p className="text-xs text-muted-foreground">
+                        {match.source}
+                      </p>
+                    )}
+                    {match.price && (
+                      <p className="text-xs font-semibold text-primary">
+                        {match.price.value}
+                      </p>
+                    )}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Tabs for Pricing and Auction History */}
       <Tabs defaultValue="pricing" className="w-full">
