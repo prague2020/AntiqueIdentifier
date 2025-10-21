@@ -41,10 +41,7 @@ export default function ImportPage() {
 
   const startImportMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest('/api/import/start', {
-        method: 'POST',
-        body: JSON.stringify({ maxItems, batchSize }),
-      });
+      return await apiRequest('POST', '/api/import/start', { maxItems, batchSize });
     },
     onSuccess: () => {
       setPollingEnabled(true);
@@ -54,7 +51,7 @@ export default function ImportPage() {
 
   const isImportRunning = progress && !progress.isComplete && progress.total > 0;
   const progressPercent = progress && progress.total > 0 
-    ? Math.round((progress.processed / progress.total) * 100)
+    ? Math.min(100, Math.round((progress.successful / progress.total) * 100))
     : 0;
 
   return (

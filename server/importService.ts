@@ -84,8 +84,9 @@ export class ImportService {
       // Set a reasonable limit to avoid infinite loops (fetch up to 10x the target to find new items)
       const maxFetchAttempts = maxItems * 10;
       let itemsFetched = 0;
+      let shouldStop = false;
 
-      for await (const items of fetchAllEasternArt({ maxItems: maxFetchAttempts, batchSize })) {
+      outerLoop: for await (const items of fetchAllEasternArt({ maxItems: maxFetchAttempts, batchSize })) {
         console.log(`Processing batch of ${items.length} items`);
 
         // Process items sequentially to avoid overwhelming Nyckel API
@@ -95,13 +96,15 @@ export class ImportService {
           // Stop if we've successfully imported enough NEW items
           if (this.progress.successful >= maxItems) {
             console.log(`Reached target of ${maxItems} new items imported`);
-            break;
+            shouldStop = true;
+            break outerLoop;
           }
 
           // Safety check: stop if we've processed way too many items
           if (itemsFetched >= maxFetchAttempts) {
             console.log(`Reached safety limit of ${maxFetchAttempts} items fetched`);
-            break;
+            shouldStop = true;
+            break outerLoop;
           }
 
           this.progress.currentItem = item.itemName;
@@ -126,10 +129,6 @@ export class ImportService {
           }
 
           console.log(`Progress: ${this.progress.successful} new, ${this.progress.duplicates} duplicates, ${this.progress.failed} failed (${this.progress.processed} total processed)`);
-        }
-
-        if (this.progress.successful >= maxItems || itemsFetched >= maxFetchAttempts) {
-          break;
         }
       }
 
@@ -185,29 +184,42 @@ export class ImportService {
         result.nyckelSampleId = nyckelSampleId;
         console.log(`Uploaded to Nyckel: ${item.itemName} (${nyckelSampleId})`);
       } catch (nyckelError) {
-        console.error(`Nyckel upload failed for ${item.itemName}:`, nyckelError);
-        result.error = `Nyckel upload failed: ${nyckelError instanceof Error ? nyckelError.message : String(nyckelError)}`;
-        // Continue to database insert even if Nyckel fails
+        const errorMessage = nyckelError instanceof Error ? nyckelError.message : String(nyckelError);
+        
+        // Handle 409 conflict (duplicate sample) gracefully - it's not a true error
+        if (errorMessage.includes('409') || errorMessage.includes('already exists')) {
+          console.log(`Sample already exists in Nyckel: ${item.itemName} - continuing with database insert`);
+        } else {
+          console.error(`Nyckel upload failed for ${item.itemName}:`, nyckelError);
+          result.error = `Nyckel upload failed: ${errorMessage}`;
+        }
+        // Continue to database insert even if Nyckel fails or sample already exists
       }
+
+      // Helper to truncate strings to fit database constraints
+      const truncate = (str: string | null, maxLength: number): string | null => {
+        if (!str) return null;
+        return str.length > maxLength ? str.substring(0, maxLength) : str;
+      };
 
       // Insert into database
       const antiqueData: InsertAntique = {
-        itemName: item.itemName,
-        category: item.category,
-        subcategory: item.subcategory || null,
+        itemName: truncate(item.itemName, 500),
+        category: truncate(item.category, 255),
+        subcategory: truncate(item.subcategory, 255),
         descr: item.description || null,
         history: null,
-        maker: item.maker || null,
-        dateCreated: item.dateCreated || null,
-        culture: item.culture || null,
+        maker: truncate(item.maker, 255),
+        dateCreated: truncate(item.dateCreated, 255),
+        culture: truncate(item.culture, 255),
         materials: item.materials || null,
         dimensions: item.dimensions || null,
-        museumSource: item.museumSource,
+        museumSource: truncate(item.museumSource, 255),
         images: item.images,
         sourceurl: item.sourceUrl || null,
         imgsrc: primaryImage,
-        sku: item.recordId,
-        cyear: item.dateCreated || null,
+        sku: truncate(item.recordId, 100),
+        cyear: truncate(item.dateCreated, 50),
         country: null,
         cyear2: null,
         smallimg: item.images[1] || null,

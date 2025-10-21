@@ -148,14 +148,17 @@ export class NyckelClient {
       const accessToken = await this.getAccessToken();
       const samplesUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples`;
       
+      // For search functions, use externalId to store the label
+      // Don't send annotation field for search functions
       const body: any = {
         data: imageUrl,
-        annotation: label,
       };
 
-      if (externalId) {
-        body.externalId = externalId;
-      }
+      // Construct externalId with label embedded
+      const finalExternalId = externalId ? `${externalId}_label=${label}` : `label=${label}`;
+      body.externalId = finalExternalId;
+
+      console.log(`Uploading sample to Nyckel with externalId: ${finalExternalId}`);
 
       const response = await fetch(samplesUrl, {
         method: 'POST',
