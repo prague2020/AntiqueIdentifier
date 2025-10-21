@@ -106,8 +106,8 @@ export class NyckelClient {
       const base64Image = imageBuffer.toString('base64');
       const dataUri = `data:${mimeType};base64,${base64Image}`;
       const accessToken = await this.getAccessToken();
-
       const searchUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/invoke`;
+      
       console.log(`Calling Nyckel invoke/search API: ${searchUrl}`);
 
       const response = await fetch(searchUrl, {
