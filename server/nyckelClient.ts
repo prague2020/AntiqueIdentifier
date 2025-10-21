@@ -57,16 +57,17 @@ export class NyckelClient {
     this.tokenExpiry = Date.now() + (50 * 60 * 1000);
     
     console.log('Nyckel access token obtained successfully');
-    return this.accessToken;
+    return this.accessToken!;
   }
 
   async searchImage(imageBuffer: Buffer): Promise<NyckelResponse> {
     try {
       const base64Image = imageBuffer.toString('base64');
+      const dataUri = `data:image/jpeg;base64,${base64Image}`;
       const accessToken = await this.getAccessToken();
 
       const searchUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/invoke`;
-      console.log(`Calling Nyckel search API: ${searchUrl}`);
+      console.log(`Calling Nyckel invoke/search API: ${searchUrl}`);
 
       const response = await fetch(searchUrl, {
         method: 'POST',
@@ -75,7 +76,7 @@ export class NyckelClient {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          data: base64Image,
+          data: dataUri,
         }),
       });
 

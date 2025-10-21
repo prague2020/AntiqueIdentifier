@@ -87,9 +87,9 @@ Preferred communication style: Simple, everyday language.
 **Image Recognition Service**: 
 - **Nyckel API** - AI-powered image search and classification
 - Authentication via OAuth 2.0 (client_credentials grant with Bearer tokens)
-- Endpoint: `https://www.nyckel.com/v1/functions/{functionId}/invoke`
-- Image submission as base64-encoded data in POST body
-- Returns confidence-ranked search results with label names
+- Endpoint: `https://www.nyckel.com/v1/search-functions/{functionId}/search` (for search functions)
+- Image submission as data URI format: `data:image/jpeg;base64,{base64data}`
+- Returns search results with sampleId and distance scores
 - Tokens cached for 50 minutes (valid for 1 hour)
 
 **Authentication Provider**:
