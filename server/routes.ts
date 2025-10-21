@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
+import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import multer from "multer";
 import { z } from "zod";
@@ -46,83 +47,145 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const userId = req.isAuthenticated() ? req.user.claims.sub : null;
+      const skipNyckel = req.body.skipNyckel === 'true';
 
-      // Call Nyckel API to identify the image
-      const nyckelResponse = await nyckelClient.searchImage(req.file.buffer, req.file.mimetype);
-      
-      console.log("Nyckel response:", JSON.stringify(nyckelResponse, null, 2));
+      console.log(`Search request - skipNyckel: ${skipNyckel}`);
+
+      // Use enhanced search service
+      const searchResult = await enhancedSearchService.searchAntique(
+        req.file.buffer,
+        req.file.mimetype,
+        { skipNyckel }
+      );
+
+      console.log(`Search complete - source: ${searchResult.source}, confidence: ${(searchResult.confidence * 100).toFixed(1)}%`);
 
       // Save search history
       await storage.createSearchHistory({
         userId,
         imageUrl: null,
-        nyckelResponse: nyckelResponse as any,
+        nyckelResponse: searchResult.nyckelResults as any,
         matchedAntiqueId: null,
       });
 
+      // If we have GPT analysis, try to save/update antique record
+      if (searchResult.gptAnalysis) {
+        console.log('GPT analysis available, saving enriched data to database');
+        
+        try {
+          // Create a new antique record with GPT-generated data
+          const newAntique = await storage.createAntique({
+            itemName: searchResult.gptAnalysis.itemName,
+            category: searchResult.gptAnalysis.category || null,
+            subcategory: null,
+            descr: searchResult.gptAnalysis.description || null,
+            history: searchResult.gptAnalysis.history || null,
+            maker: searchResult.gptAnalysis.maker || null,
+            dateCreated: searchResult.gptAnalysis.dateCreated || null,
+            culture: searchResult.gptAnalysis.culture || null,
+            materials: null,
+            dimensions: null,
+            museumSource: 'Google Lens + GPT-4 Analysis',
+            images: searchResult.googleLensResults?.visual_matches?.slice(0, 5).map((m: any) => m.thumbnail).filter(Boolean) || [],
+            sourceurl: null,
+            imgsrc: searchResult.googleLensResults?.visual_matches?.[0]?.thumbnail || null,
+            sku: `gpt_${Date.now()}`,
+            cyear: searchResult.gptAnalysis.dateCreated || null,
+            country: null,
+            cyear2: null,
+            smallimg: null,
+            used: false,
+            funcid: null,
+          });
+
+          // Add price information if available
+          if (searchResult.gptAnalysis.estimatedValueMin && searchResult.gptAnalysis.estimatedValueMax) {
+            await storage.createAntiquePrice({
+              antiqueId: newAntique.id,
+              condition: 'Estimated',
+              priceExcellent: null,
+              priceGood: null,
+              priceFair: null,
+              pricePoor: null,
+              lastAuctionPrice: null,
+              lastAuctionDate: null,
+              estimatedValue: searchResult.gptAnalysis.estimatedValueMax.toString(),
+            });
+          }
+
+          // Get full details and return
+          const antiqueDetails = await storage.getAntique(newAntique.id);
+          
+          return res.json({
+            ...antiqueDetails,
+            source: searchResult.source,
+            usedFallback: searchResult.usedFallback,
+            googleLensResults: searchResult.googleLensResults,
+            gptAnalysis: searchResult.gptAnalysis,
+            nyckelResults: searchResult.nyckelResults?.searchResults,
+          });
+        } catch (error) {
+          console.error('Failed to save GPT analysis to database:', error);
+          // Continue without saving
+        }
+      }
+
       // Check if Nyckel returned results
-      if (!nyckelResponse.searchResults || nyckelResponse.searchResults.length === 0) {
-        return res.status(404).json({ 
-          message: "No matching antique found",
-          nyckelResponse 
+      if (searchResult.nyckelResults && searchResult.nyckelResults.searchResults && searchResult.nyckelResults.searchResults.length > 0) {
+        const topResult = searchResult.nyckelResults.searchResults[0];
+        const label = extractLabel(topResult);
+        
+        // Try to find the antique by category or description
+        const antiquesByCategory = await storage.getAntiqueByCategory(label);
+        let matchedAntique = antiquesByCategory[0];
+
+        if (!matchedAntique) {
+          const antiquesByDesc = await storage.searchAntiquesByDescription(label);
+          matchedAntique = antiquesByDesc[0];
+        }
+
+        if (!matchedAntique) {
+          // Fetch the matched image from Nyckel
+          let matchedImageUrl = null;
+          try {
+            const sampleData = await nyckelClient.getSample(topResult.sampleId);
+            matchedImageUrl = sampleData.data;
+          } catch (error) {
+            console.error('Failed to fetch Nyckel sample image:', error);
+          }
+
+          return res.json({
+            message: "Nyckel identified the item but it's not in our database yet",
+            nyckelResults: searchResult.nyckelResults.searchResults,
+            source: searchResult.source,
+            usedFallback: searchResult.usedFallback,
+            topMatch: {
+              label,
+              distance: topResult.distance,
+              sampleId: topResult.sampleId,
+              matchedImageUrl,
+            }
+          });
+        }
+
+        // Get full antique details
+        const antiqueDetails = await storage.getAntique(matchedAntique.id);
+        
+        return res.json({
+          ...antiqueDetails,
+          source: searchResult.source,
+          usedFallback: searchResult.usedFallback,
+          nyckelResults: searchResult.nyckelResults.searchResults,
         });
       }
 
-      // Get the top result
-      const topResult = nyckelResponse.searchResults[0];
-      const label = extractLabel(topResult);
-      
-      // Try to find the antique by category or description
-      const antiquesByCategory = await storage.getAntiqueByCategory(label);
-      let matchedAntique = antiquesByCategory[0];
-
-      if (!matchedAntique) {
-        // Try searching by description
-        const antiquesByDesc = await storage.searchAntiquesByDescription(label);
-        matchedAntique = antiquesByDesc[0];
-      }
-
-      if (!matchedAntique) {
-        // Fetch the matched image from Nyckel
-        let matchedImageUrl = null;
-        try {
-          const sampleData = await nyckelClient.getSample(topResult.sampleId);
-          matchedImageUrl = sampleData.data; // This will be a URL or data URI
-          console.log('Matched image URL:', matchedImageUrl);
-        } catch (error) {
-          console.error('Failed to fetch Nyckel sample image:', error);
-        }
-
-        // Return Nyckel results even if we don't have a match in our database
-        const responseData = {
-          message: "Nyckel identified the item but it's not in our database yet",
-          nyckelResults: nyckelResponse.searchResults,
-          topMatch: {
-            label,
-            distance: topResult.distance,
-            sampleId: topResult.sampleId,
-            matchedImageUrl,
-          }
-        };
-        
-        console.log('Sending response to frontend:', JSON.stringify(responseData, null, 2));
-        return res.json(responseData);
-      }
-
-      // Get full antique details with pricing and auction history
-      const antiqueDetails = await storage.getAntique(matchedAntique.id);
-
-      // Update search history with matched antique
-      await storage.createSearchHistory({
-        userId,
-        imageUrl: null,
-        nyckelResponse: nyckelResponse as any,
-        matchedAntiqueId: matchedAntique.id,
-      });
-
-      res.json({
-        ...antiqueDetails,
-        nyckelResults: nyckelResponse.searchResults,
+      // No Nyckel results - only return Google Lens if available
+      return res.json({
+        message: "No results found",
+        source: searchResult.source,
+        usedFallback: searchResult.usedFallback,
+        googleLensResults: searchResult.googleLensResults,
+        gptAnalysis: searchResult.gptAnalysis,
       });
     } catch (error) {
       console.error("Error identifying image:", error);

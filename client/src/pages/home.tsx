@@ -2,30 +2,38 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database } from "lucide-react";
+import { Search, AlertCircle, Database, FlaskConical } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
   nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
   topMatch?: { label: string; distance: number; sampleId: string; matchedImageUrl?: string };
+  googleLensResults?: any;
+  gptAnalysis?: any;
+  source?: string;
+  usedFallback?: boolean;
   message?: string;
 };
 
 export default function Home() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
+  const [skipNyckel, setSkipNyckel] = useState(false);
   const { toast } = useToast();
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
       const formData = new FormData();
       formData.append('image', file);
+      formData.append('skipNyckel', String(skipNyckel));
       
       const response = await apiRequest('POST', '/api/search/identify', formData);
       const data = await response.json();
@@ -104,10 +112,31 @@ export default function Home() {
               <CardHeader>
                 <CardTitle className="text-xl">Identify an Antique</CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
                   Upload a photo or take a picture to identify antique items and get detailed information.
                 </p>
+                
+                <div className="flex items-center space-x-2 p-3 rounded-lg bg-muted/50 border border-border">
+                  <Checkbox 
+                    id="skip-nyckel" 
+                    checked={skipNyckel}
+                    onCheckedChange={(checked) => setSkipNyckel(checked as boolean)}
+                    data-testid="checkbox-skip-nyckel"
+                  />
+                  <div className="flex-1">
+                    <Label 
+                      htmlFor="skip-nyckel" 
+                      className="text-sm font-medium leading-none cursor-pointer flex items-center gap-2"
+                    >
+                      <FlaskConical className="h-4 w-4 text-primary" />
+                      Testing Mode: Skip Nyckel & Force Google Lens
+                    </Label>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Use Google Lens + GPT-4 analysis directly without checking Nyckel first
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
