@@ -32,6 +32,26 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
 
   return (
     <div className="space-y-6">
+      {/* DEBUG SECTION - SHOWING RAW DATA */}
+      <Card className="border-primary">
+        <CardHeader>
+          <CardTitle className="text-sm text-primary">DEBUG: Raw Response Data</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <pre className="text-xs bg-muted p-4 rounded overflow-auto">
+            {JSON.stringify(antique, null, 2)}
+          </pre>
+          {antique.topMatch?.matchedImageUrl && (
+            <div className="mt-4">
+              <div className="font-semibold mb-2">Image URL:</div>
+              <div className="text-xs break-all bg-muted p-2 rounded">
+                {antique.topMatch.matchedImageUrl}
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Nyckel Results Alert (if no database match) */}
       {isNyckelOnly && antique.topMatch && (
         <Alert>
