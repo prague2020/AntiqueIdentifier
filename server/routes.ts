@@ -87,12 +87,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           const sampleData = await nyckelClient.getSample(topResult.sampleId);
           matchedImageUrl = sampleData.data; // This will be a URL or data URI
+          console.log('Matched image URL:', matchedImageUrl);
         } catch (error) {
           console.error('Failed to fetch Nyckel sample image:', error);
         }
 
         // Return Nyckel results even if we don't have a match in our database
-        return res.json({
+        const responseData = {
           message: "Nyckel identified the item but it's not in our database yet",
           nyckelResults: nyckelResponse.searchResults,
           topMatch: {
@@ -101,7 +102,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             sampleId: topResult.sampleId,
             matchedImageUrl,
           }
-        });
+        };
+        
+        console.log('Sending response to frontend:', JSON.stringify(responseData, null, 2));
+        return res.json(responseData);
       }
 
       // Get full antique details with pricing and auction history

@@ -27,9 +27,13 @@ export default function Home() {
       formData.append('image', file);
       
       const response = await apiRequest('POST', '/api/search/identify', formData);
+      console.log('RAW RESPONSE FROM BACKEND:', response);
+      console.log('Response type:', typeof response);
+      console.log('Response keys:', Object.keys(response || {}));
       return response as IdentificationResult;
     },
     onSuccess: (data) => {
+      console.log('onSuccess received data:', data);
       setIdentifiedAntique(data);
       if (data.id) {
         toast({
