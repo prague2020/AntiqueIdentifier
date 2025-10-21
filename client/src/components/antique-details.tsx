@@ -21,6 +21,12 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
   // Check if this is just Nyckel results without a database match
   const isNyckelOnly = !antique.id && antique.topMatch;
   
+  // Debug logging
+  console.log('AntiqueDetails received:', antique);
+  console.log('isNyckelOnly:', isNyckelOnly);
+  console.log('topMatch:', antique.topMatch);
+  console.log('matchedImageUrl:', antique.topMatch?.matchedImageUrl);
+  
   const price = antique.prices?.[0];
   const auctions = antique.auctions || [];
 
@@ -53,9 +59,9 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
               <CardTitle className="text-2xl sm:text-3xl mb-2" data-testid="text-antique-name">
                 {antique.descr || antique.topMatch?.label || "Unidentified Antique"}
               </CardTitle>
-              {(antique.category || (isNyckelOnly && !antique.category)) && (
+              {antique.category && !isNyckelOnly && (
                 <Badge variant="secondary" className="text-sm" data-testid="badge-category">
-                  {antique.category || "Unidentified Antique"}
+                  {antique.category}
                 </Badge>
               )}
             </div>
