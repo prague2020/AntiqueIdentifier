@@ -39,6 +39,8 @@ Preferred communication style: Simple, everyday language.
 **API Design**: RESTful API endpoints under `/api` prefix with the following structure:
 - `/api/auth/*` - Authentication endpoints (handled by Replit Auth)
 - `/api/search/identify` - Image identification endpoint (POST with multipart/form-data)
+- `/api/import/start` - Start Smithsonian data import (POST)
+- `/api/import/progress` - Poll import progress (GET)
 
 **Request Processing**:
 - Express middleware for JSON and URL-encoded body parsing
@@ -68,7 +70,19 @@ Preferred communication style: Simple, everyday language.
 **Schema Design**:
 - `users` - User profiles synced from Replit Auth (email, name, profile image)
 - `sessions` - Session data for authentication persistence
-- `antiques` - Main catalog of antique items (category, description, history, images, SKU)
+- `antiques` - Main catalog of antique items with enhanced fields:
+  - `itemName` - Title/name of the item (separate from physical description)
+  - `category` - Primary category (e.g., "Painting", "Sculpture")
+  - `subcategory` - Secondary category if available
+  - `descr` - Physical description
+  - `maker` - Artist/creator name
+  - `dateCreated` - Date or period when item was created
+  - `culture` - Cultural origin
+  - `materials` - Materials used in construction
+  - `dimensions` - Size and dimensions
+  - `museumSource` - Source museum name
+  - `images` - Array of image URLs
+  - Legacy fields: sku, sourceurl, imgsrc, cyear, country, etc.
 - `ant_prices` - Current pricing information for antiques
 - `hist_auctions` - Historical auction records
 - `search_history` - User search activity tracking
@@ -110,11 +124,27 @@ Preferred communication style: Simple, everyday language.
 - **Replit Development Plugins** - Cartographer and Dev Banner for Replit-specific development features
 - **Runtime Error Modal** - Vite plugin for better error visibility during development
 
+**Data Import Service**:
+- **Smithsonian Open Access API** - Source for Eastern art objects
+  - Base URL: `https://api.si.edu/openaccess/api/v1.0`
+  - Unit code FSG: Freer Gallery of Art and Arthur M. Sackler Gallery
+  - Filters by unit code and online media type (images)
+  - Returns up to 100 items per request with pagination support
+- **Import Process**:
+  1. Fetches items from Smithsonian API in batches
+  2. Processes each item to extract metadata (title, maker, date, culture, materials)
+  3. Uploads primary image to Nyckel with item name as training label
+  4. Inserts complete record into PostgreSQL database
+  5. Tracks progress with real-time updates (total, processed, successful, failed)
+- **Background Processing**: Import runs asynchronously with progress polling via `/api/import/progress`
+- **Error Handling**: Continues on individual item failures, logs errors for review
+
 **Configuration Requirements**:
 - `DATABASE_URL` - PostgreSQL connection string (required)
 - `NYCKEL_CLIENT_ID` - Nyckel API client identifier (required)
 - `NYCKEL_SECRET` - Nyckel API secret key (required)
 - `NYCKEL_FUNCTION_ID` - Nyckel function/model identifier (required)
+- `SMITHSONIAN_API_KEY` - Smithsonian Open Access API key from api.data.gov (required)
 - `SESSION_SECRET` - Secret for session encryption (required)
 - `REPL_ID` - Replit deployment identifier (required for auth)
 - `ISSUER_URL` - OpenID Connect issuer URL (defaults to https://replit.com/oidc)
