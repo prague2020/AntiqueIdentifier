@@ -86,9 +86,11 @@ Preferred communication style: Simple, everyday language.
 
 **Image Recognition Service**: 
 - **Nyckel API** - AI-powered image search and classification
-- Authentication via HTTP Basic Auth with client ID and secret
-- Image submission as base64-encoded data
+- Authentication via OAuth 2.0 (client_credentials grant with Bearer tokens)
+- Endpoint: `https://www.nyckel.com/v1/functions/{functionId}/invoke`
+- Image submission as base64-encoded data in POST body
 - Returns confidence-ranked search results with label names
+- Tokens cached for 50 minutes (valid for 1 hour)
 
 **Authentication Provider**:
 - **Replit Auth** - OpenID Connect provider for user authentication
