@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { AntiqueWithDetails } from "@shared/schema";
 import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info } from "lucide-react";
 import { format } from "date-fns";
@@ -60,52 +61,27 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
 
   return (
     <div className="space-y-6">
-      {/* DEBUG SECTION - SHOWING RAW DATA */}
-      <Card className="border-primary">
-        <CardHeader>
-          <CardTitle className="text-sm text-primary">DEBUG: Raw Response Data</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <pre className="text-xs bg-muted p-4 rounded overflow-auto">
-            {JSON.stringify(antique, null, 2)}
-          </pre>
-          {antique.topMatch?.matchedImageUrl && (
-            <div className="mt-4">
-              <div className="font-semibold mb-2">Image URL:</div>
-              <div className="text-xs break-all bg-muted p-2 rounded">
-                {antique.topMatch.matchedImageUrl}
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
       {/* Source Indicator Alert */}
       {antique.source && (
         <Alert variant={hasGptAnalysis ? "default" : "default"}>
           <Info className="h-4 w-4" />
           <AlertTitle>
-            {antique.source === 'google_lens' ? 'Identified by Google Lens + GPT-4' : 
-             antique.usedFallback ? 'Enhanced with Google Lens + GPT-4' : 
+            {hasGptAnalysis && antique.gptAnalysis ? 'Confidence Score:' : 
+             antique.source === 'google_lens' ? 'Confidence Score:' : 
              'Identified by Nyckel AI'}
           </AlertTitle>
           <AlertDescription className="space-y-2">
             {hasGptAnalysis && antique.gptAnalysis && (
               <p>
-                AI Confidence: <strong>{antique.gptAnalysis.confidence}%</strong>
+                <strong>{antique.gptAnalysis.confidence}%</strong>
               </p>
             )}
-            {antique.topMatch && (
+            {antique.topMatch && !hasGptAnalysis && (
               <p>
                 Nyckel identified this as: <strong>{antique.topMatch.label}</strong>
                 {antique.topMatch.distance !== undefined && (
                   <> (match score: {((1 - antique.topMatch.distance) * 100).toFixed(1)}%)</>
                 )}
-              </p>
-            )}
-            {antique.usedFallback && (
-              <p className="text-sm">
-                This result was enhanced using Google Lens visual search and GPT-4 analysis for more detailed information.
               </p>
             )}
           </AlertDescription>
@@ -137,7 +113,9 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex-1">
               <CardTitle className="text-2xl sm:text-3xl mb-2" data-testid="text-antique-name">
-                {antique.descr || antique.topMatch?.label || "Unidentified Antique"}
+                {hasGptAnalysis && antique.gptAnalysis?.itemName 
+                  ? antique.gptAnalysis.itemName
+                  : antique.descr || antique.topMatch?.label || "Unidentified Antique"}
               </CardTitle>
               {antique.category && !isNyckelOnly && (
                 <Badge variant="secondary" className="text-sm" data-testid="badge-category">
@@ -145,7 +123,7 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
                 </Badge>
               )}
             </div>
-            {antique.sku && (
+            {antique.sku && !antique.sku.startsWith('gpt_') && (
               <div className="text-sm text-muted-foreground font-mono" data-testid="text-sku">
                 SKU: {antique.sku}
               </div>
@@ -242,14 +220,13 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Info className="h-5 w-5 text-primary" />
-              AI-Generated Analysis
+              About
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {antique.gptAnalysis.description && (
               <div>
-                <h4 className="font-semibold mb-2">Description</h4>
-                <p className="text-muted-foreground leading-relaxed" data-testid="text-gpt-description">
+                <p className="text-muted-foreground leading-relaxed break-words" data-testid="text-gpt-description">
                   {antique.gptAnalysis.description}
                 </p>
               </div>
@@ -332,7 +309,7 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
       {hasGoogleLens && visualMatches.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Visual Matches from Google Lens</CardTitle>
+            <CardTitle>Similar Items</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -537,6 +514,35 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Debug Section - Collapsible at Bottom */}
+      <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="debug">
+          <AccordionTrigger className="text-sm text-muted-foreground hover:text-foreground">
+            Debug Information
+          </AccordionTrigger>
+          <AccordionContent>
+            <Card className="border-primary">
+              <CardHeader>
+                <CardTitle className="text-sm text-primary">Raw Response Data</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <pre className="text-xs bg-muted p-4 rounded overflow-auto max-h-96">
+                  {JSON.stringify(antique, null, 2)}
+                </pre>
+                {antique.topMatch?.matchedImageUrl && (
+                  <div className="mt-4">
+                    <div className="font-semibold mb-2">Matched Image URL:</div>
+                    <div className="text-xs break-all bg-muted p-2 rounded">
+                      {antique.topMatch.matchedImageUrl}
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }
