@@ -113,11 +113,11 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex-1">
               <CardTitle className="text-2xl sm:text-3xl mb-2" data-testid="text-antique-name">
-                {antique.descr || antique.topMatch?.label || "Unidentified Antique"}
+                {antique.gptAnalysis?.itemName || antique.descr || antique.topMatch?.label || "Unidentified Antique"}
               </CardTitle>
-              {antique.category && !isNyckelOnly && (
+              {(antique.gptAnalysis?.category || antique.category) && !isNyckelOnly && (
                 <Badge variant="secondary" className="text-sm" data-testid="badge-category">
-                  {antique.category}
+                  {antique.gptAnalysis?.category || antique.category}
                 </Badge>
               )}
             </div>
@@ -222,13 +222,6 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {antique.gptAnalysis.itemName && (
-              <div>
-                <h3 className="text-xl font-semibold mb-3" data-testid="text-gpt-item-name">
-                  {antique.gptAnalysis.itemName}
-                </h3>
-              </div>
-            )}
             {antique.gptAnalysis.description && (
               <div>
                 <p className="text-muted-foreground leading-relaxed break-words" data-testid="text-gpt-description">
