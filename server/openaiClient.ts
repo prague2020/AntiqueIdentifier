@@ -54,7 +54,7 @@ ${userImageDescription ? `Additional context: ${userImageDescription}` : ''}
 Please analyze this item and provide a JSON response with the following structure:
 {
   "itemName": "Specific name including maker/brand and date range if identifiable (e.g., 'Bryant & May Circa 1900-1940 Safety Matches' or 'Franses & Co Circa 1908 Safety Match Box')",
-  "description": "Detailed physical description of the item (NOT the item name, just the description)",
+  "description": "Focus ONLY on historically significant details, identifying features, materials, craftsmanship, or unique characteristics that matter to collectors. NO obvious descriptions like 'rectangular shape' or 'appears to be' speculation.",
   "history": "Historical context, significance, and background (2-3 paragraphs if possible)",
   "maker": "Artist, manufacturer, or maker name only (e.g., 'Bryant & May' or 'Franses & Co')",
   "dateCreated": "Approximate date or period of creation (e.g., '1900-1940' or 'Circa 1908')",
@@ -65,11 +65,13 @@ Please analyze this item and provide a JSON response with the following structur
   "confidence": Your confidence level in this analysis (0-100)
 }
 
-IMPORTANT: 
-- For itemName, create a specific, informative name that includes the maker/brand and approximate date if you can identify them from the visual matches. Don't just say "Antique Advertising Matchbox" - say "Bryant & May Circa 1900-1940 Safety Matches" if you can see Bryant & May branding. Be specific!
-- Do NOT include disclaimers like "based on visual matches", "exact maker uncertain", "based on historical context", or any qualifiers about uncertainty or matching methods
-- Just provide clean, confident information. If you don't know something, use null for that field
-- Be scholarly but accessible in your writing, with NO hedging language or uncertainty disclaimers`;
+CRITICAL WRITING RULES:
+- For itemName: Include maker/brand and date if identifiable. Be specific!
+- For description: Write ONLY about what makes this item significant or valuable to collectors. Focus on craftsmanship, materials, condition, identifying marks, or unique features. NEVER describe obvious things like "rectangular shape" or "designed to hold X"
+- NEVER use hedging language: "appears to be", "may include", "likely made from", "suggests it was used", "the item seems to be"
+- State facts confidently or use null if unknown
+- NO disclaimers about uncertainty, matching methods, or how you determined information
+- Be concise and valuable - collectors don't care about obvious physical descriptions`;
 
       console.log('Sending Google Lens results to GPT-4 for analysis...');
 
