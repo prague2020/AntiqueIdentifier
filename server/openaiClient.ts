@@ -53,17 +53,19 @@ ${userImageDescription ? `Additional context: ${userImageDescription}` : ''}
 
 Please analyze this item and provide a JSON response with the following structure:
 {
-  "itemName": "Concise descriptive name of the item",
-  "description": "Detailed physical description of the item",
+  "itemName": "Specific name including maker/brand and date range if identifiable (e.g., 'Bryant & May Circa 1900-1940 Safety Matches' or 'Franses & Co Circa 1908 Safety Match Box')",
+  "description": "Detailed physical description of the item (NOT the item name, just the description)",
   "history": "Historical context, significance, and background (2-3 paragraphs if possible)",
-  "maker": "Artist, manufacturer, or maker if identifiable",
-  "dateCreated": "Approximate date or period of creation",
+  "maker": "Artist, manufacturer, or maker name only (e.g., 'Bryant & May' or 'Franses & Co')",
+  "dateCreated": "Approximate date or period of creation (e.g., '1900-1940' or 'Circa 1908')",
   "culture": "Cultural origin or provenance",
   "category": "Primary category (e.g., Painting, Sculpture, Furniture, Ceramics)",
   "estimatedValueMin": Minimum estimated value in USD (number only),
   "estimatedValueMax": Maximum estimated value in USD (number only),
   "confidence": Your confidence level in this analysis (0-100)
 }
+
+IMPORTANT: For itemName, create a specific, informative name that includes the maker/brand and approximate date if you can identify them from the visual matches. Don't just say "Antique Advertising Matchbox" - say "Bryant & May Circa 1900-1940 Safety Matches" if you can see Bryant & May branding. Be specific!
 
 Base your analysis on the visual matches. If information is uncertain or unavailable, use null for that field. Be scholarly but accessible in your writing.`;
 
