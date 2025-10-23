@@ -26,14 +26,14 @@ type IdentificationResult = AntiqueWithDetails & {
 export default function Home() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
-  const [skipNyckel, setSkipNyckel] = useState(false);
+  const [useNyckel, setUseNyckel] = useState(false);
   const { toast } = useToast();
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
       const formData = new FormData();
       formData.append('image', file);
-      formData.append('skipNyckel', String(skipNyckel));
+      formData.append('skipNyckel', String(!useNyckel));
       
       const response = await apiRequest('POST', '/api/search/identify', formData);
       const data = await response.json();
@@ -116,27 +116,6 @@ export default function Home() {
                 <p className="text-muted-foreground">
                   Upload a photo or take a picture to identify antique items and get detailed information.
                 </p>
-                
-                <div className="flex items-center space-x-2 p-3 rounded-lg bg-muted/50 border border-border">
-                  <Checkbox 
-                    id="skip-nyckel" 
-                    checked={skipNyckel}
-                    onCheckedChange={(checked) => setSkipNyckel(checked as boolean)}
-                    data-testid="checkbox-skip-nyckel"
-                  />
-                  <div className="flex-1">
-                    <Label 
-                      htmlFor="skip-nyckel" 
-                      className="text-sm font-medium leading-none cursor-pointer flex items-center gap-2"
-                    >
-                      <FlaskConical className="h-4 w-4 text-primary" />
-                      Testing Mode: Skip Nyckel & Force Google Lens
-                    </Label>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Use Google Lens + GPT-4 analysis directly without checking Nyckel first
-                    </p>
-                  </div>
-                </div>
               </CardContent>
             </Card>
 
@@ -155,6 +134,23 @@ export default function Home() {
                 Start New Search
               </Button>
             )}
+
+            <div className="flex items-center space-x-2 p-3 rounded-lg bg-muted/50 border border-border">
+              <Checkbox 
+                id="use-nyckel" 
+                checked={useNyckel}
+                onCheckedChange={(checked) => setUseNyckel(checked as boolean)}
+                data-testid="checkbox-use-nyckel"
+              />
+              <div className="flex-1">
+                <Label 
+                  htmlFor="use-nyckel" 
+                  className="text-sm font-medium leading-none cursor-pointer"
+                >
+                  Version Switch
+                </Label>
+              </div>
+            </div>
           </div>
 
           {/* Right Column - Results */}
