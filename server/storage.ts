@@ -10,6 +10,7 @@ import {
   transactions,
   messages,
   adminSettings,
+  posSales,
   type User,
   type UpsertUser,
   type Antique,
@@ -36,6 +37,9 @@ import {
   type ConversationPreview,
   type AdminSetting,
   type InsertAdminSetting,
+  type PosSale,
+  type InsertPosSale,
+  type PosStats,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql } from "drizzle-orm";
@@ -106,6 +110,12 @@ export interface IStorage {
   getAdminSetting(key: string): Promise<AdminSetting | undefined>;
   upsertAdminSetting(key: string, value: string, description?: string): Promise<AdminSetting>;
   initializeDefaultSettings(): Promise<void>;
+  
+  // POS operations
+  createPosSale(data: InsertPosSale): Promise<PosSale>;
+  getDealerPosSales(dealerId: string, limit?: number): Promise<PosSale[]>;
+  getPosSaleById(id: number, dealerId: string): Promise<PosSale | undefined>;
+  getDealerPosSalesStats(dealerId: string): Promise<PosStats>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -732,6 +742,113 @@ export class DatabaseStorage implements IStorage {
         await this.upsertAdminSetting(setting.key, setting.value, setting.description);
       }
     }
+  }
+
+  // POS operations
+  async createPosSale(data: InsertPosSale): Promise<PosSale> {
+    const today = new Date();
+    const dateStr = today.toISOString().split('T')[0].replace(/-/g, '');
+    
+    const [todayCount] = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(posSales)
+      .where(
+        and(
+          eq(posSales.dealerId, data.dealerId),
+          sql`DATE(${posSales.createdAt}) = CURRENT_DATE`
+        )
+      );
+    
+    const receiptNumber = `POS-${dateStr}-${String((todayCount?.count || 0) + 1).padStart(3, '0')}`;
+    
+    const [sale] = await db
+      .insert(posSales)
+      .values({
+        ...data,
+        receiptNumber,
+      })
+      .returning();
+    
+    return sale;
+  }
+
+  async getDealerPosSales(dealerId: string, limit: number = 100): Promise<PosSale[]> {
+    return await db
+      .select()
+      .from(posSales)
+      .where(eq(posSales.dealerId, dealerId))
+      .orderBy(desc(posSales.createdAt))
+      .limit(limit);
+  }
+
+  async getPosSaleById(id: number, dealerId: string): Promise<PosSale | undefined> {
+    const [sale] = await db
+      .select()
+      .from(posSales)
+      .where(
+        and(
+          eq(posSales.id, id),
+          eq(posSales.dealerId, dealerId)
+        )
+      );
+    
+    return sale;
+  }
+
+  async getDealerPosSalesStats(dealerId: string): Promise<PosStats> {
+    const [todayStats] = await db
+      .select({
+        count: sql<number>`count(*)::int`,
+        total: sql<string>`COALESCE(SUM(${posSales.salePrice}), 0)::text`,
+      })
+      .from(posSales)
+      .where(
+        and(
+          eq(posSales.dealerId, dealerId),
+          sql`DATE(${posSales.createdAt}) = CURRENT_DATE`
+        )
+      );
+
+    const [weekStats] = await db
+      .select({
+        count: sql<number>`count(*)::int`,
+        total: sql<string>`COALESCE(SUM(${posSales.salePrice}), 0)::text`,
+      })
+      .from(posSales)
+      .where(
+        and(
+          eq(posSales.dealerId, dealerId),
+          sql`${posSales.createdAt} >= date_trunc('week', CURRENT_DATE)`
+        )
+      );
+
+    const [monthStats] = await db
+      .select({
+        count: sql<number>`count(*)::int`,
+        total: sql<string>`COALESCE(SUM(${posSales.salePrice}), 0)::text`,
+      })
+      .from(posSales)
+      .where(
+        and(
+          eq(posSales.dealerId, dealerId),
+          sql`${posSales.createdAt} >= date_trunc('month', CURRENT_DATE)`
+        )
+      );
+
+    const [allTimeStats] = await db
+      .select({
+        count: sql<number>`count(*)::int`,
+        total: sql<string>`COALESCE(SUM(${posSales.salePrice}), 0)::text`,
+      })
+      .from(posSales)
+      .where(eq(posSales.dealerId, dealerId));
+
+    return {
+      today: { count: todayStats?.count || 0, total: todayStats?.total || '0' },
+      week: { count: weekStats?.count || 0, total: weekStats?.total || '0' },
+      month: { count: monthStats?.count || 0, total: monthStats?.total || '0' },
+      allTime: { count: allTimeStats?.count || 0, total: allTimeStats?.total || '0' },
+    };
   }
 }
 

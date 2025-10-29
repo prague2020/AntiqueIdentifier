@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users } from "@shared/schema";
+import { users, insertPosSaleSchema } from "@shared/schema";
 import { eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
@@ -1162,6 +1162,98 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching import progress:", error);
       res.status(500).json({ message: "Failed to fetch import progress" });
+    }
+  });
+
+  // POS endpoints
+  app.post('/api/pos/sales', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || user.accountType !== 'dealer') {
+        return res.status(403).json({ message: "Only dealer accounts can access POS" });
+      }
+
+      const validation = insertPosSaleSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Invalid data", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const saleData = {
+        ...validation.data,
+        dealerId: userId,
+      };
+
+      const sale = await storage.createPosSale(saleData);
+      res.status(201).json(sale);
+    } catch (error) {
+      console.error("Error creating POS sale:", error);
+      res.status(500).json({ message: "Failed to create POS sale" });
+    }
+  });
+
+  app.get('/api/pos/sales', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || user.accountType !== 'dealer') {
+        return res.status(403).json({ message: "Only dealer accounts can access POS" });
+      }
+
+      const limit = req.query.limit ? parseInt(req.query.limit) : 100;
+      const sales = await storage.getDealerPosSales(userId, limit);
+      res.json(sales);
+    } catch (error) {
+      console.error("Error fetching POS sales:", error);
+      res.status(500).json({ message: "Failed to fetch POS sales" });
+    }
+  });
+
+  app.get('/api/pos/sales/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || user.accountType !== 'dealer') {
+        return res.status(403).json({ message: "Only dealer accounts can access POS" });
+      }
+
+      const saleId = parseInt(req.params.id);
+      if (isNaN(saleId)) {
+        return res.status(400).json({ message: "Invalid sale ID" });
+      }
+
+      const sale = await storage.getPosSaleById(saleId, userId);
+      if (!sale) {
+        return res.status(404).json({ message: "Sale not found" });
+      }
+
+      res.json(sale);
+    } catch (error) {
+      console.error("Error fetching POS sale:", error);
+      res.status(500).json({ message: "Failed to fetch POS sale" });
+    }
+  });
+
+  app.get('/api/pos/stats', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || user.accountType !== 'dealer') {
+        return res.status(403).json({ message: "Only dealer accounts can access POS" });
+      }
+
+      const stats = await storage.getDealerPosSalesStats(userId);
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching POS stats:", error);
+      res.status(500).json({ message: "Failed to fetch POS stats" });
     }
   });
 

@@ -128,6 +128,22 @@ export const adminSettings = pgTable("admin_settings", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// POS Sales - in-person sales for dealer accounts
+export const posSales = pgTable("pos_sales", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  dealerId: varchar("dealer_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  inventoryId: integer("inventory_id").references(() => userInventory.id, { onDelete: 'set null' }),
+  itemName: varchar("item_name", { length: 500 }).notNull(),
+  salePrice: numeric("sale_price", { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: varchar("payment_method", { length: 50 }).notNull(),
+  customerName: varchar("customer_name", { length: 255 }),
+  customerEmail: varchar("customer_email", { length: 255 }),
+  customerPhone: varchar("customer_phone", { length: 50 }),
+  notes: text("notes"),
+  receiptNumber: varchar("receipt_number", { length: 100 }).unique(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Antiques table - main catalog of antique items
 export const antiques = pgTable("antiques", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -201,6 +217,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   sentMessages: many(messages, { relationName: 'sentMessages' }),
   receivedMessages: many(messages, { relationName: 'receivedMessages' }),
   searches: many(searchHistory),
+  posSales: many(posSales),
 }));
 
 export const userInventoryRelations = relations(userInventory, ({ one, many }) => ({
@@ -209,6 +226,7 @@ export const userInventoryRelations = relations(userInventory, ({ one, many }) =
     references: [users.id],
   }),
   listings: many(listings),
+  posSales: many(posSales),
 }));
 
 export const listingsRelations = relations(listings, ({ one, many }) => ({
@@ -297,6 +315,17 @@ export const searchHistoryRelations = relations(searchHistory, ({ one }) => ({
   }),
 }));
 
+export const posSalesRelations = relations(posSales, ({ one }) => ({
+  dealer: one(users, {
+    fields: [posSales.dealerId],
+    references: [users.id],
+  }),
+  inventoryItem: one(userInventory, {
+    fields: [posSales.inventoryId],
+    references: [userInventory.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserInventorySchema = createInsertSchema(userInventory);
 export const insertListingSchema = createInsertSchema(listings);
@@ -304,6 +333,11 @@ export const insertBidSchema = createInsertSchema(bids);
 export const insertTransactionSchema = createInsertSchema(transactions);
 export const insertMessageSchema = createInsertSchema(messages);
 export const insertAdminSettingSchema = createInsertSchema(adminSettings);
+export const insertPosSaleSchema = createInsertSchema(posSales).omit({
+  id: true,
+  createdAt: true,
+  receiptNumber: true,
+});
 export const insertAntiqueSchema = createInsertSchema(antiques);
 export const insertAntPriceSchema = createInsertSchema(antPrices);
 export const insertHistAuctionSchema = createInsertSchema(histAuctions);
@@ -327,6 +361,9 @@ export type InsertMessage = z.infer<typeof insertMessageSchema>;
 
 export type AdminSetting = typeof adminSettings.$inferSelect;
 export type InsertAdminSetting = z.infer<typeof insertAdminSettingSchema>;
+
+export type PosSale = typeof posSales.$inferSelect;
+export type InsertPosSale = z.infer<typeof insertPosSaleSchema>;
 
 export type Antique = typeof antiques.$inferSelect;
 export type InsertAntique = z.infer<typeof insertAntiqueSchema>;
@@ -370,4 +407,11 @@ export type ConversationPreview = {
   unreadCount: number;
   listingId: number | null;
   listingName: string | null;
+};
+
+export type PosStats = {
+  today: { count: number; total: string };
+  week: { count: number; total: string };
+  month: { count: number; total: string };
+  allTime: { count: number; total: string };
 };

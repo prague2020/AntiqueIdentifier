@@ -10,7 +10,8 @@ import {
   LayoutDashboard,
   Camera,
   MessageSquare,
-  Shield
+  Shield,
+  CreditCard
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -83,6 +84,15 @@ export function AppHeader() {
                   )}
                 </Button>
               </Link>
+
+              {user?.accountType === 'dealer' && (
+                <Link href="/pos">
+                  <Button variant="ghost" size="sm" data-testid="link-pos">
+                    <CreditCard className="h-4 w-4 mr-2" />
+                    POS
+                  </Button>
+                </Link>
+              )}
 
               {adminCheck?.isAdmin && (
                 <Link href="/admin">

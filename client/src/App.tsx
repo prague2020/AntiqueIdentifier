@@ -17,6 +17,7 @@ import SellerDashboardPage from "@/pages/seller-dashboard";
 import MessagesPage from "@/pages/messages";
 import ConversationPage from "@/pages/conversation";
 import AdminPanel from "@/pages/admin-panel";
+import PosPage from "@/pages/pos";
 
 function Router() {
   return (
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/messages" component={MessagesPage} />
       <Route path="/messages/conversation/:partnerId" component={ConversationPage} />
       <Route path="/admin" component={AdminPanel} />
+      <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />
     </Switch>
   );
