@@ -32,12 +32,100 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  accountType: varchar("account_type", { length: 50 }).default('individual'),
+  stripeAccountId: varchar("stripe_account_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+
+// User inventory - antiques saved to user's personal collection
+export const userInventory = pgTable("user_inventory", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  itemName: varchar("item_name", { length: 500 }),
+  category: varchar("category", { length: 255 }),
+  description: text("description"),
+  history: text("history"),
+  maker: varchar("maker", { length: 255 }),
+  dateCreated: varchar("date_created", { length: 255 }),
+  culture: varchar("culture", { length: 255 }),
+  materials: text("materials"),
+  imageUrl: text("image_url"),
+  estimatedValueMin: numeric("estimated_value_min", { precision: 10, scale: 2 }),
+  estimatedValueMax: numeric("estimated_value_max", { precision: 10, scale: 2 }),
+  gptAnalysis: jsonb("gpt_analysis"),
+  googleLensResults: jsonb("google_lens_results"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Marketplace listings
+export const listings = pgTable("listings", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  inventoryId: integer("inventory_id").references(() => userInventory.id, { onDelete: 'set null' }),
+  itemName: varchar("item_name", { length: 500 }).notNull(),
+  category: varchar("category", { length: 255 }),
+  description: text("description"),
+  imageUrl: text("image_url"),
+  listingType: varchar("listing_type", { length: 50 }).notNull(),
+  price: numeric("price", { precision: 10, scale: 2 }),
+  reservePrice: numeric("reserve_price", { precision: 10, scale: 2 }),
+  marketPrice: numeric("market_price", { precision: 10, scale: 2 }),
+  currentBid: numeric("current_bid", { precision: 10, scale: 2 }),
+  status: varchar("status", { length: 50 }).default('active'),
+  auctionEndDate: timestamp("auction_end_date"),
+  reserveFeePaid: boolean("reserve_fee_paid").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Bids for auction listings
+export const bids = pgTable("bids", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").notNull().references(() => listings.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  bidAmount: numeric("bid_amount", { precision: 10, scale: 2 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Transactions
+export const transactions = pgTable("transactions", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").notNull().references(() => listings.id),
+  buyerId: varchar("buyer_id").notNull().references(() => users.id),
+  sellerId: varchar("seller_id").notNull().references(() => users.id),
+  salePrice: numeric("sale_price", { precision: 10, scale: 2 }).notNull(),
+  commissionRate: numeric("commission_rate", { precision: 5, scale: 2 }).notNull(),
+  commissionAmount: numeric("commission_amount", { precision: 10, scale: 2 }).notNull(),
+  sellerPayout: numeric("seller_payout", { precision: 10, scale: 2 }).notNull(),
+  stripePaymentId: varchar("stripe_payment_id"),
+  status: varchar("status", { length: 50 }).default('pending'),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Messages between buyers and sellers
+export const messages = pgTable("messages", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").references(() => listings.id),
+  senderId: varchar("sender_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  recipientId: varchar("recipient_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  content: text("content").notNull(),
+  isRead: boolean("is_read").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Admin settings
+export const adminSettings = pgTable("admin_settings", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  settingKey: varchar("setting_key", { length: 100 }).unique().notNull(),
+  settingValue: text("setting_value").notNull(),
+  description: text("description"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
 
 // Antiques table - main catalog of antique items
 export const antiques = pgTable("antiques", {
@@ -105,6 +193,78 @@ export const searchHistory = pgTable("search_history", {
 });
 
 // Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  inventory: many(userInventory),
+  listings: many(listings),
+  bids: many(bids),
+  sentMessages: many(messages, { relationName: 'sentMessages' }),
+  receivedMessages: many(messages, { relationName: 'receivedMessages' }),
+  searches: many(searchHistory),
+}));
+
+export const userInventoryRelations = relations(userInventory, ({ one, many }) => ({
+  user: one(users, {
+    fields: [userInventory.userId],
+    references: [users.id],
+  }),
+  listings: many(listings),
+}));
+
+export const listingsRelations = relations(listings, ({ one, many }) => ({
+  user: one(users, {
+    fields: [listings.userId],
+    references: [users.id],
+  }),
+  inventoryItem: one(userInventory, {
+    fields: [listings.inventoryId],
+    references: [userInventory.id],
+  }),
+  bids: many(bids),
+  messages: many(messages),
+  transactions: many(transactions),
+}));
+
+export const bidsRelations = relations(bids, ({ one }) => ({
+  listing: one(listings, {
+    fields: [bids.listingId],
+    references: [listings.id],
+  }),
+  user: one(users, {
+    fields: [bids.userId],
+    references: [users.id],
+  }),
+}));
+
+export const transactionsRelations = relations(transactions, ({ one }) => ({
+  listing: one(listings, {
+    fields: [transactions.listingId],
+    references: [listings.id],
+  }),
+  buyer: one(users, {
+    fields: [transactions.buyerId],
+    references: [users.id],
+  }),
+  seller: one(users, {
+    fields: [transactions.sellerId],
+    references: [users.id],
+  }),
+}));
+
+export const messagesRelations = relations(messages, ({ one }) => ({
+  listing: one(listings, {
+    fields: [messages.listingId],
+    references: [listings.id],
+  }),
+  sender: one(users, {
+    fields: [messages.senderId],
+    references: [users.id],
+  }),
+  recipient: one(users, {
+    fields: [messages.recipientId],
+    references: [users.id],
+  }),
+}));
+
 export const antiquesRelations = relations(antiques, ({ many }) => ({
   prices: many(antPrices),
   auctions: many(histAuctions),
@@ -137,28 +297,36 @@ export const searchHistoryRelations = relations(searchHistory, ({ one }) => ({
 }));
 
 // Insert schemas
-export const insertAntiqueSchema = createInsertSchema(antiques).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertAntPriceSchema = createInsertSchema(antPrices).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-});
-
-export const insertHistAuctionSchema = createInsertSchema(histAuctions).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertSearchHistorySchema = createInsertSchema(searchHistory).omit({
-  id: true,
-  searchedAt: true,
-});
+export const insertUserInventorySchema = createInsertSchema(userInventory);
+export const insertListingSchema = createInsertSchema(listings);
+export const insertBidSchema = createInsertSchema(bids);
+export const insertTransactionSchema = createInsertSchema(transactions);
+export const insertMessageSchema = createInsertSchema(messages);
+export const insertAdminSettingSchema = createInsertSchema(adminSettings);
+export const insertAntiqueSchema = createInsertSchema(antiques);
+export const insertAntPriceSchema = createInsertSchema(antPrices);
+export const insertHistAuctionSchema = createInsertSchema(histAuctions);
+export const insertSearchHistorySchema = createInsertSchema(searchHistory);
 
 // Types
+export type UserInventory = typeof userInventory.$inferSelect;
+export type InsertUserInventory = z.infer<typeof insertUserInventorySchema>;
+
+export type Listing = typeof listings.$inferSelect;
+export type InsertListing = z.infer<typeof insertListingSchema>;
+
+export type Bid = typeof bids.$inferSelect;
+export type InsertBid = z.infer<typeof insertBidSchema>;
+
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
+
+export type Message = typeof messages.$inferSelect;
+export type InsertMessage = z.infer<typeof insertMessageSchema>;
+
+export type AdminSetting = typeof adminSettings.$inferSelect;
+export type InsertAdminSetting = z.infer<typeof insertAdminSettingSchema>;
+
 export type Antique = typeof antiques.$inferSelect;
 export type InsertAntique = z.infer<typeof insertAntiqueSchema>;
 
@@ -171,8 +339,13 @@ export type InsertHistAuction = z.infer<typeof insertHistAuctionSchema>;
 export type SearchHistory = typeof searchHistory.$inferSelect;
 export type InsertSearchHistory = z.infer<typeof insertSearchHistorySchema>;
 
-// Combined type for antique with pricing and history
+// Combined types
 export type AntiqueWithDetails = Antique & {
   prices?: AntPrice[];
   auctions?: HistAuction[];
+};
+
+export type ListingWithDetails = Listing & {
+  user?: User;
+  bids?: Bid[];
 };
