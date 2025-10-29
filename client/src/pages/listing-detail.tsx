@@ -36,6 +36,7 @@ import {
   Gavel,
   CheckCircle2,
   TrendingUp,
+  Heart,
 } from "lucide-react";
 import type { Listing, BidWithUser } from "@shared/schema";
 
@@ -65,6 +66,14 @@ export default function ListingDetailPage() {
     queryKey: ['/api/auction', id, 'status'],
     enabled: !!id && listing?.listingType === 'auction',
     refetchInterval: 5000,
+  });
+
+  const { data: watchlistStatus } = useQuery<{
+    isWatched: boolean;
+    watchCount: number;
+  }>({
+    queryKey: [`/api/listings/${id}/watchlist-status`],
+    enabled: !!id,
   });
 
   const placeBidMutation = useMutation({
@@ -119,6 +128,32 @@ export default function ListingDetailPage() {
     onError: (error: any) => {
       toast({
         title: "Failed to create checkout session",
+        description: error.message || "Something went wrong",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const toggleWatchlistMutation = useMutation({
+    mutationFn: async ({ listingId, isWatched }: { listingId: number; isWatched: boolean }) => {
+      if (isWatched) {
+        return await apiRequest('DELETE', `/api/watchlist/${listingId}`, {});
+      } else {
+        return await apiRequest('POST', `/api/watchlist/${listingId}`, {});
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [`/api/listings/${id}/watchlist-status`] });
+      toast({
+        title: watchlistStatus?.isWatched ? "Removed from watchlist" : "Added to watchlist",
+        description: watchlistStatus?.isWatched 
+          ? "You can view your watchlist anytime" 
+          : "We'll notify you of important updates",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to update watchlist",
         description: error.message || "Something went wrong",
         variant: "destructive",
       });
@@ -213,6 +248,24 @@ export default function ListingDetailPage() {
     createAuctionCheckoutMutation.mutate(listing.id);
   };
 
+  const handleToggleWatchlist = () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Authentication required",
+        description: "Please sign in to add to watchlist",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!listing) return;
+
+    toggleWatchlistMutation.mutate({
+      listingId: listing.id,
+      isWatched: watchlistStatus?.isWatched || false,
+    });
+  };
+
   if (isLoadingListing) {
     return <ListingDetailSkeleton />;
   }
@@ -301,22 +354,52 @@ export default function ListingDetailPage() {
                 <h1 className="text-3xl font-bold flex-1" data-testid="text-item-name">
                   {listing.itemName}
                 </h1>
-                {listing.category && (
-                  <Badge variant="secondary" data-testid="badge-category">
-                    {listing.category}
+                <div className="flex items-center gap-2">
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant={watchlistStatus?.isWatched ? "default" : "outline"}
+                          size="icon"
+                          onClick={handleToggleWatchlist}
+                          disabled={toggleWatchlistMutation.isPending}
+                          data-testid="button-toggle-watch"
+                        >
+                          <Heart 
+                            className={`h-5 w-5 ${watchlistStatus?.isWatched ? 'fill-current' : ''}`}
+                          />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{watchlistStatus?.isWatched ? 'Remove from watchlist' : 'Add to watchlist'}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                  {listing.category && (
+                    <Badge variant="secondary" data-testid="badge-category">
+                      {listing.category}
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                {isAuction && (
+                  <Badge 
+                    variant={isAuctionEnded ? "secondary" : "default"}
+                    className="gap-1"
+                    data-testid="badge-listing-type"
+                  >
+                    <Gavel className="h-3 w-3" />
+                    {isAuctionEnded ? "Auction Ended" : "Live Auction"}
                   </Badge>
                 )}
+                {watchlistStatus && watchlistStatus.watchCount > 0 && (
+                  <span className="text-sm text-muted-foreground" data-testid="text-watch-count">
+                    <Heart className="h-4 w-4 inline mr-1" />
+                    {watchlistStatus.watchCount} {watchlistStatus.watchCount === 1 ? 'watcher' : 'watchers'}
+                  </span>
+                )}
               </div>
-              {isAuction && (
-                <Badge 
-                  variant={isAuctionEnded ? "secondary" : "default"}
-                  className="gap-1"
-                  data-testid="badge-listing-type"
-                >
-                  <Gavel className="h-3 w-3" />
-                  {isAuctionEnded ? "Auction Ended" : "Live Auction"}
-                </Badge>
-              )}
             </div>
 
             {/* About Section */}
