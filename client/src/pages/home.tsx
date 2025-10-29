@@ -10,7 +10,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database, FlaskConical } from "lucide-react";
+import { Search, AlertCircle, Database, FlaskConical, Package } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
@@ -90,6 +90,12 @@ export default function Home() {
             <h1 className="text-2xl font-bold text-foreground">Antique Identifier</h1>
           </div>
           <div className="flex items-center gap-4">
+            <Link href="/inventory">
+              <Button variant="outline" size="sm" data-testid="link-inventory">
+                <Package className="h-4 w-4 mr-2" />
+                My Inventory
+              </Button>
+            </Link>
             <Link href="/import">
               <Button variant="outline" size="sm" data-testid="link-import">
                 <Database className="h-4 w-4 mr-2" />
