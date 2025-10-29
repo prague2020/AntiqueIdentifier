@@ -50,13 +50,9 @@ export default function NotificationsPage() {
   const { isAuthenticated } = useAuth();
   const [, navigate] = useLocation();
 
-  if (!isAuthenticated) {
-    navigate('/');
-    return null;
-  }
-
   const { data: notifications = [], isLoading } = useQuery<Notification[]>({
     queryKey: ['/api/notifications'],
+    enabled: isAuthenticated,
   });
 
   const markReadMutation = useMutation({
@@ -99,6 +95,32 @@ export default function NotificationsPage() {
   };
 
   const unreadCount = notifications.filter(n => !n.isRead).length;
+
+  // Show login prompt for unauthenticated users
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="max-w-4xl mx-auto px-4 py-8">
+          <h1 className="text-3xl font-bold text-foreground mb-6" data-testid="text-page-title">
+            Notifications
+          </h1>
+          <Card className="p-12 text-center">
+            <Bell className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <h2 className="text-xl font-semibold text-foreground mb-2">Login Required</h2>
+            <p className="text-muted-foreground mb-6">
+              Please log in to view your notifications.
+            </p>
+            <Button 
+              onClick={() => window.location.href = '/api/login'}
+              data-testid="button-login"
+            >
+              Log In
+            </Button>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
