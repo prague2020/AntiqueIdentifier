@@ -4,6 +4,7 @@ import {
   antPrices,
   histAuctions,
   searchHistory,
+  userInventory,
   type User,
   type UpsertUser,
   type Antique,
@@ -15,6 +16,8 @@ import {
   type SearchHistory,
   type InsertSearchHistory,
   type AntiqueWithDetails,
+  type UserInventory,
+  type InsertUserInventory,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -41,6 +44,13 @@ export interface IStorage {
   // Search history operations
   getUserSearchHistory(userId: string): Promise<SearchHistory[]>;
   createSearchHistory(search: InsertSearchHistory): Promise<SearchHistory>;
+  
+  // User inventory operations
+  getUserInventory(userId: string): Promise<UserInventory[]>;
+  getInventoryItem(id: number): Promise<UserInventory | undefined>;
+  createInventoryItem(item: InsertUserInventory): Promise<UserInventory>;
+  updateInventoryItem(id: number, updates: Partial<InsertUserInventory>): Promise<UserInventory>;
+  deleteInventoryItem(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -140,6 +150,41 @@ export class DatabaseStorage implements IStorage {
   async createSearchHistory(searchData: InsertSearchHistory): Promise<SearchHistory> {
     const [search] = await db.insert(searchHistory).values(searchData).returning();
     return search;
+  }
+
+  // User inventory operations
+  async getUserInventory(userId: string): Promise<UserInventory[]> {
+    return await db
+      .select()
+      .from(userInventory)
+      .where(eq(userInventory.userId, userId))
+      .orderBy(desc(userInventory.createdAt));
+  }
+
+  async getInventoryItem(id: number): Promise<UserInventory | undefined> {
+    const [item] = await db
+      .select()
+      .from(userInventory)
+      .where(eq(userInventory.id, id));
+    return item;
+  }
+
+  async createInventoryItem(itemData: InsertUserInventory): Promise<UserInventory> {
+    const [item] = await db.insert(userInventory).values(itemData).returning();
+    return item;
+  }
+
+  async updateInventoryItem(id: number, updates: Partial<InsertUserInventory>): Promise<UserInventory> {
+    const [item] = await db
+      .update(userInventory)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(userInventory.id, id))
+      .returning();
+    return item;
+  }
+
+  async deleteInventoryItem(id: number): Promise<void> {
+    await db.delete(userInventory).where(eq(userInventory.id, id));
   }
 }
 

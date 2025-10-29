@@ -1,12 +1,19 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info } from "lucide-react";
+import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info, Save, Check } from "lucide-react";
 import { format } from "date-fns";
+import { useAuth } from "@/hooks/useAuth";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { Link } from "wouter";
 
 type IdentificationResult = AntiqueWithDetails & {
   nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
@@ -59,6 +66,49 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
   const auctions = antique.auctions || [];
   const visualMatches = antique.googleLensResults?.visual_matches || [];
 
+  // Auth and inventory state
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
+  const [isSaved, setIsSaved] = useState(false);
+
+  // Save to inventory mutation
+  const saveToInventoryMutation = useMutation({
+    mutationFn: async () => {
+      const inventoryData = {
+        itemName: antique.gptAnalysis?.itemName || antique.descr || antique.topMatch?.label || null,
+        category: antique.gptAnalysis?.category || antique.category || null,
+        description: antique.gptAnalysis?.description || antique.descr || null,
+        history: antique.gptAnalysis?.history || antique.history || null,
+        maker: antique.gptAnalysis?.maker || antique.maker || null,
+        dateCreated: antique.gptAnalysis?.dateCreated || antique.cyear || null,
+        culture: antique.gptAnalysis?.culture || antique.culture || null,
+        materials: null,
+        imageUrl: antique.imgsrc || antique.smallimg || antique.topMatch?.matchedImageUrl || null,
+        estimatedValueMin: antique.gptAnalysis?.estimatedValueMin || null,
+        estimatedValueMax: antique.gptAnalysis?.estimatedValueMax || null,
+        gptAnalysis: antique.gptAnalysis || null,
+        googleLensResults: antique.googleLensResults || null,
+      };
+
+      const response = await apiRequest('POST', '/api/inventory', inventoryData);
+      return await response.json();
+    },
+    onSuccess: () => {
+      setIsSaved(true);
+      toast({
+        title: "Saved to your inventory!",
+        description: "This item has been added to your collection.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Failed to save",
+        description: error.message || "An error occurred while saving to your inventory.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return (
     <div className="space-y-6">
       {/* Source Indicator Alert */}
@@ -105,6 +155,46 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
             </p>
           </AlertDescription>
         </Alert>
+      )}
+
+      {/* Save to Inventory Button */}
+      {isAuthenticated && (hasGptAnalysis || isNyckelOnly) && (
+        <div className="flex justify-center">
+          {!isSaved ? (
+            <Button
+              onClick={() => saveToInventoryMutation.mutate()}
+              disabled={saveToInventoryMutation.isPending}
+              size="lg"
+              className="gap-2"
+              data-testid="button-save-to-inventory"
+            >
+              {saveToInventoryMutation.isPending ? (
+                <>
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save className="h-5 w-5" />
+                  Save to My Inventory
+                </>
+              )}
+            </Button>
+          ) : (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="gap-2"
+              data-testid="button-view-inventory"
+            >
+              <Link href="/inventory">
+                <Check className="h-5 w-5" />
+                View in Inventory
+              </Link>
+            </Button>
+          )}
+        </div>
       )}
 
       {/* Header Card */}

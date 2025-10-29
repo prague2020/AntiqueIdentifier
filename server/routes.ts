@@ -280,6 +280,85 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // User Inventory endpoints
+  app.post('/api/inventory', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const inventoryData = req.body;
+      
+      const item = await storage.createInventoryItem({
+        ...inventoryData,
+        userId,
+      });
+      
+      res.status(201).json(item);
+    } catch (error) {
+      console.error("Error creating inventory item:", error);
+      res.status(500).json({ message: "Failed to create inventory item" });
+    }
+  });
+
+  app.get('/api/inventory', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const items = await storage.getUserInventory(userId);
+      res.json(items);
+    } catch (error) {
+      console.error("Error fetching inventory:", error);
+      res.status(500).json({ message: "Failed to fetch inventory" });
+    }
+  });
+
+  app.get('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const item = await storage.getInventoryItem(parseInt(req.params.id));
+      
+      if (!item || item.userId !== userId) {
+        return res.status(404).json({ message: "Inventory item not found" });
+      }
+      
+      res.json(item);
+    } catch (error) {
+      console.error("Error fetching inventory item:", error);
+      res.status(500).json({ message: "Failed to fetch inventory item" });
+    }
+  });
+
+  app.patch('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const item = await storage.getInventoryItem(parseInt(req.params.id));
+      
+      if (!item || item.userId !== userId) {
+        return res.status(404).json({ message: "Inventory item not found" });
+      }
+      
+      const updated = await storage.updateInventoryItem(parseInt(req.params.id), req.body);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating inventory item:", error);
+      res.status(500).json({ message: "Failed to update inventory item" });
+    }
+  });
+
+  app.delete('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const item = await storage.getInventoryItem(parseInt(req.params.id));
+      
+      if (!item || item.userId !== userId) {
+        return res.status(404).json({ message: "Inventory item not found" });
+      }
+      
+      await storage.deleteInventoryItem(parseInt(req.params.id));
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting inventory item:", error);
+      res.status(500).json({ message: "Failed to delete inventory item" });
+    }
+  });
+
   // Import endpoints
   app.post('/api/import/start', async (req, res) => {
     try {
