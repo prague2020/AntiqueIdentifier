@@ -6,6 +6,7 @@ import {
   searchHistory,
   userInventory,
   listings,
+  bids,
   type User,
   type UpsertUser,
   type Antique,
@@ -21,6 +22,9 @@ import {
   type InsertUserInventory,
   type Listing,
   type InsertListing,
+  type Bid,
+  type InsertBid,
+  type BidWithUser,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -62,6 +66,11 @@ export interface IStorage {
   updateListing(id: number, updates: Partial<InsertListing>): Promise<Listing>;
   deleteListing(id: number): Promise<void>;
   getAllActiveListings(): Promise<Listing[]>;
+  
+  // Bid operations
+  createBid(bidData: InsertBid): Promise<Bid>;
+  getListingBids(listingId: number): Promise<BidWithUser[]>;
+  updateListingCurrentBid(listingId: number, newBid: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -239,6 +248,50 @@ export class DatabaseStorage implements IStorage {
       .from(listings)
       .where(eq(listings.status, 'active'))
       .orderBy(desc(listings.createdAt));
+  }
+
+  // Bid operations
+  async createBid(bidData: InsertBid): Promise<Bid> {
+    const [bid] = await db.insert(bids).values(bidData).returning();
+    return bid;
+  }
+
+  async getListingBids(listingId: number): Promise<BidWithUser[]> {
+    const bidsList = await db
+      .select({
+        id: bids.id,
+        listingId: bids.listingId,
+        userId: bids.userId,
+        bidAmount: bids.bidAmount,
+        createdAt: bids.createdAt,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          profileImageUrl: users.profileImageUrl,
+        },
+      })
+      .from(bids)
+      .leftJoin(users, eq(bids.userId, users.id))
+      .where(eq(bids.listingId, listingId))
+      .orderBy(desc(bids.createdAt));
+
+    return bidsList.map(b => ({
+      id: b.id,
+      listingId: b.listingId,
+      userId: b.userId,
+      bidAmount: b.bidAmount,
+      createdAt: b.createdAt,
+      user: b.user as User,
+    }));
+  }
+
+  async updateListingCurrentBid(listingId: number, newBid: string): Promise<void> {
+    await db
+      .update(listings)
+      .set({ currentBid: newBid, updatedAt: new Date() })
+      .where(eq(listings.id, listingId));
   }
 }
 

@@ -349,3 +349,7 @@ export type ListingWithDetails = Listing & {
   user?: User;
   bids?: Bid[];
 };
+
+export type BidWithUser = Bid & {
+  user?: User;
+};

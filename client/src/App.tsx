@@ -10,6 +10,7 @@ import InventoryPage from "@/pages/inventory";
 import CreateListingPage from "@/pages/create-listing";
 import MarketplacePage from "@/pages/marketplace";
 import MarketplaceBrowsePage from "@/pages/marketplace-browse";
+import ListingDetailPage from "@/pages/listing-detail";
 
 function Router() {
   return (
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/marketplace" component={MarketplacePage} />
       <Route path="/marketplace/browse" component={MarketplaceBrowsePage} />
+      <Route path="/marketplace/:id" component={ListingDetailPage} />
       <Route path="/import" component={ImportPage} />
       <Route path="/inventory" component={InventoryPage} />
       <Route path="/list/:inventoryId" component={CreateListingPage} />

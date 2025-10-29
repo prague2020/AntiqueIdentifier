@@ -447,6 +447,78 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bid endpoints
+  app.post('/api/bids', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { listingId, bidAmount } = req.body;
+
+      if (!listingId || !bidAmount) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.listingType !== 'auction') {
+        return res.status(400).json({ message: "Bids can only be placed on auction listings" });
+      }
+
+      if (listing.status !== 'active') {
+        return res.status(400).json({ message: "Listing is not active" });
+      }
+
+      if (listing.auctionEndDate && new Date(listing.auctionEndDate) < new Date()) {
+        return res.status(400).json({ message: "Auction has ended" });
+      }
+
+      const minBid = listing.currentBid 
+        ? parseFloat(listing.currentBid) + 1 
+        : (listing.reservePrice ? parseFloat(listing.reservePrice) : 0);
+
+      if (parseFloat(bidAmount) <= parseFloat(listing.currentBid || '0')) {
+        return res.status(400).json({ 
+          message: `Bid must be greater than current bid of $${parseFloat(listing.currentBid || '0').toLocaleString()}` 
+        });
+      }
+
+      const bid = await storage.createBid({
+        listingId,
+        userId,
+        bidAmount: bidAmount.toString(),
+      });
+
+      await storage.updateListingCurrentBid(listingId, bidAmount.toString());
+
+      const updatedListing = await storage.getListing(listingId);
+
+      res.status(201).json({
+        bid,
+        listing: updatedListing,
+      });
+    } catch (error) {
+      console.error("Error creating bid:", error);
+      res.status(500).json({ message: "Failed to create bid" });
+    }
+  });
+
+  app.get('/api/listings/:id/bids', async (req, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const bids = await storage.getListingBids(listingId);
+      res.json(bids);
+    } catch (error) {
+      console.error("Error fetching bids:", error);
+      res.status(500).json({ message: "Failed to fetch bids" });
+    }
+  });
+
   // Import endpoints
   app.post('/api/import/start', async (req, res) => {
     try {
