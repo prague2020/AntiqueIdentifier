@@ -81,6 +81,8 @@ export default function CheckoutSuccessPage() {
 
   const amountTotal = session.amount_total ? (session.amount_total / 100).toFixed(2) : '0.00';
   const itemName = session.line_items?.data?.[0]?.description || 'Your Purchase';
+  const isAuction = session.metadata?.isAuction === 'true';
+  const reserveFee = session.metadata?.reserveFee ? parseFloat(session.metadata.reserveFee) : 0;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-6">
@@ -90,10 +92,13 @@ export default function CheckoutSuccessPage() {
             <CheckCircle2 className="h-10 w-10 text-green-600 dark:text-green-500" data-testid="icon-success" />
           </div>
           <CardTitle className="text-3xl font-bold" data-testid="text-title">
-            Payment Successful!
+            {isAuction ? "Congratulations! You Won the Auction!" : "Payment Successful!"}
           </CardTitle>
           <CardDescription className="text-base mt-2">
-            Your order has been confirmed and is being processed
+            {isAuction 
+              ? "Your winning bid has been confirmed and payment processed"
+              : "Your order has been confirmed and is being processed"
+            }
           </CardDescription>
         </CardHeader>
         
@@ -101,7 +106,7 @@ export default function CheckoutSuccessPage() {
           <Separator />
           
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Order Details</h3>
+            <h3 className="font-semibold text-lg">{isAuction ? "Auction Details" : "Order Details"}</h3>
             
             <div className="bg-muted rounded-lg p-4 space-y-3">
               <div className="flex justify-between items-start">
@@ -116,6 +121,22 @@ export default function CheckoutSuccessPage() {
                   </p>
                 </div>
               </div>
+              
+              {isAuction && reserveFee > 0 && (
+                <>
+                  <Separator />
+                  <div className="text-sm space-y-1">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Winning Bid</span>
+                      <span className="font-medium">${(parseFloat(amountTotal) - reserveFee).toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Reserve Fee</span>
+                      <span className="font-medium">${reserveFee.toFixed(2)}</span>
+                    </div>
+                  </div>
+                </>
+              )}
               
               <Separator />
               
@@ -145,8 +166,10 @@ export default function CheckoutSuccessPage() {
                   What happens next?
                 </p>
                 <p className="text-sm text-blue-700 dark:text-blue-300 mt-1">
-                  You'll receive a confirmation email shortly with your order details. 
-                  The seller will be notified and will process your order soon.
+                  {isAuction 
+                    ? "You'll receive a confirmation email shortly with your auction win details. The seller will be notified and will arrange delivery of your item soon."
+                    : "You'll receive a confirmation email shortly with your order details. The seller will be notified and will process your order soon."
+                  }
                 </p>
               </div>
             </div>

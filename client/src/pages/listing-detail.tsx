@@ -55,6 +55,17 @@ export default function ListingDetailPage() {
     enabled: !!id && listing?.listingType === 'auction',
   });
 
+  const { data: auctionStatus } = useQuery<{
+    hasEnded: boolean;
+    highestBid: { amount: string; userId: string; createdAt: string } | null;
+    bidCount: number;
+    isWinner: boolean;
+  }>({
+    queryKey: ['/api/auction', id, 'status'],
+    enabled: !!id && listing?.listingType === 'auction',
+    refetchInterval: 5000,
+  });
+
   const placeBidMutation = useMutation({
     mutationFn: async (data: { listingId: number; bidAmount: string }) => {
       return await apiRequest('POST', '/api/bids', data);
@@ -80,6 +91,24 @@ export default function ListingDetailPage() {
   const createCheckoutMutation = useMutation({
     mutationFn: async (data: { listingId: number }) => {
       return await apiRequest('POST', '/api/create-checkout-session', data);
+    },
+    onSuccess: (data: any) => {
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to create checkout session",
+        description: error.message || "Something went wrong",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const createAuctionCheckoutMutation = useMutation({
+    mutationFn: async (listingId: number) => {
+      return await apiRequest('POST', `/api/auction/${listingId}/checkout`, {});
     },
     onSuccess: (data: any) => {
       if (data.url) {
@@ -149,6 +178,21 @@ export default function ListingDetailPage() {
       title: "Messaging coming soon!",
       description: "Direct messaging will be available soon.",
     });
+  };
+
+  const handleAuctionCheckout = () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Authentication required",
+        description: "Please sign in to checkout",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!listing) return;
+
+    createAuctionCheckoutMutation.mutate(listing.id);
   };
 
   if (isLoadingListing) {
@@ -323,6 +367,10 @@ export default function ListingDetailPage() {
                   onBidAmountChange={setBidAmount}
                   onPlaceBid={handlePlaceBid}
                   isPlacingBid={placeBidMutation.isPending}
+                  auctionStatus={auctionStatus}
+                  onAuctionCheckout={handleAuctionCheckout}
+                  isCheckingOut={createAuctionCheckoutMutation.isPending}
+                  currentUserId={user?.id}
                 />
               )}
             </div>
@@ -413,6 +461,10 @@ function AuctionPanel({
   onBidAmountChange,
   onPlaceBid,
   isPlacingBid,
+  auctionStatus,
+  onAuctionCheckout,
+  isCheckingOut,
+  currentUserId,
 }: {
   listing: Listing;
   bids: BidWithUser[];
@@ -425,8 +477,19 @@ function AuctionPanel({
   onBidAmountChange: (value: string) => void;
   onPlaceBid: (e: React.FormEvent) => void;
   isPlacingBid: boolean;
+  auctionStatus?: {
+    hasEnded: boolean;
+    highestBid: { amount: string; userId: string; createdAt: string } | null;
+    bidCount: number;
+    isWinner: boolean;
+  };
+  onAuctionCheckout: () => void;
+  isCheckingOut: boolean;
+  currentUserId?: string;
 }) {
   const currentBid = parseFloat(listing.currentBid || '0');
+  const hasEnded = auctionStatus?.hasEnded || isAuctionEnded;
+  const isWinner = auctionStatus?.isWinner || false;
 
   return (
     <div className="space-y-4">
@@ -461,8 +524,63 @@ function AuctionPanel({
         </CardContent>
       </Card>
 
+      {/* Auction Ended - Winner */}
+      {hasEnded && isWinner && (
+        <Card className="border-green-500">
+          <CardHeader>
+            <div className="flex items-center gap-2 mb-2">
+              <CheckCircle2 className="h-6 w-6 text-green-600" />
+              <CardTitle className="text-green-600" data-testid="text-auction-winner">You Won!</CardTitle>
+            </div>
+            <CardDescription>
+              Congratulations! You have the highest bid.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="bg-muted rounded-lg p-4">
+              <p className="text-sm text-muted-foreground mb-1">Your Winning Bid</p>
+              <p className="text-2xl font-bold" data-testid="text-winning-bid">
+                ${currentBid.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </p>
+            </div>
+            <Button
+              className="w-full"
+              size="lg"
+              onClick={onAuctionCheckout}
+              disabled={!isAuthenticated || isCheckingOut}
+              data-testid="button-auction-checkout"
+            >
+              {isCheckingOut ? "Processing..." : "Checkout Now"}
+            </Button>
+            <p className="text-xs text-muted-foreground text-center">
+              Complete your purchase to secure this item
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Auction Ended - Not Winner */}
+      {hasEnded && !isWinner && currentBid > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle data-testid="text-auction-ended">Auction Ended</CardTitle>
+            <CardDescription>
+              This auction has concluded.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="bg-muted rounded-lg p-4">
+              <p className="text-sm text-muted-foreground mb-1">Winning Bid</p>
+              <p className="text-2xl font-bold" data-testid="text-final-bid">
+                ${currentBid.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Place Bid Form */}
-      {!isAuctionEnded && (
+      {!hasEnded && (
         <Card>
           <CardHeader>
             <CardTitle>Place a Bid</CardTitle>

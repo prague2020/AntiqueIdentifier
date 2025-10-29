@@ -74,6 +74,7 @@ export interface IStorage {
   createBid(bidData: InsertBid): Promise<Bid>;
   getListingBids(listingId: number): Promise<BidWithUser[]>;
   updateListingCurrentBid(listingId: number, newBid: string): Promise<void>;
+  getHighestBidForListing(listingId: number): Promise<Bid | null>;
   
   // Transaction operations
   createTransaction(data: InsertTransaction): Promise<Transaction>;
@@ -81,6 +82,7 @@ export interface IStorage {
   getTransactionsByUser(userId: string): Promise<Transaction[]>;
   getTransactionsBySeller(userId: string): Promise<Transaction[]>;
   getTransactionByListing(listingId: number): Promise<Transaction | undefined>;
+  markReserveFeePaid(listingId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -304,6 +306,16 @@ export class DatabaseStorage implements IStorage {
       .where(eq(listings.id, listingId));
   }
 
+  async getHighestBidForListing(listingId: number): Promise<Bid | null> {
+    const [highestBid] = await db
+      .select()
+      .from(bids)
+      .where(eq(bids.listingId, listingId))
+      .orderBy(desc(bids.bidAmount))
+      .limit(1);
+    return highestBid || null;
+  }
+
   // Transaction operations
   async createTransaction(data: InsertTransaction): Promise<Transaction> {
     const [transaction] = await db.insert(transactions).values(data).returning();
@@ -339,6 +351,13 @@ export class DatabaseStorage implements IStorage {
       .from(transactions)
       .where(eq(transactions.listingId, listingId));
     return transaction;
+  }
+
+  async markReserveFeePaid(listingId: number): Promise<void> {
+    await db
+      .update(listings)
+      .set({ reserveFeePaid: true, updatedAt: new Date() })
+      .where(eq(listings.id, listingId));
   }
 }
 

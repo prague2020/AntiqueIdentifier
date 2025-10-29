@@ -69,13 +69,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const commissionRate = parseFloat(session.metadata.commissionRate);
           const commissionAmount = parseFloat(session.metadata.commissionAmount);
           const sellerPayout = parseFloat(session.metadata.sellerPayout);
-          const salePrice = session.amount_total / 100;
+          const isAuction = session.metadata.isAuction === 'true';
+          const reserveFee = session.metadata.reserveFee ? parseFloat(session.metadata.reserveFee) : 0;
+          
+          // Calculate sale price (total - reserve fee for auctions)
+          const totalPaid = session.amount_total / 100;
+          const salePrice = isAuction ? totalPaid - reserveFee : totalPaid;
           
           // Check if transaction already exists (idempotency)
           const existingTransaction = await storage.getTransactionByListing(listingId);
           if (existingTransaction) {
             console.log(`Transaction already exists for listing ${listingId}`);
             return res.json({ received: true, message: 'Transaction already processed' });
+          }
+          
+          // If auction with reserve fee, mark it as paid
+          if (isAuction && reserveFee > 0) {
+            await storage.markReserveFeePaid(listingId);
+            console.log(`Marked reserve fee as paid for listing ${listingId}`);
           }
           
           // Create transaction record
@@ -94,7 +105,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Update listing status to sold
           await storage.updateListingStatus(listingId, 'sold');
           
-          console.log(`Transaction created for listing ${listingId}, sale price: $${salePrice}`);
+          const commissionType = isAuction ? '10%' : '2.5%';
+          console.log(`${isAuction ? 'Auction' : 'Fixed-price'} transaction created for listing ${listingId}, sale price: $${salePrice}, commission: ${commissionType}, reserve fee: $${reserveFee}`);
         }
         
         res.json({ received: true });
@@ -597,6 +609,152 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching bids:", error);
       res.status(500).json({ message: "Failed to fetch bids" });
+    }
+  });
+
+  // Auction endpoints
+  app.post('/api/auction/:listingId/checkout', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingId = parseInt(req.params.listingId);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.listingType !== 'auction') {
+        return res.status(400).json({ message: "This endpoint is only for auction listings" });
+      }
+
+      if (listing.status !== 'active') {
+        return res.status(400).json({ message: "Listing is not active" });
+      }
+
+      if (!listing.auctionEndDate || new Date(listing.auctionEndDate) >= new Date()) {
+        return res.status(400).json({ message: "Auction has not ended yet" });
+      }
+
+      const highestBid = await storage.getHighestBidForListing(listingId);
+      if (!highestBid) {
+        return res.status(400).json({ message: "No bids found for this auction" });
+      }
+
+      if (highestBid.userId !== userId) {
+        return res.status(403).json({ message: "Only the highest bidder can checkout" });
+      }
+
+      if (listing.userId === userId) {
+        return res.status(400).json({ message: "You cannot purchase your own listing" });
+      }
+
+      const salePrice = parseFloat(highestBid.bidAmount);
+      const commissionRate = 0.10;
+      const commissionAmount = parseFloat((salePrice * commissionRate).toFixed(2));
+      const sellerPayout = parseFloat((salePrice - commissionAmount).toFixed(2));
+      
+      const reserveFee = (listing.reservePrice && listing.marketPrice && 
+                         parseFloat(listing.reservePrice) === parseFloat(listing.marketPrice) && 
+                         !listing.reserveFeePaid) ? 50 : 0;
+      
+      const totalAmount = salePrice + reserveFee;
+
+      const origin = `${req.protocol}://${req.get('host')}`;
+
+      const lineItems: any[] = [
+        {
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: listing.itemName,
+              description: `Winning bid: $${salePrice.toFixed(2)}`,
+              images: listing.imageUrl ? [listing.imageUrl] : undefined,
+            },
+            unit_amount: Math.round(salePrice * 100),
+          },
+          quantity: 1,
+        },
+      ];
+
+      if (reserveFee > 0) {
+        lineItems.push({
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: 'Auction Reserve Fee',
+              description: 'One-time platform fee for reserve price auctions',
+            },
+            unit_amount: 5000,
+          },
+          quantity: 1,
+        });
+      }
+
+      const session = await stripe.checkout.sessions.create({
+        line_items: lineItems,
+        mode: 'payment',
+        success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}/marketplace/${listingId}`,
+        metadata: {
+          listingId: listingId.toString(),
+          buyerId: userId,
+          sellerId: listing.userId,
+          commissionRate: commissionRate.toString(),
+          commissionAmount: commissionAmount.toString(),
+          sellerPayout: sellerPayout.toString(),
+          reserveFee: reserveFee.toString(),
+          isAuction: 'true',
+        },
+      });
+
+      res.json({ sessionId: session.id, url: session.url });
+    } catch (error) {
+      console.error("Error creating auction checkout session:", error);
+      res.status(500).json({ message: "Failed to create auction checkout session" });
+    }
+  });
+
+  app.get('/api/auction/:listingId/status', async (req: any, res) => {
+    try {
+      const listingId = parseInt(req.params.listingId);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.listingType !== 'auction') {
+        return res.status(400).json({ message: "This endpoint is only for auction listings" });
+      }
+
+      const bids = await storage.getListingBids(listingId);
+      const hasEnded = listing.auctionEndDate ? new Date(listing.auctionEndDate) < new Date() : false;
+      const highestBid = bids.length > 0 ? bids[0] : null;
+      
+      const userId = req.isAuthenticated() ? req.user.claims.sub : null;
+      const isWinner = userId && highestBid ? highestBid.userId === userId : false;
+
+      res.json({
+        hasEnded,
+        highestBid: highestBid ? {
+          amount: highestBid.bidAmount,
+          userId: highestBid.userId,
+          createdAt: highestBid.createdAt,
+        } : null,
+        bidCount: bids.length,
+        isWinner,
+      });
+    } catch (error) {
+      console.error("Error fetching auction status:", error);
+      res.status(500).json({ message: "Failed to fetch auction status" });
     }
   });
 
