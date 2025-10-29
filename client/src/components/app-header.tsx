@@ -1,12 +1,15 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 import { 
   Package, 
   User, 
   LogOut,
   LayoutDashboard,
-  Camera
+  Camera,
+  MessageSquare
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -18,6 +21,12 @@ import {
 
 export function AppHeader() {
   const { user, isAuthenticated } = useAuth();
+
+  const { data: unreadCount = 0 } = useQuery<number>({
+    queryKey: ['/api/messages/unread-count'],
+    enabled: isAuthenticated,
+    refetchInterval: 30000,
+  });
 
   const handleLogin = () => {
     window.location.href = '/api/login';
@@ -51,6 +60,21 @@ export function AppHeader() {
                 <Button variant="ghost" size="sm" data-testid="link-inventory">
                   <Package className="h-4 w-4 mr-2" />
                   My Inventory
+                </Button>
+              </Link>
+
+              <Link href="/messages">
+                <Button variant="ghost" size="sm" data-testid="link-messages" className="relative">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Messages
+                  {unreadCount > 0 && (
+                    <Badge 
+                      className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
+                      data-testid="badge-unread-count"
+                    >
+                      {unreadCount}
+                    </Badge>
+                  )}
                 </Button>
               </Link>
 

@@ -8,6 +8,7 @@ import {
   listings,
   bids,
   transactions,
+  messages,
   type User,
   type UpsertUser,
   type Antique,
@@ -28,9 +29,13 @@ import {
   type BidWithUser,
   type Transaction,
   type InsertTransaction,
+  type Message,
+  type InsertMessage,
+  type MessageWithDetails,
+  type ConversationPreview,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and, or, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (Replit Auth required)
@@ -83,6 +88,15 @@ export interface IStorage {
   getTransactionsBySeller(userId: string): Promise<Transaction[]>;
   getTransactionByListing(listingId: number): Promise<Transaction | undefined>;
   markReserveFeePaid(listingId: number): Promise<void>;
+  
+  // Message operations
+  createMessage(data: InsertMessage): Promise<Message>;
+  getConversations(userId: string): Promise<ConversationPreview[]>;
+  getConversationMessages(userId: string, partnerId: string): Promise<MessageWithDetails[]>;
+  getListingMessages(userId: string, listingId: number): Promise<MessageWithDetails[]>;
+  getUnreadCount(userId: string): Promise<number>;
+  markMessageRead(messageId: number, userId: string): Promise<Message | undefined>;
+  markConversationRead(userId: string, partnerId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -358,6 +372,296 @@ export class DatabaseStorage implements IStorage {
       .update(listings)
       .set({ reserveFeePaid: true, updatedAt: new Date() })
       .where(eq(listings.id, listingId));
+  }
+
+  // Message operations
+  async createMessage(data: InsertMessage): Promise<Message> {
+    const [message] = await db.insert(messages).values(data).returning();
+    return message;
+  }
+
+  async getConversations(userId: string): Promise<ConversationPreview[]> {
+    // Get all messages involving the user
+    const userMessages = await db
+      .select({
+        id: messages.id,
+        senderId: messages.senderId,
+        recipientId: messages.recipientId,
+        content: messages.content,
+        isRead: messages.isRead,
+        createdAt: messages.createdAt,
+        listingId: messages.listingId,
+        senderFirstName: users.firstName,
+        senderLastName: users.lastName,
+        senderProfileImage: users.profileImageUrl,
+        listingName: listings.itemName,
+      })
+      .from(messages)
+      .leftJoin(users, eq(messages.senderId, users.id))
+      .leftJoin(listings, eq(messages.listingId, listings.id))
+      .where(or(eq(messages.senderId, userId), eq(messages.recipientId, userId)))
+      .orderBy(desc(messages.createdAt));
+
+    // Group by conversation partner
+    const conversationMap = new Map<string, {
+      partnerId: string;
+      lastMessage: string;
+      lastMessageTime: Date;
+      listingId: number | null;
+      listingName: string | null;
+      messages: typeof userMessages;
+    }>();
+
+    for (const msg of userMessages) {
+      const partnerId = msg.senderId === userId ? msg.recipientId : msg.senderId;
+      
+      if (!conversationMap.has(partnerId)) {
+        conversationMap.set(partnerId, {
+          partnerId,
+          lastMessage: msg.content,
+          lastMessageTime: msg.createdAt!,
+          listingId: msg.listingId,
+          listingName: msg.listingName,
+          messages: [msg],
+        });
+      } else {
+        conversationMap.get(partnerId)!.messages.push(msg);
+      }
+    }
+
+    // Build conversation previews with partner info and unread counts
+    const conversations: ConversationPreview[] = [];
+    
+    for (const [partnerId, conv] of conversationMap) {
+      // Get partner user info
+      const [partner] = await db
+        .select({
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+        })
+        .from(users)
+        .where(eq(users.id, partnerId));
+
+      if (!partner) continue;
+
+      // Count unread messages from this partner
+      const unreadCount = conv.messages.filter(
+        m => m.recipientId === userId && m.isRead === false
+      ).length;
+
+      conversations.push({
+        partnerId: partner.id,
+        partnerName: `${partner.firstName || ''} ${partner.lastName || ''}`.trim() || partner.id,
+        partnerImage: partner.profileImageUrl,
+        lastMessage: conv.lastMessage,
+        lastMessageTime: conv.lastMessageTime,
+        unreadCount,
+        listingId: conv.listingId,
+        listingName: conv.listingName,
+      });
+    }
+
+    // Sort by lastMessageTime desc
+    conversations.sort((a, b) => b.lastMessageTime.getTime() - a.lastMessageTime.getTime());
+
+    return conversations;
+  }
+
+  async getConversationMessages(userId: string, partnerId: string): Promise<MessageWithDetails[]> {
+    const messagesData = await db
+      .select({
+        id: messages.id,
+        senderId: messages.senderId,
+        recipientId: messages.recipientId,
+        content: messages.content,
+        isRead: messages.isRead,
+        createdAt: messages.createdAt,
+        listingId: messages.listingId,
+        sender: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          profileImageUrl: users.profileImageUrl,
+        },
+        listing: {
+          id: listings.id,
+          itemName: listings.itemName,
+          imageUrl: listings.imageUrl,
+        },
+      })
+      .from(messages)
+      .leftJoin(users, eq(messages.senderId, users.id))
+      .leftJoin(listings, eq(messages.listingId, listings.id))
+      .where(
+        or(
+          and(eq(messages.senderId, userId), eq(messages.recipientId, partnerId)),
+          and(eq(messages.senderId, partnerId), eq(messages.recipientId, userId))
+        )
+      )
+      .orderBy(messages.createdAt);
+
+    // Mark messages from partner to user as read
+    await db
+      .update(messages)
+      .set({ isRead: true })
+      .where(
+        and(
+          eq(messages.senderId, partnerId),
+          eq(messages.recipientId, userId),
+          eq(messages.isRead, false)
+        )
+      );
+
+    // Get recipient info for each message
+    const result: MessageWithDetails[] = [];
+    for (const msg of messagesData) {
+      const [recipient] = await db
+        .select({
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          profileImageUrl: users.profileImageUrl,
+        })
+        .from(users)
+        .where(eq(users.id, msg.recipientId));
+
+      result.push({
+        id: msg.id,
+        senderId: msg.senderId,
+        recipientId: msg.recipientId,
+        content: msg.content,
+        isRead: msg.isRead!,
+        createdAt: msg.createdAt!,
+        listingId: msg.listingId,
+        sender: msg.sender as User,
+        recipient: recipient as User,
+        listing: msg.listing.id ? {
+          id: msg.listing.id,
+          itemName: msg.listing.itemName!,
+          imageUrl: msg.listing.imageUrl,
+        } as Listing : undefined,
+      });
+    }
+
+    return result;
+  }
+
+  async getListingMessages(userId: string, listingId: number): Promise<MessageWithDetails[]> {
+    const messagesData = await db
+      .select({
+        id: messages.id,
+        senderId: messages.senderId,
+        recipientId: messages.recipientId,
+        content: messages.content,
+        isRead: messages.isRead,
+        createdAt: messages.createdAt,
+        listingId: messages.listingId,
+        sender: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          profileImageUrl: users.profileImageUrl,
+        },
+        listing: {
+          id: listings.id,
+          itemName: listings.itemName,
+          imageUrl: listings.imageUrl,
+        },
+      })
+      .from(messages)
+      .leftJoin(users, eq(messages.senderId, users.id))
+      .leftJoin(listings, eq(messages.listingId, listings.id))
+      .where(
+        and(
+          eq(messages.listingId, listingId),
+          or(
+            eq(messages.senderId, userId),
+            eq(messages.recipientId, userId)
+          )
+        )
+      )
+      .orderBy(messages.createdAt);
+
+    // Get recipient info for each message
+    const result: MessageWithDetails[] = [];
+    for (const msg of messagesData) {
+      const [recipient] = await db
+        .select({
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          profileImageUrl: users.profileImageUrl,
+        })
+        .from(users)
+        .where(eq(users.id, msg.recipientId));
+
+      result.push({
+        id: msg.id,
+        senderId: msg.senderId,
+        recipientId: msg.recipientId,
+        content: msg.content,
+        isRead: msg.isRead!,
+        createdAt: msg.createdAt!,
+        listingId: msg.listingId,
+        sender: msg.sender as User,
+        recipient: recipient as User,
+        listing: msg.listing.id ? {
+          id: msg.listing.id,
+          itemName: msg.listing.itemName!,
+          imageUrl: msg.listing.imageUrl,
+        } as Listing : undefined,
+      });
+    }
+
+    return result;
+  }
+
+  async getUnreadCount(userId: string): Promise<number> {
+    const [result] = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(messages)
+      .where(
+        and(
+          eq(messages.recipientId, userId),
+          eq(messages.isRead, false)
+        )
+      );
+
+    return result?.count || 0;
+  }
+
+  async markMessageRead(messageId: number, userId: string): Promise<Message | undefined> {
+    const [message] = await db
+      .update(messages)
+      .set({ isRead: true })
+      .where(
+        and(
+          eq(messages.id, messageId),
+          eq(messages.recipientId, userId)
+        )
+      )
+      .returning();
+
+    return message;
+  }
+
+  async markConversationRead(userId: string, partnerId: string): Promise<void> {
+    await db
+      .update(messages)
+      .set({ isRead: true })
+      .where(
+        and(
+          eq(messages.senderId, partnerId),
+          eq(messages.recipientId, userId),
+          eq(messages.isRead, false)
+        )
+      );
   }
 }
 

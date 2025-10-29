@@ -353,3 +353,20 @@ export type ListingWithDetails = Listing & {
 export type BidWithUser = Bid & {
   user?: User;
 };
+
+export type MessageWithDetails = Message & {
+  sender?: User;
+  recipient?: User;
+  listing?: Listing;
+};
+
+export type ConversationPreview = {
+  partnerId: string;
+  partnerName: string;
+  partnerImage: string | null;
+  lastMessage: string;
+  lastMessageTime: Date;
+  unreadCount: number;
+  listingId: number | null;
+  listingName: string | null;
+};

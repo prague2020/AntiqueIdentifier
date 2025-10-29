@@ -14,6 +14,8 @@ import ListingDetailPage from "@/pages/listing-detail";
 import CheckoutSuccessPage from "@/pages/checkout-success";
 import CheckoutCancelPage from "@/pages/checkout-cancel";
 import SellerDashboardPage from "@/pages/seller-dashboard";
+import MessagesPage from "@/pages/messages";
+import ConversationPage from "@/pages/conversation";
 
 function Router() {
   return (
@@ -28,6 +30,8 @@ function Router() {
       <Route path="/seller/dashboard" component={SellerDashboardPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/checkout/cancel" component={CheckoutCancelPage} />
+      <Route path="/messages" component={MessagesPage} />
+      <Route path="/messages/conversation/:partnerId" component={ConversationPage} />
       <Route component={NotFound} />
     </Switch>
   );

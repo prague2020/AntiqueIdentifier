@@ -1,4 +1,4 @@
-import { useParams, Link } from "wouter";
+import { useParams, Link, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
@@ -41,6 +41,7 @@ import type { Listing, BidWithUser } from "@shared/schema";
 
 export default function ListingDetailPage() {
   const { id } = useParams();
+  const [, setLocation] = useLocation();
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [bidAmount, setBidAmount] = useState("");
@@ -174,10 +175,27 @@ export default function ListingDetailPage() {
   };
 
   const handleMessageSeller = () => {
-    toast({
-      title: "Messaging coming soon!",
-      description: "Direct messaging will be available soon.",
-    });
+    if (!isAuthenticated) {
+      toast({
+        title: "Authentication required",
+        description: "Please sign in to message the seller",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!listing) return;
+
+    if (listing.userId === user?.id) {
+      toast({
+        title: "Cannot message yourself",
+        description: "This is your own listing",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLocation(`/messages/conversation/${listing.userId}`);
   };
 
   const handleAuctionCheckout = () => {

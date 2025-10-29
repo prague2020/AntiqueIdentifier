@@ -612,6 +612,147 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Message endpoints
+  app.post('/api/messages', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { recipientId, listingId, content } = req.body;
+
+      if (!recipientId || !content || content.trim() === '') {
+        return res.status(400).json({ message: "Recipient ID and content are required" });
+      }
+
+      // Validate recipient exists
+      const recipient = await storage.getUser(recipientId);
+      if (!recipient) {
+        return res.status(404).json({ message: "Recipient not found" });
+      }
+
+      // Prevent messaging yourself
+      if (recipientId === userId) {
+        return res.status(400).json({ message: "Cannot send message to yourself" });
+      }
+
+      // Validate listing if provided
+      if (listingId) {
+        const listing = await storage.getListing(listingId);
+        if (!listing) {
+          return res.status(404).json({ message: "Listing not found" });
+        }
+      }
+
+      const message = await storage.createMessage({
+        senderId: userId,
+        recipientId,
+        listingId: listingId || null,
+        content: content.trim(),
+      });
+
+      res.status(201).json(message);
+    } catch (error) {
+      console.error("Error creating message:", error);
+      res.status(500).json({ message: "Failed to create message" });
+    }
+  });
+
+  app.get('/api/messages/conversations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const conversations = await storage.getConversations(userId);
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching conversations:", error);
+      res.status(500).json({ message: "Failed to fetch conversations" });
+    }
+  });
+
+  app.get('/api/messages/conversation/:partnerId', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { partnerId } = req.params;
+
+      if (!partnerId) {
+        return res.status(400).json({ message: "Partner ID is required" });
+      }
+
+      // Validate partner exists
+      const partner = await storage.getUser(partnerId);
+      if (!partner) {
+        return res.status(404).json({ message: "Partner not found" });
+      }
+
+      const messages = await storage.getConversationMessages(userId, partnerId);
+
+      res.json({
+        partner: {
+          id: partner.id,
+          name: `${partner.firstName || ''} ${partner.lastName || ''}`.trim() || partner.id,
+          image: partner.profileImageUrl,
+        },
+        messages,
+      });
+    } catch (error) {
+      console.error("Error fetching conversation messages:", error);
+      res.status(500).json({ message: "Failed to fetch conversation messages" });
+    }
+  });
+
+  app.get('/api/messages/listing/:listingId', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingId = parseInt(req.params.listingId);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      // Validate listing exists
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      const messages = await storage.getListingMessages(userId, listingId);
+      res.json(messages);
+    } catch (error) {
+      console.error("Error fetching listing messages:", error);
+      res.status(500).json({ message: "Failed to fetch listing messages" });
+    }
+  });
+
+  app.get('/api/messages/unread-count', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching unread count:", error);
+      res.status(500).json({ message: "Failed to fetch unread count" });
+    }
+  });
+
+  app.patch('/api/messages/:messageId/read', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const messageId = parseInt(req.params.messageId);
+
+      if (isNaN(messageId)) {
+        return res.status(400).json({ message: "Invalid message ID" });
+      }
+
+      const message = await storage.markMessageRead(messageId, userId);
+
+      if (!message) {
+        return res.status(404).json({ message: "Message not found or you are not the recipient" });
+      }
+
+      res.json(message);
+    } catch (error) {
+      console.error("Error marking message as read:", error);
+      res.status(500).json({ message: "Failed to mark message as read" });
+    }
+  });
+
   // Auction endpoints
   app.post('/api/auction/:listingId/checkout', isAuthenticated, async (req: any, res) => {
     try {
