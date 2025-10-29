@@ -31,6 +31,9 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
 - **Auction Listings**: Real-time bidding system with countdown timers, 10% commission (configurable), and optional $50 reserve fee when reserve price equals market price
 - **Auction Payment Flow**: Winners see checkout button when auction ends, real-time status polling (5s intervals), separate line items for bid amount and reserve fee, webhook-based transaction processing
 - **Stripe Integration**: Checkout sessions for both fixed-price and auctions, webhook processing for payment events, commission calculation and deduction, metadata tracking for transaction details
+- **Search & Browse**: Advanced search with text query, category filtering, price range filters, listing type filters, multiple sort options (price, date, ending soon, most watched), pagination with URL state management
+- **Watchlist/Favorites**: Users can save listings to watchlist, view all watched items on dedicated page, see watch count on listings, heart icon toggle button
+- **Featured Listings**: Admin can feature premium listings with expiration dates, featured items displayed in carousel on browse page, custom scroll-based carousel (no external dependencies)
 
 **Communication System:**
 - **Buyer/Seller Messaging**: In-platform messaging system with conversation threading, unread message counts with 30-second auto-refresh, message history with auto-scroll, optional listing context for inquiries

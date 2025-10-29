@@ -50,6 +50,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, ilike, gte, lte, gt, count, asc } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 
 export interface IStorage {
   // User operations (Replit Auth required)
@@ -1168,6 +1169,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserWatchlist(userId: string): Promise<ListingWithDetails[]> {
+    const w2 = alias(watchlist, 'w2');
+    
     const watchlistData = await db
       .select({
         listing: listings,
@@ -1178,13 +1181,13 @@ export class DatabaseStorage implements IStorage {
           profileImageUrl: users.profileImageUrl,
         },
         bidCount: sql<number>`COUNT(DISTINCT ${bids.id})::int`,
-        watchCount: sql<number>`COUNT(DISTINCT w2.id)::int`,
+        watchCount: sql<number>`COUNT(DISTINCT ${w2.id})::int`,
       })
       .from(watchlist)
       .innerJoin(listings, eq(watchlist.listingId, listings.id))
       .leftJoin(users, eq(listings.userId, users.id))
       .leftJoin(bids, eq(listings.id, bids.listingId))
-      .leftJoin(watchlist.as('w2'), eq(listings.id, sql`w2.listing_id`))
+      .leftJoin(w2, eq(listings.id, w2.listingId))
       .where(eq(watchlist.userId, userId))
       .groupBy(listings.id, users.id, watchlist.createdAt)
       .orderBy(desc(watchlist.createdAt));

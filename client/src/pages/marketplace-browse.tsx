@@ -97,17 +97,18 @@ export default function MarketplaceBrowsePage() {
       <div className="space-y-2">
         <Label>Category</Label>
         <Select
-          value={category}
+          value={category || 'all'}
           onValueChange={(val) => {
-            setCategory(val);
-            updateURL({ category: val, page: '1' });
+            const newCategory = val === 'all' ? '' : val;
+            setCategory(newCategory);
+            updateURL({ category: newCategory, page: '1' });
           }}
         >
           <SelectTrigger data-testid="select-category">
             <SelectValue placeholder="All Categories" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Categories</SelectItem>
+            <SelectItem value="all">All Categories</SelectItem>
             {categories.map((cat) => (
               <SelectItem key={cat} value={cat}>
                 {cat}
@@ -142,17 +143,18 @@ export default function MarketplaceBrowsePage() {
       <div className="space-y-2">
         <Label>Listing Type</Label>
         <Select
-          value={listingType}
+          value={listingType || 'all'}
           onValueChange={(val) => {
-            setListingType(val);
-            updateURL({ listingType: val, page: '1' });
+            const newType = val === 'all' ? '' : val;
+            setListingType(newType);
+            updateURL({ listingType: newType, page: '1' });
           }}
         >
           <SelectTrigger>
             <SelectValue placeholder="All Types" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Types</SelectItem>
+            <SelectItem value="all">All Types</SelectItem>
             <SelectItem value="fixed_price">Fixed Price</SelectItem>
             <SelectItem value="auction">Auction</SelectItem>
           </SelectContent>
