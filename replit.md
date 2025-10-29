@@ -20,11 +20,40 @@ The backend utilizes Express.js on Node.js with TypeScript, providing a RESTful 
 
 ### Data Storage
 
-The application uses PostgreSQL, accessed via Neon's serverless driver, with Drizzle ORM for a schema-first approach. The schema includes tables for `users` (extended for account types and Stripe), `sessions`, `antiques` (main catalog with detailed AI-generated fields), `ant_prices`, `hist_auctions`, and `search_history`. New marketplace tables include `user_inventory`, `listings` (fixed-price/auction), `bids`, `transactions` (with commission), `messages`, and `admin_settings`. Drizzle relations define connections between these entities, enabling comprehensive data loading. The schema is shared between client and server for type consistency, and Zod schemas are generated from Drizzle for runtime validation.
+The application uses PostgreSQL, accessed via Neon's serverless driver, with Drizzle ORM for a schema-first approach. The schema includes tables for `users` (extended for account types, Stripe, and admin role), `sessions`, `antiques` (main catalog with detailed AI-generated fields), `ant_prices`, `hist_auctions`, and `search_history`. Marketplace tables include `user_inventory`, `listings` (fixed-price/auction), `bids`, `transactions` (with commission tracking), `messages` (buyer/seller communication), `admin_settings` (configurable platform settings), and `pos_sales` (dealer in-person sales). Drizzle relations define connections between these entities, enabling comprehensive data loading. The schema is shared between client and server for type consistency, and Zod schemas are generated from Drizzle for runtime validation.
 
 ### System Design Choices
 
-The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central, providing robust antique identification and data enrichment. Users can save identified items to a personal inventory, which can then be converted into marketplace listings (fixed-price or auction). The marketplace includes real-time bidding for auctions, secure payment processing via Stripe (handling commissions and seller payouts), and in-platform messaging. An admin panel allows configuration of commission rates and platform settings. The system distinguishes between individual and dealer accounts, offering additional features like POS for dealers.
+The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central, providing robust antique identification and data enrichment. Users can save identified items to a personal inventory, which can then be converted into marketplace listings (fixed-price or auction).
+
+**Marketplace Features:**
+- **Fixed-Price Listings**: Buy Now functionality with 2.5% platform commission (configurable via admin panel)
+- **Auction Listings**: Real-time bidding system with countdown timers, 10% commission (configurable), and optional $50 reserve fee when reserve price equals market price
+- **Auction Payment Flow**: Winners see checkout button when auction ends, real-time status polling (5s intervals), separate line items for bid amount and reserve fee, webhook-based transaction processing
+- **Stripe Integration**: Checkout sessions for both fixed-price and auctions, webhook processing for payment events, commission calculation and deduction, metadata tracking for transaction details
+
+**Communication System:**
+- **Buyer/Seller Messaging**: In-platform messaging system with conversation threading, unread message counts with 30-second auto-refresh, message history with auto-scroll, optional listing context for inquiries
+- **Message Features**: 6 API endpoints for conversations/messages, auto-read marking when viewing conversations, unread badge in header navigation, message sender buttons on listing detail pages
+
+**Admin Panel:**
+- **Configurable Settings**: Dynamic commission rates for fixed-price (default 2.5%) and auctions (default 10%), adjustable reserve fee amount (default $50), settings stored in database and loaded at runtime
+- **Admin Access Control**: Role-based access with isAdmin flag on users table, protected routes requiring admin privileges, bootstrap endpoint for creating first admin user
+
+**Dealer Features:**
+- **Point of Sale (POS) System**: In-person sales tracking separate from online marketplace, inventory item quick-select with manual entry option, multiple payment methods (cash, card, check, other), optional customer information capture, automatic receipt number generation (POS-YYYYMMDD-NNN format)
+- **Sales Analytics**: Real-time statistics dashboard showing today/week/month/all-time metrics, count and total revenue tracking, recent sales history with 20-item limit
+- **Receipt Generation**: Printable receipts with all sale details, receipt modal with window.print() integration, professional receipt formatting
+
+**Account Types:**
+- **Individual Accounts**: Full marketplace access for buying and selling, personal inventory management, messaging capabilities
+- **Dealer Accounts**: All individual features plus POS system access, enhanced sales tracking and analytics, professional tools for antique shows and shops
+
+**Technical Implementation:**
+- Unified AppHeader component with login/logout, messages link with unread badge, admin link for authorized users, POS link for dealer accounts
+- Seller Dashboard with three tabs (active listings, sold items, sales history), financial summary showing net earnings and commission breakdown, comprehensive statistics display
+- Real-time features using TanStack Query with polling and automatic cache invalidation, optimistic updates for better UX
+- Commission calculations use dynamic rates from admin_settings table, backward compatible with default values if settings not configured
 
 ## External Dependencies
 
