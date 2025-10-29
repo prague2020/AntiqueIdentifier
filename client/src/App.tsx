@@ -21,6 +21,7 @@ import AdminPanel from "@/pages/admin-panel";
 import PosPage from "@/pages/pos";
 import NotificationsPage from "@/pages/notifications";
 import SavedSearchesPage from "@/pages/saved-searches";
+import AnalyticsDashboardPage from "@/pages/analytics-dashboard";
 
 function Router() {
   return (
@@ -40,6 +41,7 @@ function Router() {
       <Route path="/messages/conversation/:partnerId" component={ConversationPage} />
       <Route path="/notifications" component={NotificationsPage} />
       <Route path="/saved-searches" component={SavedSearchesPage} />
+      <Route path="/analytics" component={AnalyticsDashboardPage} />
       <Route path="/admin" component={AdminPanel} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />

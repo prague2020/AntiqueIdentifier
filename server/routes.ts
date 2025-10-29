@@ -3,8 +3,8 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { users, insertPosSaleSchema, listings, transactions } from "@shared/schema";
+import { eq, and, ne, sql } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
@@ -1203,6 +1203,130 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching listing analytics:", error);
       res.status(500).json({ message: "Failed to fetch listing analytics" });
+    }
+  });
+
+  // Similar items endpoint
+  app.get('/api/listings/:id/similar', async (req: any, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      const category = req.query.category as string | undefined;
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      // Get current listing to exclude it
+      const currentListing = await storage.getListing(listingId);
+      if (!currentListing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      // Get similar listings based on category
+      const similarListings = await db
+        .select({
+          id: listings.id,
+          title: listings.title,
+          listingType: listings.listingType,
+          price: listings.price,
+          currentBid: listings.currentBid,
+          imageUrl: listings.imageUrl,
+          category: listings.category,
+        })
+        .from(listings)
+        .where(
+          and(
+            eq(listings.status, 'active'),
+            ne(listings.id, listingId),
+            category ? eq(listings.category, category) : sql`true`
+          )
+        )
+        .orderBy(sql`RANDOM()`)
+        .limit(8);
+
+      res.json(similarListings);
+    } catch (error) {
+      console.error("Error fetching similar listings:", error);
+      res.status(500).json({ message: "Failed to fetch similar listings" });
+    }
+  });
+
+  // Seller analytics endpoint
+  app.get('/api/seller/analytics', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+
+      // Get all seller's active listings
+      const sellerListings = await db
+        .select()
+        .from(listings)
+        .where(eq(listings.userId, userId));
+
+      // Calculate total views
+      let totalViews = 0;
+      let totalUniqueViews = 0;
+      for (const listing of sellerListings) {
+        totalViews += await storage.getListingViewCount(listing.id);
+        totalUniqueViews += await storage.getListingUniqueViewCount(listing.id);
+      }
+
+      // Get conversion data (completed transactions)
+      const completedTransactions = await db
+        .select()
+        .from(transactions)
+        .where(eq(transactions.sellerId, userId));
+
+      const totalSales = completedTransactions.length;
+      const totalRevenue = completedTransactions.reduce(
+        (sum, t) => sum + parseFloat(t.totalAmount),
+        0
+      );
+      const totalCommission = completedTransactions.reduce(
+        (sum, t) => sum + parseFloat(t.platformFee),
+        0
+      );
+
+      // Calculate conversion rate
+      const conversionRate = totalUniqueViews > 0 
+        ? ((totalSales / totalUniqueViews) * 100).toFixed(2)
+        : 0;
+
+      // Get best performing listings (by views)
+      const listingPerformance = await Promise.all(
+        sellerListings.slice(0, 10).map(async (listing) => {
+          const views = await storage.getListingViewCount(listing.id);
+          const uniqueViews = await storage.getListingUniqueViewCount(listing.id);
+          const watches = await storage.getWatchlistCount(listing.id);
+          return {
+            id: listing.id,
+            title: listing.title,
+            views,
+            uniqueViews,
+            watches,
+            price: listing.price,
+            status: listing.status,
+          };
+        })
+      );
+
+      const bestPerformers = listingPerformance
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 5);
+
+      res.json({
+        totalViews,
+        totalUniqueViews,
+        totalSales,
+        totalRevenue,
+        totalCommission,
+        conversionRate,
+        activeListings: sellerListings.filter(l => l.status === 'active').length,
+        totalListings: sellerListings.length,
+        bestPerformers,
+      });
+    } catch (error) {
+      console.error("Error fetching seller analytics:", error);
+      res.status(500).json({ message: "Failed to fetch seller analytics" });
     }
   });
 
