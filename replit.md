@@ -52,11 +52,27 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
 - **Individual Accounts**: Full marketplace access for buying and selling, personal inventory management, messaging capabilities
 - **Dealer Accounts**: All individual features plus POS system access, enhanced sales tracking and analytics, professional tools for antique shows and shops
 
+**Social Features & Trust Building:**
+- **Reviews & Ratings**: 5-star rating system for completed transactions, optional title and detailed comment, seller response capability, verified purchase badges, average rating display
+- **Notifications System**: Real-time notification bell in header with unread count, comprehensive notification types (bids, offers, messages, reviews, auction events), notification management page, 30-second auto-refresh
+- **Make Offer/Negotiation**: Make offer dialog on fixed-price listings, 3-day offer expiration, optional message to seller, accept/decline workflow with notifications, seller receives offer alerts
+- **Image Galleries**: Multiple image upload support per listing, zoom viewer with click-to-zoom functionality, thumbnail navigation strip, full-screen image browsing
+- **Listing Analytics**: View count tracking (total and unique visitors), anonymous visitor tracking via IP address, watchlist count integration, seller dashboard analytics
+
+**Enhanced Database Schema:**
+- **Notifications Table**: Supports multiple notification types, read/unread tracking, deep linking to related content, user-specific filtering
+- **Reviews Table**: Rating (1-5 stars), optional title/comment, seller response field, transaction linkage, timestamps for audit trail
+- **Offers Table**: Buyer/listing association, offer amount, optional message, status tracking (pending/accepted/declined), expiration date, response timestamp
+- **Saved Searches Table**: Named searches, query parameters storage, email alert toggles, alert frequency settings, last alert tracking
+- **Listing Views Table**: Anonymous and authenticated view tracking, IP address capture for unique visitor counts, timestamp for analytics
+
 **Technical Implementation:**
-- Unified AppHeader component with login/logout, messages link with unread badge, admin link for authorized users, POS link for dealer accounts
+- Unified AppHeader component with login/logout, messages link with unread badge, notifications bell with badge, admin link for authorized users, POS link for dealer accounts
 - Seller Dashboard with three tabs (active listings, sold items, sales history), financial summary showing net earnings and commission breakdown, comprehensive statistics display
 - Real-time features using TanStack Query with polling and automatic cache invalidation, optimistic updates for better UX
 - Commission calculations use dynamic rates from admin_settings table, backward compatible with default values if settings not configured
+- MakeOfferDialog component for price negotiation, ReviewsSection component for displaying ratings and reviews with star visualization
+- ImageGallery component with zoom modal, thumbnail navigation, and responsive design
 
 ## External Dependencies
 

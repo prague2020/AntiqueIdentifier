@@ -41,6 +41,7 @@ import {
 import type { Listing, BidWithUser } from "@shared/schema";
 import { ImageGallery } from "@/components/image-gallery";
 import { MakeOfferDialog } from "@/components/make-offer-dialog";
+import { ReviewsSection } from "@/components/reviews-section";
 
 export default function ListingDetailPage() {
   const { id } = useParams();
@@ -468,6 +469,11 @@ export default function ListingDetailPage() {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Reviews Section */}
+        <div className="mt-12">
+          <ReviewsSection listingId={listing.id} sellerId={listing.userId} />
         </div>
       </div>
     </div>
