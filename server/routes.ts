@@ -2,6 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
+import { db } from "./db";
+import { users } from "@shared/schema";
+import { eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
@@ -120,6 +123,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Admin middleware
+  const isAdmin = async (req: any, res: any, next: any) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+    
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user || !user.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      next();
+    } catch (error) {
+      console.error("Error checking admin status:", error);
+      res.status(500).json({ message: "Failed to verify admin status" });
+    }
+  };
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
@@ -129,6 +153,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Admin routes
+  app.get('/api/admin/check', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json({ isAdmin: user?.isAdmin || false });
+    } catch (error) {
+      console.error("Error checking admin status:", error);
+      res.status(500).json({ message: "Failed to check admin status" });
+    }
+  });
+
+  app.get('/api/admin/settings', isAdmin, async (req: any, res) => {
+    try {
+      await storage.initializeDefaultSettings();
+      const settings = await storage.getAdminSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error("Error fetching admin settings:", error);
+      res.status(500).json({ message: "Failed to fetch admin settings" });
+    }
+  });
+
+  app.patch('/api/admin/settings/:key', isAdmin, async (req: any, res) => {
+    try {
+      const { key } = req.params;
+      const { value } = req.body;
+
+      if (!value || typeof value !== 'string') {
+        return res.status(400).json({ message: "Missing or invalid value" });
+      }
+
+      const numericValue = parseFloat(value);
+      if (isNaN(numericValue) || numericValue < 0) {
+        return res.status(400).json({ message: "Value must be a positive number" });
+      }
+
+      const validKeys = ['fixed_price_commission', 'auction_commission', 'reserve_fee'];
+      if (!validKeys.includes(key)) {
+        return res.status(400).json({ message: "Invalid setting key" });
+      }
+
+      const setting = await storage.upsertAdminSetting(key, value);
+      res.json(setting);
+    } catch (error) {
+      console.error("Error updating admin setting:", error);
+      res.status(500).json({ message: "Failed to update admin setting" });
+    }
+  });
+
+  app.post('/api/admin/create-first-admin', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const allUsers = await db.select().from(users).where(eq(users.isAdmin, true));
+      
+      if (allUsers.length > 0) {
+        return res.status(403).json({ message: "Admin users already exist" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      await storage.upsertUser({
+        ...user,
+        isAdmin: true,
+      });
+
+      res.json({ message: "You are now an admin", success: true });
+    } catch (error) {
+      console.error("Error creating first admin:", error);
+      res.status(500).json({ message: "Failed to create first admin" });
     }
   });
 
@@ -794,13 +894,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const salePrice = parseFloat(highestBid.bidAmount);
-      const commissionRate = 0.10;
+      
+      const auctionCommissionSetting = await storage.getAdminSetting('auction_commission');
+      const commissionRate = auctionCommissionSetting ? parseFloat(auctionCommissionSetting.settingValue) / 100 : 0.10;
       const commissionAmount = parseFloat((salePrice * commissionRate).toFixed(2));
       const sellerPayout = parseFloat((salePrice - commissionAmount).toFixed(2));
       
+      const reserveFeeSetting = await storage.getAdminSetting('reserve_fee');
+      const defaultReserveFee = reserveFeeSetting ? parseFloat(reserveFeeSetting.settingValue) : 50;
       const reserveFee = (listing.reservePrice && listing.marketPrice && 
                          parseFloat(listing.reservePrice) === parseFloat(listing.marketPrice) && 
-                         !listing.reserveFeePaid) ? 50 : 0;
+                         !listing.reserveFeePaid) ? defaultReserveFee : 0;
       
       const totalAmount = salePrice + reserveFee;
 
@@ -931,7 +1035,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const salePrice = parseFloat(listing.price);
-      const commissionRate = 0.025;
+      
+      const commissionSetting = await storage.getAdminSetting('fixed_price_commission');
+      const commissionRate = commissionSetting ? parseFloat(commissionSetting.settingValue) / 100 : 0.025;
       const commissionAmount = parseFloat((salePrice * commissionRate).toFixed(2));
       const sellerPayout = parseFloat((salePrice - commissionAmount).toFixed(2));
 

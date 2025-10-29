@@ -16,6 +16,7 @@ import CheckoutCancelPage from "@/pages/checkout-cancel";
 import SellerDashboardPage from "@/pages/seller-dashboard";
 import MessagesPage from "@/pages/messages";
 import ConversationPage from "@/pages/conversation";
+import AdminPanel from "@/pages/admin-panel";
 
 function Router() {
   return (
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/checkout/cancel" component={CheckoutCancelPage} />
       <Route path="/messages" component={MessagesPage} />
       <Route path="/messages/conversation/:partnerId" component={ConversationPage} />
+      <Route path="/admin" component={AdminPanel} />
       <Route component={NotFound} />
     </Switch>
   );

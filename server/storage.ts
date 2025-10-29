@@ -9,6 +9,7 @@ import {
   bids,
   transactions,
   messages,
+  adminSettings,
   type User,
   type UpsertUser,
   type Antique,
@@ -33,6 +34,8 @@ import {
   type InsertMessage,
   type MessageWithDetails,
   type ConversationPreview,
+  type AdminSetting,
+  type InsertAdminSetting,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql } from "drizzle-orm";
@@ -97,6 +100,12 @@ export interface IStorage {
   getUnreadCount(userId: string): Promise<number>;
   markMessageRead(messageId: number, userId: string): Promise<Message | undefined>;
   markConversationRead(userId: string, partnerId: string): Promise<void>;
+  
+  // Admin settings operations
+  getAdminSettings(): Promise<AdminSetting[]>;
+  getAdminSetting(key: string): Promise<AdminSetting | undefined>;
+  upsertAdminSetting(key: string, value: string, description?: string): Promise<AdminSetting>;
+  initializeDefaultSettings(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -662,6 +671,67 @@ export class DatabaseStorage implements IStorage {
           eq(messages.isRead, false)
         )
       );
+  }
+
+  // Admin settings operations
+  async getAdminSettings(): Promise<AdminSetting[]> {
+    return await db.select().from(adminSettings);
+  }
+
+  async getAdminSetting(key: string): Promise<AdminSetting | undefined> {
+    const [setting] = await db
+      .select()
+      .from(adminSettings)
+      .where(eq(adminSettings.settingKey, key));
+    return setting;
+  }
+
+  async upsertAdminSetting(key: string, value: string, description?: string): Promise<AdminSetting> {
+    const [setting] = await db
+      .insert(adminSettings)
+      .values({
+        settingKey: key,
+        settingValue: value,
+        description,
+        updatedAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: adminSettings.settingKey,
+        set: {
+          settingValue: value,
+          ...(description !== undefined ? { description } : {}),
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return setting;
+  }
+
+  async initializeDefaultSettings(): Promise<void> {
+    const defaultSettings = [
+      {
+        key: 'fixed_price_commission',
+        value: '2.5',
+        description: 'Commission rate for fixed-price sales (%)',
+      },
+      {
+        key: 'auction_commission',
+        value: '10',
+        description: 'Commission rate for auction sales (%)',
+      },
+      {
+        key: 'reserve_fee',
+        value: '50',
+        description: 'Reserve fee for auctions when reserve equals market price ($)',
+      },
+    ];
+
+    for (const setting of defaultSettings) {
+      const existing = await this.getAdminSetting(setting.key);
+      if (!existing) {
+        await this.upsertAdminSetting(setting.key, setting.value, setting.description);
+      }
+    }
   }
 }
 

@@ -9,7 +9,8 @@ import {
   LogOut,
   LayoutDashboard,
   Camera,
-  MessageSquare
+  MessageSquare,
+  Shield
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -26,6 +27,11 @@ export function AppHeader() {
     queryKey: ['/api/messages/unread-count'],
     enabled: isAuthenticated,
     refetchInterval: 30000,
+  });
+
+  const { data: adminCheck } = useQuery<{ isAdmin: boolean }>({
+    queryKey: ['/api/admin/check'],
+    enabled: isAuthenticated,
   });
 
   const handleLogin = () => {
@@ -77,6 +83,15 @@ export function AppHeader() {
                   )}
                 </Button>
               </Link>
+
+              {adminCheck?.isAdmin && (
+                <Link href="/admin">
+                  <Button variant="ghost" size="sm" data-testid="link-admin">
+                    <Shield className="h-4 w-4 mr-2" />
+                    Admin
+                  </Button>
+                </Link>
+              )}
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
