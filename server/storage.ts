@@ -79,6 +79,7 @@ export interface IStorage {
   createTransaction(data: InsertTransaction): Promise<Transaction>;
   updateListingStatus(listingId: number, status: string): Promise<void>;
   getTransactionsByUser(userId: string): Promise<Transaction[]>;
+  getTransactionsBySeller(userId: string): Promise<Transaction[]>;
   getTransactionByListing(listingId: number): Promise<Transaction | undefined>;
 }
 
@@ -321,6 +322,14 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(transactions)
       .where(eq(transactions.buyerId, userId))
+      .orderBy(desc(transactions.createdAt));
+  }
+
+  async getTransactionsBySeller(userId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.sellerId, userId))
       .orderBy(desc(transactions.createdAt));
   }
 

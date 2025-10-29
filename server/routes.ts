@@ -688,6 +688,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Seller dashboard endpoint
+  app.get('/api/seller/dashboard', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+
+      const listings = await storage.getUserListings(userId);
+      const transactions = await storage.getTransactionsBySeller(userId);
+
+      const totalListings = listings.length;
+      const activeListings = listings.filter(l => l.status === 'active').length;
+      const soldListings = listings.filter(l => l.status === 'sold').length;
+
+      const totalSales = transactions.reduce((sum, t) => sum + parseFloat(t.salePrice), 0);
+      const totalCommissions = transactions.reduce((sum, t) => sum + parseFloat(t.commissionAmount), 0);
+      const netEarnings = transactions.reduce((sum, t) => sum + parseFloat(t.sellerPayout), 0);
+
+      res.json({
+        listings,
+        transactions,
+        stats: {
+          totalListings,
+          activeListings,
+          soldListings,
+          totalSales,
+          totalCommissions,
+          netEarnings,
+        },
+      });
+    } catch (error) {
+      console.error("Error fetching seller dashboard:", error);
+      res.status(500).json({ message: "Failed to fetch seller dashboard" });
+    }
+  });
+
   // Import endpoints
   app.post('/api/import/start', async (req, res) => {
     try {
