@@ -22,6 +22,8 @@ import PosPage from "@/pages/pos";
 import NotificationsPage from "@/pages/notifications";
 import SavedSearchesPage from "@/pages/saved-searches";
 import AnalyticsDashboardPage from "@/pages/analytics-dashboard";
+import CategoryBrowsePage from "@/pages/category-browse";
+import BulkUploadPage from "@/pages/bulk-upload";
 
 function Router() {
   return (
@@ -42,6 +44,8 @@ function Router() {
       <Route path="/notifications" component={NotificationsPage} />
       <Route path="/saved-searches" component={SavedSearchesPage} />
       <Route path="/analytics" component={AnalyticsDashboardPage} />
+      <Route path="/categories" component={CategoryBrowsePage} />
+      <Route path="/bulk-upload" component={BulkUploadPage} />
       <Route path="/admin" component={AdminPanel} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />

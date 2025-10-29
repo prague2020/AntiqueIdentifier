@@ -1251,6 +1251,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Category stats endpoint
+  app.get('/api/categories/stats', async (req, res) => {
+    try {
+      const categoryStats = await db
+        .select({
+          category: listings.category,
+          count: sql<number>`count(*)::int`,
+          averagePrice: sql<string>`COALESCE(AVG(CAST(${listings.price} AS DECIMAL)), 0)::text`,
+        })
+        .from(listings)
+        .where(
+          and(
+            eq(listings.status, 'active'),
+            ne(listings.category, sql`null`)
+          )
+        )
+        .groupBy(listings.category);
+
+      res.json(categoryStats);
+    } catch (error) {
+      console.error("Error fetching category stats:", error);
+      res.status(500).json({ message: "Failed to fetch category stats" });
+    }
+  });
+
   // Seller analytics endpoint
   app.get('/api/seller/analytics', isAuthenticated, async (req: any, res) => {
     try {
