@@ -34,6 +34,8 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   accountType: varchar("account_type", { length: 50 }).default('individual'),
   stripeAccountId: varchar("stripe_account_id"),
+  stripeOnboardingComplete: boolean("stripe_onboarding_complete").default(false),
+  stripePayoutsEnabled: boolean("stripe_payouts_enabled").default(false),
   isAdmin: boolean("is_admin").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -144,6 +146,19 @@ export const posSales = pgTable("pos_sales", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Payouts - track seller earnings transfers via Stripe Connect
+export const payouts = pgTable("payouts", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  sellerId: varchar("seller_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  transactionId: integer("transaction_id").references(() => transactions.id),
+  amount: numeric("amount", { precision: 10, scale: 2 }).notNull(),
+  stripeTransferId: varchar("stripe_transfer_id"),
+  status: varchar("status", { length: 50 }).default('pending'),
+  failureReason: text("failure_reason"),
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
 // Antiques table - main catalog of antique items
 export const antiques = pgTable("antiques", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -218,6 +233,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   receivedMessages: many(messages, { relationName: 'receivedMessages' }),
   searches: many(searchHistory),
   posSales: many(posSales),
+  payouts: many(payouts),
 }));
 
 export const userInventoryRelations = relations(userInventory, ({ one, many }) => ({
@@ -266,6 +282,10 @@ export const transactionsRelations = relations(transactions, ({ one }) => ({
   seller: one(users, {
     fields: [transactions.sellerId],
     references: [users.id],
+  }),
+  payout: one(payouts, {
+    fields: [transactions.id],
+    references: [payouts.transactionId],
   }),
 }));
 
@@ -326,6 +346,17 @@ export const posSalesRelations = relations(posSales, ({ one }) => ({
   }),
 }));
 
+export const payoutsRelations = relations(payouts, ({ one }) => ({
+  seller: one(users, {
+    fields: [payouts.sellerId],
+    references: [users.id],
+  }),
+  transaction: one(transactions, {
+    fields: [payouts.transactionId],
+    references: [transactions.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserInventorySchema = createInsertSchema(userInventory);
 export const insertListingSchema = createInsertSchema(listings);
@@ -337,6 +368,10 @@ export const insertPosSaleSchema = createInsertSchema(posSales).omit({
   id: true,
   createdAt: true,
   receiptNumber: true,
+});
+export const insertPayoutSchema = createInsertSchema(payouts).omit({
+  id: true,
+  createdAt: true,
 });
 export const insertAntiqueSchema = createInsertSchema(antiques);
 export const insertAntPriceSchema = createInsertSchema(antPrices);
@@ -364,6 +399,9 @@ export type InsertAdminSetting = z.infer<typeof insertAdminSettingSchema>;
 
 export type PosSale = typeof posSales.$inferSelect;
 export type InsertPosSale = z.infer<typeof insertPosSaleSchema>;
+
+export type Payout = typeof payouts.$inferSelect;
+export type InsertPayout = z.infer<typeof insertPayoutSchema>;
 
 export type Antique = typeof antiques.$inferSelect;
 export type InsertAntique = z.infer<typeof insertAntiqueSchema>;

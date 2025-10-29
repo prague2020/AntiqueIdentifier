@@ -11,6 +11,7 @@ import {
   messages,
   adminSettings,
   posSales,
+  payouts,
   type User,
   type UpsertUser,
   type Antique,
@@ -40,6 +41,8 @@ import {
   type PosSale,
   type InsertPosSale,
   type PosStats,
+  type Payout,
+  type InsertPayout,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql } from "drizzle-orm";
@@ -116,6 +119,15 @@ export interface IStorage {
   getDealerPosSales(dealerId: string, limit?: number): Promise<PosSale[]>;
   getPosSaleById(id: number, dealerId: string): Promise<PosSale | undefined>;
   getDealerPosSalesStats(dealerId: string): Promise<PosStats>;
+  
+  // Stripe Connect operations
+  updateUserStripeConnect(userId: string, stripeAccountId: string, onboardingComplete: boolean, payoutsEnabled: boolean): Promise<void>;
+  
+  // Payout operations
+  createPayout(data: InsertPayout): Promise<Payout>;
+  getSellerPayouts(sellerId: string): Promise<Payout[]>;
+  updatePayoutStatus(payoutId: number, status: string, stripeTransferId?: string, failureReason?: string, completedAt?: Date): Promise<void>;
+  getPendingPayouts(sellerId?: string): Promise<Payout[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -849,6 +861,77 @@ export class DatabaseStorage implements IStorage {
       month: { count: monthStats?.count || 0, total: monthStats?.total || '0' },
       allTime: { count: allTimeStats?.count || 0, total: allTimeStats?.total || '0' },
     };
+  }
+
+  // Stripe Connect operations
+  async updateUserStripeConnect(
+    userId: string,
+    stripeAccountId: string,
+    onboardingComplete: boolean,
+    payoutsEnabled: boolean
+  ): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        stripeAccountId,
+        stripeOnboardingComplete: onboardingComplete,
+        stripePayoutsEnabled: payoutsEnabled,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
+  }
+
+  // Payout operations
+  async createPayout(data: InsertPayout): Promise<Payout> {
+    const [payout] = await db.insert(payouts).values(data).returning();
+    return payout;
+  }
+
+  async getSellerPayouts(sellerId: string): Promise<Payout[]> {
+    return await db
+      .select()
+      .from(payouts)
+      .where(eq(payouts.sellerId, sellerId))
+      .orderBy(desc(payouts.createdAt));
+  }
+
+  async updatePayoutStatus(
+    payoutId: number,
+    status: string,
+    stripeTransferId?: string,
+    failureReason?: string,
+    completedAt?: Date
+  ): Promise<void> {
+    const updateData: any = { status };
+    if (stripeTransferId) updateData.stripeTransferId = stripeTransferId;
+    if (failureReason) updateData.failureReason = failureReason;
+    if (completedAt) updateData.completedAt = completedAt;
+
+    await db
+      .update(payouts)
+      .set(updateData)
+      .where(eq(payouts.id, payoutId));
+  }
+
+  async getPendingPayouts(sellerId?: string): Promise<Payout[]> {
+    if (sellerId) {
+      return await db
+        .select()
+        .from(payouts)
+        .where(
+          and(
+            eq(payouts.sellerId, sellerId),
+            eq(payouts.status, 'pending')
+          )
+        )
+        .orderBy(desc(payouts.createdAt));
+    }
+    
+    return await db
+      .select()
+      .from(payouts)
+      .where(eq(payouts.status, 'pending'))
+      .orderBy(desc(payouts.createdAt));
   }
 }
 

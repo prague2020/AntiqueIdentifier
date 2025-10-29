@@ -93,7 +93,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           
           // Create transaction record
-          await storage.createTransaction({
+          const transaction = await storage.createTransaction({
             listingId,
             buyerId,
             sellerId,
@@ -110,6 +110,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           const commissionType = isAuction ? '10%' : '2.5%';
           console.log(`${isAuction ? 'Auction' : 'Fixed-price'} transaction created for listing ${listingId}, sale price: $${salePrice}, commission: ${commissionType}, reserve fee: $${reserveFee}`);
+
+          // Process automatic payout if seller has Stripe Connect enabled
+          const seller = await storage.getUser(sellerId);
+          if (seller && seller.stripeAccountId && seller.stripePayoutsEnabled) {
+            try {
+              const transfer = await stripe.transfers.create({
+                amount: Math.round(parseFloat(transaction.sellerPayout) * 100),
+                currency: 'usd',
+                destination: seller.stripeAccountId,
+                transfer_group: `transaction_${transaction.id}`,
+                metadata: {
+                  transactionId: transaction.id.toString(),
+                  sellerId: seller.id,
+                },
+              });
+              
+              await storage.createPayout({
+                sellerId: seller.id,
+                transactionId: transaction.id,
+                amount: transaction.sellerPayout,
+                stripeTransferId: transfer.id,
+                status: 'completed',
+                completedAt: new Date(),
+              });
+              
+              console.log(`Automatic payout processed for seller ${seller.id}: $${transaction.sellerPayout}`);
+            } catch (error: any) {
+              await storage.createPayout({
+                sellerId: seller.id,
+                transactionId: transaction.id,
+                amount: transaction.sellerPayout,
+                status: 'failed',
+                failureReason: error.message,
+              });
+              
+              console.error(`Automatic payout failed for seller ${seller.id}:`, error);
+            }
+          }
         }
         
         res.json({ received: true });
@@ -1254,6 +1292,247 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching POS stats:", error);
       res.status(500).json({ message: "Failed to fetch POS stats" });
+    }
+  });
+
+  // Stripe Connect endpoints
+  app.post('/api/stripe/connect/onboard', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || !user.email) {
+        return res.status(400).json({ message: "User email required for Stripe Connect" });
+      }
+
+      let accountId = user.stripeAccountId;
+
+      if (!accountId) {
+        const account = await stripe.accounts.create({
+          type: 'express',
+          country: 'US',
+          email: user.email,
+          capabilities: {
+            card_payments: { requested: true },
+            transfers: { requested: true },
+          },
+        });
+        accountId = account.id;
+
+        await storage.updateUserStripeConnect(userId, accountId, false, false);
+      }
+
+      const origin = process.env.REPLIT_DEV_DOMAIN || `${req.protocol}://${req.get('host')}`;
+      const accountLink = await stripe.accountLinks.create({
+        account: accountId,
+        refresh_url: `${origin}/seller-dashboard?stripe_refresh=true`,
+        return_url: `${origin}/seller-dashboard?stripe_onboarding=complete`,
+        type: 'account_onboarding',
+      });
+
+      res.json({ url: accountLink.url });
+    } catch (error) {
+      console.error("Error creating Stripe Connect onboarding:", error);
+      res.status(500).json({ message: "Failed to create onboarding link" });
+    }
+  });
+
+  app.get('/api/stripe/connect/onboard/refresh', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || !user.stripeAccountId) {
+        return res.status(400).json({ message: "No Stripe account found" });
+      }
+
+      const origin = process.env.REPLIT_DEV_DOMAIN || `${req.protocol}://${req.get('host')}`;
+      const accountLink = await stripe.accountLinks.create({
+        account: user.stripeAccountId,
+        refresh_url: `${origin}/seller-dashboard?stripe_refresh=true`,
+        return_url: `${origin}/seller-dashboard?stripe_onboarding=complete`,
+        type: 'account_onboarding',
+      });
+
+      res.json({ url: accountLink.url });
+    } catch (error) {
+      console.error("Error refreshing Stripe Connect onboarding:", error);
+      res.status(500).json({ message: "Failed to refresh onboarding link" });
+    }
+  });
+
+  app.get('/api/stripe/connect/dashboard', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || !user.stripeAccountId) {
+        return res.status(400).json({ message: "No Stripe account connected" });
+      }
+
+      const loginLink = await stripe.accounts.createLoginLink(user.stripeAccountId);
+      res.json({ url: loginLink.url });
+    } catch (error) {
+      console.error("Error creating Stripe dashboard link:", error);
+      res.status(500).json({ message: "Failed to create dashboard link" });
+    }
+  });
+
+  app.get('/api/stripe/connect/status', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+
+      if (!user || !user.stripeAccountId) {
+        return res.json({
+          connected: false,
+          onboardingComplete: false,
+          payoutsEnabled: false,
+          accountId: null,
+        });
+      }
+
+      const account = await stripe.accounts.retrieve(user.stripeAccountId);
+
+      const onboardingComplete = account.details_submitted || false;
+      const payoutsEnabled = account.payouts_enabled || false;
+
+      await storage.updateUserStripeConnect(
+        userId,
+        user.stripeAccountId,
+        onboardingComplete,
+        payoutsEnabled
+      );
+
+      res.json({
+        connected: true,
+        onboardingComplete,
+        payoutsEnabled,
+        accountId: user.stripeAccountId,
+      });
+    } catch (error) {
+      console.error("Error fetching Stripe Connect status:", error);
+      res.status(500).json({ message: "Failed to fetch Stripe status" });
+    }
+  });
+
+  app.post('/api/stripe/connect/webhook', 
+    express.raw({ type: 'application/json' }),
+    async (req, res) => {
+      try {
+        const event = JSON.parse(req.body.toString('utf8'));
+
+        if (event.type === 'account.updated') {
+          const account = event.data.object;
+          
+          const [user] = await db
+            .select()
+            .from(users)
+            .where(eq(users.stripeAccountId, account.id));
+
+          if (user) {
+            await storage.updateUserStripeConnect(
+              user.id,
+              account.id,
+              account.details_submitted || false,
+              account.payouts_enabled || false
+            );
+
+            console.log(`Updated Stripe Connect status for user ${user.id}`);
+          }
+        }
+
+        res.json({ received: true });
+      } catch (error) {
+        console.error("Stripe Connect webhook error:", error);
+        res.status(400).json({ error: 'Webhook processing failed' });
+      }
+    }
+  );
+
+  // Payout endpoints
+  app.get('/api/payouts', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const payouts = await storage.getSellerPayouts(userId);
+      res.json(payouts);
+    } catch (error) {
+      console.error("Error fetching payouts:", error);
+      res.status(500).json({ message: "Failed to fetch payouts" });
+    }
+  });
+
+  app.post('/api/payouts/process/:transactionId', isAdmin, async (req: any, res) => {
+    try {
+      const transactionId = parseInt(req.params.transactionId);
+      if (isNaN(transactionId)) {
+        return res.status(400).json({ message: "Invalid transaction ID" });
+      }
+
+      const [transaction] = await db
+        .select()
+        .from(transactions)
+        .where(eq(transactions.id, transactionId));
+
+      if (!transaction) {
+        return res.status(404).json({ message: "Transaction not found" });
+      }
+
+      const seller = await storage.getUser(transaction.sellerId);
+      if (!seller || !seller.stripeAccountId || !seller.stripePayoutsEnabled) {
+        return res.status(400).json({ 
+          message: "Seller does not have Stripe Connect enabled" 
+        });
+      }
+
+      const existingPayouts = await storage.getSellerPayouts(seller.id);
+      const existingPayout = existingPayouts.find(
+        p => p.transactionId === transactionId && p.status === 'completed'
+      );
+
+      if (existingPayout) {
+        return res.status(400).json({ message: "Payout already processed" });
+      }
+
+      let payout;
+      try {
+        const transfer = await stripe.transfers.create({
+          amount: Math.round(parseFloat(transaction.sellerPayout) * 100),
+          currency: 'usd',
+          destination: seller.stripeAccountId,
+          transfer_group: `transaction_${transactionId}`,
+          metadata: {
+            transactionId: transactionId.toString(),
+            sellerId: seller.id,
+          },
+        });
+
+        payout = await storage.createPayout({
+          sellerId: seller.id,
+          transactionId: transactionId,
+          amount: transaction.sellerPayout,
+          stripeTransferId: transfer.id,
+          status: 'completed',
+          completedAt: new Date(),
+        });
+
+        console.log(`Payout processed for transaction ${transactionId}: $${transaction.sellerPayout}`);
+      } catch (error: any) {
+        payout = await storage.createPayout({
+          sellerId: seller.id,
+          transactionId: transactionId,
+          amount: transaction.sellerPayout,
+          status: 'failed',
+          failureReason: error.message,
+        });
+
+        console.error(`Payout failed for transaction ${transactionId}:`, error);
+      }
+
+      res.json(payout);
+    } catch (error) {
+      console.error("Error processing payout:", error);
+      res.status(500).json({ message: "Failed to process payout" });
     }
   });
 

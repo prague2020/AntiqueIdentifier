@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { Listing, Transaction } from "@shared/schema";
 import { format } from "date-fns";
+import { StripeConnectOnboarding } from "@/components/stripe-connect-onboarding";
 
 interface DashboardData {
   listings: Listing[];
@@ -39,6 +40,18 @@ interface DashboardData {
   };
 }
 
+interface Payout {
+  id: number;
+  sellerId: string;
+  transactionId: number | null;
+  amount: string;
+  stripeTransferId: string | null;
+  status: string;
+  failureReason: string | null;
+  createdAt: string;
+  completedAt: string | null;
+}
+
 export default function SellerDashboardPage() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
@@ -46,6 +59,11 @@ export default function SellerDashboardPage() {
 
   const { data, isLoading, isError } = useQuery<DashboardData>({
     queryKey: ["/api/seller/dashboard"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: payouts, isLoading: payoutsLoading } = useQuery<Payout[]>({
+    queryKey: ['/api/payouts'],
     enabled: isAuthenticated,
   });
 
@@ -233,6 +251,17 @@ export default function SellerDashboardPage() {
           </div>
         ) : null}
 
+        {/* Stripe Connect Section */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl font-semibold text-foreground">Payment Setup</h2>
+              <p className="text-sm text-muted-foreground">Connect your account to receive payouts</p>
+            </div>
+          </div>
+          <StripeConnectOnboarding />
+        </div>
+
         {/* Tabs */}
         <Tabs defaultValue="active" className="space-y-6">
           <TabsList data-testid="tabs-list">
@@ -244,6 +273,9 @@ export default function SellerDashboardPage() {
             </TabsTrigger>
             <TabsTrigger value="sales" data-testid="tab-sales-history">
               Sales History ({data?.transactions.length || 0})
+            </TabsTrigger>
+            <TabsTrigger value="payouts" data-testid="tab-payouts">
+              Payouts ({payouts?.length || 0})
             </TabsTrigger>
           </TabsList>
 
@@ -576,6 +608,134 @@ export default function SellerDashboardPage() {
                   </div>
                 </CardContent>
               </Card>
+            )}
+          </TabsContent>
+
+          {/* Payouts Tab */}
+          <TabsContent value="payouts" className="space-y-4">
+            {payoutsLoading ? (
+              <Card>
+                <CardContent className="p-6">
+                  <Skeleton className="h-40 w-full" />
+                </CardContent>
+              </Card>
+            ) : !payouts || payouts.length === 0 ? (
+              <Card data-testid="empty-payouts">
+                <CardContent className="p-12 text-center space-y-4">
+                  <DollarSign className="h-16 w-16 text-muted-foreground mx-auto" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                      No Payouts Yet
+                    </h3>
+                    <p className="text-muted-foreground">
+                      Your payout history will appear here after you connect Stripe and complete a sale.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              <>
+                <Card className="mb-4" data-testid="card-payout-summary">
+                  <CardHeader>
+                    <CardTitle>Payout Summary</CardTitle>
+                    <CardDescription>Track your earnings and transfers</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                      <div className="space-y-2">
+                        <p className="text-sm text-muted-foreground">Total Paid Out</p>
+                        <p className="text-2xl font-bold text-foreground" data-testid="text-total-paid">
+                          {formatCurrency(
+                            payouts
+                              .filter(p => p.status === 'completed')
+                              .reduce((sum, p) => sum + parseFloat(p.amount), 0)
+                          )}
+                        </p>
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-sm text-muted-foreground">Pending Balance</p>
+                        <p className="text-2xl font-bold text-foreground" data-testid="text-pending-balance">
+                          {formatCurrency(
+                            payouts
+                              .filter(p => p.status === 'pending')
+                              .reduce((sum, p) => sum + parseFloat(p.amount), 0)
+                          )}
+                        </p>
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-sm text-muted-foreground">Total Payouts</p>
+                        <p className="text-2xl font-bold text-foreground" data-testid="text-payout-count">
+                          {payouts.length}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-0">
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Date</TableHead>
+                            <TableHead>Transaction</TableHead>
+                            <TableHead className="text-right">Amount</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Transfer ID</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {payouts.map((payout) => {
+                            const transaction = data?.transactions.find(t => t.id === payout.transactionId);
+                            const listing = transaction 
+                              ? data?.listings.find(l => l.id === transaction.listingId)
+                              : null;
+                            return (
+                              <TableRow key={payout.id} data-testid={`row-payout-${payout.id}`}>
+                                <TableCell data-testid={`text-payout-date-${payout.id}`}>
+                                  {payout.createdAt 
+                                    ? format(new Date(payout.createdAt), 'MMM d, yyyy')
+                                    : 'N/A'}
+                                </TableCell>
+                                <TableCell data-testid={`text-payout-item-${payout.id}`}>
+                                  {listing?.itemName || `Transaction #${payout.transactionId || 'N/A'}`}
+                                </TableCell>
+                                <TableCell className="text-right font-semibold text-foreground" data-testid={`text-payout-amount-${payout.id}`}>
+                                  {formatCurrency(payout.amount)}
+                                </TableCell>
+                                <TableCell>
+                                  <Badge
+                                    variant={
+                                      payout.status === 'completed' ? 'default' :
+                                      payout.status === 'pending' ? 'secondary' :
+                                      payout.status === 'failed' ? 'destructive' :
+                                      'outline'
+                                    }
+                                    data-testid={`badge-payout-status-${payout.id}`}
+                                  >
+                                    {payout.status}
+                                  </Badge>
+                                  {payout.failureReason && (
+                                    <p className="text-xs text-destructive mt-1">
+                                      {payout.failureReason}
+                                    </p>
+                                  )}
+                                </TableCell>
+                                <TableCell className="font-mono text-xs text-muted-foreground" data-testid={`text-transfer-id-${payout.id}`}>
+                                  {payout.stripeTransferId 
+                                    ? payout.stripeTransferId.substring(0, 20) + '...'
+                                    : 'N/A'}
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </CardContent>
+                </Card>
+              </>
             )}
           </TabsContent>
         </Tabs>
