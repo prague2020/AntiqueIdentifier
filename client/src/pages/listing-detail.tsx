@@ -39,6 +39,7 @@ import {
   Heart,
 } from "lucide-react";
 import type { Listing, BidWithUser } from "@shared/schema";
+import { ImageGallery } from "@/components/image-gallery";
 
 export default function ListingDetailPage() {
   const { id } = useParams();
@@ -332,21 +333,11 @@ export default function ListingDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left Column: Image + Details */}
           <div className="lg:col-span-3 space-y-6">
-            {/* Image */}
-            <Card className="overflow-hidden">
-              {listing.imageUrl ? (
-                <img
-                  src={listing.imageUrl}
-                  alt={listing.itemName}
-                  className="w-full aspect-video object-cover"
-                  data-testid="img-listing"
-                />
-              ) : (
-                <div className="w-full aspect-video bg-muted flex items-center justify-center" data-testid="img-listing">
-                  <ImageOff className="h-16 w-16 text-muted-foreground" />
-                </div>
-              )}
-            </Card>
+            {/* Image Gallery */}
+            <ImageGallery 
+              images={listing.images && listing.images.length > 0 ? listing.images : (listing.imageUrl ? [listing.imageUrl] : [])}
+              alt={listing.itemName}
+            />
 
             {/* Item Name and Category */}
             <div>

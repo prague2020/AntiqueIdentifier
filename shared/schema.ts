@@ -74,6 +74,7 @@ export const listings = pgTable("listings", {
   category: varchar("category", { length: 255 }),
   description: text("description"),
   imageUrl: text("image_url"),
+  images: text("images").array(),
   listingType: varchar("listing_type", { length: 50 }).notNull(),
   price: numeric("price", { precision: 10, scale: 2 }),
   reservePrice: numeric("reserve_price", { precision: 10, scale: 2 }),
