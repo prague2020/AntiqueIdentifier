@@ -822,6 +822,390 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Notification endpoints
+  app.get('/api/notifications', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = parseInt(req.query.limit as string) || 50;
+      const notifications = await storage.getUserNotifications(userId, limit);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ message: "Failed to fetch notifications" });
+    }
+  });
+
+  app.get('/api/notifications/unread-count', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadNotificationCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching unread count:", error);
+      res.status(500).json({ message: "Failed to fetch unread count" });
+    }
+  });
+
+  app.post('/api/notifications/:id/read', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notificationId = parseInt(req.params.id);
+      
+      if (isNaN(notificationId)) {
+        return res.status(400).json({ message: "Invalid notification ID" });
+      }
+
+      await storage.markNotificationRead(notificationId, userId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error marking notification read:", error);
+      res.status(500).json({ message: "Failed to mark notification read" });
+    }
+  });
+
+  app.post('/api/notifications/read-all', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.markAllNotificationsRead(userId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error marking all notifications read:", error);
+      res.status(500).json({ message: "Failed to mark all notifications read" });
+    }
+  });
+
+  app.delete('/api/notifications/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notificationId = parseInt(req.params.id);
+      
+      if (isNaN(notificationId)) {
+        return res.status(400).json({ message: "Invalid notification ID" });
+      }
+
+      await storage.deleteNotification(notificationId, userId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting notification:", error);
+      res.status(500).json({ message: "Failed to delete notification" });
+    }
+  });
+
+  // Review endpoints
+  app.post('/api/reviews', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { listingId, sellerId, transactionId, rating, title, comment } = req.body;
+
+      if (!listingId || !sellerId || !rating) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      if (rating < 1 || rating > 5) {
+        return res.status(400).json({ message: "Rating must be between 1 and 5" });
+      }
+
+      const review = await storage.createReview({
+        listingId,
+        sellerId,
+        buyerId: userId,
+        transactionId,
+        rating,
+        title,
+        comment,
+      });
+
+      // Create notification for seller
+      await storage.createNotification({
+        userId: sellerId,
+        type: 'review_received',
+        title: 'New Review Received',
+        message: `You received a ${rating}-star review`,
+        linkUrl: `/seller/reviews`,
+        relatedListingId: listingId,
+        relatedUserId: userId,
+      });
+
+      res.status(201).json(review);
+    } catch (error) {
+      console.error("Error creating review:", error);
+      res.status(500).json({ message: "Failed to create review" });
+    }
+  });
+
+  app.get('/api/listings/:id/reviews', async (req: any, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const reviews = await storage.getListingReviews(listingId);
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching listing reviews:", error);
+      res.status(500).json({ message: "Failed to fetch reviews" });
+    }
+  });
+
+  app.get('/api/seller/:sellerId/reviews', async (req: any, res) => {
+    try {
+      const { sellerId } = req.params;
+      const reviews = await storage.getSellerReviews(sellerId);
+      const averageRating = await storage.getSellerAverageRating(sellerId);
+      res.json({ reviews, averageRating });
+    } catch (error) {
+      console.error("Error fetching seller reviews:", error);
+      res.status(500).json({ message: "Failed to fetch seller reviews" });
+    }
+  });
+
+  app.post('/api/reviews/:id/response', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const reviewId = parseInt(req.params.id);
+      const { response } = req.body;
+
+      if (isNaN(reviewId) || !response) {
+        return res.status(400).json({ message: "Invalid input" });
+      }
+
+      await storage.updateReviewSellerResponse(reviewId, response);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error updating review response:", error);
+      res.status(500).json({ message: "Failed to update review response" });
+    }
+  });
+
+  // Offer endpoints
+  app.post('/api/offers', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { listingId, offerAmount, message } = req.body;
+
+      if (!listingId || !offerAmount) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.listingType !== 'fixed-price') {
+        return res.status(400).json({ message: "Offers can only be made on fixed-price listings" });
+      }
+
+      if (listing.userId === userId) {
+        return res.status(400).json({ message: "You cannot make an offer on your own listing" });
+      }
+
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 3); // Expire after 3 days
+
+      const offer = await storage.createOffer({
+        listingId,
+        buyerId: userId,
+        offerAmount,
+        message,
+        expiresAt,
+      });
+
+      // Create notification for seller
+      await storage.createNotification({
+        userId: listing.userId,
+        type: 'offer_received',
+        title: 'New Offer Received',
+        message: `You received an offer of $${offerAmount} on "${listing.itemName}"`,
+        linkUrl: `/listings/${listingId}/offers`,
+        relatedListingId: listingId,
+        relatedUserId: userId,
+      });
+
+      res.status(201).json(offer);
+    } catch (error) {
+      console.error("Error creating offer:", error);
+      res.status(500).json({ message: "Failed to create offer" });
+    }
+  });
+
+  app.get('/api/listings/:id/offers', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingId = parseInt(req.params.id);
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.userId !== userId) {
+        return res.status(403).json({ message: "Unauthorized" });
+      }
+
+      const offers = await storage.getListingOffers(listingId);
+      res.json(offers);
+    } catch (error) {
+      console.error("Error fetching offers:", error);
+      res.status(500).json({ message: "Failed to fetch offers" });
+    }
+  });
+
+  app.get('/api/offers/received', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const offers = await storage.getReceivedOffers(userId);
+      res.json(offers);
+    } catch (error) {
+      console.error("Error fetching received offers:", error);
+      res.status(500).json({ message: "Failed to fetch received offers" });
+    }
+  });
+
+  app.get('/api/offers/sent', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const offers = await storage.getSentOffers(userId);
+      res.json(offers);
+    } catch (error) {
+      console.error("Error fetching sent offers:", error);
+      res.status(500).json({ message: "Failed to fetch sent offers" });
+    }
+  });
+
+  app.post('/api/offers/:id/accept', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const offerId = parseInt(req.params.id);
+      
+      if (isNaN(offerId)) {
+        return res.status(400).json({ message: "Invalid offer ID" });
+      }
+
+      await storage.updateOfferStatus(offerId, 'accepted');
+      
+      // Create notification for buyer
+      // Note: In a real implementation, you'd also need to create a checkout session
+      res.json({ message: "Offer accepted" });
+    } catch (error) {
+      console.error("Error accepting offer:", error);
+      res.status(500).json({ message: "Failed to accept offer" });
+    }
+  });
+
+  app.post('/api/offers/:id/decline', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const offerId = parseInt(req.params.id);
+      
+      if (isNaN(offerId)) {
+        return res.status(400).json({ message: "Invalid offer ID" });
+      }
+
+      await storage.updateOfferStatus(offerId, 'declined');
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error declining offer:", error);
+      res.status(500).json({ message: "Failed to decline offer" });
+    }
+  });
+
+  // Saved search endpoints
+  app.post('/api/saved-searches', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { 
+        searchName, 
+        searchQuery, 
+        categoryFilter, 
+        minPrice, 
+        maxPrice, 
+        listingTypeFilter,
+        emailAlerts,
+        alertFrequency 
+      } = req.body;
+
+      if (!searchName) {
+        return res.status(400).json({ message: "Search name is required" });
+      }
+
+      const savedSearch = await storage.createSavedSearch({
+        userId,
+        searchName,
+        searchQuery,
+        categoryFilter,
+        minPrice,
+        maxPrice,
+        listingTypeFilter,
+        emailAlerts,
+        alertFrequency,
+      });
+
+      res.status(201).json(savedSearch);
+    } catch (error) {
+      console.error("Error creating saved search:", error);
+      res.status(500).json({ message: "Failed to create saved search" });
+    }
+  });
+
+  app.get('/api/saved-searches', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const savedSearches = await storage.getUserSavedSearches(userId);
+      res.json(savedSearches);
+    } catch (error) {
+      console.error("Error fetching saved searches:", error);
+      res.status(500).json({ message: "Failed to fetch saved searches" });
+    }
+  });
+
+  app.delete('/api/saved-searches/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const searchId = parseInt(req.params.id);
+      
+      if (isNaN(searchId)) {
+        return res.status(400).json({ message: "Invalid search ID" });
+      }
+
+      await storage.deleteSavedSearch(searchId, userId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting saved search:", error);
+      res.status(500).json({ message: "Failed to delete saved search" });
+    }
+  });
+
+  // Analytics endpoints
+  app.get('/api/listings/:id/analytics', async (req: any, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const viewCount = await storage.getListingViewCount(listingId);
+      const uniqueViewCount = await storage.getListingUniqueViewCount(listingId);
+      const watchCount = await storage.getWatchlistCount(listingId);
+
+      res.json({ 
+        viewCount, 
+        uniqueViewCount, 
+        watchCount 
+      });
+    } catch (error) {
+      console.error("Error fetching listing analytics:", error);
+      res.status(500).json({ message: "Failed to fetch listing analytics" });
+    }
+  });
+
   // Bid endpoints
   app.post('/api/bids', isAuthenticated, async (req: any, res) => {
     try {

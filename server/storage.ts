@@ -13,6 +13,11 @@ import {
   posSales,
   payouts,
   watchlist,
+  notifications,
+  reviews,
+  offers,
+  savedSearches,
+  listingViews,
   type User,
   type UpsertUser,
   type Antique,
@@ -47,6 +52,16 @@ import {
   type Watchlist,
   type InsertWatchlist,
   type ListingWithDetails,
+  type Notification,
+  type InsertNotification,
+  type Review,
+  type InsertReview,
+  type Offer,
+  type InsertOffer,
+  type SavedSearch,
+  type InsertSavedSearch,
+  type ListingView,
+  type InsertListingView,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, ilike, gte, lte, gt, count, asc } from "drizzle-orm";
@@ -159,6 +174,39 @@ export interface IStorage {
   getUserWatchlist(userId: string): Promise<ListingWithDetails[]>;
   checkWatchlist(userId: string, listingId: number): Promise<boolean>;
   getWatchlistCount(listingId: number): Promise<number>;
+  
+  // Notification operations
+  createNotification(data: InsertNotification): Promise<Notification>;
+  getUserNotifications(userId: string, limit?: number): Promise<Notification[]>;
+  getUnreadNotificationCount(userId: string): Promise<number>;
+  markNotificationRead(notificationId: number, userId: string): Promise<void>;
+  markAllNotificationsRead(userId: string): Promise<void>;
+  deleteNotification(notificationId: number, userId: string): Promise<void>;
+  
+  // Review operations  
+  createReview(data: InsertReview): Promise<Review>;
+  getListingReviews(listingId: number): Promise<Review[]>;
+  getSellerReviews(sellerId: string): Promise<Review[]>;
+  getSellerAverageRating(sellerId: string): Promise<number>;
+  updateReviewSellerResponse(reviewId: number, response: string): Promise<void>;
+  
+  // Offer operations
+  createOffer(data: InsertOffer): Promise<Offer>;
+  getListingOffers(listingId: number): Promise<Offer[]>;
+  getReceivedOffers(sellerId: string): Promise<Offer[]>;
+  getSentOffers(buyerId: string): Promise<Offer[]>;
+  updateOfferStatus(offerId: number, status: string): Promise<void>;
+  
+  // Saved search operations
+  createSavedSearch(data: InsertSavedSearch): Promise<SavedSearch>;
+  getUserSavedSearches(userId: string): Promise<SavedSearch[]>;
+  deleteSavedSearch(searchId: number, userId: string): Promise<void>;
+  updateSavedSearchAlert(searchId: number, lastAlertSent: Date): Promise<void>;
+  
+  // Analytics operations
+  recordListingView(data: InsertListingView): Promise<void>;
+  getListingViewCount(listingId: number): Promise<number>;
+  getListingUniqueViewCount(listingId: number): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1220,6 +1268,197 @@ export class DatabaseStorage implements IStorage {
       .select({ count: count() })
       .from(watchlist)
       .where(eq(watchlist.listingId, listingId));
+    return result?.count || 0;
+  }
+
+  // Notification operations
+  async createNotification(data: InsertNotification): Promise<Notification> {
+    const [notification] = await db.insert(notifications).values(data).returning();
+    return notification;
+  }
+
+  async getUserNotifications(userId: string, limit: number = 50): Promise<Notification[]> {
+    return await db
+      .select()
+      .from(notifications)
+      .where(eq(notifications.userId, userId))
+      .orderBy(desc(notifications.createdAt))
+      .limit(limit);
+  }
+
+  async getUnreadNotificationCount(userId: string): Promise<number> {
+    const [result] = await db
+      .select({ count: count() })
+      .from(notifications)
+      .where(and(
+        eq(notifications.userId, userId),
+        eq(notifications.isRead, false)
+      ));
+    return result?.count || 0;
+  }
+
+  async markNotificationRead(notificationId: number, userId: string): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(and(
+        eq(notifications.id, notificationId),
+        eq(notifications.userId, userId)
+      ));
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.userId, userId));
+  }
+
+  async deleteNotification(notificationId: number, userId: string): Promise<void> {
+    await db
+      .delete(notifications)
+      .where(and(
+        eq(notifications.id, notificationId),
+        eq(notifications.userId, userId)
+      ));
+  }
+
+  // Review operations
+  async createReview(data: InsertReview): Promise<Review> {
+    const [review] = await db.insert(reviews).values(data).returning();
+    return review;
+  }
+
+  async getListingReviews(listingId: number): Promise<Review[]> {
+    return await db
+      .select()
+      .from(reviews)
+      .where(eq(reviews.listingId, listingId))
+      .orderBy(desc(reviews.createdAt));
+  }
+
+  async getSellerReviews(sellerId: string): Promise<Review[]> {
+    return await db
+      .select()
+      .from(reviews)
+      .where(eq(reviews.sellerId, sellerId))
+      .orderBy(desc(reviews.createdAt));
+  }
+
+  async getSellerAverageRating(sellerId: string): Promise<number> {
+    const [result] = await db
+      .select({ avg: sql<string>`AVG(${reviews.rating})` })
+      .from(reviews)
+      .where(eq(reviews.sellerId, sellerId));
+    return result?.avg ? parseFloat(result.avg) : 0;
+  }
+
+  async updateReviewSellerResponse(reviewId: number, response: string): Promise<void> {
+    await db
+      .update(reviews)
+      .set({ 
+        sellerResponse: response,
+        updatedAt: new Date()
+      })
+      .where(eq(reviews.id, reviewId));
+  }
+
+  // Offer operations
+  async createOffer(data: InsertOffer): Promise<Offer> {
+    const [offer] = await db.insert(offers).values(data).returning();
+    return offer;
+  }
+
+  async getListingOffers(listingId: number): Promise<Offer[]> {
+    return await db
+      .select()
+      .from(offers)
+      .where(eq(offers.listingId, listingId))
+      .orderBy(desc(offers.createdAt));
+  }
+
+  async getReceivedOffers(sellerId: string): Promise<Offer[]> {
+    const results = await db
+      .select({
+        offer: offers,
+        listing: listings,
+      })
+      .from(offers)
+      .innerJoin(listings, eq(offers.listingId, listings.id))
+      .where(eq(listings.userId, sellerId))
+      .orderBy(desc(offers.createdAt));
+    
+    return results.map(r => r.offer);
+  }
+
+  async getSentOffers(buyerId: string): Promise<Offer[]> {
+    return await db
+      .select()
+      .from(offers)
+      .where(eq(offers.buyerId, buyerId))
+      .orderBy(desc(offers.createdAt));
+  }
+
+  async updateOfferStatus(offerId: number, status: string): Promise<void> {
+    await db
+      .update(offers)
+      .set({ 
+        status,
+        respondedAt: new Date()
+      })
+      .where(eq(offers.id, offerId));
+  }
+
+  // Saved search operations
+  async createSavedSearch(data: InsertSavedSearch): Promise<SavedSearch> {
+    const [savedSearch] = await db.insert(savedSearches).values(data).returning();
+    return savedSearch;
+  }
+
+  async getUserSavedSearches(userId: string): Promise<SavedSearch[]> {
+    return await db
+      .select()
+      .from(savedSearches)
+      .where(eq(savedSearches.userId, userId))
+      .orderBy(desc(savedSearches.createdAt));
+  }
+
+  async deleteSavedSearch(searchId: number, userId: string): Promise<void> {
+    await db
+      .delete(savedSearches)
+      .where(and(
+        eq(savedSearches.id, searchId),
+        eq(savedSearches.userId, userId)
+      ));
+  }
+
+  async updateSavedSearchAlert(searchId: number, lastAlertSent: Date): Promise<void> {
+    await db
+      .update(savedSearches)
+      .set({ lastAlertSent })
+      .where(eq(savedSearches.id, searchId));
+  }
+
+  // Analytics operations
+  async recordListingView(data: InsertListingView): Promise<void> {
+    await db.insert(listingViews).values(data);
+  }
+
+  async getListingViewCount(listingId: number): Promise<number> {
+    const [result] = await db
+      .select({ count: count() })
+      .from(listingViews)
+      .where(eq(listingViews.listingId, listingId));
+    return result?.count || 0;
+  }
+
+  async getListingUniqueViewCount(listingId: number): Promise<number> {
+    const [result] = await db
+      .select({ 
+        count: sql<number>`COUNT(DISTINCT COALESCE(${listingViews.userId}, ${listingViews.ipAddress}))`
+      })
+      .from(listingViews)
+      .where(eq(listingViews.listingId, listingId));
     return result?.count || 0;
   }
 }
