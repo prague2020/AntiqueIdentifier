@@ -619,9 +619,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Search and filter endpoints (must come BEFORE :id route)
+  app.get('/api/listings/search', async (req: any, res) => {
+    try {
+      const userId = req.isAuthenticated() ? req.user.claims.sub : undefined;
+      
+      const params = {
+        query: req.query.q as string | undefined,
+        category: req.query.category as string | undefined,
+        minPrice: req.query.minPrice ? parseFloat(req.query.minPrice as string) : undefined,
+        maxPrice: req.query.maxPrice ? parseFloat(req.query.maxPrice as string) : undefined,
+        listingType: req.query.listingType as string | undefined,
+        status: (req.query.status as string) || 'active',
+        sortBy: (req.query.sortBy as string) || 'createdAt',
+        sortOrder: (req.query.sortOrder as 'asc' | 'desc') || 'desc',
+        limit: req.query.limit ? parseInt(req.query.limit as string) : 20,
+        offset: req.query.offset ? parseInt(req.query.offset as string) : 0,
+        userId,
+      };
+
+      const result = await storage.searchListings(params);
+      const page = Math.floor(params.offset / params.limit) + 1;
+      const totalPages = Math.ceil(result.total / params.limit);
+
+      res.json({
+        listings: result.listings,
+        total: result.total,
+        page,
+        totalPages,
+      });
+    } catch (error) {
+      console.error("Error searching listings:", error);
+      res.status(500).json({ message: "Failed to search listings" });
+    }
+  });
+
+  // Featured listings endpoint (must come BEFORE :id route)
+  app.get('/api/listings/featured', async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 10;
+      const featuredListings = await storage.getFeaturedListings(limit);
+      res.json(featuredListings);
+    } catch (error) {
+      console.error("Error fetching featured listings:", error);
+      res.status(500).json({ message: "Failed to fetch featured listings" });
+    }
+  });
+
   app.get('/api/listings/:id', async (req, res) => {
     try {
-      const listing = await storage.getListing(parseInt(req.params.id));
+      const listingId = parseInt(req.params.id);
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+      
+      const listing = await storage.getListing(listingId);
       
       if (!listing) {
         return res.status(404).json({ message: "Listing not found" });
@@ -675,53 +728,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching marketplace listings:", error);
       res.status(500).json({ message: "Failed to fetch marketplace listings" });
-    }
-  });
-
-  // Search and filter endpoints
-  app.get('/api/listings/search', async (req: any, res) => {
-    try {
-      const userId = req.isAuthenticated() ? req.user.claims.sub : undefined;
-      
-      const params = {
-        query: req.query.q as string | undefined,
-        category: req.query.category as string | undefined,
-        minPrice: req.query.minPrice ? parseFloat(req.query.minPrice as string) : undefined,
-        maxPrice: req.query.maxPrice ? parseFloat(req.query.maxPrice as string) : undefined,
-        listingType: req.query.listingType as string | undefined,
-        status: (req.query.status as string) || 'active',
-        sortBy: (req.query.sortBy as string) || 'createdAt',
-        sortOrder: (req.query.sortOrder as 'asc' | 'desc') || 'desc',
-        limit: req.query.limit ? parseInt(req.query.limit as string) : 20,
-        offset: req.query.offset ? parseInt(req.query.offset as string) : 0,
-        userId,
-      };
-
-      const result = await storage.searchListings(params);
-      const page = Math.floor(params.offset / params.limit) + 1;
-      const totalPages = Math.ceil(result.total / params.limit);
-
-      res.json({
-        listings: result.listings,
-        total: result.total,
-        page,
-        totalPages,
-      });
-    } catch (error) {
-      console.error("Error searching listings:", error);
-      res.status(500).json({ message: "Failed to search listings" });
-    }
-  });
-
-  // Featured listings endpoint
-  app.get('/api/listings/featured', async (req, res) => {
-    try {
-      const limit = req.query.limit ? parseInt(req.query.limit as string) : 10;
-      const featuredListings = await storage.getFeaturedListings(limit);
-      res.json(featuredListings);
-    } catch (error) {
-      console.error("Error fetching featured listings:", error);
-      res.status(500).json({ message: "Failed to fetch featured listings" });
     }
   });
 
