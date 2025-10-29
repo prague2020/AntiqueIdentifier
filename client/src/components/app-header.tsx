@@ -11,7 +11,8 @@ import {
   Camera,
   MessageSquare,
   Shield,
-  CreditCard
+  CreditCard,
+  Heart
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -67,6 +68,13 @@ export function AppHeader() {
                 <Button variant="ghost" size="sm" data-testid="link-inventory">
                   <Package className="h-4 w-4 mr-2" />
                   My Inventory
+                </Button>
+              </Link>
+
+              <Link href="/watchlist">
+                <Button variant="ghost" size="sm" data-testid="link-watchlist">
+                  <Heart className="h-4 w-4 mr-2" />
+                  Watchlist
                 </Button>
               </Link>
 

@@ -82,6 +82,8 @@ export const listings = pgTable("listings", {
   status: varchar("status", { length: 50 }).default('active'),
   auctionEndDate: timestamp("auction_end_date"),
   reserveFeePaid: boolean("reserve_fee_paid").default(false),
+  featured: boolean("featured").default(false),
+  featuredUntil: timestamp("featured_until"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -159,6 +161,16 @@ export const payouts = pgTable("payouts", {
   completedAt: timestamp("completed_at"),
 });
 
+// Watchlist - user favorites for tracking interesting items
+export const watchlist = pgTable("watchlist", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  listingId: integer("listing_id").notNull().references(() => listings.id, { onDelete: 'cascade' }),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  index("watchlist_unique_idx").on(table.userId, table.listingId),
+]);
+
 // Antiques table - main catalog of antique items
 export const antiques = pgTable("antiques", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -234,6 +246,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   searches: many(searchHistory),
   posSales: many(posSales),
   payouts: many(payouts),
+  watchlist: many(watchlist),
 }));
 
 export const userInventoryRelations = relations(userInventory, ({ one, many }) => ({
@@ -257,6 +270,7 @@ export const listingsRelations = relations(listings, ({ one, many }) => ({
   bids: many(bids),
   messages: many(messages),
   transactions: many(transactions),
+  watchers: many(watchlist),
 }));
 
 export const bidsRelations = relations(bids, ({ one }) => ({
@@ -357,6 +371,17 @@ export const payoutsRelations = relations(payouts, ({ one }) => ({
   }),
 }));
 
+export const watchlistRelations = relations(watchlist, ({ one }) => ({
+  user: one(users, {
+    fields: [watchlist.userId],
+    references: [users.id],
+  }),
+  listing: one(listings, {
+    fields: [watchlist.listingId],
+    references: [listings.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserInventorySchema = createInsertSchema(userInventory);
 export const insertListingSchema = createInsertSchema(listings);
@@ -370,6 +395,10 @@ export const insertPosSaleSchema = createInsertSchema(posSales).omit({
   receiptNumber: true,
 });
 export const insertPayoutSchema = createInsertSchema(payouts).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertWatchlistSchema = createInsertSchema(watchlist).omit({
   id: true,
   createdAt: true,
 });
@@ -403,6 +432,9 @@ export type InsertPosSale = z.infer<typeof insertPosSaleSchema>;
 export type Payout = typeof payouts.$inferSelect;
 export type InsertPayout = z.infer<typeof insertPayoutSchema>;
 
+export type Watchlist = typeof watchlist.$inferSelect;
+export type InsertWatchlist = z.infer<typeof insertWatchlistSchema>;
+
 export type Antique = typeof antiques.$inferSelect;
 export type InsertAntique = z.infer<typeof insertAntiqueSchema>;
 
@@ -424,6 +456,9 @@ export type AntiqueWithDetails = Antique & {
 export type ListingWithDetails = Listing & {
   user?: User;
   bids?: Bid[];
+  bidCount?: number;
+  watchCount?: number;
+  isWatched?: boolean;
 };
 
 export type BidWithUser = Bid & {

@@ -678,6 +678,144 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Search and filter endpoints
+  app.get('/api/listings/search', async (req: any, res) => {
+    try {
+      const userId = req.isAuthenticated() ? req.user.claims.sub : undefined;
+      
+      const params = {
+        query: req.query.q as string | undefined,
+        category: req.query.category as string | undefined,
+        minPrice: req.query.minPrice ? parseFloat(req.query.minPrice as string) : undefined,
+        maxPrice: req.query.maxPrice ? parseFloat(req.query.maxPrice as string) : undefined,
+        listingType: req.query.listingType as string | undefined,
+        status: (req.query.status as string) || 'active',
+        sortBy: (req.query.sortBy as string) || 'createdAt',
+        sortOrder: (req.query.sortOrder as 'asc' | 'desc') || 'desc',
+        limit: req.query.limit ? parseInt(req.query.limit as string) : 20,
+        offset: req.query.offset ? parseInt(req.query.offset as string) : 0,
+        userId,
+      };
+
+      const result = await storage.searchListings(params);
+      const page = Math.floor(params.offset / params.limit) + 1;
+      const totalPages = Math.ceil(result.total / params.limit);
+
+      res.json({
+        listings: result.listings,
+        total: result.total,
+        page,
+        totalPages,
+      });
+    } catch (error) {
+      console.error("Error searching listings:", error);
+      res.status(500).json({ message: "Failed to search listings" });
+    }
+  });
+
+  // Featured listings endpoint
+  app.get('/api/listings/featured', async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 10;
+      const featuredListings = await storage.getFeaturedListings(limit);
+      res.json(featuredListings);
+    } catch (error) {
+      console.error("Error fetching featured listings:", error);
+      res.status(500).json({ message: "Failed to fetch featured listings" });
+    }
+  });
+
+  // Admin: Set listing as featured
+  app.patch('/api/listings/:id/feature', isAdmin, async (req, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      const { featured, featuredUntil } = req.body;
+
+      if (typeof featured !== 'boolean') {
+        return res.status(400).json({ message: "featured must be a boolean" });
+      }
+
+      const featuredUntilDate = featuredUntil ? new Date(featuredUntil) : undefined;
+
+      await storage.setListingFeatured(listingId, featured, featuredUntilDate);
+      res.json({ message: "Listing featured status updated" });
+    } catch (error) {
+      console.error("Error updating featured status:", error);
+      res.status(500).json({ message: "Failed to update featured status" });
+    }
+  });
+
+  // Watchlist endpoints
+  app.post('/api/watchlist/:listingId', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingId = parseInt(req.params.listingId);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      const watchlistEntry = await storage.addToWatchlist(userId, listingId);
+      res.status(201).json(watchlistEntry);
+    } catch (error) {
+      console.error("Error adding to watchlist:", error);
+      res.status(500).json({ message: "Failed to add to watchlist" });
+    }
+  });
+
+  app.delete('/api/watchlist/:listingId', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingId = parseInt(req.params.listingId);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      await storage.removeFromWatchlist(userId, listingId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error removing from watchlist:", error);
+      res.status(500).json({ message: "Failed to remove from watchlist" });
+    }
+  });
+
+  app.get('/api/watchlist', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const watchlist = await storage.getUserWatchlist(userId);
+      res.json(watchlist);
+    } catch (error) {
+      console.error("Error fetching watchlist:", error);
+      res.status(500).json({ message: "Failed to fetch watchlist" });
+    }
+  });
+
+  app.get('/api/listings/:id/watchlist-status', async (req: any, res) => {
+    try {
+      const listingId = parseInt(req.params.id);
+      
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const watchCount = await storage.getWatchlistCount(listingId);
+      const isWatched = req.isAuthenticated() 
+        ? await storage.checkWatchlist(req.user.claims.sub, listingId)
+        : false;
+
+      res.json({ isWatched, watchCount });
+    } catch (error) {
+      console.error("Error fetching watchlist status:", error);
+      res.status(500).json({ message: "Failed to fetch watchlist status" });
+    }
+  });
+
   // Bid endpoints
   app.post('/api/bids', isAuthenticated, async (req: any, res) => {
     try {

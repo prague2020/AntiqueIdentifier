@@ -12,6 +12,7 @@ import {
   adminSettings,
   posSales,
   payouts,
+  watchlist,
   type User,
   type UpsertUser,
   type Antique,
@@ -43,9 +44,12 @@ import {
   type PosStats,
   type Payout,
   type InsertPayout,
+  type Watchlist,
+  type InsertWatchlist,
+  type ListingWithDetails,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql } from "drizzle-orm";
+import { eq, desc, and, or, sql, ilike, gte, lte, gt, count, asc } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (Replit Auth required)
@@ -128,6 +132,32 @@ export interface IStorage {
   getSellerPayouts(sellerId: string): Promise<Payout[]>;
   updatePayoutStatus(payoutId: number, status: string, stripeTransferId?: string, failureReason?: string, completedAt?: Date): Promise<void>;
   getPendingPayouts(sellerId?: string): Promise<Payout[]>;
+  
+  // Search and filter operations
+  searchListings(params: {
+    query?: string;
+    category?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    listingType?: string;
+    status?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+    limit?: number;
+    offset?: number;
+    userId?: string;
+  }): Promise<{ listings: ListingWithDetails[]; total: number }>;
+  
+  // Featured listing operations
+  getFeaturedListings(limit?: number): Promise<ListingWithDetails[]>;
+  setListingFeatured(listingId: number, featured: boolean, featuredUntil?: Date): Promise<void>;
+  
+  // Watchlist operations
+  addToWatchlist(userId: string, listingId: number): Promise<Watchlist>;
+  removeFromWatchlist(userId: string, listingId: number): Promise<void>;
+  getUserWatchlist(userId: string): Promise<ListingWithDetails[]>;
+  checkWatchlist(userId: string, listingId: number): Promise<boolean>;
+  getWatchlistCount(listingId: number): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -932,6 +962,262 @@ export class DatabaseStorage implements IStorage {
       .from(payouts)
       .where(eq(payouts.status, 'pending'))
       .orderBy(desc(payouts.createdAt));
+  }
+
+  // Search and filter operations
+  async searchListings(params: {
+    query?: string;
+    category?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    listingType?: string;
+    status?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+    limit?: number;
+    offset?: number;
+    userId?: string;
+  }): Promise<{ listings: ListingWithDetails[]; total: number }> {
+    const {
+      query,
+      category,
+      minPrice,
+      maxPrice,
+      listingType,
+      status = 'active',
+      sortBy = 'createdAt',
+      sortOrder = 'desc',
+      limit = 20,
+      offset = 0,
+      userId,
+    } = params;
+
+    const conditions: any[] = [eq(listings.status, status)];
+
+    if (query) {
+      conditions.push(
+        or(
+          ilike(listings.itemName, `%${query}%`),
+          ilike(listings.description, `%${query}%`)
+        )
+      );
+    }
+
+    if (category) {
+      conditions.push(eq(listings.category, category));
+    }
+
+    if (listingType) {
+      conditions.push(eq(listings.listingType, listingType));
+    }
+
+    if (minPrice !== undefined) {
+      conditions.push(
+        or(
+          gte(listings.price, minPrice.toString()),
+          gte(listings.currentBid, minPrice.toString())
+        )
+      );
+    }
+
+    if (maxPrice !== undefined) {
+      conditions.push(
+        or(
+          lte(listings.price, maxPrice.toString()),
+          lte(listings.currentBid, maxPrice.toString())
+        )
+      );
+    }
+
+    const where = and(...conditions);
+
+    const [totalResult] = await db
+      .select({ count: count() })
+      .from(listings)
+      .where(where);
+
+    const total = totalResult?.count || 0;
+
+    let orderByClause: any;
+    if (sortBy === 'price') {
+      orderByClause = sortOrder === 'asc' 
+        ? asc(sql`COALESCE(${listings.currentBid}, ${listings.price})`)
+        : desc(sql`COALESCE(${listings.currentBid}, ${listings.price})`);
+    } else if (sortBy === 'auctionEndDate') {
+      orderByClause = sortOrder === 'asc' ? asc(listings.auctionEndDate) : desc(listings.auctionEndDate);
+    } else if (sortBy === 'watchCount') {
+      orderByClause = sortOrder === 'asc' ? asc(sql`watch_count`) : desc(sql`watch_count`);
+    } else {
+      orderByClause = sortOrder === 'asc' ? asc(listings.createdAt) : desc(listings.createdAt);
+    }
+
+    const listingsData = await db
+      .select({
+        listing: listings,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+        },
+        bidCount: sql<number>`COUNT(DISTINCT ${bids.id})::int`,
+        watchCount: sql<number>`COUNT(DISTINCT ${watchlist.id})::int`,
+      })
+      .from(listings)
+      .leftJoin(users, eq(listings.userId, users.id))
+      .leftJoin(bids, eq(listings.id, bids.listingId))
+      .leftJoin(watchlist, eq(listings.id, watchlist.listingId))
+      .where(where)
+      .groupBy(listings.id, users.id)
+      .orderBy(orderByClause)
+      .limit(limit)
+      .offset(offset);
+
+    const listingsWithDetails: ListingWithDetails[] = await Promise.all(
+      listingsData.map(async (row) => {
+        const isWatched = userId
+          ? await this.checkWatchlist(userId, row.listing.id)
+          : false;
+
+        return {
+          ...row.listing,
+          user: row.user,
+          bidCount: row.bidCount,
+          watchCount: row.watchCount,
+          isWatched,
+        };
+      })
+    );
+
+    return { listings: listingsWithDetails, total };
+  }
+
+  // Featured listing operations
+  async getFeaturedListings(limit: number = 10): Promise<ListingWithDetails[]> {
+    const now = new Date();
+
+    const featuredData = await db
+      .select({
+        listing: listings,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+        },
+        bidCount: sql<number>`COUNT(DISTINCT ${bids.id})::int`,
+        watchCount: sql<number>`COUNT(DISTINCT ${watchlist.id})::int`,
+      })
+      .from(listings)
+      .leftJoin(users, eq(listings.userId, users.id))
+      .leftJoin(bids, eq(listings.id, bids.listingId))
+      .leftJoin(watchlist, eq(listings.id, watchlist.listingId))
+      .where(
+        and(
+          eq(listings.featured, true),
+          gt(listings.featuredUntil, now),
+          eq(listings.status, 'active')
+        )
+      )
+      .groupBy(listings.id, users.id)
+      .orderBy(desc(listings.featuredUntil))
+      .limit(limit);
+
+    return featuredData.map((row) => ({
+      ...row.listing,
+      user: row.user,
+      bidCount: row.bidCount,
+      watchCount: row.watchCount,
+    }));
+  }
+
+  async setListingFeatured(
+    listingId: number,
+    featured: boolean,
+    featuredUntil?: Date
+  ): Promise<void> {
+    await db
+      .update(listings)
+      .set({
+        featured,
+        featuredUntil,
+        updatedAt: new Date(),
+      })
+      .where(eq(listings.id, listingId));
+  }
+
+  // Watchlist operations
+  async addToWatchlist(userId: string, listingId: number): Promise<Watchlist> {
+    const [watchlistEntry] = await db
+      .insert(watchlist)
+      .values({ userId, listingId })
+      .onConflictDoNothing()
+      .returning();
+    return watchlistEntry;
+  }
+
+  async removeFromWatchlist(userId: string, listingId: number): Promise<void> {
+    await db
+      .delete(watchlist)
+      .where(
+        and(
+          eq(watchlist.userId, userId),
+          eq(watchlist.listingId, listingId)
+        )
+      );
+  }
+
+  async getUserWatchlist(userId: string): Promise<ListingWithDetails[]> {
+    const watchlistData = await db
+      .select({
+        listing: listings,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+        },
+        bidCount: sql<number>`COUNT(DISTINCT ${bids.id})::int`,
+        watchCount: sql<number>`COUNT(DISTINCT w2.id)::int`,
+      })
+      .from(watchlist)
+      .innerJoin(listings, eq(watchlist.listingId, listings.id))
+      .leftJoin(users, eq(listings.userId, users.id))
+      .leftJoin(bids, eq(listings.id, bids.listingId))
+      .leftJoin(watchlist.as('w2'), eq(listings.id, sql`w2.listing_id`))
+      .where(eq(watchlist.userId, userId))
+      .groupBy(listings.id, users.id, watchlist.createdAt)
+      .orderBy(desc(watchlist.createdAt));
+
+    return watchlistData.map((row) => ({
+      ...row.listing,
+      user: row.user,
+      bidCount: row.bidCount,
+      watchCount: row.watchCount,
+      isWatched: true,
+    }));
+  }
+
+  async checkWatchlist(userId: string, listingId: number): Promise<boolean> {
+    const [result] = await db
+      .select()
+      .from(watchlist)
+      .where(
+        and(
+          eq(watchlist.userId, userId),
+          eq(watchlist.listingId, listingId)
+        )
+      )
+      .limit(1);
+    return !!result;
+  }
+
+  async getWatchlistCount(listingId: number): Promise<number> {
+    const [result] = await db
+      .select({ count: count() })
+      .from(watchlist)
+      .where(eq(watchlist.listingId, listingId));
+    return result?.count || 0;
   }
 }
 
