@@ -7,6 +7,14 @@ import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import multer from "multer";
 import { z } from "zod";
+import Stripe from "stripe";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2025-09-30.clover",
+});
 
 // Configure multer for memory storage
 const upload = multer({
@@ -516,6 +524,94 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching bids:", error);
       res.status(500).json({ message: "Failed to fetch bids" });
+    }
+  });
+
+  // Stripe Checkout endpoints
+  app.post('/api/create-checkout-session', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { listingId } = req.body;
+
+      if (!listingId) {
+        return res.status(400).json({ message: "Missing listing ID" });
+      }
+
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.status !== 'active') {
+        return res.status(400).json({ message: "Listing is not active" });
+      }
+
+      if (listing.listingType !== 'fixed') {
+        return res.status(400).json({ message: "Only fixed-price listings can be purchased" });
+      }
+
+      if (!listing.price) {
+        return res.status(400).json({ message: "Listing has no price" });
+      }
+
+      if (listing.userId === userId) {
+        return res.status(400).json({ message: "You cannot purchase your own listing" });
+      }
+
+      const salePrice = parseFloat(listing.price);
+      const commissionRate = 0.025;
+      const commissionAmount = parseFloat((salePrice * commissionRate).toFixed(2));
+      const sellerPayout = parseFloat((salePrice - commissionAmount).toFixed(2));
+
+      const origin = `${req.protocol}://${req.get('host')}`;
+
+      const session = await stripe.checkout.sessions.create({
+        line_items: [
+          {
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: listing.itemName,
+                images: listing.imageUrl ? [listing.imageUrl] : undefined,
+              },
+              unit_amount: Math.round(salePrice * 100),
+            },
+            quantity: 1,
+          },
+        ],
+        mode: 'payment',
+        success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}/marketplace/${listingId}`,
+        metadata: {
+          listingId: listingId.toString(),
+          buyerId: userId,
+          sellerId: listing.userId,
+          commissionRate: commissionRate.toString(),
+          commissionAmount: commissionAmount.toString(),
+          sellerPayout: sellerPayout.toString(),
+        },
+      });
+
+      res.json({ sessionId: session.id, url: session.url });
+    } catch (error) {
+      console.error("Error creating checkout session:", error);
+      res.status(500).json({ message: "Failed to create checkout session" });
+    }
+  });
+
+  app.get('/api/checkout/session/:sessionId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { sessionId } = req.params;
+
+      if (!sessionId) {
+        return res.status(400).json({ message: "Missing session ID" });
+      }
+
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      res.json(session);
+    } catch (error) {
+      console.error("Error retrieving checkout session:", error);
+      res.status(500).json({ message: "Failed to retrieve checkout session" });
     }
   });
 

@@ -77,6 +77,24 @@ export default function ListingDetailPage() {
     },
   });
 
+  const createCheckoutMutation = useMutation({
+    mutationFn: async (data: { listingId: number }) => {
+      return await apiRequest('POST', '/api/create-checkout-session', data);
+    },
+    onSuccess: (data: any) => {
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to create checkout session",
+        description: error.message || "Something went wrong",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handlePlaceBid = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -119,9 +137,10 @@ export default function ListingDetailPage() {
       return;
     }
 
-    toast({
-      title: "Stripe checkout coming soon!",
-      description: "Payment integration will be available in the next release.",
+    if (!listing) return;
+
+    createCheckoutMutation.mutate({
+      listingId: listing.id,
     });
   };
 
@@ -289,6 +308,7 @@ export default function ListingDetailPage() {
                   listing={listing} 
                   isAuthenticated={isAuthenticated}
                   onBuyNow={handleBuyNow}
+                  isLoading={createCheckoutMutation.isPending}
                 />
               ) : (
                 <AuctionPanel 
@@ -316,11 +336,13 @@ export default function ListingDetailPage() {
 function FixedPricePanel({ 
   listing, 
   isAuthenticated,
-  onBuyNow
+  onBuyNow,
+  isLoading
 }: { 
   listing: Listing;
   isAuthenticated: boolean;
   onBuyNow: () => void;
+  isLoading: boolean;
 }) {
   const price = parseFloat(listing.price || '0');
 
@@ -343,10 +365,10 @@ function FixedPricePanel({
                   className="w-full"
                   size="lg"
                   onClick={onBuyNow}
-                  disabled={!isAuthenticated}
+                  disabled={!isAuthenticated || isLoading}
                   data-testid="button-buy-now"
                 >
-                  Buy Now
+                  {isLoading ? "Processing..." : "Buy Now"}
                 </Button>
               </div>
             </TooltipTrigger>

@@ -11,6 +11,8 @@ import CreateListingPage from "@/pages/create-listing";
 import MarketplacePage from "@/pages/marketplace";
 import MarketplaceBrowsePage from "@/pages/marketplace-browse";
 import ListingDetailPage from "@/pages/listing-detail";
+import CheckoutSuccessPage from "@/pages/checkout-success";
+import CheckoutCancelPage from "@/pages/checkout-cancel";
 
 function Router() {
   return (
@@ -22,6 +24,8 @@ function Router() {
       <Route path="/import" component={ImportPage} />
       <Route path="/inventory" component={InventoryPage} />
       <Route path="/list/:inventoryId" component={CreateListingPage} />
+      <Route path="/checkout/success" component={CheckoutSuccessPage} />
+      <Route path="/checkout/cancel" component={CheckoutCancelPage} />
       <Route component={NotFound} />
     </Switch>
   );
