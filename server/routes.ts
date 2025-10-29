@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import express from "express";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { nyckelClient, extractLabel } from "./nyckelClient";
@@ -32,6 +33,78 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Stripe webhook - MUST be before express.json() middleware
+  app.post('/api/webhooks/stripe', 
+    express.raw({ type: 'application/json' }),
+    async (req, res) => {
+      const sig = req.headers['stripe-signature'];
+      
+      if (!sig) {
+        console.log('Webhook error: No signature provided');
+        return res.status(400).send('No signature');
+      }
+
+      let event;
+      try {
+        // Parse the raw body as JSON
+        const payload = req.body.toString('utf8');
+        event = JSON.parse(payload);
+        
+        console.log(`Webhook received: ${event.type}`);
+        
+        // Handle the event
+        if (event.type === 'checkout.session.completed') {
+          const session = event.data.object;
+          
+          console.log('Processing checkout.session.completed:', {
+            sessionId: session.id,
+            metadata: session.metadata,
+            amountTotal: session.amount_total,
+          });
+          
+          // Extract metadata
+          const listingId = parseInt(session.metadata.listingId);
+          const buyerId = session.metadata.buyerId;
+          const sellerId = session.metadata.sellerId;
+          const commissionRate = parseFloat(session.metadata.commissionRate);
+          const commissionAmount = parseFloat(session.metadata.commissionAmount);
+          const sellerPayout = parseFloat(session.metadata.sellerPayout);
+          const salePrice = session.amount_total / 100;
+          
+          // Check if transaction already exists (idempotency)
+          const existingTransaction = await storage.getTransactionByListing(listingId);
+          if (existingTransaction) {
+            console.log(`Transaction already exists for listing ${listingId}`);
+            return res.json({ received: true, message: 'Transaction already processed' });
+          }
+          
+          // Create transaction record
+          await storage.createTransaction({
+            listingId,
+            buyerId,
+            sellerId,
+            salePrice: salePrice.toString(),
+            commissionRate: commissionRate.toString(),
+            commissionAmount: commissionAmount.toString(),
+            sellerPayout: sellerPayout.toString(),
+            stripePaymentId: session.payment_intent as string,
+            status: 'completed',
+          });
+          
+          // Update listing status to sold
+          await storage.updateListingStatus(listingId, 'sold');
+          
+          console.log(`Transaction created for listing ${listingId}, sale price: $${salePrice}`);
+        }
+        
+        res.json({ received: true });
+      } catch (err: any) {
+        console.error('Webhook error:', err.message, err.stack);
+        return res.status(400).send(`Webhook Error: ${err.message}`);
+      }
+    }
+  );
+
   // Auth middleware
   await setupAuth(app);
 

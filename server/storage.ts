@@ -7,6 +7,7 @@ import {
   userInventory,
   listings,
   bids,
+  transactions,
   type User,
   type UpsertUser,
   type Antique,
@@ -25,6 +26,8 @@ import {
   type Bid,
   type InsertBid,
   type BidWithUser,
+  type Transaction,
+  type InsertTransaction,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -71,6 +74,12 @@ export interface IStorage {
   createBid(bidData: InsertBid): Promise<Bid>;
   getListingBids(listingId: number): Promise<BidWithUser[]>;
   updateListingCurrentBid(listingId: number, newBid: string): Promise<void>;
+  
+  // Transaction operations
+  createTransaction(data: InsertTransaction): Promise<Transaction>;
+  updateListingStatus(listingId: number, status: string): Promise<void>;
+  getTransactionsByUser(userId: string): Promise<Transaction[]>;
+  getTransactionByListing(listingId: number): Promise<Transaction | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -292,6 +301,35 @@ export class DatabaseStorage implements IStorage {
       .update(listings)
       .set({ currentBid: newBid, updatedAt: new Date() })
       .where(eq(listings.id, listingId));
+  }
+
+  // Transaction operations
+  async createTransaction(data: InsertTransaction): Promise<Transaction> {
+    const [transaction] = await db.insert(transactions).values(data).returning();
+    return transaction;
+  }
+
+  async updateListingStatus(listingId: number, status: string): Promise<void> {
+    await db
+      .update(listings)
+      .set({ status, updatedAt: new Date() })
+      .where(eq(listings.id, listingId));
+  }
+
+  async getTransactionsByUser(userId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.buyerId, userId))
+      .orderBy(desc(transactions.createdAt));
+  }
+
+  async getTransactionByListing(listingId: number): Promise<Transaction | undefined> {
+    const [transaction] = await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.listingId, listingId));
+    return transaction;
   }
 }
 
