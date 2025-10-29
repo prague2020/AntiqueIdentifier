@@ -5,6 +5,7 @@ import {
   histAuctions,
   searchHistory,
   userInventory,
+  listings,
   type User,
   type UpsertUser,
   type Antique,
@@ -18,6 +19,8 @@ import {
   type AntiqueWithDetails,
   type UserInventory,
   type InsertUserInventory,
+  type Listing,
+  type InsertListing,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -51,6 +54,14 @@ export interface IStorage {
   createInventoryItem(item: InsertUserInventory): Promise<UserInventory>;
   updateInventoryItem(id: number, updates: Partial<InsertUserInventory>): Promise<UserInventory>;
   deleteInventoryItem(id: number): Promise<void>;
+  
+  // Listing operations
+  createListing(listingData: InsertListing): Promise<Listing>;
+  getUserListings(userId: string): Promise<Listing[]>;
+  getListing(id: number): Promise<Listing | undefined>;
+  updateListing(id: number, updates: Partial<InsertListing>): Promise<Listing>;
+  deleteListing(id: number): Promise<void>;
+  getAllActiveListings(): Promise<Listing[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -185,6 +196,49 @@ export class DatabaseStorage implements IStorage {
 
   async deleteInventoryItem(id: number): Promise<void> {
     await db.delete(userInventory).where(eq(userInventory.id, id));
+  }
+
+  // Listing operations
+  async createListing(listingData: InsertListing): Promise<Listing> {
+    const [listing] = await db.insert(listings).values(listingData).returning();
+    return listing;
+  }
+
+  async getUserListings(userId: string): Promise<Listing[]> {
+    return await db
+      .select()
+      .from(listings)
+      .where(eq(listings.userId, userId))
+      .orderBy(desc(listings.createdAt));
+  }
+
+  async getListing(id: number): Promise<Listing | undefined> {
+    const [listing] = await db
+      .select()
+      .from(listings)
+      .where(eq(listings.id, id));
+    return listing;
+  }
+
+  async updateListing(id: number, updates: Partial<InsertListing>): Promise<Listing> {
+    const [listing] = await db
+      .update(listings)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(listings.id, id))
+      .returning();
+    return listing;
+  }
+
+  async deleteListing(id: number): Promise<void> {
+    await db.delete(listings).where(eq(listings.id, id));
+  }
+
+  async getAllActiveListings(): Promise<Listing[]> {
+    return await db
+      .select()
+      .from(listings)
+      .where(eq(listings.status, 'active'))
+      .orderBy(desc(listings.createdAt));
   }
 }
 

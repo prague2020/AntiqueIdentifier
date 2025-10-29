@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import ImportPage from "@/pages/import";
 import InventoryPage from "@/pages/inventory";
+import CreateListingPage from "@/pages/create-listing";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/import" component={ImportPage} />
       <Route path="/inventory" component={InventoryPage} />
+      <Route path="/list/:inventoryId" component={CreateListingPage} />
       <Route component={NotFound} />
     </Switch>
   );

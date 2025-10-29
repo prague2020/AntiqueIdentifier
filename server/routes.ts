@@ -359,6 +359,94 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Listing endpoints
+  app.post('/api/listings', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listingData = req.body;
+      
+      const listing = await storage.createListing({
+        ...listingData,
+        userId,
+      });
+      
+      res.status(201).json(listing);
+    } catch (error) {
+      console.error("Error creating listing:", error);
+      res.status(500).json({ message: "Failed to create listing" });
+    }
+  });
+
+  app.get('/api/listings', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listings = await storage.getUserListings(userId);
+      res.json(listings);
+    } catch (error) {
+      console.error("Error fetching listings:", error);
+      res.status(500).json({ message: "Failed to fetch listings" });
+    }
+  });
+
+  app.get('/api/listings/:id', async (req, res) => {
+    try {
+      const listing = await storage.getListing(parseInt(req.params.id));
+      
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+      
+      res.json(listing);
+    } catch (error) {
+      console.error("Error fetching listing:", error);
+      res.status(500).json({ message: "Failed to fetch listing" });
+    }
+  });
+
+  app.patch('/api/listings/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listing = await storage.getListing(parseInt(req.params.id));
+      
+      if (!listing || listing.userId !== userId) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+      
+      const updated = await storage.updateListing(parseInt(req.params.id), req.body);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating listing:", error);
+      res.status(500).json({ message: "Failed to update listing" });
+    }
+  });
+
+  app.delete('/api/listings/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const listing = await storage.getListing(parseInt(req.params.id));
+      
+      if (!listing || listing.userId !== userId) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+      
+      await storage.deleteListing(parseInt(req.params.id));
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting listing:", error);
+      res.status(500).json({ message: "Failed to delete listing" });
+    }
+  });
+
+  app.get('/api/marketplace/listings', async (req, res) => {
+    try {
+      const listings = await storage.getAllActiveListings();
+      res.json(listings);
+    } catch (error) {
+      console.error("Error fetching marketplace listings:", error);
+      res.status(500).json({ message: "Failed to fetch marketplace listings" });
+    }
+  });
+
   // Import endpoints
   app.post('/api/import/start', async (req, res) => {
     try {
