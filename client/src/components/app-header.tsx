@@ -12,7 +12,8 @@ import {
   MessageSquare,
   Shield,
   CreditCard,
-  Heart
+  Heart,
+  Bell
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -25,11 +26,19 @@ import {
 export function AppHeader() {
   const { user, isAuthenticated } = useAuth();
 
-  const { data: unreadCount = 0 } = useQuery<number>({
+  const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
     enabled: isAuthenticated,
     refetchInterval: 30000,
   });
+
+  const { data: notificationData } = useQuery<{ count: number }>({
+    queryKey: ['/api/notifications/unread-count'],
+    enabled: isAuthenticated,
+    refetchInterval: 30000,
+  });
+
+  const unreadNotificationCount = notificationData?.count || 0;
 
   const { data: adminCheck } = useQuery<{ isAdmin: boolean }>({
     queryKey: ['/api/admin/check'],
@@ -82,12 +91,27 @@ export function AppHeader() {
                 <Button variant="ghost" size="sm" data-testid="link-messages" className="relative">
                   <MessageSquare className="h-4 w-4 mr-2" />
                   Messages
-                  {unreadCount > 0 && (
+                  {unreadMessagesCount > 0 && (
                     <Badge 
                       className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
-                      data-testid="badge-unread-count"
+                      data-testid="badge-unread-messages"
                     >
-                      {unreadCount}
+                      {unreadMessagesCount}
+                    </Badge>
+                  )}
+                </Button>
+              </Link>
+
+              <Link href="/notifications">
+                <Button variant="ghost" size="sm" data-testid="link-notifications" className="relative">
+                  <Bell className="h-4 w-4 mr-2" />
+                  Notifications
+                  {unreadNotificationCount > 0 && (
+                    <Badge 
+                      className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
+                      data-testid="badge-unread-notifications"
+                    >
+                      {unreadNotificationCount}
                     </Badge>
                   )}
                 </Button>
