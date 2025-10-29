@@ -19,6 +19,7 @@ import MessagesPage from "@/pages/messages";
 import ConversationPage from "@/pages/conversation";
 import AdminPanel from "@/pages/admin-panel";
 import PosPage from "@/pages/pos";
+import NotificationsPage from "@/pages/notifications";
 
 function Router() {
   return (
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/checkout/cancel" component={CheckoutCancelPage} />
       <Route path="/messages" component={MessagesPage} />
       <Route path="/messages/conversation/:partnerId" component={ConversationPage} />
+      <Route path="/notifications" component={NotificationsPage} />
       <Route path="/admin" component={AdminPanel} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />

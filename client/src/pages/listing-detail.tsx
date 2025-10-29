@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import type { Listing, BidWithUser } from "@shared/schema";
 import { ImageGallery } from "@/components/image-gallery";
+import { MakeOfferDialog } from "@/components/make-offer-dialog";
 
 export default function ListingDetailPage() {
   const { id } = useParams();
@@ -519,6 +520,14 @@ function FixedPricePanel({
             )}
           </Tooltip>
         </TooltipProvider>
+
+        <MakeOfferDialog
+          listingId={listing.id}
+          currentPrice={listing.price || '0'}
+          itemName={listing.itemName || 'this item'}
+          variant="outline"
+          className="w-full"
+        />
 
         <Separator />
 
