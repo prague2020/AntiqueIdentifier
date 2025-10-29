@@ -55,23 +55,28 @@ export default function MarketplaceBrowsePage() {
     setLocation(`/marketplace/browse?${newParams.toString()}`);
   };
 
+  const buildSearchURL = () => {
+    const searchParams = new URLSearchParams();
+    if (query) searchParams.set('q', query);
+    if (category) searchParams.set('category', category);
+    if (minPrice) searchParams.set('minPrice', minPrice);
+    if (maxPrice) searchParams.set('maxPrice', maxPrice);
+    if (listingType) searchParams.set('listingType', listingType);
+    searchParams.set('sortBy', sortBy);
+    searchParams.set('sortOrder', 'desc');
+    searchParams.set('limit', limit.toString());
+    searchParams.set('offset', offset.toString());
+    
+    return `/api/listings/search?${searchParams.toString()}`;
+  };
+
   const { data, isLoading, isError } = useQuery<{
     listings: ListingWithDetails[];
     total: number;
     page: number;
     totalPages: number;
   }>({
-    queryKey: ['/api/listings/search', { 
-      q: query, 
-      category, 
-      minPrice, 
-      maxPrice, 
-      listingType, 
-      sortBy, 
-      sortOrder: 'desc', 
-      limit, 
-      offset 
-    }],
+    queryKey: [buildSearchURL()],
   });
 
   const handleSearch = () => {
