@@ -171,6 +171,74 @@ export const watchlist = pgTable("watchlist", {
   index("watchlist_unique_idx").on(table.userId, table.listingId),
 ]);
 
+// Reviews and ratings for sellers
+export const reviews = pgTable("reviews", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").notNull().references(() => listings.id, { onDelete: 'cascade' }),
+  sellerId: varchar("seller_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  buyerId: varchar("buyer_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  transactionId: integer("transaction_id").references(() => transactions.id),
+  rating: integer("rating").notNull(),
+  title: varchar("title", { length: 255 }),
+  comment: text("comment"),
+  sellerResponse: text("seller_response"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Offers for fixed-price listings
+export const offers = pgTable("offers", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").notNull().references(() => listings.id, { onDelete: 'cascade' }),
+  buyerId: varchar("buyer_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  offerAmount: numeric("offer_amount", { precision: 10, scale: 2 }).notNull(),
+  message: text("message"),
+  status: varchar("status", { length: 50 }).default('pending'),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  respondedAt: timestamp("responded_at"),
+});
+
+// Saved searches with alert configuration
+export const savedSearches = pgTable("saved_searches", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  searchName: varchar("search_name", { length: 255 }).notNull(),
+  searchQuery: text("search_query"),
+  categoryFilter: varchar("category_filter", { length: 255 }),
+  minPrice: numeric("min_price", { precision: 10, scale: 2 }),
+  maxPrice: numeric("max_price", { precision: 10, scale: 2 }),
+  listingTypeFilter: varchar("listing_type_filter", { length: 50 }),
+  emailAlerts: boolean("email_alerts").default(false),
+  alertFrequency: varchar("alert_frequency", { length: 50 }).default('daily'),
+  lastAlertSent: timestamp("last_alert_sent"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Notifications for users
+export const notifications = pgTable("notifications", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  type: varchar("type", { length: 100 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  linkUrl: text("link_url"),
+  relatedListingId: integer("related_listing_id").references(() => listings.id),
+  relatedUserId: varchar("related_user_id").references(() => users.id),
+  isRead: boolean("is_read").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Listing views and analytics tracking
+export const listingViews = pgTable("listing_views", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  listingId: integer("listing_id").notNull().references(() => listings.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").references(() => users.id, { onDelete: 'set null' }),
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  viewedAt: timestamp("viewed_at").defaultNow(),
+});
+
 // Antiques table - main catalog of antique items
 export const antiques = pgTable("antiques", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -247,6 +315,11 @@ export const usersRelations = relations(users, ({ many }) => ({
   posSales: many(posSales),
   payouts: many(payouts),
   watchlist: many(watchlist),
+  reviewsGiven: many(reviews, { relationName: 'reviewsGiven' }),
+  reviewsReceived: many(reviews, { relationName: 'reviewsReceived' }),
+  offers: many(offers),
+  savedSearches: many(savedSearches),
+  notifications: many(notifications),
 }));
 
 export const userInventoryRelations = relations(userInventory, ({ one, many }) => ({
@@ -271,6 +344,9 @@ export const listingsRelations = relations(listings, ({ one, many }) => ({
   messages: many(messages),
   transactions: many(transactions),
   watchers: many(watchlist),
+  reviews: many(reviews),
+  offers: many(offers),
+  views: many(listingViews),
 }));
 
 export const bidsRelations = relations(bids, ({ one }) => ({
@@ -382,6 +458,69 @@ export const watchlistRelations = relations(watchlist, ({ one }) => ({
   }),
 }));
 
+export const reviewsRelations = relations(reviews, ({ one }) => ({
+  listing: one(listings, {
+    fields: [reviews.listingId],
+    references: [listings.id],
+  }),
+  seller: one(users, {
+    fields: [reviews.sellerId],
+    references: [users.id],
+  }),
+  buyer: one(users, {
+    fields: [reviews.buyerId],
+    references: [users.id],
+  }),
+  transaction: one(transactions, {
+    fields: [reviews.transactionId],
+    references: [transactions.id],
+  }),
+}));
+
+export const offersRelations = relations(offers, ({ one }) => ({
+  listing: one(listings, {
+    fields: [offers.listingId],
+    references: [listings.id],
+  }),
+  buyer: one(users, {
+    fields: [offers.buyerId],
+    references: [users.id],
+  }),
+}));
+
+export const savedSearchesRelations = relations(savedSearches, ({ one }) => ({
+  user: one(users, {
+    fields: [savedSearches.userId],
+    references: [users.id],
+  }),
+}));
+
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, {
+    fields: [notifications.userId],
+    references: [users.id],
+  }),
+  listing: one(listings, {
+    fields: [notifications.relatedListingId],
+    references: [listings.id],
+  }),
+  relatedUser: one(users, {
+    fields: [notifications.relatedUserId],
+    references: [users.id],
+  }),
+}));
+
+export const listingViewsRelations = relations(listingViews, ({ one }) => ({
+  listing: one(listings, {
+    fields: [listingViews.listingId],
+    references: [listings.id],
+  }),
+  user: one(users, {
+    fields: [listingViews.userId],
+    references: [users.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserInventorySchema = createInsertSchema(userInventory);
 export const insertListingSchema = createInsertSchema(listings);
@@ -401,6 +540,29 @@ export const insertPayoutSchema = createInsertSchema(payouts).omit({
 export const insertWatchlistSchema = createInsertSchema(watchlist).omit({
   id: true,
   createdAt: true,
+});
+export const insertReviewSchema = createInsertSchema(reviews).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export const insertOfferSchema = createInsertSchema(offers).omit({
+  id: true,
+  createdAt: true,
+  respondedAt: true,
+});
+export const insertSavedSearchSchema = createInsertSchema(savedSearches).omit({
+  id: true,
+  createdAt: true,
+  lastAlertSent: true,
+});
+export const insertNotificationSchema = createInsertSchema(notifications).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertListingViewSchema = createInsertSchema(listingViews).omit({
+  id: true,
+  viewedAt: true,
 });
 export const insertAntiqueSchema = createInsertSchema(antiques);
 export const insertAntPriceSchema = createInsertSchema(antPrices);
@@ -434,6 +596,21 @@ export type InsertPayout = z.infer<typeof insertPayoutSchema>;
 
 export type Watchlist = typeof watchlist.$inferSelect;
 export type InsertWatchlist = z.infer<typeof insertWatchlistSchema>;
+
+export type Review = typeof reviews.$inferSelect;
+export type InsertReview = z.infer<typeof insertReviewSchema>;
+
+export type Offer = typeof offers.$inferSelect;
+export type InsertOffer = z.infer<typeof insertOfferSchema>;
+
+export type SavedSearch = typeof savedSearches.$inferSelect;
+export type InsertSavedSearch = z.infer<typeof insertSavedSearchSchema>;
+
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+
+export type ListingView = typeof listingViews.$inferSelect;
+export type InsertListingView = z.infer<typeof insertListingViewSchema>;
 
 export type Antique = typeof antiques.$inferSelect;
 export type InsertAntique = z.infer<typeof insertAntiqueSchema>;
@@ -487,4 +664,29 @@ export type PosStats = {
   week: { count: number; total: string };
   month: { count: number; total: string };
   allTime: { count: number; total: string };
+};
+
+export type ReviewWithUsers = Review & {
+  seller?: User;
+  buyer?: User;
+  listing?: Listing;
+};
+
+export type OfferWithDetails = Offer & {
+  buyer?: User;
+  listing?: Listing;
+};
+
+export type NotificationWithDetails = Notification & {
+  listing?: Listing;
+  relatedUser?: User;
+};
+
+export type ListingAnalytics = {
+  listingId: number;
+  viewCount: number;
+  uniqueViewCount: number;
+  watchCount: number;
+  bidCount?: number;
+  offerCount?: number;
 };
