@@ -1226,7 +1226,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const similarListings = await db
         .select({
           id: listings.id,
-          title: listings.title,
+          title: listings.itemName,
           listingType: listings.listingType,
           price: listings.price,
           currentBid: listings.currentBid,
@@ -1303,11 +1303,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const totalSales = completedTransactions.length;
       const totalRevenue = completedTransactions.reduce(
-        (sum, t) => sum + parseFloat(t.totalAmount),
+        (sum, t) => sum + parseFloat(t.salePrice),
         0
       );
       const totalCommission = completedTransactions.reduce(
-        (sum, t) => sum + parseFloat(t.platformFee),
+        (sum, t) => sum + parseFloat(t.commissionAmount),
         0
       );
 
@@ -1324,7 +1324,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const watches = await storage.getWatchlistCount(listing.id);
           return {
             id: listing.id,
-            title: listing.title,
+            title: listing.itemName,
             views,
             uniqueViews,
             watches,
