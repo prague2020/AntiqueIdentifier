@@ -691,3 +691,69 @@ export type ListingAnalytics = {
   bidCount?: number;
   offerCount?: number;
 };
+
+// Fractional Assets - High-value antiques available for fractional ownership
+export const fractionalAssets = pgTable("fractional_assets", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  itemName: varchar("item_name", { length: 500 }).notNull(),
+  description: text("description"),
+  category: varchar("category", { length: 255 }),
+  imageUrl: text("image_url"),
+  images: text("images").array(),
+  totalValue: numeric("total_value", { precision: 10, scale: 2 }).notNull(),
+  totalShares: integer("total_shares").notNull().default(100),
+  availableShares: integer("available_shares").notNull(),
+  pricePerShare: numeric("price_per_share", { precision: 10, scale: 2 }).notNull(),
+  estimatedAnnualReturn: numeric("estimated_annual_return", { precision: 5, scale: 2 }),
+  maker: varchar("maker", { length: 255 }),
+  dateCreated: varchar("date_created", { length: 255 }),
+  condition: varchar("condition", { length: 100 }),
+  provenance: text("provenance"),
+  status: varchar("status", { length: 50 }).default('active'),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type FractionalAsset = typeof fractionalAssets.$inferSelect;
+export type InsertFractionalAsset = typeof fractionalAssets.$inferInsert;
+
+// Fractional Shares - User ownership of fractional assets
+export const fractionalShares = pgTable("fractional_shares", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  assetId: integer("asset_id").notNull().references(() => fractionalAssets.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  sharesOwned: integer("shares_owned").notNull(),
+  purchasePrice: numeric("purchase_price", { precision: 10, scale: 2 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type FractionalShare = typeof fractionalShares.$inferSelect;
+export type InsertFractionalShare = typeof fractionalShares.$inferInsert;
+
+// Fractional Trades - Trading history of shares
+export const fractionalTrades = pgTable("fractional_trades", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  assetId: integer("asset_id").notNull().references(() => fractionalAssets.id),
+  sellerId: varchar("seller_id").references(() => users.id),
+  buyerId: varchar("buyer_id").references(() => users.id),
+  sharesTraded: integer("shares_traded").notNull(),
+  pricePerShare: numeric("price_per_share", { precision: 10, scale: 2 }).notNull(),
+  totalAmount: numeric("total_amount", { precision: 10, scale: 2 }).notNull(),
+  tradeType: varchar("trade_type", { length: 50 }).notNull(),
+  stripePaymentId: varchar("stripe_payment_id"),
+  status: varchar("status", { length: 50 }).default('completed'),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type FractionalTrade = typeof fractionalTrades.$inferSelect;
+export type InsertFractionalTrade = typeof fractionalTrades.$inferInsert;
+
+export const insertFractionalAssetSchema = createInsertSchema(fractionalAssets);
+export const insertFractionalShareSchema = createInsertSchema(fractionalShares);
+export const insertFractionalTradeSchema = createInsertSchema(fractionalTrades);
+
+export type FractionalAssetWithDetails = FractionalAsset & {
+  ownerCount?: number;
+  userShares?: number;
+  recentTrades?: FractionalTrade[];
+};

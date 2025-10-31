@@ -24,6 +24,8 @@ import SavedSearchesPage from "@/pages/saved-searches";
 import AnalyticsDashboardPage from "@/pages/analytics-dashboard";
 import CategoryBrowsePage from "@/pages/category-browse";
 import BulkUploadPage from "@/pages/bulk-upload";
+import AuctionCatalogPage from "@/pages/auction-catalog";
+import FractionalMarketplacePage from "@/pages/fractional-marketplace";
 
 function Router() {
   return (
@@ -46,6 +48,8 @@ function Router() {
       <Route path="/analytics" component={AnalyticsDashboardPage} />
       <Route path="/categories" component={CategoryBrowsePage} />
       <Route path="/bulk-upload" component={BulkUploadPage} />
+      <Route path="/auction-catalog" component={AuctionCatalogPage} />
+      <Route path="/fractional" component={FractionalMarketplacePage} />
       <Route path="/admin" component={AdminPanel} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />
