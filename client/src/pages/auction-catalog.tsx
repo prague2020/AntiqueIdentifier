@@ -32,7 +32,7 @@ export default function AuctionCatalogPage() {
 
   const filteredListings = listings.filter(listing => {
     const matchesSearch = !searchQuery || listing.itemName.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = !categoryFilter || listing.category === categoryFilter;
+    const matchesCategory = !categoryFilter || categoryFilter === 'all' || listing.category === categoryFilter;
     return matchesSearch && matchesCategory;
   });
 
@@ -88,7 +88,7 @@ export default function AuctionCatalogPage() {
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="all">All Categories</SelectItem>
                   <SelectItem value="Furniture">Furniture</SelectItem>
                   <SelectItem value="Ceramics">Ceramics</SelectItem>
                   <SelectItem value="Jewelry">Jewelry</SelectItem>
@@ -96,6 +96,7 @@ export default function AuctionCatalogPage() {
                   <SelectItem value="Books">Books</SelectItem>
                   <SelectItem value="Glass">Glass</SelectItem>
                   <SelectItem value="Silver">Silver</SelectItem>
+                  <SelectItem value="Textiles">Textiles</SelectItem>
                 </SelectContent>
               </Select>
             </div>
