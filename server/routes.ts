@@ -2213,6 +2213,104 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Fractional Assets endpoints
+  app.get('/api/fractional-assets', async (req, res) => {
+    try {
+      const { fractionalAssets } = await import('@shared/schema');
+      const assets = await db
+        .select()
+        .from(fractionalAssets)
+        .where(eq(fractionalAssets.status, 'active'));
+
+      res.json(assets);
+    } catch (error) {
+      console.error("Error fetching fractional assets:", error);
+      res.status(500).json({ message: "Failed to fetch fractional assets" });
+    }
+  });
+
+  app.post('/api/fractional-assets/buy', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { assetId, shares } = req.body;
+
+      if (!assetId || !shares || shares < 1) {
+        return res.status(400).json({ message: "Invalid request" });
+      }
+
+      const { fractionalAssets, fractionalShares, fractionalTrades } = await import('@shared/schema');
+
+      // Get asset
+      const [asset] = await db
+        .select()
+        .from(fractionalAssets)
+        .where(eq(fractionalAssets.id, assetId));
+
+      if (!asset) {
+        return res.status(404).json({ message: "Asset not found" });
+      }
+
+      if (asset.availableShares < shares) {
+        return res.status(400).json({ message: "Insufficient shares available" });
+      }
+
+      const totalCost = parseFloat(asset.pricePerShare) * shares;
+
+      // Create trade record
+      await db.insert(fractionalTrades).values({
+        assetId,
+        buyerId: userId,
+        sharesTraded: shares,
+        pricePerShare: asset.pricePerShare,
+        totalAmount: totalCost.toString(),
+        tradeType: 'purchase',
+        status: 'completed',
+      });
+
+      // Check if user already owns shares
+      const [existingShare] = await db
+        .select()
+        .from(fractionalShares)
+        .where(
+          and(
+            eq(fractionalShares.assetId, assetId),
+            eq(fractionalShares.userId, userId)
+          )
+        );
+
+      if (existingShare) {
+        // Update existing shares
+        await db
+          .update(fractionalShares)
+          .set({
+            sharesOwned: existingShare.sharesOwned + shares,
+          })
+          .where(eq(fractionalShares.id, existingShare.id));
+      } else {
+        // Create new share record
+        await db.insert(fractionalShares).values({
+          assetId,
+          userId,
+          sharesOwned: shares,
+          purchasePrice: asset.pricePerShare,
+        });
+      }
+
+      // Update available shares
+      await db
+        .update(fractionalAssets)
+        .set({
+          availableShares: asset.availableShares - shares,
+        })
+        .where(eq(fractionalAssets.id, assetId));
+
+      res.json({ success: true, shares, totalCost });
+    } catch (error) {
+      console.error("Error buying shares:", error);
+      res.status(500).json({ message: "Failed to purchase shares" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

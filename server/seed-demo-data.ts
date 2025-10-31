@@ -1,0 +1,251 @@
+import { db } from "./db";
+import { listings, fractionalAssets } from "@shared/schema";
+import { sql } from "drizzle-orm";
+
+async function seedDemoData() {
+  try {
+    console.log("🌱 Seeding demo data...");
+
+    // Create a demo user
+    const { users } = await import("@shared/schema");
+    const [demoUser] = await db
+      .insert(users)
+      .values({
+        id: "demo-user-001",
+        email: "demo@antiqueauction.com",
+        firstName: "Demo",
+        lastName: "Seller",
+        accountType: "dealer",
+      })
+      .onConflictDoNothing()
+      .returning();
+    
+    const demoUserId = demoUser?.id || "demo-user-001";
+    console.log(`👤 Demo user: ${demoUserId}`);
+
+    // Auction Listings Data
+    const auctionListings = [
+      {
+        userId: demoUserId,
+        itemName: "18th Century Chinese Porcelain Vase",
+        category: "Ceramics",
+        description: "Exquisite Qing Dynasty blue and white porcelain vase with intricate dragon motifs. Authenticated provenance from private European collection. Excellent condition with minor age-appropriate wear.",
+        imageUrl: "https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800",
+        listingType: "auction",
+        reservePrice: "8500.00",
+        currentBid: "7200.00",
+        marketPrice: "12000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000), // 5 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "Victorian Mahogany Dining Table",
+        category: "Furniture",
+        description: "Magnificent Victorian mahogany extending dining table, circa 1880. Features original brass hardware and hand-carved pedestal base. Can seat 10-12 guests when fully extended.",
+        imageUrl: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800",
+        listingType: "auction",
+        reservePrice: "3500.00",
+        currentBid: "2800.00",
+        marketPrice: "5000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "Art Deco Diamond and Sapphire Ring",
+        category: "Jewelry",
+        description: "Stunning Art Deco platinum ring featuring a 2.5 carat central diamond surrounded by calibr é-cut sapphires. Circa 1925. GIA certified. Original box included.",
+        imageUrl: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800",
+        listingType: "auction",
+        reservePrice: "15000.00",
+        currentBid: "12500.00",
+        marketPrice: "18000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "19th Century Oil Painting - European Landscape",
+        category: "Art",
+        description: "Original oil painting on canvas depicting a pastoral European landscape. Attributed to the school of the Barbizon painters, circa 1860-1880. Professionally cleaned and relined. Ornate gilt frame.",
+        imageUrl: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800",
+        listingType: "auction",
+        reservePrice: "6000.00",
+        currentBid: "4500.00",
+        marketPrice: "8500.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000), // 4 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "First Edition Rare Book Collection",
+        category: "Books",
+        description: "Collection of 12 first edition rare books including works by Charles Dickens and Jane Austen. All in excellent condition with original bindings. Authenticated by rare book specialist.",
+        imageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800",
+        listingType: "auction",
+        reservePrice: "4200.00",
+        currentBid: "3500.00",
+        marketPrice: "6000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 6 * 24 * 60 * 60 * 1000), // 6 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "Antique Persian Silk Rug",
+        category: "Textiles",
+        description: "Hand-knotted Persian silk rug from Isfahan, circa 1920. Approximately 9x12 feet. Features intricate floral medallion design in rich jewel tones. Museum-quality piece in excellent condition.",
+        imageUrl: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800",
+        listingType: "auction",
+        reservePrice: "12000.00",
+        currentBid: "9800.00",
+        marketPrice: "16000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 8 * 24 * 60 * 60 * 1000), // 8 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "Venetian Crystal Chandelier",
+        category: "Glass",
+        description: "Magnificent Venetian crystal chandelier, early 20th century. Hand-blown glass with 12 arms and over 200 hand-cut crystal prisms. Professionally rewired for modern use.",
+        imageUrl: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",
+        listingType: "auction",
+        reservePrice: "7500.00",
+        currentBid: "6200.00",
+        marketPrice: "10000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000), // 2 days from now
+      },
+      {
+        userId: demoUserId,
+        itemName: "Sterling Silver Tea Service",
+        category: "Silver",
+        description: "Complete Georgian sterling silver tea service by renowned silversmith Paul Storr, London 1820. Five pieces including teapot, coffee pot, creamer, sugar bowl, and waste bowl. Hallmarked and in pristine condition.",
+        imageUrl: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=800",
+        listingType: "auction",
+        reservePrice: "9500.00",
+        currentBid: "8000.00",
+        marketPrice: "13000.00",
+        status: "active",
+        auctionEndDate: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000), // 9 days from now
+      },
+    ];
+
+    // Insert auction listings
+    console.log("📦 Inserting auction listings...");
+    await db.insert(listings).values(auctionListings);
+    console.log(`✅ Added ${auctionListings.length} auction listings`);
+
+    // Fractional Assets Data
+    const fractionalAssetsData = [
+      {
+        itemName: "Rare Fabergé Imperial Egg Replica",
+        description: "Museum-quality replica of the Imperial Fabergé egg commissioned by Tsar Nicholas II. Created by master craftsmen using authentic techniques and precious materials including gold, diamonds, and enamel. Own a piece of this extraordinary historical artifact.",
+        category: "Jewelry",
+        imageUrl: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800",
+        totalValue: "250000.00",
+        totalShares: 100,
+        availableShares: 73,
+        pricePerShare: "2500.00",
+        estimatedAnnualReturn: "8.5",
+        maker: "Fabergé Atelier (Replica)",
+        dateCreated: "2020",
+        condition: "Mint",
+        provenance: "Commissioned replica with certificate of authenticity. Stored in climate-controlled vault.",
+        status: "active",
+      },
+      {
+        itemName: "Ming Dynasty Bronze Buddha",
+        description: "Extraordinary 15th century Ming Dynasty bronze Buddha statue. Standing 18 inches tall with original gilding and exceptional detail. Authenticated by leading Asian art experts. Represents a rare investment opportunity in museum-grade Chinese antiquities.",
+        category: "Art",
+        imageUrl: "https://images.unsplash.com/photo-1604762537081-85767cd843b5?w=800",
+        totalValue: "180000.00",
+        totalShares: 100,
+        availableShares: 45,
+        pricePerShare: "1800.00",
+        estimatedAnnualReturn: "12.0",
+        maker: "Unknown Ming Dynasty Artisan",
+        dateCreated: "1400-1450",
+        condition: "Excellent",
+        provenance: "Documented provenance dating back to 1920s European collection. Export papers and authentication certificates included.",
+        status: "active",
+      },
+      {
+        itemName: "Chippendale Mahogany Secretary Desk",
+        description: "Exceptional 18th century Chippendale mahogany secretary desk with original brass hardware. Features secret compartments and hand-carved shell motifs. One of the finest examples of American colonial furniture available for fractional ownership.",
+        category: "Furniture",
+        imageUrl: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=800",
+        totalValue: "95000.00",
+        totalShares: 100,
+        availableShares: 62,
+        pricePerShare: "950.00",
+        estimatedAnnualReturn: "6.5",
+        maker: "Thomas Chippendale (Attributed)",
+        dateCreated: "1765-1780",
+        condition: "Excellent",
+        provenance: "Private Philadelphia collection since 1890s. Professionally conserved in 2018.",
+        status: "active",
+      },
+      {
+        itemName: "Ancient Roman Gold Coin Collection",
+        description: "Curated collection of 25 ancient Roman gold Aurei coins spanning multiple emperors. Each coin authenticated and graded by NGC. Includes coins from Julius Caesar, Augustus, and Nero. Exceptional investment-grade numismatic collection.",
+        category: "Collectibles",
+        imageUrl: "https://images.unsplash.com/photo-1625806786037-2af608423424?w=800",
+        totalValue: "320000.00",
+        totalShares: 100,
+        availableShares: 88,
+        pricePerShare: "3200.00",
+        estimatedAnnualReturn: "10.0",
+        maker: "Roman Imperial Mint",
+        dateCreated: "27 BC - 68 AD",
+        condition: "NGC Graded (Various)",
+        provenance: "Assembled over 30 years from major auction houses. Complete documentation and NGC certification for all pieces.",
+        status: "active",
+      },
+      {
+        itemName: "Tiffany Studios Dragonfly Lamp",
+        description: "Iconic Tiffany Studios leaded glass dragonfly table lamp, circa 1905. Features intricate stained glass shade with over 300 individual pieces. Bronze base with original patina. One of the most sought-after American Art Nouveau pieces.",
+        category: "Glass",
+        imageUrl: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",
+        totalValue: "425000.00",
+        totalShares: 100,
+        availableShares: 34,
+        pricePerShare: "4250.00",
+        estimatedAnnualReturn: "9.5",
+        maker: "Tiffany Studios, New York",
+        dateCreated: "1905",
+        condition: "Excellent",
+        provenance: "Original owner documentation. Featured in Tiffany exhibition at Metropolitan Museum of Art. Professional conservation in 2015.",
+        status: "active",
+      },
+    ];
+
+    // Insert fractional assets
+    console.log("💎 Inserting fractional assets...");
+    await db.insert(fractionalAssets).values(fractionalAssetsData);
+    console.log(`✅ Added ${fractionalAssetsData.length} fractional assets`);
+
+    console.log("\n🎉 Demo data seeded successfully!");
+    console.log("\n📊 Summary:");
+    console.log(`   - ${auctionListings.length} auction listings`);
+    console.log(`   - ${fractionalAssetsData.length} fractional investment assets`);
+    console.log("\n🔗 View at:");
+    console.log("   - Auction Catalog: /auction-catalog");
+    console.log("   - Fractional Marketplace: /fractional");
+
+  } catch (error) {
+    console.error("❌ Error seeding data:", error);
+    throw error;
+  }
+}
+
+// Run the seed function
+seedDemoData()
+  .then(() => {
+    console.log("\n✅ Seeding complete");
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error("❌ Seeding failed:", error);
+    process.exit(1);
+  });

@@ -64,10 +64,23 @@ export function AppHeader() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <Link href="/">
-            <Button variant="ghost" size="sm" data-testid="link-identify">
-              <Camera className="h-4 w-4 mr-2" />
-              Identify
+          <Link href="/auction-catalog">
+            <Button variant="default" size="sm" data-testid="link-auction-catalog">
+              <Package className="h-4 w-4 mr-2" />
+              Auctions
+            </Button>
+          </Link>
+
+          <Link href="/fractional">
+            <Button variant="default" size="sm" data-testid="link-fractional">
+              <Package className="h-4 w-4 mr-2" />
+              Invest
+            </Button>
+          </Link>
+
+          <Link href="/marketplace/browse">
+            <Button variant="ghost" size="sm" data-testid="link-browse">
+              Browse
             </Button>
           </Link>
 
