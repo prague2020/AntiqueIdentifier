@@ -71,9 +71,17 @@ app.use((req, res, next) => {
     }, () => {
       log(`serving on port ${port}`);
       
-      // Auto-seed demo data in production if database is empty
-      // This runs in background and won't crash the server if it fails
+      // Clean up incompatible sessions and auto-seed
       setImmediate(async () => {
+        // First, clear any old/incompatible sessions from previous auth system
+        try {
+          await db.execute(sql`TRUNCATE TABLE sessions CASCADE`);
+          log("🧹 Cleared old sessions");
+        } catch (error: any) {
+          log(`⚠️ Session cleanup error (non-fatal): ${error.message || error}`);
+        }
+        
+        // Then auto-seed demo data if database is empty
         try {
           const result = await db.select({ count: sql<number>`count(*)` }).from(listings);
           const count = Number(result[0]?.count || 0);
@@ -87,7 +95,6 @@ app.use((req, res, next) => {
             log(`📊 Found ${count} listings - skipping seed`);
           }
         } catch (error: any) {
-          // Don't crash the server - just log the error
           log(`⚠️ Auto-seed error (non-fatal): ${error.message || error}`);
         }
       });
