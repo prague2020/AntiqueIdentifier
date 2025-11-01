@@ -19,6 +19,7 @@ import SellerDashboardPage from "@/pages/seller-dashboard";
 import MessagesPage from "@/pages/messages";
 import ConversationPage from "@/pages/conversation";
 import AdminPanel from "@/pages/admin-panel";
+import BecomeAdmin from "@/pages/become-admin";
 import PosPage from "@/pages/pos";
 import NotificationsPage from "@/pages/notifications";
 import SavedSearchesPage from "@/pages/saved-searches";
@@ -55,6 +56,7 @@ function Router() {
       <Route path="/categories" component={CategoryBrowsePage} />
       <Route path="/bulk-upload" component={BulkUploadPage} />
       <Route path="/admin" component={AdminPanel} />
+      <Route path="/become-admin" component={BecomeAdmin} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />
     </Switch>
