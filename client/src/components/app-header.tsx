@@ -66,18 +66,21 @@ export function AppHeader() {
         <div className="flex items-center gap-3">
           <Link href="/catalog">
             <Button variant="default" size="sm" data-testid="link-catalog">
+              <Package className="h-4 w-4 mr-2" />
               Catalog
             </Button>
           </Link>
 
           <Link href="/auctions">
             <Button variant="default" size="sm" data-testid="link-auctions">
+              <Package className="h-4 w-4 mr-2" />
               Auctions
             </Button>
           </Link>
 
           <Link href="/invest">
             <Button variant="default" size="sm" data-testid="link-invest">
+              <Package className="h-4 w-4 mr-2" />
               Invest
             </Button>
           </Link>
@@ -171,9 +174,11 @@ export function AppHeader() {
           ) : (
             <Button 
               onClick={handleLogin}
+              variant="ghost"
               size="sm"
               data-testid="button-login"
             >
+              <User className="h-4 w-4 mr-2" />
               Log In
             </Button>
           )}
