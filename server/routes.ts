@@ -459,13 +459,90 @@ export async function registerRoutes(app: Express): Promise<Server> {
         },
       ]).onConflictDoNothing();
 
+      // Import fractionalAssets schema
+      const { fractionalAssets } = await import("@shared/schema");
+
+      // Insert fractional assets (5 total) - values under $100M limit
+      await db.insert(fractionalAssets).values([
+        {
+          itemName: "Imperial Fabergé Egg - Alexander III Commemorative",
+          description: "One of only 50 known Imperial Fabergé eggs. This piece commemorates Tsar Alexander III.",
+          category: "Jewelry",
+          imageUrl: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800",
+          totalValue: "500000.00",
+          totalShares: 1000,
+          pricePerShare: "500.00",
+          availableShares: 350,
+          estimatedAnnualReturn: "12.5",
+          provenance: "Imperial Russian Collection, 1885. Acquired from private European estate.",
+          condition: "Museum-quality. Professionally restored in 2018.",
+          status: "available",
+        },
+        {
+          itemName: "Ming Dynasty Imperial Vase",
+          description: "Rare 15th century blue and white porcelain vase from the reign of Emperor Xuande.",
+          category: "Ceramics",
+          imageUrl: "https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800",
+          totalValue: "350000.00",
+          totalShares: 500,
+          pricePerShare: "700.00",
+          availableShares: 120,
+          estimatedAnnualReturn: "10.8",
+          provenance: "Imperial Chinese Collection. Export license 1920. Christie's provenance verified.",
+          condition: "Excellent. Minor restoration to rim. Authenticated by Sotheby's.",
+          status: "available",
+        },
+        {
+          itemName: "Tiffany Studios Dragonfly Lamp",
+          description: "Iconic Tiffany Studios leaded glass table lamp with dragonfly motif, circa 1905.",
+          category: "Glass",
+          imageUrl: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",
+          totalValue: "125000.00",
+          totalShares: 250,
+          pricePerShare: "500.00",
+          availableShares: 80,
+          estimatedAnnualReturn: "8.5",
+          provenance: "Original Tiffany Studios production. Private collection since 1920s.",
+          condition: "Pristine. All original glass panels. Base signed.",
+          status: "available",
+        },
+        {
+          itemName: "Vermeer - The Concert (Recovered)",
+          description: "Recently recovered Johannes Vermeer masterpiece, stolen in 1990 Isabella Stewart Gardner heist.",
+          category: "Art",
+          imageUrl: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800",
+          totalValue: "850000.00",
+          totalShares: 1700,
+          pricePerShare: "500.00",
+          availableShares: 500,
+          estimatedAnnualReturn: "15.0",
+          provenance: "Created 1663-1666. Gardner Museum acquisition 1892. Recovered 2024.",
+          condition: "Undergoing restoration. Expected museum exhibition 2026.",
+          status: "available",
+        },
+        {
+          itemName: "Louis XVI Royal Commode",
+          description: "Exceptional marquetry commode attributed to Jean-Henri Riesener, cabinetmaker to Marie Antoinette.",
+          category: "Furniture",
+          imageUrl: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800",
+          totalValue: "250000.00",
+          totalShares: 500,
+          pricePerShare: "500.00",
+          availableShares: 200,
+          estimatedAnnualReturn: "9.2",
+          provenance: "Versailles Palace, 1785. French royal collection. Export 1793.",
+          condition: "Exceptional. Original ormolu mounts. Recent conservation.",
+          status: "available",
+        },
+      ]).onConflictDoNothing();
+
       res.json({ 
         success: true, 
         message: "Demo data seeded successfully",
         details: {
           auctions: 8,
           catalogItems: 6,
-          fractionalAssets: 0,
+          fractionalAssets: 5,
           demoUser: 1
         }
       });
