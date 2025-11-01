@@ -115,7 +115,6 @@ export default function FractionalMarketplacePage() {
                 <li>1. Browse authenticated high-value antiques</li>
                 <li>2. Purchase shares starting from $100</li>
                 <li>3. Earn returns from appreciation and sales</li>
-                <li>4. Resell your shares on a live exchange</li>
               </ol>
             </CardContent>
           </Card>
