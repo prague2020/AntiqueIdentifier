@@ -25,9 +25,11 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table for Replit Auth
+// User storage table
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: varchar("username", { length: 255 }).unique().notNull(),
+  password: varchar("password", { length: 255 }).notNull(),
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
@@ -523,6 +525,11 @@ export const listingViewsRelations = relations(listingViews, ({ one }) => ({
 }));
 
 // Insert schemas
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
 export const insertUserInventorySchema = createInsertSchema(userInventory);
 export const insertListingSchema = createInsertSchema(listings);
 export const insertBidSchema = createInsertSchema(bids);
@@ -571,6 +578,8 @@ export const insertHistAuctionSchema = createInsertSchema(histAuctions);
 export const insertSearchHistorySchema = createInsertSchema(searchHistory);
 
 // Types
+export type InsertUser = z.infer<typeof insertUserSchema>;
+
 export type UserInventory = typeof userInventory.$inferSelect;
 export type InsertUserInventory = z.infer<typeof insertUserInventorySchema>;
 
