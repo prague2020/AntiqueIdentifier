@@ -138,8 +138,8 @@ export default function Landing() {
                 </div>
                 
                 {/* Floating Badge */}
-                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground px-3 py-1.5 rounded-full shadow-lg font-semibold text-sm">
-                  Instant AI
+                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg font-semibold">
+                  Instant AI Analysis
                 </div>
               </div>
             </div>
