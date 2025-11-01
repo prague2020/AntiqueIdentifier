@@ -81,18 +81,29 @@ app.use((req, res, next) => {
           log(`⚠️ Session cleanup error (non-fatal): ${error.message || error}`);
         }
         
-        // Then auto-seed demo data if database is empty
+        // Then auto-seed demo data if database is empty or data is corrupted
         try {
-          const result = await db.select({ count: sql<number>`count(*)` }).from(listings);
-          const count = Number(result[0]?.count || 0);
+          const result = await db.select({ 
+            count: sql<number>`count(*)`,
+            validPrices: sql<number>`count(CASE WHEN price IS NOT NULL OR current_bid IS NOT NULL THEN 1 END)`
+          }).from(listings);
           
-          if (count === 0) {
-            log("🌱 Database empty - auto-seeding demo data...");
+          const count = Number(result[0]?.count || 0);
+          const validPrices = Number(result[0]?.validPrices || 0);
+          
+          // Re-seed if database is empty OR has corrupted data (missing prices)
+          if (count === 0 || validPrices < count * 0.5) {
+            if (count > 0) {
+              log(`🔄 Found ${count} listings but ${count - validPrices} have missing prices - clearing and re-seeding...`);
+              await db.delete(listings);
+            } else {
+              log("🌱 Database empty - auto-seeding demo data...");
+            }
             const { seedDemoData } = await import("./seed-demo-data");
             await seedDemoData();
             log("✅ Demo data seeded!");
           } else {
-            log(`📊 Found ${count} listings - skipping seed`);
+            log(`📊 Found ${count} valid listings - skipping seed`);
           }
         } catch (error: any) {
           log(`⚠️ Auto-seed error (non-fatal): ${error.message || error}`);

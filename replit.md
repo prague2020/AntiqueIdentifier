@@ -79,13 +79,26 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
 - MakeOfferDialog component for price negotiation, ReviewsSection component for displaying ratings and reviews with star visualization
 - ImageGallery component with zoom modal, thumbnail navigation, and responsive design
 
+## Production Deployment
+
+**Auto-Recovery System:**
+- **Session Cleanup**: On server startup, automatically truncates the `sessions` table to clear old/incompatible sessions from previous auth systems (prevents deserialization crashes)
+- **Data Validation**: Checks database for corrupted data by verifying that at least 50% of listings have valid prices (either `price` or `currentBid` set)
+- **Auto-Seeding**: If database is empty or has corrupted data (<50% valid prices), automatically deletes old listings and seeds fresh demo data with 8 auctions, 6 catalog items, and 5 fractional assets
+- **Non-Fatal Error Handling**: All startup tasks (session cleanup, data validation, seeding) are wrapped in try-catch blocks to prevent server crashes
+
+**Production Database Requirements:**
+- All marketplace listings must have valid prices (catalog items need `price`, auctions need `currentBid`)
+- Images must use reliable CDN URLs (Unsplash with proper parameters)
+- Demo data is automatically seeded on first deployment or when data corruption is detected
+
 ## External Dependencies
 
 *   **Primary Image Recognition**: Nyckel API (function: 966ipc2u57dqbcv0) for AI-powered image search and classification.
 *   **Fallback Visual Search**: Google Lens via SerpApi for visual similarity search when Nyckel confidence is low.
 *   **AI Analysis & Enrichment**: OpenAI GPT-4 (via Replit AI Integrations) for generating structured antique descriptions, history, and price estimates from visual matches.
-*   **Authentication Provider**: Replit Auth (OpenID Connect) for user authentication and profile syncing.
+*   **Authentication Provider**: Passport Local Strategy with username/password authentication, sessions stored in PostgreSQL
 *   **Database Service**: Neon PostgreSQL for serverless database persistence.
-*   **CDN/External Assets**: Google Fonts for typography.
+*   **CDN/External Assets**: Google Fonts for typography, Unsplash for demo product images.
 *   **Data Import Service**: Smithsonian Open Access API for importing Eastern art objects, including metadata and images.
 *   **Payment Processing**: Stripe for handling payments, reserve fees, commission deductions, and seller payouts.
