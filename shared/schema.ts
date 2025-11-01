@@ -28,8 +28,8 @@ export const sessions = pgTable(
 // User storage table
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: varchar("username", { length: 255 }).unique().notNull(),
-  password: varchar("password", { length: 255 }).notNull(),
+  username: varchar("username", { length: 255 }).unique(),
+  password: varchar("password", { length: 255 }),
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),

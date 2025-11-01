@@ -1,7 +1,7 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { 
   Package, 
@@ -34,8 +34,10 @@ import { useState } from "react";
 import logoImage from "@assets/mettilog_1761963265949.png";
 
 export function AppHeader() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, logoutMutation } = useAuth();
+  const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isAuthenticated = !!user;
 
   const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
@@ -57,11 +59,12 @@ export function AppHeader() {
   });
 
   const handleLogin = () => {
-    window.location.href = '/api/login';
+    setLocation('/auth');
   };
 
-  const handleLogout = () => {
-    window.location.href = '/api/logout';
+  const handleLogout = async () => {
+    await logoutMutation.mutateAsync();
+    setLocation('/');
   };
 
   const closeMobileMenu = () => {
