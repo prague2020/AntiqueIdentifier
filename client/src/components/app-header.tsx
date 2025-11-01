@@ -209,7 +209,7 @@ export function AppHeader() {
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild className="lg:hidden">
             <Button variant="ghost" className="p-2" data-testid="button-mobile-menu">
-              <Menu className="!h-9 !w-9" />
+              <Menu className="!h-9 !w-9 text-muted-foreground" />
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-72">
