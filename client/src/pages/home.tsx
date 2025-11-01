@@ -96,15 +96,6 @@ export default function Home() {
                 My Inventory
               </Button>
             </Link>
-            <Link href="/import">
-              <Button variant="outline" size="sm" data-testid="link-import">
-                <Database className="h-4 w-4 mr-2" />
-                Import Data
-              </Button>
-            </Link>
-            <div className="text-sm text-muted-foreground hidden sm:block">
-              Powered by Nyckel AI
-            </div>
           </div>
         </div>
       </header>
