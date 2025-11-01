@@ -1,6 +1,9 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { db } from "./db";
+import { listings } from "@shared/schema";
+import { sql } from "drizzle-orm";
 
 const app = express();
 app.use(express.json());
@@ -46,6 +49,30 @@ app.use((req, res, next) => {
     res.status(status).json({ message });
     throw err;
   });
+
+  // Auto-seed demo data on startup if database is empty (for production demo site)
+  try {
+    const listingCount = await db.select({ count: sql<number>`count(*)` }).from(listings);
+    if (listingCount[0]?.count === 0 || listingCount[0]?.count === '0') {
+      log("🌱 Database is empty, auto-seeding demo data for production...");
+      
+      // Call the seed endpoint internally
+      const seedResponse = await fetch('http://localhost:5000/api/admin/seed-demo-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      
+      if (seedResponse.ok) {
+        log("✅ Demo data seeded successfully!");
+      } else {
+        log("⚠️ Failed to seed demo data");
+      }
+    } else {
+      log(`📊 Database already has ${listingCount[0]?.count} listings, skipping auto-seed`);
+    }
+  } catch (error) {
+    log(`⚠️ Error checking/seeding database: ${error}`);
+  }
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
