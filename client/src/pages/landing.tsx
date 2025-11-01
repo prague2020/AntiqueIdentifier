@@ -129,13 +129,6 @@ export default function Landing() {
               </div>
             </div>
           </div>
-
-          {/* Tagline */}
-          <div className="text-center mt-16">
-            <p className="text-2xl font-semibold text-primary" data-testid="text-tagline">
-              The world's fastest growing art and antique website
-            </p>
-          </div>
         </div>
       </section>
 
