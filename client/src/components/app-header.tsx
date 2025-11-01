@@ -13,7 +13,8 @@ import {
   Shield,
   CreditCard,
   Heart,
-  Bell
+  Bell,
+  Menu
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -22,10 +23,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { useState } from "react";
 import logoImage from "@assets/mettilog_1761963265949.png";
 
 export function AppHeader() {
   const { user, isAuthenticated } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
@@ -54,21 +64,27 @@ export function AppHeader() {
     window.location.href = '/api/logout';
   };
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
     <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        {/* Logo - Always Visible */}
         <Link href="/">
           <div className="cursor-pointer hover-elevate rounded-md px-2 py-1">
             <img 
               src={logoImage}
               alt="Metti Art" 
-              className="h-10 w-auto"
+              className="h-8 md:h-10 w-auto"
               data-testid="logo-image"
             />
           </div>
         </Link>
 
-        <div className="flex items-center gap-3">
+        {/* Desktop Navigation - Hidden on Mobile */}
+        <div className="hidden lg:flex items-center gap-3">
           <Link href="/catalog">
             <Button variant="default" size="sm" data-testid="link-catalog">
               <Package className="h-4 w-4 mr-2" />
@@ -188,6 +204,133 @@ export function AppHeader() {
             </Button>
           )}
         </div>
+
+        {/* Mobile Hamburger Menu */}
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+          <SheetTrigger asChild className="lg:hidden">
+            <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+              <Menu className="h-6 w-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-72">
+            <SheetHeader>
+              <SheetTitle>Menu</SheetTitle>
+            </SheetHeader>
+            <div className="flex flex-col gap-4 mt-6">
+              {/* Main Navigation */}
+              <div className="flex flex-col gap-2">
+                <Link href="/catalog">
+                  <Button variant="outline" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-catalog">
+                    <Package className="h-4 w-4 mr-2" />
+                    Catalog
+                  </Button>
+                </Link>
+                <Link href="/auctions">
+                  <Button variant="outline" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-auctions">
+                    <Package className="h-4 w-4 mr-2" />
+                    Auctions
+                  </Button>
+                </Link>
+                <Link href="/invest">
+                  <Button variant="outline" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-invest">
+                    <Package className="h-4 w-4 mr-2" />
+                    Invest
+                  </Button>
+                </Link>
+              </div>
+
+              {isAuthenticated ? (
+                <>
+                  <div className="border-t pt-4 flex flex-col gap-2">
+                    <Link href="/inventory">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-inventory">
+                        <Package className="h-4 w-4 mr-2" />
+                        My Collection
+                      </Button>
+                    </Link>
+
+                    <Link href="/watchlist">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-watchlist">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Watchlist
+                      </Button>
+                    </Link>
+
+                    <Link href="/messages">
+                      <Button variant="ghost" className="w-full justify-start relative" onClick={closeMobileMenu} data-testid="mobile-link-messages">
+                        <MessageSquare className="h-4 w-4 mr-2" />
+                        Messages
+                        {unreadMessagesCount > 0 && (
+                          <Badge className="ml-auto" data-testid="mobile-badge-unread-messages">
+                            {unreadMessagesCount}
+                          </Badge>
+                        )}
+                      </Button>
+                    </Link>
+
+                    <Link href="/notifications">
+                      <Button variant="ghost" className="w-full justify-start relative" onClick={closeMobileMenu} data-testid="mobile-link-notifications">
+                        <Bell className="h-4 w-4 mr-2" />
+                        Notifications
+                        {unreadNotificationCount > 0 && (
+                          <Badge className="ml-auto" data-testid="mobile-badge-unread-notifications">
+                            {unreadNotificationCount}
+                          </Badge>
+                        )}
+                      </Button>
+                    </Link>
+
+                    {user?.accountType === 'dealer' && (
+                      <Link href="/pos">
+                        <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-pos">
+                          <CreditCard className="h-4 w-4 mr-2" />
+                          POS
+                        </Button>
+                      </Link>
+                    )}
+
+                    {adminCheck?.isAdmin && (
+                      <Link href="/admin">
+                        <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-link-admin">
+                          <Shield className="h-4 w-4 mr-2" />
+                          Admin
+                        </Button>
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="border-t pt-4 flex flex-col gap-2">
+                    <div className="px-2 py-1 text-sm font-medium text-muted-foreground">
+                      {user?.firstName || 'Account'}
+                    </div>
+                    <Link href="/seller/dashboard">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-menu-dashboard">
+                        <LayoutDashboard className="h-4 w-4 mr-2" />
+                        Seller Dashboard
+                      </Button>
+                    </Link>
+                    <Button variant="ghost" className="w-full justify-start" onClick={() => { closeMobileMenu(); handleLogout(); }} data-testid="mobile-menu-logout">
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Log Out
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="border-t pt-4">
+                  <Button 
+                    onClick={() => { closeMobileMenu(); handleLogin(); }}
+                    variant="default"
+                    className="w-full"
+                    data-testid="mobile-button-login"
+                  >
+                    <User className="h-4 w-4 mr-2" />
+                    Log In
+                  </Button>
+                </div>
+              )}
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );
