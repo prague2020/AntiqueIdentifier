@@ -22,6 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import logoImage from "@assets/mettilog_1761963265949.png";
 
 export function AppHeader() {
   const { user, isAuthenticated } = useAuth();
@@ -59,7 +60,7 @@ export function AppHeader() {
         <Link href="/">
           <div className="cursor-pointer hover-elevate rounded-md px-2 py-1">
             <img 
-              src="/attached_assets/mettilog_1761963265949.png" 
+              src={logoImage}
               alt="Metti Art" 
               className="h-10"
               data-testid="logo-image"
