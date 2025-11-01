@@ -273,15 +273,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Seed demo data endpoint - no admin required
   app.post('/api/admin/seed-demo-data', async (req: any, res) => {
     try {
-      const { seedDemoData } = await import('./seed-demo-data');
-      await seedDemoData();
+      console.log("🌱 Seeding demo data...");
+
+      // Create demo user
+      const [demoUser] = await db
+        .insert(users)
+        .values({
+          id: "demo-user-001",
+          email: "demo@antiqueauction.com",
+          firstName: "Demo",
+          lastName: "Seller",
+          accountType: "dealer",
+        })
+        .onConflictDoNothing()
+        .returning();
+      
+      const demoUserId = demoUser?.id || "demo-user-001";
+
+      // Insert auction listings
+      await db.insert(listings).values([
+        {
+          userId: demoUserId,
+          itemName: "18th Century Chinese Porcelain Vase",
+          category: "Ceramics",
+          description: "Exquisite Qing Dynasty blue and white porcelain vase",
+          imageUrl: "https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800",
+          listingType: "auction",
+          reservePrice: "8500.00",
+          currentBid: "7200.00",
+          marketPrice: "12000.00",
+          status: "active",
+          auctionEndDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+        },
+        // Add more listings here as needed
+      ]).onConflictDoNothing();
+
       res.json({ 
         success: true, 
         message: "Demo data seeded successfully",
         details: {
-          auctions: 8,
-          catalogItems: 6,
-          fractionalAssets: 5,
+          auctions: 1,
+          catalogItems: 0,
+          fractionalAssets: 0,
           demoUser: 1
         }
       });
