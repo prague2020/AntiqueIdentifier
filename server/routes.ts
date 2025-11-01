@@ -5,7 +5,15 @@ import { storage } from "./storage";
 import { db } from "./db";
 import { users, insertPosSaleSchema, listings, transactions } from "@shared/schema";
 import { eq, and, ne, sql } from "drizzle-orm";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth } from "./auth";
+
+// Middleware to check if user is authenticated
+function isAuthenticated(req: any, res: any, next: any) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.status(401).send('Unauthorized');
+}
 import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
@@ -168,7 +176,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
     
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
       
       if (!user || !user.isAdmin) {
@@ -185,7 +193,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
       res.json(user);
     } catch (error) {
@@ -197,7 +205,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin routes
   app.get('/api/admin/check', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
       res.json({ isAdmin: user?.isAdmin || false });
     } catch (error) {
@@ -246,7 +254,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/admin/create-first-admin', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const allUsers = await db.select().from(users).where(eq(users.isAdmin, true));
       
       if (allUsers.length > 0) {
@@ -563,7 +571,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No image file provided" });
       }
 
-      const userId = req.isAuthenticated() ? req.user.claims.sub : null;
+      const userId = req.isAuthenticated() ? req.user.id : null;
       const skipNyckel = req.body.skipNyckel === 'true';
 
       console.log(`Search request - skipNyckel: ${skipNyckel}`);
@@ -716,7 +724,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!req.isAuthenticated()) {
         return res.json([]);
       }
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const history = await storage.getUserSearchHistory(userId);
       res.json(history);
     } catch (error) {
@@ -800,7 +808,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // User Inventory endpoints
   app.post('/api/inventory', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const inventoryData = req.body;
       
       const item = await storage.createInventoryItem({
@@ -817,7 +825,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/inventory', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const items = await storage.getUserInventory(userId);
       res.json(items);
     } catch (error) {
@@ -828,7 +836,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const item = await storage.getInventoryItem(parseInt(req.params.id));
       
       if (!item || item.userId !== userId) {
@@ -844,7 +852,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const item = await storage.getInventoryItem(parseInt(req.params.id));
       
       if (!item || item.userId !== userId) {
@@ -861,7 +869,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/inventory/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const item = await storage.getInventoryItem(parseInt(req.params.id));
       
       if (!item || item.userId !== userId) {
@@ -879,7 +887,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Listing endpoints
   app.post('/api/listings', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingData = req.body;
       
       const listing = await storage.createListing({
@@ -896,7 +904,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/listings', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listings = await storage.getUserListings(userId);
       res.json(listings);
     } catch (error) {
@@ -908,7 +916,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Search and filter endpoints (must come BEFORE :id route)
   app.get('/api/listings/search', async (req: any, res) => {
     try {
-      const userId = req.isAuthenticated() ? req.user.claims.sub : undefined;
+      const userId = req.isAuthenticated() ? req.user.id : undefined;
       
       const params = {
         query: req.query.q as string | undefined,
@@ -975,7 +983,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch('/api/listings/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listing = await storage.getListing(parseInt(req.params.id));
       
       if (!listing || listing.userId !== userId) {
@@ -992,7 +1000,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/listings/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listing = await storage.getListing(parseInt(req.params.id));
       
       if (!listing || listing.userId !== userId) {
@@ -1040,7 +1048,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Watchlist endpoints
   app.post('/api/watchlist/:listingId', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingId = parseInt(req.params.listingId);
 
       if (isNaN(listingId)) {
@@ -1062,7 +1070,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/watchlist/:listingId', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingId = parseInt(req.params.listingId);
 
       if (isNaN(listingId)) {
@@ -1079,7 +1087,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/watchlist', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const watchlist = await storage.getUserWatchlist(userId);
       res.json(watchlist);
     } catch (error) {
@@ -1098,7 +1106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const watchCount = await storage.getWatchlistCount(listingId);
       const isWatched = req.isAuthenticated() 
-        ? await storage.checkWatchlist(req.user.claims.sub, listingId)
+        ? await storage.checkWatchlist(req.user.id, listingId)
         : false;
 
       res.json({ isWatched, watchCount });
@@ -1111,7 +1119,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Notification endpoints
   app.get('/api/notifications', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const limit = parseInt(req.query.limit as string) || 50;
       const notifications = await storage.getUserNotifications(userId, limit);
       res.json(notifications);
@@ -1123,7 +1131,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/notifications/unread-count', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const count = await storage.getUnreadNotificationCount(userId);
       res.json({ count });
     } catch (error) {
@@ -1134,7 +1142,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/notifications/:id/read', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const notificationId = parseInt(req.params.id);
       
       if (isNaN(notificationId)) {
@@ -1151,7 +1159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/notifications/read-all', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       await storage.markAllNotificationsRead(userId);
       res.status(204).send();
     } catch (error) {
@@ -1162,7 +1170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/notifications/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const notificationId = parseInt(req.params.id);
       
       if (isNaN(notificationId)) {
@@ -1180,7 +1188,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Review endpoints
   app.post('/api/reviews', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { listingId, sellerId, transactionId, rating, title, comment } = req.body;
 
       if (!listingId || !sellerId || !rating) {
@@ -1249,7 +1257,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/reviews/:id/response', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const reviewId = parseInt(req.params.id);
       const { response } = req.body;
 
@@ -1268,7 +1276,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Offer endpoints
   app.post('/api/offers', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { listingId, offerAmount, message } = req.body;
 
       if (!listingId || !offerAmount) {
@@ -1319,7 +1327,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/listings/:id/offers', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingId = parseInt(req.params.id);
       
       if (isNaN(listingId)) {
@@ -1345,7 +1353,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/offers/received', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const offers = await storage.getReceivedOffers(userId);
       res.json(offers);
     } catch (error) {
@@ -1356,7 +1364,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/offers/sent', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const offers = await storage.getSentOffers(userId);
       res.json(offers);
     } catch (error) {
@@ -1367,7 +1375,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/offers/:id/accept', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const offerId = parseInt(req.params.id);
       
       if (isNaN(offerId)) {
@@ -1387,7 +1395,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/offers/:id/decline', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const offerId = parseInt(req.params.id);
       
       if (isNaN(offerId)) {
@@ -1405,7 +1413,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Saved search endpoints
   app.post('/api/saved-searches', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { 
         searchName, 
         searchQuery, 
@@ -1442,7 +1450,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/saved-searches', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const savedSearches = await storage.getUserSavedSearches(userId);
       res.json(savedSearches);
     } catch (error) {
@@ -1453,7 +1461,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/saved-searches/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const searchId = parseInt(req.params.id);
       
       if (isNaN(searchId)) {
@@ -1565,7 +1573,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Seller analytics endpoint
   app.get('/api/seller/analytics', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
 
       // Get all seller's active listings
       const sellerListings = await db
@@ -1644,7 +1652,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Bid endpoints
   app.post('/api/bids', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { listingId, bidAmount } = req.body;
 
       if (!listingId || !bidAmount) {
@@ -1716,7 +1724,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Message endpoints
   app.post('/api/messages', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { recipientId, listingId, content } = req.body;
 
       if (!recipientId || !content || content.trim() === '') {
@@ -1758,7 +1766,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/messages/conversations', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const conversations = await storage.getConversations(userId);
       res.json(conversations);
     } catch (error) {
@@ -1769,7 +1777,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/messages/conversation/:partnerId', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { partnerId } = req.params;
 
       if (!partnerId) {
@@ -1800,7 +1808,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/messages/listing/:listingId', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingId = parseInt(req.params.listingId);
 
       if (isNaN(listingId)) {
@@ -1823,7 +1831,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/messages/unread-count', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const count = await storage.getUnreadCount(userId);
       res.json({ count });
     } catch (error) {
@@ -1834,7 +1842,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch('/api/messages/:messageId/read', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const messageId = parseInt(req.params.messageId);
 
       if (isNaN(messageId)) {
@@ -1857,7 +1865,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auction endpoints
   app.post('/api/auction/:listingId/checkout', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const listingId = parseInt(req.params.listingId);
 
       if (isNaN(listingId)) {
@@ -1985,7 +1993,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const hasEnded = listing.auctionEndDate ? new Date(listing.auctionEndDate) < new Date() : false;
       const highestBid = bids.length > 0 ? bids[0] : null;
       
-      const userId = req.isAuthenticated() ? req.user.claims.sub : null;
+      const userId = req.isAuthenticated() ? req.user.id : null;
       const isWinner = userId && highestBid ? highestBid.userId === userId : false;
 
       res.json({
@@ -2007,7 +2015,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Stripe Checkout endpoints
   app.post('/api/create-checkout-session', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { listingId } = req.body;
 
       if (!listingId) {
@@ -2097,7 +2105,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Seller dashboard endpoint
   app.get('/api/seller/dashboard', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
 
       const listings = await storage.getUserListings(userId);
       const transactions = await storage.getTransactionsBySeller(userId);
@@ -2169,7 +2177,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // POS endpoints
   app.post('/api/pos/sales', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || user.accountType !== 'dealer') {
@@ -2199,7 +2207,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/sales', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || user.accountType !== 'dealer') {
@@ -2217,7 +2225,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/sales/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || user.accountType !== 'dealer') {
@@ -2243,7 +2251,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/stats', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || user.accountType !== 'dealer') {
@@ -2261,7 +2269,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Stripe Connect endpoints
   app.post('/api/stripe/connect/onboard', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || !user.email) {
@@ -2302,7 +2310,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/stripe/connect/onboard/refresh', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || !user.stripeAccountId) {
@@ -2326,7 +2334,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/stripe/connect/dashboard', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || !user.stripeAccountId) {
@@ -2343,7 +2351,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/stripe/connect/status', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const user = await storage.getUser(userId);
 
       if (!user || !user.stripeAccountId) {
@@ -2416,7 +2424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payout endpoints
   app.get('/api/payouts', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const payouts = await storage.getSellerPayouts(userId);
       res.json(payouts);
     } catch (error) {
@@ -2517,7 +2525,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/fractional-assets/buy', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { assetId, shares } = req.body;
 
       if (!assetId || !shares || shares < 1) {
