@@ -1,6 +1,9 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { db } from "./db";
+import { listings } from "@shared/schema";
+import { sql } from "drizzle-orm";
 
 const app = express();
 app.use(express.json());
@@ -67,5 +70,26 @@ app.use((req, res, next) => {
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
+    
+    // Auto-seed demo data in production if database is empty
+    // This runs in background and won't crash the server if it fails
+    setImmediate(async () => {
+      try {
+        const result = await db.select({ count: sql<number>`count(*)` }).from(listings);
+        const count = Number(result[0]?.count || 0);
+        
+        if (count === 0) {
+          log("🌱 Database empty - auto-seeding demo data...");
+          const { seedDemoData } = await import("./seed-demo-data");
+          await seedDemoData();
+          log("✅ Demo data seeded!");
+        } else {
+          log(`📊 Found ${count} listings - skipping seed`);
+        }
+      } catch (error: any) {
+        // Don't crash the server - just log the error
+        log(`⚠️ Auto-seed error (non-fatal): ${error.message || error}`);
+      }
+    });
   });
 })();
