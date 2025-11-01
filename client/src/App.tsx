@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import ImportPage from "@/pages/import";
 import InventoryPage from "@/pages/inventory";
@@ -26,11 +27,16 @@ import CategoryBrowsePage from "@/pages/category-browse";
 import BulkUploadPage from "@/pages/bulk-upload";
 import AuctionCatalogPage from "@/pages/auction-catalog";
 import FractionalMarketplacePage from "@/pages/fractional-marketplace";
+import CatalogPage from "@/pages/catalog";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Landing} />
+      <Route path="/identify" component={Home} />
+      <Route path="/catalog" component={CatalogPage} />
+      <Route path="/auctions" component={AuctionCatalogPage} />
+      <Route path="/invest" component={FractionalMarketplacePage} />
       <Route path="/marketplace" component={MarketplacePage} />
       <Route path="/marketplace/browse" component={MarketplaceBrowsePage} />
       <Route path="/watchlist" component={WatchlistPage} />
@@ -48,8 +54,6 @@ function Router() {
       <Route path="/analytics" component={AnalyticsDashboardPage} />
       <Route path="/categories" component={CategoryBrowsePage} />
       <Route path="/bulk-upload" component={BulkUploadPage} />
-      <Route path="/auction-catalog" component={AuctionCatalogPage} />
-      <Route path="/fractional" component={FractionalMarketplacePage} />
       <Route path="/admin" component={AdminPanel} />
       <Route path="/pos" component={PosPage} />
       <Route component={NotFound} />

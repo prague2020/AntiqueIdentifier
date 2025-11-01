@@ -1,188 +1,230 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Camera, Search, TrendingUp, History, Shield, Zap } from "lucide-react";
+import { Link } from 'wouter';
+import { AppHeader } from '@/components/app-header';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Camera, Gavel, TrendingUp, Shield, Zap } from 'lucide-react';
 
 export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Search className="h-7 w-7 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Antique Identifier</h1>
-          </div>
-          <Button 
-            onClick={() => window.location.href = '/api/login'}
-            data-testid="button-login"
-            size="default"
-          >
-            Log In
-          </Button>
-        </div>
-      </header>
+      <AppHeader />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-              Identify Antiques Instantly with AI
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground mb-8">
-              Upload a photo or take a picture to discover detailed information, pricing, and auction history for valuable antique items. Powered by advanced image recognition technology.
-            </p>
-            <Button 
-              size="lg"
-              onClick={() => window.location.href = '/api/login'}
-              data-testid="button-get-started"
-              className="text-lg px-8 py-6 h-auto"
-            >
-              Get Started
-            </Button>
-          </div>
-
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
-            <Card className="hover-elevate">
-              <CardContent className="p-6">
-                <div className="flex flex-col items-center text-center gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 py-20">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Text Content */}
+            <div className="space-y-6">
+              <h1 className="text-5xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
+                Sell Your Antiques in Seconds
+              </h1>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 flex-shrink-0">
                     <Camera className="h-6 w-6 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-card-foreground">Snap & Identify</h3>
-                  <p className="text-muted-foreground">
-                    Simply upload a photo or use your camera to capture an antique item for instant identification.
-                  </p>
+                  <p className="text-2xl text-foreground">Take a picture</p>
                 </div>
+                
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 flex-shrink-0">
+                    <Zap className="h-6 w-6 text-primary" />
+                  </div>
+                  <p className="text-2xl text-foreground">AI does the rest</p>
+                </div>
+              </div>
+
+              <p className="text-xl text-muted-foreground">
+                Our AI instantly identifies, values, and creates professional listings for your antiques and collectibles.
+              </p>
+
+              <div className="flex gap-4 pt-4">
+                <Link href="/identify">
+                  <Button size="lg" className="text-lg px-8" data-testid="button-try-it-out">
+                    TRY IT OUT
+                  </Button>
+                </Link>
+                <Link href="/catalog">
+                  <Button size="lg" variant="outline" className="text-lg px-8" data-testid="button-browse-catalog">
+                    Browse Catalog
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column - Phone Image */}
+            <div className="relative">
+              <div className="relative mx-auto max-w-sm">
+                {/* Phone Frame */}
+                <div className="relative bg-gradient-to-br from-primary/20 to-primary/5 rounded-[3rem] p-4 shadow-2xl border-8 border-foreground/10">
+                  <div className="bg-background rounded-[2.5rem] overflow-hidden shadow-lg">
+                    {/* Phone Screen */}
+                    <div className="aspect-[9/16] bg-gradient-to-br from-background to-muted flex flex-col items-center justify-center p-6">
+                      <div className="text-center space-y-4">
+                        <Camera className="h-20 w-20 text-primary mx-auto" />
+                        <p className="text-sm font-medium text-foreground">Snap a photo of your antique</p>
+                        <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto">
+                          <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
+                            <Camera className="h-6 w-6 text-primary-foreground" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Floating Badge */}
+                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg font-semibold">
+                  Instant AI Analysis
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Tagline */}
+          <div className="text-center mt-16">
+            <p className="text-2xl font-semibold text-primary" data-testid="text-tagline">
+              The world's fastest growing art and antique website
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
+            Three Ways to Buy & Sell
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Catalog */}
+            <Card className="hover-elevate">
+              <CardContent className="p-6 text-center space-y-4">
+                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mx-auto">
+                  <Shield className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">Catalog</h3>
+                <p className="text-muted-foreground">
+                  Buy quality antiques at fixed prices. Authenticated items with instant purchase.
+                </p>
+                <Link href="/catalog">
+                  <Button variant="outline" className="w-full" data-testid="button-view-catalog">
+                    View Catalog
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
+            {/* Auctions */}
             <Card className="hover-elevate">
-              <CardContent className="p-6">
-                <div className="flex flex-col items-center text-center gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <TrendingUp className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-card-foreground">Pricing & Valuation</h3>
-                  <p className="text-muted-foreground">
-                    Get detailed pricing information based on condition, market trends, and recent auction results.
-                  </p>
+              <CardContent className="p-6 text-center space-y-4">
+                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mx-auto">
+                  <Gavel className="h-8 w-8 text-primary" />
                 </div>
+                <h3 className="text-xl font-bold text-foreground">Auctions</h3>
+                <p className="text-muted-foreground">
+                  Bid on exceptional pieces. Live auctions with real-time bidding.
+                </p>
+                <Link href="/auctions">
+                  <Button variant="outline" className="w-full" data-testid="button-view-auctions">
+                    View Auctions
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
+            {/* Invest */}
             <Card className="hover-elevate">
-              <CardContent className="p-6">
-                <div className="flex flex-col items-center text-center gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <History className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-card-foreground">Auction History</h3>
-                  <p className="text-muted-foreground">
-                    Access comprehensive auction records with sale prices, dates, and provenance details.
-                  </p>
+              <CardContent className="p-6 text-center space-y-4">
+                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mx-auto">
+                  <TrendingUp className="h-8 w-8 text-primary" />
                 </div>
+                <h3 className="text-xl font-bold text-foreground">Invest</h3>
+                <p className="text-muted-foreground">
+                  Own shares in museum-quality antiques. Fractional ownership made easy.
+                </p>
+                <Link href="/invest">
+                  <Button variant="outline" className="w-full" data-testid="button-view-investments">
+                    View Investments
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="bg-muted/30 border-y border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="text-3xl font-bold text-center text-foreground mb-12">
-            Why Choose Antique Identifier?
+      {/* How It Works */}
+      <section className="py-16 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
+            How It Works
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="flex gap-4">
-              <div className="flex-shrink-0">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Zap className="h-5 w-5 text-primary" />
-                </div>
+          
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="text-center space-y-3">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground mx-auto text-xl font-bold">
+                1
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">Instant Results</h3>
-                <p className="text-muted-foreground">
-                  Our AI-powered system provides immediate identification and detailed information about your antiques.
-                </p>
-              </div>
+              <h3 className="font-semibold text-foreground">Upload Photo</h3>
+              <p className="text-sm text-muted-foreground">
+                Take a picture with your phone or upload from your computer
+              </p>
             </div>
 
-            <div className="flex gap-4">
-              <div className="flex-shrink-0">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Shield className="h-5 w-5 text-primary" />
-                </div>
+            <div className="text-center space-y-3">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground mx-auto text-xl font-bold">
+                2
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">Trusted Data</h3>
-                <p className="text-muted-foreground">
-                  Access verified pricing and auction records from reputable sources and historical databases.
-                </p>
-              </div>
+              <h3 className="font-semibold text-foreground">AI Identifies</h3>
+              <p className="text-sm text-muted-foreground">
+                Our advanced AI analyzes and identifies your item instantly
+              </p>
             </div>
 
-            <div className="flex gap-4">
-              <div className="flex-shrink-0">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Search className="h-5 w-5 text-primary" />
-                </div>
+            <div className="text-center space-y-3">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground mx-auto text-xl font-bold">
+                3
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">Comprehensive Database</h3>
-                <p className="text-muted-foreground">
-                  Search through thousands of cataloged antiques with detailed descriptions and provenance.
-                </p>
-              </div>
+              <h3 className="font-semibold text-foreground">Choose Listing Type</h3>
+              <p className="text-sm text-muted-foreground">
+                List for fixed-price sale or create an auction
+              </p>
             </div>
 
-            <div className="flex gap-4">
-              <div className="flex-shrink-0">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <History className="h-5 w-5 text-primary" />
-                </div>
+            <div className="text-center space-y-3">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground mx-auto text-xl font-bold">
+                4
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">Search History</h3>
-                <p className="text-muted-foreground">
-                  Keep track of all your searches and easily revisit previously identified items.
-                </p>
-              </div>
+              <h3 className="font-semibold text-foreground">Get Paid</h3>
+              <p className="text-sm text-muted-foreground">
+                Secure payment processing with automatic payouts
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-foreground mb-4">
-            Ready to Identify Your Antiques?
+      <section className="py-16 border-t border-border">
+        <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
+          <h2 className="text-4xl font-bold text-foreground">
+            Ready to Start Selling?
           </h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Join today and unlock the power of AI-driven antique identification and valuation.
+          <p className="text-xl text-muted-foreground">
+            Join thousands of collectors and dealers using our platform
           </p>
-          <Button 
-            size="lg"
-            onClick={() => window.location.href = '/api/login'}
-            data-testid="button-cta-login"
-            className="text-lg px-8 py-6 h-auto"
-          >
-            Get Started Now
-          </Button>
+          <div className="flex gap-4 justify-center">
+            <Link href="/identify">
+              <Button size="lg" className="text-lg px-8" data-testid="button-get-started">
+                Get Started
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <p className="text-center text-sm text-muted-foreground">
-            © 2025 Antique Identifier. All rights reserved.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
