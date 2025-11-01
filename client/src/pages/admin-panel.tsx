@@ -179,7 +179,7 @@ export default function AdminPanel() {
                     Database Management
                   </CardTitle>
                   <CardDescription>
-                    Seed the production database with demo data for showcasing the platform
+                    Seed the database with demo data for showcasing the platform
                   </CardDescription>
                 </CardHeader>
                 <CardContent>

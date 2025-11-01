@@ -270,8 +270,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Seed demo data endpoint
-  app.post('/api/admin/seed-demo-data', isAdmin, async (req: any, res) => {
+  // Seed demo data endpoint - no admin required
+  app.post('/api/admin/seed-demo-data', async (req: any, res) => {
     try {
       const { seedDemoData } = await import('./seed-demo-data');
       await seedDemoData();
