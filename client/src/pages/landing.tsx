@@ -8,7 +8,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Camera, Gavel, TrendingUp, Shield, Zap, ShoppingCart, Clock } from 'lucide-react';
 import { differenceInDays, differenceInHours } from 'date-fns';
 import type { ListingWithDetails } from '@shared/schema';
-import heroBackground from '@assets/stock_images/vintage_antique_orna_5e172fd6.jpg';
 
 export default function Landing() {
   // Fetch featured auctions
@@ -59,15 +58,8 @@ export default function Landing() {
       <AppHeader />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border">
-        {/* Background Image with Overlay */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBackground})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/85" />
-        
-        <div className="relative max-w-7xl mx-auto px-4 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 py-20">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Column - Text Content */}
             <div className="space-y-6">
@@ -102,7 +94,7 @@ export default function Landing() {
                   </Button>
                 </Link>
                 <Link href="/catalog">
-                  <Button size="lg" variant="outline" className="text-lg px-8 bg-background/50 backdrop-blur" data-testid="button-browse-catalog">
+                  <Button size="lg" variant="outline" className="text-lg px-8" data-testid="button-browse-catalog">
                     Browse Catalog
                   </Button>
                 </Link>
