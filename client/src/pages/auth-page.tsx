@@ -150,7 +150,7 @@ export default function AuthPage() {
                       </Button>
                     </form>
                   </Form>
-                </CardHeader>
+                </CardContent>
               </Card>
             </TabsContent>
 
