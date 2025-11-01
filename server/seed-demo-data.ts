@@ -136,6 +136,81 @@ async function seedDemoData() {
     await db.insert(listings).values(auctionListings);
     console.log(`✅ Added ${auctionListings.length} auction listings`);
 
+    // Fixed-Price Catalog Listings Data
+    const catalogListings = [
+      {
+        userId: demoUserId,
+        itemName: "Antique Brass Telescope",
+        category: "Collectibles",
+        description: "Beautiful 19th century brass telescope with mahogany tripod stand. Fully functional with original lenses. Perfect for collectors or nautical enthusiasts. Excellent condition with natural patina.",
+        imageUrl: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=800",
+        listingType: "fixed",
+        buyNowPrice: "850.00",
+        marketPrice: "950.00",
+        status: "active",
+      },
+      {
+        userId: demoUserId,
+        itemName: "Art Nouveau Bronze Sculpture",
+        category: "Art",
+        description: "Stunning Art Nouveau bronze sculpture of a dancer, circa 1910. Signed by the artist. Rich brown patina with excellent detail. Mounted on original marble base. A beautiful example of the period.",
+        imageUrl: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800",
+        listingType: "fixed",
+        buyNowPrice: "2400.00",
+        marketPrice: "2800.00",
+        status: "active",
+      },
+      {
+        userId: demoUserId,
+        itemName: "Vintage Leather Trunk",
+        category: "Furniture",
+        description: "Large antique steamer trunk with original leather covering and brass hardware. Interior features multiple compartments and original lining. Perfect for storage or as a statement piece. Circa 1920s.",
+        imageUrl: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800",
+        listingType: "fixed",
+        buyNowPrice: "650.00",
+        marketPrice: "750.00",
+        status: "active",
+      },
+      {
+        userId: demoUserId,
+        itemName: "Japanese Meiji Period Cloisonné Vase",
+        category: "Ceramics",
+        description: "Exquisite Japanese cloisonné vase from the Meiji period (1868-1912). Features intricate floral and bird designs with vibrant enamels on a deep blue ground. Excellent condition with no damage.",
+        imageUrl: "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800",
+        listingType: "fixed",
+        buyNowPrice: "1850.00",
+        marketPrice: "2200.00",
+        status: "active",
+      },
+      {
+        userId: demoUserId,
+        itemName: "Victorian Cameo Brooch",
+        category: "Jewelry",
+        description: "Beautiful Victorian-era shell cameo brooch set in ornate 14k gold frame. Depicts a classical female profile. Excellent carving detail. Comes with original presentation box. Circa 1880.",
+        imageUrl: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800",
+        listingType: "fixed",
+        buyNowPrice: "1200.00",
+        marketPrice: "1450.00",
+        status: "active",
+      },
+      {
+        userId: demoUserId,
+        itemName: "Antique Oak Roll-Top Desk",
+        category: "Furniture",
+        description: "Classic American oak roll-top desk, circa 1900. Features original hardware, multiple drawers and cubby holes. Roll-top functions smoothly. Perfect for home office or study. Professionally refinished.",
+        imageUrl: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800",
+        listingType: "fixed",
+        buyNowPrice: "1950.00",
+        marketPrice: "2300.00",
+        status: "active",
+      },
+    ];
+
+    // Insert catalog listings
+    console.log("🏪 Inserting catalog listings...");
+    await db.insert(listings).values(catalogListings);
+    console.log(`✅ Added ${catalogListings.length} catalog listings`);
+
     // Fractional Assets Data
     const fractionalAssetsData = [
       {
