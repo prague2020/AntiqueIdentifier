@@ -62,7 +62,7 @@ export function AppHeader() {
             <img 
               src={logoImage}
               alt="Metti Art" 
-              className="h-10"
+              className="h-10 w-auto"
               data-testid="logo-image"
             />
           </div>
