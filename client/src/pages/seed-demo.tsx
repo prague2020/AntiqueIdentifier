@@ -13,7 +13,8 @@ export default function SeedDemo() {
 
   const seedMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest('/api/admin/seed-demo-data', 'POST', {});
+      const response = await apiRequest('POST', '/api/admin/seed-demo-data');
+      return await response.json();
     },
     onSuccess: (data: any) => {
       setSeeded(true);

@@ -15,7 +15,8 @@ export default function BecomeAdmin() {
 
   const becomeAdminMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest('/api/admin/create-first-admin', 'POST', {});
+      const response = await apiRequest('POST', '/api/admin/create-first-admin');
+      return await response.json();
     },
     onSuccess: () => {
       setIsAdmin(true);
