@@ -2,7 +2,7 @@ import { db } from "./db";
 import { listings, fractionalAssets } from "@shared/schema";
 import { sql } from "drizzle-orm";
 
-async function seedDemoData() {
+export async function seedDemoData() {
   try {
     console.log("🌱 Seeding demo data...");
 
@@ -314,13 +314,15 @@ async function seedDemoData() {
   }
 }
 
-// Run the seed function
-seedDemoData()
-  .then(() => {
-    console.log("\n✅ Seeding complete");
-    process.exit(0);
-  })
-  .catch((error) => {
-    console.error("❌ Seeding failed:", error);
-    process.exit(1);
-  });
+// Run the seed function only if this file is executed directly
+if (require.main === module) {
+  seedDemoData()
+    .then(() => {
+      console.log("\n✅ Seeding complete");
+      process.exit(0);
+    })
+    .catch((error) => {
+      console.error("❌ Seeding failed:", error);
+      process.exit(1);
+    });
+}

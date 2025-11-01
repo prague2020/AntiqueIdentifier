@@ -270,6 +270,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Seed demo data endpoint
+  app.post('/api/admin/seed-demo-data', isAdmin, async (req: any, res) => {
+    try {
+      const { seedDemoData } = await import('./seed-demo-data');
+      await seedDemoData();
+      res.json({ 
+        success: true, 
+        message: "Demo data seeded successfully",
+        details: {
+          auctions: 8,
+          catalogItems: 6,
+          fractionalAssets: 5,
+          demoUser: 1
+        }
+      });
+    } catch (error) {
+      console.error("Error seeding demo data:", error);
+      res.status(500).json({ 
+        success: false,
+        message: "Failed to seed demo data",
+        error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
   // Image identification endpoint
   app.post('/api/search/identify', upload.single('image'), async (req: any, res) => {
     try {

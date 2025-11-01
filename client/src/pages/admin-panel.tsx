@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Shield, Loader2 } from "lucide-react";
+import { Shield, Loader2, Database } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
@@ -64,6 +64,26 @@ export default function AdminPanel() {
       toast({
         title: "Error",
         description: error.message || "Failed to update setting",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const seedDemoDataMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest('/api/admin/seed-demo-data', 'POST', {});
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Success!",
+        description: `Demo data seeded: ${data.details.auctions} auctions, ${data.details.catalogItems} catalog items, ${data.details.fractionalAssets} fractional assets`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/listings'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to seed demo data",
         variant: "destructive",
       });
     },
@@ -152,6 +172,52 @@ export default function AdminPanel() {
             </div>
           ) : (
             <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Database className="h-5 w-5" />
+                    Database Management
+                  </CardTitle>
+                  <CardDescription>
+                    Seed the production database with demo data for showcasing the platform
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="rounded-md border border-border bg-muted/30 p-4">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        This will add demo auction listings, catalog items, and fractional assets to your database. 
+                        Perfect for production sites being used as demos.
+                      </p>
+                      <ul className="text-sm text-muted-foreground space-y-1 mb-4">
+                        <li>• 8 Auction Listings (various categories)</li>
+                        <li>• 6 Fixed-Price Catalog Items</li>
+                        <li>• 5 Fractional Investment Assets</li>
+                        <li>• 1 Demo Dealer Account</li>
+                      </ul>
+                    </div>
+                    <Button
+                      onClick={() => seedDemoDataMutation.mutate()}
+                      disabled={seedDemoDataMutation.isPending}
+                      className="w-full"
+                      data-testid="button-seed-demo-data"
+                    >
+                      {seedDemoDataMutation.isPending ? (
+                        <>
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          Seeding Database...
+                        </>
+                      ) : (
+                        <>
+                          <Database className="h-4 w-4 mr-2" />
+                          Seed Demo Data
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
               <Card>
                 <CardHeader>
                   <CardTitle>Fixed-Price Commission Rate</CardTitle>
