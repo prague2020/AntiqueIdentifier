@@ -208,7 +208,7 @@ export function AppHeader() {
         {/* Mobile Hamburger Menu */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild className="lg:hidden">
-            <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+            <Button variant="ghost" className="p-2" data-testid="button-mobile-menu">
               <Menu className="h-10 w-10" />
             </Button>
           </SheetTrigger>
