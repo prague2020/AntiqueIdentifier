@@ -164,7 +164,7 @@ export default function CatalogPage() {
                           <div>
                             <div className="text-xs text-muted-foreground mb-1">Price</div>
                             <div className="text-2xl font-bold text-primary">
-                              ${parseFloat(listing.buyNowPrice || '0').toLocaleString()}
+                              ${parseFloat(listing.price || '0').toLocaleString()}
                             </div>
                           </div>
                           <Button variant="default" size="sm" data-testid={`button-buy-${listing.id}`}>

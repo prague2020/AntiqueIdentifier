@@ -366,7 +366,7 @@ export default function Landing() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-baseline gap-2">
                           <span className="text-xl font-bold text-primary">
-                            ${parseFloat(listing.buyNowPrice || '0').toLocaleString()}
+                            ${parseFloat(listing.price || '0').toLocaleString()}
                           </span>
                         </div>
                         <Button variant="default" size="sm">
