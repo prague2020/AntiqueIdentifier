@@ -42,9 +42,9 @@ export default function Landing() {
     },
   });
 
-  const getTimeRemaining = (endDate: string | null) => {
+  const getTimeRemaining = (endDate: Date | string | null) => {
     if (!endDate) return 'No end date';
-    const end = new Date(endDate);
+    const end = typeof endDate === 'string' ? new Date(endDate) : endDate;
     const now = new Date();
     const days = differenceInDays(end, now);
     const hours = differenceInHours(end, now) % 24;

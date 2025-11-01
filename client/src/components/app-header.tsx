@@ -57,9 +57,13 @@ export function AppHeader() {
     <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         <Link href="/">
-          <div className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md px-2 py-1">
-            <Package className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Metti Art</h1>
+          <div className="cursor-pointer hover-elevate rounded-md px-2 py-1">
+            <img 
+              src="/attached_assets/mettilog_1761963265949.png" 
+              alt="Metti Art" 
+              className="h-10"
+              data-testid="logo-image"
+            />
           </div>
         </Link>
 
