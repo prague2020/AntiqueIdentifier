@@ -4,6 +4,7 @@ import { setupVite, serveStatic, log } from "./vite";
 import { db } from "./db";
 import { listings } from "@shared/schema";
 import { sql } from "drizzle-orm";
+import { seedDemoData } from "./seed-demo-data";
 
 const app = express();
 app.use(express.json());
@@ -72,22 +73,21 @@ app.use((req, res, next) => {
     log(`serving on port ${port}`);
     
     // Auto-seed demo data AFTER server starts if database is empty (for production demo site)
-    try {
-      const listingCount = await db.select({ count: sql<number>`count(*)` }).from(listings);
-      const count = Number(listingCount[0]?.count || 0);
-      
-      if (count === 0) {
-        log("🌱 Database is empty, auto-seeding demo data for production...");
+    setTimeout(async () => {
+      try {
+        const listingCount = await db.select({ count: sql<number>`count(*)` }).from(listings);
+        const count = Number(listingCount[0]?.count || 0);
         
-        // Import and call seed function directly instead of HTTP
-        const { seedDemoData } = await import("./seed-demo-data");
-        await seedDemoData();
-        log("✅ Demo data seeded successfully!");
-      } else {
-        log(`📊 Database already has ${count} listings, skipping auto-seed`);
+        if (count === 0) {
+          log("🌱 Database is empty, auto-seeding demo data for production...");
+          await seedDemoData();
+          log("✅ Demo data seeded successfully!");
+        } else {
+          log(`📊 Database already has ${count} listings, skipping auto-seed`);
+        }
+      } catch (error) {
+        log(`⚠️ Error checking/seeding database: ${error}`);
       }
-    } catch (error) {
-      log(`⚠️ Error checking/seeding database: ${error}`);
-    }
+    }, 1000);
   });
 })();

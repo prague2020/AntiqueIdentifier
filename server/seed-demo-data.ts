@@ -313,16 +313,3 @@ export async function seedDemoData() {
     throw error;
   }
 }
-
-// Run the seed function only if this file is executed directly
-if (require.main === module) {
-  seedDemoData()
-    .then(() => {
-      console.log("\n✅ Seeding complete");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("❌ Seeding failed:", error);
-      process.exit(1);
-    });
-}
