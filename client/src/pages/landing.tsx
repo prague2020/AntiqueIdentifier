@@ -311,7 +311,7 @@ export default function Landing() {
                           No Image
                         </div>
                       )}
-                      <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground">
+                      <Badge className="absolute bottom-2 right-2 bg-destructive text-destructive-foreground">
                         <Clock className="h-3 w-3 mr-1" />
                         {getTimeRemaining(listing.auctionEndDate)}
                       </Badge>
