@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Camera, Gavel, TrendingUp, Shield, Zap, ShoppingCart, Clock } from 'lucide-react';
 import { differenceInDays, differenceInHours } from 'date-fns';
 import type { ListingWithDetails } from '@shared/schema';
+import antiqueImage from '@assets/stock_images/vintage_antique_vase_2fa387f6.jpg';
 
 export default function Landing() {
   // Fetch featured auctions
@@ -103,18 +104,32 @@ export default function Landing() {
 
             {/* Right Column - Phone Image */}
             <div className="relative">
-              <div className="relative mx-auto max-w-sm">
+              <div className="relative mx-auto max-w-xs">
                 {/* Phone Frame */}
-                <div className="relative bg-gradient-to-br from-primary/20 to-primary/5 rounded-[3rem] p-4 shadow-2xl border-8 border-foreground/10">
-                  <div className="bg-background rounded-[2.5rem] overflow-hidden shadow-lg">
+                <div className="relative bg-gradient-to-br from-primary/20 to-primary/5 rounded-[2.5rem] p-3 shadow-2xl border-[6px] border-foreground/10">
+                  <div className="bg-background rounded-[2rem] overflow-hidden shadow-lg">
                     {/* Phone Screen */}
-                    <div className="aspect-[9/16] bg-gradient-to-br from-background to-muted flex flex-col items-center justify-center p-6">
-                      <div className="text-center space-y-4">
-                        <Camera className="h-20 w-20 text-primary mx-auto" />
-                        <p className="text-sm font-medium text-foreground">Snap a photo of your antique</p>
-                        <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto">
-                          <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
-                            <Camera className="h-6 w-6 text-primary-foreground" />
+                    <div className="aspect-[9/16] bg-black relative overflow-hidden">
+                      <img 
+                        src={antiqueImage} 
+                        alt="Antique vase being identified" 
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Overlay UI Elements */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-black/0" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                        <div className="bg-white/10 backdrop-blur-md rounded-lg p-3 mb-3">
+                          <p className="text-sm font-medium mb-1">Analyzing...</p>
+                          <div className="flex items-center gap-2">
+                            <div className="h-1.5 flex-1 bg-white/20 rounded-full overflow-hidden">
+                              <div className="h-full bg-primary rounded-full w-3/4" />
+                            </div>
+                            <span className="text-xs">75%</span>
+                          </div>
+                        </div>
+                        <div className="flex justify-center">
+                          <div className="w-14 h-14 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center">
+                            <Camera className="h-7 w-7 text-primary-foreground" />
                           </div>
                         </div>
                       </div>
@@ -123,8 +138,8 @@ export default function Landing() {
                 </div>
                 
                 {/* Floating Badge */}
-                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg font-semibold">
-                  Instant AI Analysis
+                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 bg-primary text-primary-foreground px-3 py-1.5 rounded-full shadow-lg font-semibold text-sm">
+                  Instant AI
                 </div>
               </div>
             </div>
