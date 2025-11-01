@@ -87,7 +87,7 @@ export function AppHeader() {
               <Link href="/inventory">
                 <Button variant="ghost" size="sm" data-testid="link-inventory">
                   <Package className="h-4 w-4 mr-2" />
-                  My Inventory
+                  My Collection
                 </Button>
               </Link>
 
