@@ -20,17 +20,25 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Link } from 'wouter';
-import { PieChart, TrendingUp, Users, DollarSign, Package, Percent, Shield } from 'lucide-react';
+import { PieChart, TrendingUp, Users, DollarSign, Package, Percent, Shield, Coins, Zap } from 'lucide-react';
 import type { FractionalAssetWithDetails } from '@shared/schema';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function FractionalMarketplacePage() {
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [selectedAsset, setSelectedAsset] = useState<FractionalAssetWithDetails | null>(null);
   const [sharesToBuy, setSharesToBuy] = useState(1);
+  const [assetTypeFilter, setAssetTypeFilter] = useState<'all' | 'cash' | 'nft'>('all');
 
-  const { data: assets = [], isLoading } = useQuery<FractionalAssetWithDetails[]>({
+  const { data: allAssets = [], isLoading } = useQuery<FractionalAssetWithDetails[]>({
     queryKey: ['/api/fractional-assets'],
+  });
+
+  // Filter assets based on selected type
+  const assets = allAssets.filter(asset => {
+    if (assetTypeFilter === 'all') return true;
+    return asset.assetType === assetTypeFilter;
   });
 
   const buySharesMutation = useMutation({
@@ -150,6 +158,26 @@ export default function FractionalMarketplacePage() {
           </Card>
         </div>
 
+        {/* Asset Type Filter */}
+        <div className="flex items-center justify-center mb-8">
+          <Tabs value={assetTypeFilter} onValueChange={(value) => setAssetTypeFilter(value as 'all' | 'cash' | 'nft')} className="w-full max-w-md">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="all" data-testid="filter-all">
+                <Package className="h-4 w-4 mr-2" />
+                All Assets
+              </TabsTrigger>
+              <TabsTrigger value="cash" data-testid="filter-cash">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Cash-Based
+              </TabsTrigger>
+              <TabsTrigger value="nft" data-testid="filter-nft">
+                <Zap className="h-4 w-4 mr-2" />
+                NFT (OFT)
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+
         {/* Assets Grid */}
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -197,19 +225,34 @@ export default function FractionalMarketplacePage() {
                         <Package className="h-12 w-12" />
                       </div>
                     )}
-                    {asset.estimatedAnnualReturn && (
-                      <Badge className="absolute top-2 right-2 bg-green-500">
-                        {asset.estimatedAnnualReturn}% APY
-                      </Badge>
-                    )}
+                    <div className="absolute top-2 right-2 flex gap-2 flex-wrap justify-end">
+                      {asset.assetType === 'nft' && (
+                        <Badge className="bg-purple-600 hover:bg-purple-700">
+                          <Zap className="h-3 w-3 mr-1" />
+                          NFT
+                        </Badge>
+                      )}
+                      {asset.estimatedAnnualReturn && (
+                        <Badge className="bg-green-500 hover:bg-green-600">
+                          {asset.estimatedAnnualReturn}% APY
+                        </Badge>
+                      )}
+                    </div>
                   </div>
 
                   <CardHeader>
-                    {asset.category && (
-                      <Badge variant="outline" className="mb-2 w-fit">
-                        {asset.category}
-                      </Badge>
-                    )}
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      {asset.category && (
+                        <Badge variant="outline">
+                          {asset.category}
+                        </Badge>
+                      )}
+                      {asset.tokenStandard && (
+                        <Badge variant="secondary" className="text-xs">
+                          {asset.tokenStandard}
+                        </Badge>
+                      )}
+                    </div>
                     <CardTitle className="text-lg">{asset.itemName}</CardTitle>
                     <CardDescription className="line-clamp-2">
                       {asset.description}
