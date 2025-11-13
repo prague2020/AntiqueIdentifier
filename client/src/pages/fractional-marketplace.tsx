@@ -283,17 +283,28 @@ export default function FractionalMarketplacePage() {
                       <Progress value={ownershipPercentage} className="h-2" />
                     </div>
 
-                    <Dialog>
-                      <DialogTrigger asChild>
+                    {asset.assetType === 'nft' ? (
+                      <Link href={`/fractional/${asset.id}`}>
                         <Button 
                           className="w-full" 
                           disabled={asset.availableShares === 0}
-                          onClick={() => setSelectedAsset(asset)}
-                          data-testid={`button-invest-${asset.id}`}
+                          data-testid={`button-view-nft-${asset.id}`}
                         >
-                          {asset.availableShares === 0 ? 'Sold Out' : 'Invest Now'}
+                          {asset.availableShares === 0 ? 'Sold Out' : 'View NFT Details'}
                         </Button>
-                      </DialogTrigger>
+                      </Link>
+                    ) : (
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button 
+                            className="w-full" 
+                            disabled={asset.availableShares === 0}
+                            onClick={() => setSelectedAsset(asset)}
+                            data-testid={`button-invest-${asset.id}`}
+                          >
+                            {asset.availableShares === 0 ? 'Sold Out' : 'Invest Now'}
+                          </Button>
+                        </DialogTrigger>
                       <DialogContent>
                         <DialogHeader>
                           <DialogTitle>Purchase Shares</DialogTitle>
@@ -354,6 +365,7 @@ export default function FractionalMarketplacePage() {
                         )}
                       </DialogContent>
                     </Dialog>
+                    )}
                   </CardContent>
                 </Card>
               );

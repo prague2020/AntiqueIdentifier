@@ -2523,6 +2523,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/fractional-assets/:id', async (req, res) => {
+    try {
+      const assetId = parseInt(req.params.id);
+      if (isNaN(assetId)) {
+        return res.status(400).json({ message: "Invalid asset ID" });
+      }
+
+      const { fractionalAssets } = await import('@shared/schema');
+      const [asset] = await db
+        .select()
+        .from(fractionalAssets)
+        .where(eq(fractionalAssets.id, assetId));
+
+      if (!asset) {
+        return res.status(404).json({ message: "Asset not found" });
+      }
+
+      res.json(asset);
+    } catch (error) {
+      console.error("Error fetching fractional asset:", error);
+      res.status(500).json({ message: "Failed to fetch fractional asset" });
+    }
+  });
+
   app.post('/api/fractional-assets/buy', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.id;

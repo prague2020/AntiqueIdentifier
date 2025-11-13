@@ -31,6 +31,7 @@ import CategoryBrowsePage from "@/pages/category-browse";
 import BulkUploadPage from "@/pages/bulk-upload";
 import AuctionCatalogPage from "@/pages/auction-catalog";
 import FractionalMarketplacePage from "@/pages/fractional-marketplace";
+import FractionalAssetDetailPage from "@/pages/fractional-asset-detail";
 import CatalogPage from "@/pages/catalog";
 
 function Router() {
@@ -42,6 +43,8 @@ function Router() {
       <Route path="/catalog" component={CatalogPage} />
       <Route path="/auctions" component={AuctionCatalogPage} />
       <Route path="/invest" component={FractionalMarketplacePage} />
+      <Route path="/fractional" component={FractionalMarketplacePage} />
+      <Route path="/fractional/:id" component={FractionalAssetDetailPage} />
       <Route path="/marketplace" component={MarketplacePage} />
       <Route path="/marketplace/browse" component={MarketplaceBrowsePage} />
       <Route path="/watchlist" component={WatchlistPage} />
