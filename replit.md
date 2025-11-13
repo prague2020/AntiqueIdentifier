@@ -30,7 +30,12 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
 - **Fixed-Price Listings**: Buy Now functionality with 2.5% platform commission (configurable via admin panel)
 - **Auction Listings**: Real-time bidding system with countdown timers, 10% commission (configurable), and optional $50 reserve fee when reserve price equals market price
 - **Classical Auction Catalog**: Professional auction catalog view with lot numbers, detailed item descriptions, high-quality images, estimated values, and auction end dates. Grid layout with filtering by category and price range. Located at `/auction-catalog` with 8 demo auction lots.
-- **Fractional Asset Marketplace**: Investment platform for shared ownership of high-value antiques. Users can purchase fractional shares in museum-quality pieces (Fabergé eggs, Ming Dynasty artifacts, Tiffany lamps, etc.). Features include investment opportunities display, share purchase interface, portfolio tracking, estimated returns, and detailed provenance information. Located at `/fractional` with 5 investment-grade assets.
+- **Fractional Asset Marketplace**: Investment platform for shared ownership of high-value items with dual asset types:
+  - **Cash-Based Assets**: Traditional fractional ownership of museum-quality antiques (Fabergé eggs, Ming Dynasty artifacts, Tiffany lamps, etc.)
+  - **NFT-Based Assets**: Blockchain-secured fractional ownership using OFT (Omnichain Fungible Token) standard for real estate and art. Features configurable package sizes (5k, 10k, 25k, 50k shares), holder perks, and digital ownership rights
+  - Located at `/fractional` with filtering tabs (All Assets, Cash, NFT) and dedicated detail pages (`/fractional/:id`) for NFT package selection
+  - NFT assets display purple Zap icon badge, cash assets show Coins icon badge
+  - Demo data includes 5 cash assets and 4 NFT assets (Manhattan penthouse, Banksy art, Malibu villa, Ferrari 250 GTO)
 - **Auction Payment Flow**: Winners see checkout button when auction ends, real-time status polling (5s intervals), separate line items for bid amount and reserve fee, webhook-based transaction processing
 - **Stripe Integration**: Checkout sessions for both fixed-price and auctions, webhook processing for payment events, commission calculation and deduction, metadata tracking for transaction details
 - **Search & Browse**: Advanced search with text query, category filtering, price range filters, listing type filters, multiple sort options (price, date, ending soon, most watched), pagination with URL state management
@@ -67,7 +72,11 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
 - **Offers Table**: Buyer/listing association, offer amount, optional message, status tracking (pending/accepted/declined), expiration date, response timestamp
 - **Saved Searches Table**: Named searches, query parameters storage, email alert toggles, alert frequency settings, last alert tracking
 - **Listing Views Table**: Anonymous and authenticated view tracking, IP address capture for unique visitor counts, timestamp for analytics
-- **Fractional Assets Table**: High-value antique items available for fractional ownership, includes total value, share structure, provenance, condition, estimated returns, status tracking
+- **Fractional Assets Table**: High-value items available for fractional ownership (cash or NFT type), includes total value, share structure, provenance, condition, estimated returns, status tracking, plus NFT-specific fields:
+  - `assetType`: varchar(50) - 'cash' or 'nft'
+  - `tokenStandard`: varchar(50) - Token standard (e.g., 'OFT' for NFTs)
+  - `nftSizeOptions`: text[] - Array of package sizes ['5k', '10k', '25k', '50k']
+  - `perks`: text[] - Array of NFT holder benefits and rights
 - **Fractional Shares Table**: User ownership records of fractional shares, tracks shares owned per asset, purchase price, acquisition date
 - **Fractional Trades Table**: Complete transaction history for fractional asset trades, including purchase/sale records, share quantities, prices, timestamps
 
