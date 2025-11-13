@@ -211,13 +211,14 @@ export async function seedDemoData() {
     await db.insert(listings).values(catalogListings);
     console.log(`✅ Added ${catalogListings.length} catalog listings`);
 
-    // Fractional Assets Data
+    // Fractional Assets Data - Cash-based
     const fractionalAssetsData = [
       {
         itemName: "Rare Fabergé Imperial Egg Replica",
         description: "Museum-quality replica of the Imperial Fabergé egg commissioned by Tsar Nicholas II. Created by master craftsmen using authentic techniques and precious materials including gold, diamonds, and enamel. Own a piece of this extraordinary historical artifact.",
         category: "Jewelry",
         imageUrl: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800",
+        assetType: "cash",
         totalValue: "250000.00",
         totalShares: 100,
         availableShares: 73,
@@ -234,6 +235,7 @@ export async function seedDemoData() {
         description: "Extraordinary 15th century Ming Dynasty bronze Buddha statue. Standing 18 inches tall with original gilding and exceptional detail. Authenticated by leading Asian art experts. Represents a rare investment opportunity in museum-grade Chinese antiquities.",
         category: "Art",
         imageUrl: "https://images.unsplash.com/photo-1604762537081-85767cd843b5?w=800",
+        assetType: "cash",
         totalValue: "180000.00",
         totalShares: 100,
         availableShares: 45,
@@ -250,6 +252,7 @@ export async function seedDemoData() {
         description: "Exceptional 18th century Chippendale mahogany secretary desk with original brass hardware. Features secret compartments and hand-carved shell motifs. One of the finest examples of American colonial furniture available for fractional ownership.",
         category: "Furniture",
         imageUrl: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=800",
+        assetType: "cash",
         totalValue: "95000.00",
         totalShares: 100,
         availableShares: 62,
@@ -266,6 +269,7 @@ export async function seedDemoData() {
         description: "Curated collection of 25 ancient Roman gold Aurei coins spanning multiple emperors. Each coin authenticated and graded by NGC. Includes coins from Julius Caesar, Augustus, and Nero. Exceptional investment-grade numismatic collection.",
         category: "Collectibles",
         imageUrl: "https://images.unsplash.com/photo-1625806786037-2af608423424?w=800",
+        assetType: "cash",
         totalValue: "320000.00",
         totalShares: 100,
         availableShares: 88,
@@ -282,6 +286,7 @@ export async function seedDemoData() {
         description: "Iconic Tiffany Studios leaded glass dragonfly table lamp, circa 1905. Features intricate stained glass shade with over 300 individual pieces. Bronze base with original patina. One of the most sought-after American Art Nouveau pieces.",
         category: "Glass",
         imageUrl: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",
+        assetType: "cash",
         totalValue: "425000.00",
         totalShares: 100,
         availableShares: 34,
@@ -295,15 +300,102 @@ export async function seedDemoData() {
       },
     ];
 
-    // Insert fractional assets
+    // NFT Assets Data - Using OFT token standard
+    const nftAssetsData = [
+      {
+        itemName: "Luxury Manhattan Penthouse - NFT Shares",
+        description: "Own fractional NFT shares of a prime Manhattan penthouse at Central Park South. This 4,500 sq ft residence features panoramic city views, marble finishes, and access to 5-star amenities. Each NFT represents ownership rights with rental income distribution.",
+        category: "Real Estate",
+        imageUrl: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
+        assetType: "nft",
+        totalValue: "12500000.00",
+        totalShares: 10000,
+        availableShares: 7200,
+        pricePerShare: "1250.00",
+        estimatedAnnualReturn: "5.5",
+        maker: "Manhattan Luxury Properties LLC",
+        dateCreated: "2023",
+        condition: "Mint - Newly Constructed",
+        provenance: "Premium Central Park South location. Property managed by certified real estate management firm.",
+        tokenStandard: "OFT",
+        nftSizeOptions: ["5k", "10k", "25k", "50k"],
+        perks: ["Quarterly rental income distribution", "Annual property visit rights", "Priority booking for personal use (fee-based)", "Access to building amenities"],
+        status: "active",
+      },
+      {
+        itemName: "Banksy 'Girl with Balloon' Edition - NFT Collection",
+        description: "Authenticated limited edition print of Banksy's iconic 'Girl with Balloon' tokenized as NFT shares. Each token represents fractional ownership with rights to exhibition fees and future sale proceeds. Stored in museum-grade conditions.",
+        category: "Art",
+        imageUrl: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
+        assetType: "nft",
+        totalValue: "850000.00",
+        totalShares: 5000,
+        availableShares: 3400,
+        pricePerShare: "170.00",
+        estimatedAnnualReturn: "15.0",
+        maker: "Banksy",
+        dateCreated: "2006",
+        condition: "Excellent",
+        provenance: "Authenticated by Pest Control. Edition 127/500. Previously exhibited at Tate Modern.",
+        tokenStandard: "OFT",
+        nftSizeOptions: ["5k", "10k", "20k"],
+        perks: ["Share of exhibition rental fees", "Digital gallery display rights", "Voting rights on loan requests", "Annual valuation reports"],
+        status: "active",
+      },
+      {
+        itemName: "Malibu Beachfront Villa - Tokenized Property",
+        description: "Fractional ownership of a stunning 6-bedroom Malibu beachfront estate via NFT tokens. Direct ocean access, infinity pool, and celebrity neighborhood. Token holders receive rental income and appreciation rights.",
+        category: "Real Estate",
+        imageUrl: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+        assetType: "nft",
+        totalValue: "8900000.00",
+        totalShares: 8000,
+        availableShares: 5600,
+        pricePerShare: "1112.50",
+        estimatedAnnualReturn: "7.0",
+        maker: "Pacific Coast Estates",
+        dateCreated: "2022",
+        condition: "Excellent - Recently Renovated",
+        provenance: "Featured in Architectural Digest 2022. Professionally managed vacation rental with 85% occupancy rate.",
+        tokenStandard: "OFT",
+        nftSizeOptions: ["5k", "10k", "25k", "100k"],
+        perks: ["Monthly rental income payouts", "7 days/year personal use reservation", "Property management vote", "Concierge service access"],
+        status: "active",
+      },
+      {
+        itemName: "Rare 1962 Ferrari 250 GTO - Digital Ownership",
+        description: "Historic 1962 Ferrari 250 GTO, one of only 36 ever made, now available through NFT fractional ownership. This championship-winning vehicle represents automotive royalty with museum display and occasional exhibition use.",
+        category: "Collectibles",
+        imageUrl: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80",
+        assetType: "nft",
+        totalValue: "48000000.00",
+        totalShares: 20000,
+        availableShares: 14500,
+        pricePerShare: "2400.00",
+        estimatedAnnualReturn: "10.5",
+        maker: "Ferrari S.p.A.",
+        dateCreated: "1962",
+        condition: "Concours - Museum Quality",
+        provenance: "Race history documented. 1963 Le Mans participant. Restoration by Ferrari Classiche 2018.",
+        tokenStandard: "OFT",
+        nftSizeOptions: ["10k", "25k", "50k", "100k"],
+        perks: ["Share of exhibition fees", "Private viewing appointments", "Annual rally participation lottery", "Ferrari owner events access"],
+        status: "active",
+      },
+    ];
+
+    // Insert fractional assets (cash + NFT)
     console.log("💎 Inserting fractional assets...");
-    await db.insert(fractionalAssets).values(fractionalAssetsData);
-    console.log(`✅ Added ${fractionalAssetsData.length} fractional assets`);
+    await db.insert(fractionalAssets).values([...fractionalAssetsData, ...nftAssetsData]);
+    console.log(`✅ Added ${fractionalAssetsData.length} cash-based assets`);
+    console.log(`✅ Added ${nftAssetsData.length} NFT-based assets`);
 
     console.log("\n🎉 Demo data seeded successfully!");
     console.log("\n📊 Summary:");
     console.log(`   - ${auctionListings.length} auction listings`);
-    console.log(`   - ${fractionalAssetsData.length} fractional investment assets`);
+    console.log(`   - ${catalogListings.length} catalog listings`);
+    console.log(`   - ${fractionalAssetsData.length} cash fractional assets`);
+    console.log(`   - ${nftAssetsData.length} NFT fractional assets`);
     console.log("\n🔗 View at:");
     console.log("   - Auction Catalog: /auction-catalog");
     console.log("   - Fractional Marketplace: /fractional");
