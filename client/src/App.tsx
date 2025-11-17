@@ -34,6 +34,8 @@ import FractionalMarketplacePage from "@/pages/fractional-marketplace";
 import FractionalAssetDetailPage from "@/pages/fractional-asset-detail";
 import CatalogPage from "@/pages/catalog";
 import EmailOutreachPage from "@/pages/email-outreach";
+import PortfolioPage from "@/pages/portfolio";
+import SecondaryMarketPage from "@/pages/secondary-market";
 
 function Router() {
   return (
@@ -46,6 +48,8 @@ function Router() {
       <Route path="/invest" component={FractionalMarketplacePage} />
       <Route path="/fractional" component={FractionalMarketplacePage} />
       <Route path="/fractional/:id" component={FractionalAssetDetailPage} />
+      <Route path="/portfolio" component={PortfolioPage} />
+      <Route path="/secondary-market" component={SecondaryMarketPage} />
       <Route path="/marketplace" component={MarketplacePage} />
       <Route path="/marketplace/browse" component={MarketplaceBrowsePage} />
       <Route path="/watchlist" component={WatchlistPage} />
