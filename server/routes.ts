@@ -2706,6 +2706,297 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Secondary Market - Get user portfolio
+  app.get('/api/fractional/portfolio', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { fractionalShares, fractionalAssets } = await import('@shared/schema');
+
+      const portfolio = await db
+        .select({
+          shareId: fractionalShares.id,
+          assetId: fractionalShares.assetId,
+          sharesOwned: fractionalShares.sharesOwned,
+          purchasePrice: fractionalShares.purchasePrice,
+          createdAt: fractionalShares.createdAt,
+          itemName: fractionalAssets.itemName,
+          category: fractionalAssets.category,
+          imageUrl: fractionalAssets.imageUrl,
+          currentPrice: fractionalAssets.pricePerShare,
+          assetType: fractionalAssets.assetType,
+        })
+        .from(fractionalShares)
+        .innerJoin(fractionalAssets, eq(fractionalShares.assetId, fractionalAssets.id))
+        .where(eq(fractionalShares.userId, userId));
+
+      res.json(portfolio);
+    } catch (error) {
+      console.error("Error fetching portfolio:", error);
+      res.status(500).json({ message: "Failed to fetch portfolio" });
+    }
+  });
+
+  // Secondary Market - List shares for sale
+  app.post('/api/fractional/list-for-sale', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { assetId, shares, pricePerShare } = req.body;
+
+      if (!assetId || !shares || shares < 1 || !pricePerShare || pricePerShare <= 0) {
+        return res.status(400).json({ message: "Invalid request parameters" });
+      }
+
+      const { fractionalShares, resellListings } = await import('@shared/schema');
+
+      // Verify user owns enough shares
+      const [userShares] = await db
+        .select()
+        .from(fractionalShares)
+        .where(
+          and(
+            eq(fractionalShares.assetId, assetId),
+            eq(fractionalShares.userId, userId)
+          )
+        );
+
+      if (!userShares || userShares.sharesOwned < shares) {
+        return res.status(400).json({ message: "Insufficient shares owned" });
+      }
+
+      const totalValue = parseFloat(pricePerShare) * shares;
+
+      // Create resell listing
+      const [listing] = await db
+        .insert(resellListings)
+        .values({
+          assetId,
+          sellerId: userId,
+          sharesAvailable: shares,
+          pricePerShare: pricePerShare.toString(),
+          totalValue: totalValue.toString(),
+          status: 'active',
+        })
+        .returning();
+
+      // Deduct shares from user's ownership
+      await db
+        .update(fractionalShares)
+        .set({
+          sharesOwned: userShares.sharesOwned - shares,
+        })
+        .where(eq(fractionalShares.id, userShares.id));
+
+      res.json({ success: true, listing });
+    } catch (error) {
+      console.error("Error listing shares:", error);
+      res.status(500).json({ message: "Failed to list shares for sale" });
+    }
+  });
+
+  // Secondary Market - Get all resell listings
+  app.get('/api/fractional/resell-market', async (req, res) => {
+    try {
+      const { resellListings, fractionalAssets, users } = await import('@shared/schema');
+
+      const listings = await db
+        .select({
+          id: resellListings.id,
+          assetId: resellListings.assetId,
+          sellerId: resellListings.sellerId,
+          sellerUsername: users.username,
+          sharesAvailable: resellListings.sharesAvailable,
+          pricePerShare: resellListings.pricePerShare,
+          totalValue: resellListings.totalValue,
+          status: resellListings.status,
+          createdAt: resellListings.createdAt,
+          itemName: fractionalAssets.itemName,
+          category: fractionalAssets.category,
+          imageUrl: fractionalAssets.imageUrl,
+          assetType: fractionalAssets.assetType,
+          originalPrice: fractionalAssets.pricePerShare,
+        })
+        .from(resellListings)
+        .innerJoin(fractionalAssets, eq(resellListings.assetId, fractionalAssets.id))
+        .innerJoin(users, eq(resellListings.sellerId, users.id))
+        .where(eq(resellListings.status, 'active'))
+        .orderBy(sql`${resellListings.createdAt} DESC`);
+
+      res.json(listings);
+    } catch (error) {
+      console.error("Error fetching resell market:", error);
+      res.status(500).json({ message: "Failed to fetch resell market" });
+    }
+  });
+
+  // Secondary Market - Buy from resell listing
+  app.post('/api/fractional/buy-resale', isAuthenticated, async (req: any, res) => {
+    try {
+      const buyerId = req.user.id;
+      const { listingId, shares } = req.body;
+
+      if (!listingId || !shares || shares < 1) {
+        return res.status(400).json({ message: "Invalid request parameters" });
+      }
+
+      const { resellListings, fractionalShares, fractionalTrades } = await import('@shared/schema');
+
+      // Get listing
+      const [listing] = await db
+        .select()
+        .from(resellListings)
+        .where(eq(resellListings.id, listingId));
+
+      if (!listing || listing.status !== 'active') {
+        return res.status(404).json({ message: "Listing not found or inactive" });
+      }
+
+      if (listing.sellerId === buyerId) {
+        return res.status(400).json({ message: "Cannot buy your own listing" });
+      }
+
+      if (listing.sharesAvailable < shares) {
+        return res.status(400).json({ message: "Insufficient shares available in listing" });
+      }
+
+      const totalCost = parseFloat(listing.pricePerShare) * shares;
+
+      // Create trade record
+      await db.insert(fractionalTrades).values({
+        assetId: listing.assetId,
+        sellerId: listing.sellerId,
+        buyerId,
+        sharesTraded: shares,
+        pricePerShare: listing.pricePerShare,
+        totalAmount: totalCost.toString(),
+        tradeType: 'resale',
+        status: 'completed',
+      });
+
+      // Transfer shares to buyer
+      const [buyerShares] = await db
+        .select()
+        .from(fractionalShares)
+        .where(
+          and(
+            eq(fractionalShares.assetId, listing.assetId),
+            eq(fractionalShares.userId, buyerId)
+          )
+        );
+
+      if (buyerShares) {
+        await db
+          .update(fractionalShares)
+          .set({
+            sharesOwned: buyerShares.sharesOwned + shares,
+          })
+          .where(eq(fractionalShares.id, buyerShares.id));
+      } else {
+        await db.insert(fractionalShares).values({
+          assetId: listing.assetId,
+          userId: buyerId,
+          sharesOwned: shares,
+          purchasePrice: listing.pricePerShare,
+        });
+      }
+
+      // Update listing
+      const newAvailable = listing.sharesAvailable - shares;
+      if (newAvailable === 0) {
+        await db
+          .update(resellListings)
+          .set({
+            sharesAvailable: 0,
+            status: 'sold',
+          })
+          .where(eq(resellListings.id, listingId));
+      } else {
+        await db
+          .update(resellListings)
+          .set({
+            sharesAvailable: newAvailable,
+          })
+          .where(eq(resellListings.id, listingId));
+      }
+
+      res.json({ success: true, shares, totalCost });
+    } catch (error) {
+      console.error("Error buying resale shares:", error);
+      res.status(500).json({ message: "Failed to purchase resale shares" });
+    }
+  });
+
+  // Secondary Market - Cancel listing
+  app.delete('/api/fractional/listing/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const listingId = parseInt(req.params.id);
+
+      if (isNaN(listingId)) {
+        return res.status(400).json({ message: "Invalid listing ID" });
+      }
+
+      const { resellListings, fractionalShares } = await import('@shared/schema');
+
+      // Get listing
+      const [listing] = await db
+        .select()
+        .from(resellListings)
+        .where(eq(resellListings.id, listingId));
+
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+
+      if (listing.sellerId !== userId) {
+        return res.status(403).json({ message: "Not authorized" });
+      }
+
+      if (listing.status !== 'active') {
+        return res.status(400).json({ message: "Cannot cancel inactive listing" });
+      }
+
+      // Return shares to seller
+      const [sellerShares] = await db
+        .select()
+        .from(fractionalShares)
+        .where(
+          and(
+            eq(fractionalShares.assetId, listing.assetId),
+            eq(fractionalShares.userId, userId)
+          )
+        );
+
+      if (sellerShares) {
+        await db
+          .update(fractionalShares)
+          .set({
+            sharesOwned: sellerShares.sharesOwned + listing.sharesAvailable,
+          })
+          .where(eq(fractionalShares.id, sellerShares.id));
+      } else {
+        await db.insert(fractionalShares).values({
+          assetId: listing.assetId,
+          userId,
+          sharesOwned: listing.sharesAvailable,
+          purchasePrice: listing.pricePerShare,
+        });
+      }
+
+      // Cancel listing
+      await db
+        .update(resellListings)
+        .set({
+          status: 'cancelled',
+        })
+        .where(eq(resellListings.id, listingId));
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error cancelling listing:", error);
+      res.status(500).json({ message: "Failed to cancel listing" });
+    }
+  });
+
   // Email Campaign endpoints
   app.get('/api/email-campaigns', async (req: any, res) => {
     try {
