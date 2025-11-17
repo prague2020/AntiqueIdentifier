@@ -2773,7 +2773,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           sellerId: userId,
           sharesAvailable: shares,
           pricePerShare: pricePerShare.toString(),
-          totalValue: totalValue.toString(),
           status: 'active',
         })
         .returning();
@@ -2806,7 +2805,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           sellerUsername: users.username,
           sharesAvailable: resellListings.sharesAvailable,
           pricePerShare: resellListings.pricePerShare,
-          totalValue: resellListings.totalValue,
           status: resellListings.status,
           createdAt: resellListings.createdAt,
           itemName: fractionalAssets.itemName,
@@ -2821,7 +2819,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .where(eq(resellListings.status, 'active'))
         .orderBy(sql`${resellListings.createdAt} DESC`);
 
-      res.json(listings);
+      // Calculate totalValue for each listing
+      const listingsWithTotal = listings.map(listing => ({
+        ...listing,
+        totalValue: (parseFloat(listing.pricePerShare) * listing.sharesAvailable).toFixed(2),
+      }));
+
+      res.json(listingsWithTotal);
     } catch (error) {
       console.error("Error fetching resell market:", error);
       res.status(500).json({ message: "Failed to fetch resell market" });

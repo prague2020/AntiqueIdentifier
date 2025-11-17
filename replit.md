@@ -36,6 +36,12 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
   - Located at `/fractional` with filtering tabs (All Assets, Cash, NFT) and dedicated detail pages (`/fractional/:id`) for NFT package selection
   - NFT assets display purple Zap icon badge, cash assets show Coins icon badge
   - Demo data includes 5 cash assets and 4 NFT assets (Manhattan penthouse, Banksy art, Malibu villa, Ferrari 250 GTO)
+- **Secondary Market for Fractional Shares**: Peer-to-peer trading platform for fractional asset shares:
+  - **Portfolio Page** (`/portfolio`): View all owned fractional shares, see purchase price vs current value, list shares for sale with custom pricing
+  - **Secondary Market Page** (`/secondary-market`): Browse available share listings from other users, purchase shares with Stripe integration
+  - **Resell Listings**: Active/sold status tracking, seller information display, price comparison with original asset price
+  - **Transaction Flow**: Stripe checkout for share purchases, automatic portfolio updates, listing status management
+  - 5 backend API endpoints: create resell listing, get market listings, buy resale shares, view portfolio, cancel listing
 - **Auction Payment Flow**: Winners see checkout button when auction ends, real-time status polling (5s intervals), separate line items for bid amount and reserve fee, webhook-based transaction processing
 - **Stripe Integration**: Checkout sessions for both fixed-price and auctions, webhook processing for payment events, commission calculation and deduction, metadata tracking for transaction details
 - **Search & Browse**: Advanced search with text query, category filtering, price range filters, listing type filters, multiple sort options (price, date, ending soon, most watched), pagination with URL state management
@@ -79,6 +85,7 @@ The three-tier identification system (Nyckel AI, Google Lens, GPT-4) is central,
   - `perks`: text[] - Array of NFT holder benefits and rights
 - **Fractional Shares Table**: User ownership records of fractional shares, tracks shares owned per asset, purchase price, acquisition date
 - **Fractional Trades Table**: Complete transaction history for fractional asset trades, including purchase/sale records, share quantities, prices, timestamps
+- **Resell Listings Table**: Secondary market listings for peer-to-peer fractional share trading, includes seller info, shares available, pricing, status (active/sold), creation timestamp
 
 **Technical Implementation:**
 - Unified AppHeader component with login/logout, messages link with unread badge, notifications bell with badge, admin link for authorized users, POS link for dealer accounts
