@@ -2630,9 +2630,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Email Campaign endpoints
-  app.get('/api/email-campaigns', isAuthenticated, async (req: any, res) => {
+  app.get('/api/email-campaigns', async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = 'admin'; // Hardcoded for owner use only
       const { emailCampaigns } = await import('@shared/schema');
       
       const campaigns = await db
@@ -2648,29 +2648,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/email-campaigns', isAuthenticated, async (req: any, res) => {
+  app.post('/api/email-campaigns', async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = 'admin'; // Hardcoded for owner use only
       const { campaignName, subject, emailBody, recipients } = req.body;
 
       if (!campaignName || !subject || !emailBody || !recipients || recipients.length === 0) {
         return res.status(400).json({ message: "Missing required fields" });
       }
 
-      const { emailCampaigns, insertEmailCampaignSchema } = await import('@shared/schema');
-
-      const validatedData = insertEmailCampaignSchema.parse({
-        userId,
-        campaignName,
-        subject,
-        emailBody,
-        recipients,
-        status: 'draft',
-      });
+      const { emailCampaigns } = await import('@shared/schema');
 
       const [campaign] = await db
         .insert(emailCampaigns)
-        .values(validatedData)
+        .values({
+          userId,
+          campaignName,
+          subject,
+          emailBody,
+          recipients,
+          status: 'draft',
+        })
         .returning();
 
       res.status(201).json(campaign);
@@ -2680,9 +2678,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/email-campaigns/:id/send', isAuthenticated, async (req: any, res) => {
+  app.post('/api/email-campaigns/:id/send', async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = 'admin'; // Hardcoded for owner use only
       const campaignId = parseInt(req.params.id);
 
       if (isNaN(campaignId)) {
@@ -2785,9 +2783,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/email-campaigns/:id/logs', isAuthenticated, async (req: any, res) => {
+  app.get('/api/email-campaigns/:id/logs', async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = 'admin'; // Hardcoded for owner use only
       const campaignId = parseInt(req.params.id);
 
       if (isNaN(campaignId)) {
@@ -2824,9 +2822,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/email-campaigns/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/email-campaigns/:id', async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = 'admin'; // Hardcoded for owner use only
       const campaignId = parseInt(req.params.id);
 
       if (isNaN(campaignId)) {

@@ -19,7 +19,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import type { EmailCampaign, EmailLog } from '@shared/schema';
 
 export default function EmailOutreachPage() {
-  const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -35,7 +34,6 @@ export default function EmailOutreachPage() {
 
   const { data: campaigns = [], isLoading } = useQuery<EmailCampaign[]>({
     queryKey: ['/api/email-campaigns'],
-    enabled: isAuthenticated,
   });
 
   const { data: logs = [] } = useQuery<EmailLog[]>({
@@ -102,7 +100,8 @@ export default function EmailOutreachPage() {
       .filter(e => e && e.includes('@'));
     
     if (emails.length > 0) {
-      setRecipients([...new Set([...recipients, ...emails])]);
+      const uniqueRecipients = new Set([...recipients, ...emails]);
+      setRecipients(Array.from(uniqueRecipients));
       setRecipientInput('');
     }
   };
@@ -143,22 +142,6 @@ export default function EmailOutreachPage() {
     if (total === 0) return 0;
     return Math.round((sent / total) * 100);
   };
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-background">
-        <AppHeader />
-        <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-          <Card className="p-12">
-            <Mail className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-            <h2 className="text-2xl font-bold mb-2">Authentication Required</h2>
-            <p className="text-muted-foreground mb-4">Please log in to access email outreach tools.</p>
-            <Button onClick={() => window.location.href = '/auth'}>Log In</Button>
-          </Card>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -204,7 +187,7 @@ export default function EmailOutreachPage() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <CardTitle>{campaign.campaignName}</CardTitle>
-                        {getStatusBadge(campaign.status)}
+                        {getStatusBadge(campaign.status || 'draft')}
                       </div>
                       <CardDescription className="text-sm">
                         <strong>Subject:</strong> {campaign.subject}
