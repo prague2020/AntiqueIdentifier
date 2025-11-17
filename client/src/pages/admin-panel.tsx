@@ -51,7 +51,7 @@ export default function AdminPanel() {
 
   const updateSettingMutation = useMutation({
     mutationFn: async ({ key, value }: { key: string; value: string }) => {
-      return await apiRequest(`/api/admin/settings/${key}`, 'PATCH', { value });
+      return await apiRequest('PATCH', `/api/admin/settings/${key}`, { value });
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/settings'] });
@@ -71,7 +71,7 @@ export default function AdminPanel() {
 
   const seedDemoDataMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest('/api/admin/seed-demo-data', 'POST', {});
+      return await apiRequest('POST', '/api/admin/seed-demo-data', {});
     },
     onSuccess: (data: any) => {
       toast({

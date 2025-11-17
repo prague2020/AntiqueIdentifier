@@ -42,7 +42,7 @@ export default function SecondaryMarket() {
 
   const buySharesMutation = useMutation({
     mutationFn: async (data: { listingId: number; shares: number }) =>
-      apiRequest('/api/fractional/buy-resale', 'POST', data),
+      apiRequest('POST', '/api/fractional/buy-resale', data),
     onSuccess: () => {
       toast({ title: "Success", description: "Shares purchased successfully" });
       queryClient.invalidateQueries({ queryKey: ['/api/fractional/resell-market'] });

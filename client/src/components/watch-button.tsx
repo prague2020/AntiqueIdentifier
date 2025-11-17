@@ -29,7 +29,7 @@ export function WatchButton({
   const [, setLocation] = useLocation();
 
   const addMutation = useMutation({
-    mutationFn: () => apiRequest(`/api/watchlist/${listingId}`, 'POST', {}),
+    mutationFn: () => apiRequest('POST', `/api/watchlist/${listingId}`, {}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/watchlist'] });
       queryClient.invalidateQueries({ queryKey: ['/api/listings/search'] });
@@ -49,7 +49,7 @@ export function WatchButton({
   });
 
   const removeMutation = useMutation({
-    mutationFn: () => apiRequest(`/api/watchlist/${listingId}`, 'DELETE'),
+    mutationFn: () => apiRequest('DELETE', `/api/watchlist/${listingId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/watchlist'] });
       queryClient.invalidateQueries({ queryKey: ['/api/listings/search'] });

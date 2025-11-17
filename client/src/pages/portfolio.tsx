@@ -40,7 +40,7 @@ export default function Portfolio() {
 
   const listSharesMutation = useMutation({
     mutationFn: async (data: { assetId: number; shares: number; pricePerShare: number }) =>
-      apiRequest('/api/fractional/list-for-sale', 'POST', data),
+      apiRequest('POST', '/api/fractional/list-for-sale', data),
     onSuccess: () => {
       toast({ title: "Success", description: "Shares listed for sale successfully" });
       queryClient.invalidateQueries({ queryKey: ['/api/fractional/portfolio'] });

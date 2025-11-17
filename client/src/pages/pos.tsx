@@ -62,7 +62,7 @@ export default function PosPage() {
         customerPhone: data.customerPhone || null,
         notes: data.notes || null,
       };
-      return await apiRequest('/api/pos/sales', 'POST', cleanData);
+      return await apiRequest('POST', '/api/pos/sales', cleanData);
     },
     onSuccess: (sale: any) => {
       toast({
