@@ -326,7 +326,7 @@ export async function seedDemoData() {
         itemName: "Banksy 'Girl with Balloon' Edition - NFT Collection",
         description: "Authenticated limited edition print of Banksy's iconic 'Girl with Balloon' tokenized as NFT shares. Each token represents fractional ownership with rights to exhibition fees and future sale proceeds. Stored in museum-grade conditions.",
         category: "Art",
-        imageUrl: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1578926314433-e2789279f4aa?w=800&q=80",
         assetType: "nft",
         totalValue: "850000.00",
         totalShares: 5000,
