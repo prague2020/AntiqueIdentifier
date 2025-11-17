@@ -761,9 +761,26 @@ export const fractionalTrades = pgTable("fractional_trades", {
 export type FractionalTrade = typeof fractionalTrades.$inferSelect;
 export type InsertFractionalTrade = typeof fractionalTrades.$inferInsert;
 
+// Resell Listings - Secondary market for peer-to-peer share trading
+export const resellListings = pgTable("resell_listings", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  assetId: integer("asset_id").notNull().references(() => fractionalAssets.id, { onDelete: 'cascade' }),
+  sellerId: varchar("seller_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  sharesAvailable: integer("shares_available").notNull(),
+  pricePerShare: numeric("price_per_share", { precision: 10, scale: 2 }).notNull(),
+  totalValue: numeric("total_value", { precision: 13, scale: 2 }).notNull(),
+  status: varchar("status", { length: 50 }).default('active'), // active, sold, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type ResellListing = typeof resellListings.$inferSelect;
+export type InsertResellListing = typeof resellListings.$inferInsert;
+
 export const insertFractionalAssetSchema = createInsertSchema(fractionalAssets);
 export const insertFractionalShareSchema = createInsertSchema(fractionalShares);
 export const insertFractionalTradeSchema = createInsertSchema(fractionalTrades);
+export const insertResellListingSchema = createInsertSchema(resellListings);
 
 export type FractionalAssetWithDetails = FractionalAsset & {
   ownerCount?: number;
