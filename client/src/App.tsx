@@ -33,6 +33,7 @@ import AuctionCatalogPage from "@/pages/auction-catalog";
 import FractionalMarketplacePage from "@/pages/fractional-marketplace";
 import FractionalAssetDetailPage from "@/pages/fractional-asset-detail";
 import CatalogPage from "@/pages/catalog";
+import EmailOutreachPage from "@/pages/email-outreach";
 
 function Router() {
   return (
@@ -66,6 +67,7 @@ function Router() {
       <Route path="/become-admin" component={BecomeAdmin} />
       <Route path="/seed-demo" component={SeedDemo} />
       <Route path="/pos" component={PosPage} />
+      <Route path="/email-outreach" component={EmailOutreachPage} />
       <Route component={NotFound} />
     </Switch>
   );

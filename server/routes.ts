@@ -2629,6 +2629,241 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Email Campaign endpoints
+  app.get('/api/email-campaigns', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { emailCampaigns } = await import('@shared/schema');
+      
+      const campaigns = await db
+        .select()
+        .from(emailCampaigns)
+        .where(eq(emailCampaigns.userId, userId))
+        .orderBy(sql`${emailCampaigns.createdAt} DESC`);
+
+      res.json(campaigns);
+    } catch (error) {
+      console.error("Error fetching campaigns:", error);
+      res.status(500).json({ message: "Failed to fetch campaigns" });
+    }
+  });
+
+  app.post('/api/email-campaigns', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { campaignName, subject, emailBody, recipients } = req.body;
+
+      if (!campaignName || !subject || !emailBody || !recipients || recipients.length === 0) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      const { emailCampaigns, insertEmailCampaignSchema } = await import('@shared/schema');
+
+      const validatedData = insertEmailCampaignSchema.parse({
+        userId,
+        campaignName,
+        subject,
+        emailBody,
+        recipients,
+        status: 'draft',
+      });
+
+      const [campaign] = await db
+        .insert(emailCampaigns)
+        .values(validatedData)
+        .returning();
+
+      res.status(201).json(campaign);
+    } catch (error) {
+      console.error("Error creating campaign:", error);
+      res.status(500).json({ message: "Failed to create campaign" });
+    }
+  });
+
+  app.post('/api/email-campaigns/:id/send', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const campaignId = parseInt(req.params.id);
+
+      if (isNaN(campaignId)) {
+        return res.status(400).json({ message: "Invalid campaign ID" });
+      }
+
+      const { emailCampaigns, emailLogs } = await import('@shared/schema');
+
+      // Get campaign
+      const [campaign] = await db
+        .select()
+        .from(emailCampaigns)
+        .where(
+          and(
+            eq(emailCampaigns.id, campaignId),
+            eq(emailCampaigns.userId, userId)
+          )
+        );
+
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      if (campaign.status === 'sending' || campaign.status === 'completed') {
+        return res.status(400).json({ message: "Campaign already sent or in progress" });
+      }
+
+      // Update campaign status
+      await db
+        .update(emailCampaigns)
+        .set({
+          status: 'sending',
+          startedAt: new Date(),
+        })
+        .where(eq(emailCampaigns.id, campaignId));
+
+      // Send emails asynchronously
+      (async () => {
+        const { getUncachableResendClient } = await import('./resend-client');
+        let sentCount = 0;
+        let failedCount = 0;
+
+        for (const recipientEmail of campaign.recipients) {
+          try {
+            const { client, fromEmail } = await getUncachableResendClient();
+            
+            const result = await client.emails.send({
+              from: fromEmail,
+              to: recipientEmail,
+              subject: campaign.subject,
+              html: campaign.emailBody,
+            });
+
+            await db.insert(emailLogs).values({
+              campaignId: campaign.id,
+              recipientEmail,
+              subject: campaign.subject,
+              emailBody: campaign.emailBody,
+              status: 'sent',
+              resendId: result.data?.id,
+              sentAt: new Date(),
+            });
+
+            sentCount++;
+          } catch (error: any) {
+            console.error(`Failed to send email to ${recipientEmail}:`, error);
+            
+            await db.insert(emailLogs).values({
+              campaignId: campaign.id,
+              recipientEmail,
+              subject: campaign.subject,
+              emailBody: campaign.emailBody,
+              status: 'failed',
+              errorMessage: error.message || 'Unknown error',
+            });
+
+            failedCount++;
+          }
+
+          // Add delay between emails to avoid rate limits
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+
+        // Update campaign when complete
+        await db
+          .update(emailCampaigns)
+          .set({
+            status: 'completed',
+            sentCount,
+            failedCount,
+            completedAt: new Date(),
+          })
+          .where(eq(emailCampaigns.id, campaignId));
+      })();
+
+      res.json({ message: "Campaign sending started", campaignId });
+    } catch (error) {
+      console.error("Error sending campaign:", error);
+      res.status(500).json({ message: "Failed to send campaign" });
+    }
+  });
+
+  app.get('/api/email-campaigns/:id/logs', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const campaignId = parseInt(req.params.id);
+
+      if (isNaN(campaignId)) {
+        return res.status(400).json({ message: "Invalid campaign ID" });
+      }
+
+      const { emailCampaigns, emailLogs } = await import('@shared/schema');
+
+      // Verify campaign belongs to user
+      const [campaign] = await db
+        .select()
+        .from(emailCampaigns)
+        .where(
+          and(
+            eq(emailCampaigns.id, campaignId),
+            eq(emailCampaigns.userId, userId)
+          )
+        );
+
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      const logs = await db
+        .select()
+        .from(emailLogs)
+        .where(eq(emailLogs.campaignId, campaignId))
+        .orderBy(sql`${emailLogs.createdAt} DESC`);
+
+      res.json(logs);
+    } catch (error) {
+      console.error("Error fetching email logs:", error);
+      res.status(500).json({ message: "Failed to fetch email logs" });
+    }
+  });
+
+  app.delete('/api/email-campaigns/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const campaignId = parseInt(req.params.id);
+
+      if (isNaN(campaignId)) {
+        return res.status(400).json({ message: "Invalid campaign ID" });
+      }
+
+      const { emailCampaigns } = await import('@shared/schema');
+
+      const [campaign] = await db
+        .select()
+        .from(emailCampaigns)
+        .where(
+          and(
+            eq(emailCampaigns.id, campaignId),
+            eq(emailCampaigns.userId, userId)
+          )
+        );
+
+      if (!campaign) {
+        return res.status(404).json({ message: "Campaign not found" });
+      }
+
+      if (campaign.status === 'sending') {
+        return res.status(400).json({ message: "Cannot delete campaign while sending" });
+      }
+
+      await db
+        .delete(emailCampaigns)
+        .where(eq(emailCampaigns.id, campaignId));
+
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting campaign:", error);
+      res.status(500).json({ message: "Failed to delete campaign" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
