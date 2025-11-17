@@ -770,3 +770,61 @@ export type FractionalAssetWithDetails = FractionalAsset & {
   userShares?: number;
   recentTrades?: FractionalTrade[];
 };
+
+// Email Campaigns - For outreach to artists and collectors
+export const emailCampaigns = pgTable("email_campaigns", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  campaignName: varchar("campaign_name", { length: 255 }).notNull(),
+  subject: varchar("subject", { length: 500 }).notNull(),
+  emailBody: text("email_body").notNull(),
+  recipients: text("recipients").array().notNull(),
+  sentCount: integer("sent_count").default(0),
+  failedCount: integer("failed_count").default(0),
+  status: varchar("status", { length: 50 }).default('draft'),
+  scheduledFor: timestamp("scheduled_for"),
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type EmailCampaign = typeof emailCampaigns.$inferSelect;
+export type InsertEmailCampaign = typeof emailCampaigns.$inferInsert;
+
+// Email Logs - Track individual email sends
+export const emailLogs = pgTable("email_logs", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  campaignId: integer("campaign_id").references(() => emailCampaigns.id, { onDelete: 'cascade' }),
+  recipientEmail: varchar("recipient_email", { length: 255 }).notNull(),
+  subject: varchar("subject", { length: 500 }).notNull(),
+  emailBody: text("email_body").notNull(),
+  status: varchar("status", { length: 50 }).default('pending'),
+  errorMessage: text("error_message"),
+  resendId: varchar("resend_id", { length: 255 }),
+  sentAt: timestamp("sent_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type EmailLog = typeof emailLogs.$inferSelect;
+export type InsertEmailLog = typeof emailLogs.$inferInsert;
+
+export const insertEmailCampaignSchema = createInsertSchema(emailCampaigns).omit({
+  id: true,
+  sentCount: true,
+  failedCount: true,
+  startedAt: true,
+  completedAt: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertEmailLogSchema = createInsertSchema(emailLogs).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type EmailCampaignWithStats = EmailCampaign & {
+  totalRecipients?: number;
+  successRate?: number;
+};
