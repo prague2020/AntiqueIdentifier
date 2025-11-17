@@ -768,10 +768,9 @@ export const resellListings = pgTable("resell_listings", {
   sellerId: varchar("seller_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
   sharesAvailable: integer("shares_available").notNull(),
   pricePerShare: numeric("price_per_share", { precision: 10, scale: 2 }).notNull(),
-  totalValue: numeric("total_value", { precision: 13, scale: 2 }).notNull(),
   status: varchar("status", { length: 50 }).default('active'), // active, sold, cancelled
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export type ResellListing = typeof resellListings.$inferSelect;
