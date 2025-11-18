@@ -30,6 +30,19 @@ export default function ONFAMarketplace() {
 
   const { data: nfts, isLoading } = useQuery<NftWithDetails[]>({
     queryKey: ['/api/nft/listings', selectedCollection, sortBy],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (selectedCollection) {
+        params.append('collectionId', selectedCollection.toString());
+      }
+      if (sortBy) {
+        params.append('sortBy', sortBy);
+      }
+      const url = `/api/nft/listings?${params.toString()}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Failed to fetch NFTs');
+      return response.json();
+    },
   });
 
   const { data: myNfts } = useQuery<NftWithDetails[]>({

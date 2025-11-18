@@ -3255,6 +3255,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const collectionId = req.query.collectionId ? parseInt(req.query.collectionId as string) : null;
       const sortBy = req.query.sortBy as string || 'newest';
 
+      // Build where conditions
+      const conditions = [eq(nfts.status, 'available')];
+      if (collectionId) {
+        conditions.push(eq(nfts.collectionId, collectionId));
+      }
+
+      // Apply price filter if needed
+      if (sortBy.startsWith('price')) {
+        const maxPrice = parseInt(sortBy.replace('price', ''));
+        conditions.push(sql`${nfts.priceOFT} < ${maxPrice}`);
+      }
+
       let query = db.select({
         id: nfts.id,
         collectionId: nfts.collectionId,
@@ -3275,11 +3287,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       })
       .from(nfts)
       .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
-      .where(eq(nfts.status, 'available'));
-
-      if (collectionId) {
-        query = query.where(eq(nfts.collectionId, collectionId));
-      }
+      .where(and(...conditions));
 
       // Apply sorting
       if (sortBy === 'oldest') {
@@ -3288,10 +3296,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         query = query.orderBy(sql`${nfts.priceOFT} ASC`);
       } else if (sortBy === 'priced') {
         query = query.orderBy(sql`${nfts.priceOFT} DESC`);
-      } else if (sortBy.startsWith('price')) {
-        const maxPrice = parseInt(sortBy.replace('price', ''));
-        query = query.where(sql`${nfts.priceOFT} <= ${maxPrice}`);
-      } else {
+      } else if (!sortBy.startsWith('price')) {
+        // Default to newest if not a price filter
         query = query.orderBy(sql`${nfts.createdAt} DESC`);
       }
 
