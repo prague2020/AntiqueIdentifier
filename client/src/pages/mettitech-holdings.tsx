@@ -1,9 +1,12 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Building2, TrendingUp, Users, Globe, Target, Award } from "lucide-react";
+import { Building2, TrendingUp, Users, Globe, Target, Award, LogIn } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function MettitechHoldings() {
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -17,6 +20,24 @@ export default function MettitechHoldings() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <Link href="/fractional">
+              <Button 
+                className="bg-green-600 hover:bg-green-700 text-white" 
+                size="sm"
+                data-testid="button-onfa-header"
+              >
+                <TrendingUp className="h-4 w-4 mr-2" />
+                ONFA
+              </Button>
+            </Link>
+            {!user && (
+              <Link href="/auth">
+                <Button variant="default" size="sm" data-testid="button-login-header">
+                  <LogIn className="h-4 w-4 mr-2" />
+                  Login
+                </Button>
+              </Link>
+            )}
             <Link href="/">
               <Button variant="ghost" size="sm" data-testid="link-metti-art">
                 Metti Art
