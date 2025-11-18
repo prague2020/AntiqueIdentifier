@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Building2, TrendingUp, Users, Globe, Target, Award, LogIn } from "lucide-react";
+import { TrendingUp, Users, Globe, Target, Award, LogIn } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import logoImage from "@assets/image_1763508985575.png";
 
 export default function MettitechHoldings() {
   const { user } = useAuth();
@@ -11,18 +12,19 @@ export default function MettitechHoldings() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Building2 className="h-8 w-8 text-primary" />
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">Metti Group Holdings</h1>
-              <p className="text-sm text-muted-foreground">Global Technology Solutions</p>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <img 
+              src={logoImage} 
+              alt="MettiTech Group Holdings" 
+              className="h-16 w-auto"
+              data-testid="img-logo"
+            />
           </div>
           <div className="flex items-center gap-3">
             <Link href="/onfa">
               <Button 
-                className="bg-green-600 hover:bg-green-700 text-white" 
+                className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700" 
                 size="sm"
                 data-testid="button-onfa-header"
               >
@@ -48,10 +50,10 @@ export default function MettitechHoldings() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-background via-muted/30 to-background py-20">
+      <section className="relative bg-gradient-to-br from-background via-amber-950/5 to-background py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-600/10 text-amber-700 dark:text-amber-500 text-sm font-medium mb-4">
               <Award className="h-4 w-4" />
               Multinational Corporation
             </div>
@@ -61,7 +63,7 @@ export default function MettitechHoldings() {
             </h2>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Mettitech Group Holdings is a multinational corporation providing advanced technology solutions 
+              MettiTech Group Holdings is a multinational corporation providing advanced technology solutions 
               and services to global businesses. With a team of highly experienced professionals, we are 
               committed to delivering optimal solutions that enhance operational efficiency, reduce costs, 
               and support enterprises in achieving their strategic goals.
@@ -71,7 +73,7 @@ export default function MettitechHoldings() {
               <Link href="/onfa">
                 <Button 
                   size="lg" 
-                  className="bg-green-600 hover:bg-green-700 text-white text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
+                  className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700 text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
                   data-testid="button-onfa-invest"
                 >
                   <TrendingUp className="mr-3 h-6 w-6" />
@@ -90,10 +92,10 @@ export default function MettitechHoldings() {
       <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="hover-elevate">
+            <Card className="hover-elevate border-amber-200 dark:border-amber-900/30">
               <CardContent className="p-8 text-center space-y-4">
-                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <Target className="h-7 w-7 text-primary" />
+                <div className="h-14 w-14 rounded-full bg-amber-600/10 flex items-center justify-center mx-auto">
+                  <Target className="h-7 w-7 text-amber-700 dark:text-amber-500" />
                 </div>
                 <h3 className="text-xl font-semibold">Strategic Innovation</h3>
                 <p className="text-muted-foreground">
@@ -103,10 +105,10 @@ export default function MettitechHoldings() {
               </CardContent>
             </Card>
 
-            <Card className="hover-elevate">
+            <Card className="hover-elevate border-amber-200 dark:border-amber-900/30">
               <CardContent className="p-8 text-center space-y-4">
-                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <Users className="h-7 w-7 text-primary" />
+                <div className="h-14 w-14 rounded-full bg-amber-600/10 flex items-center justify-center mx-auto">
+                  <Users className="h-7 w-7 text-amber-700 dark:text-amber-500" />
                 </div>
                 <h3 className="text-xl font-semibold">Sustainable Development</h3>
                 <p className="text-muted-foreground">
@@ -116,10 +118,10 @@ export default function MettitechHoldings() {
               </CardContent>
             </Card>
 
-            <Card className="hover-elevate">
+            <Card className="hover-elevate border-amber-200 dark:border-amber-900/30">
               <CardContent className="p-8 text-center space-y-4">
-                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <Globe className="h-7 w-7 text-primary" />
+                <div className="h-14 w-14 rounded-full bg-amber-600/10 flex items-center justify-center mx-auto">
+                  <Globe className="h-7 w-7 text-amber-700 dark:text-amber-500" />
                 </div>
                 <h3 className="text-xl font-semibold">Global Connection</h3>
                 <p className="text-muted-foreground">
@@ -133,7 +135,7 @@ export default function MettitechHoldings() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-br from-primary/5 via-background to-primary/5">
+      <section className="py-20 bg-gradient-to-br from-amber-950/5 via-background to-amber-950/5">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <h3 className="text-3xl md:text-4xl font-bold text-foreground">
             Ready to Explore Investment Opportunities?
@@ -146,7 +148,7 @@ export default function MettitechHoldings() {
             <Link href="/onfa">
               <Button 
                 size="lg"
-                className="bg-green-600 hover:bg-green-700 text-white text-lg px-10 py-6 h-auto font-semibold"
+                className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700 text-lg px-10 py-6 h-auto font-semibold"
                 data-testid="button-enter-marketplace"
               >
                 Enter Marketplace
@@ -157,12 +159,15 @@ export default function MettitechHoldings() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border py-12 bg-muted/30">
+      <footer className="border-t border-amber-200 dark:border-amber-900/30 py-12 bg-gradient-to-br from-amber-950/5 via-background to-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-4">
-            <div className="flex items-center justify-center gap-2">
-              <Building2 className="h-6 w-6 text-primary" />
-              <span className="font-semibold text-lg">Metti Group Holdings</span>
+            <div className="flex items-center justify-center gap-3">
+              <img 
+                src={logoImage} 
+                alt="MettiTech Group Holdings" 
+                className="h-12 w-auto"
+              />
             </div>
             <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
               A multinational corporation committed to delivering advanced technology solutions 
