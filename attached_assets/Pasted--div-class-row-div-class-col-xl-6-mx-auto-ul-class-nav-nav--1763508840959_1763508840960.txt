@@ -1,0 +1,1314 @@
+<div class="row">
+            <div class="col-xl-6 mx-auto">
+
+                <ul class="nav nav-tabs lined" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#tabOverview" role="tab">
+                            Collections                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" id="tab_mynfts" href="#tabMynfts" role="tab">
+                            My NFTs                        </a>
+                    </li>
+                   
+					 
+                    <li class="nav-item">
+                        <a class="nav-link" id="topRewardFOMO-tab" data-bs-toggle="tab" href="#topRewardFOMO" role="tab">
+                        	Competitions                        </a>
+                    </li>
+                    <!--
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#tabRegionStats" role="tab">
+                            Region                        </a>
+                    </li>
+                	-->
+                </ul>
+
+                <div class="tab-content mt-2">
+
+                    <div class="tab-pane fade show active" id="tabOverview" role="tabpanel">
+                        <div class="clearfix mb-2">
+                            <div class="dropdown d-inline" style="float:left;">
+                                <button class="btn btn-dark dropdown-toggle" type="button" id="buttonCategory" data-cat-id="0" data-title="Collections" data-bs-toggle="dropdown" aria-expanded="false">Collections</button>
+                                <div class="dropdown-menu" style="">
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('14','Infinity Thanksgiving')">
+                                                Infinity Thanksgiving                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('12','Heritage In Light')">
+                                                Heritage In Light                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('11','Gift')">
+                                                Gift                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('3','Picasso')">
+                                                Picasso                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                    </div>
+                            </div>
+                            <div class="dropdown d-inline" style="float:right;">
+                                <button class="btn btn-dark dropdown-toggle" id="sortCategory" type="button" data-bs-toggle="dropdown">
+                                    Sort By                                </button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="#" onclick="sortNft('newest','Newest')">
+                                        Newest                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('oldest','Oldest')">
+                                        Oldest                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('pricea','Price ↑')">
+                                        Price ↑                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('priced','Price ↓')">
+                                        Price ↓                                    </a>
+
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(100,'100')">100</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(150,'150')">150</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(200,'200')">200</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(500,'500')">500</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(1000,'1,000')">1,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(2000,'2,000')">2,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(5000,'5,000')">5,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(10000,'10,000')">10,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(20000,'20,000')">20,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(36000,'36,000')">36,000</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="loadLatest" style="display: none;"><div class="text-center mt-5 mb-2"><i class="spinner-border text-secondary"></i></div></div>
+                        <div class="transactions" id="latestNfts" style=""><div class="row"><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('62152','Grace of the Unbroken #998428')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62152','Grace of the Unbroken #998428')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #998428
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('62151','Sanctuary Within #276632')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62151','Sanctuary Within #276632')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #276632
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('62150','The First Light #585231')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62150','The First Light #585231')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #585231
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('62147','Path of Legacy #218204')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62147','Path of Legacy #218204')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #218204
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('62140','The Grateful Sentinel #126007')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62140','The Grateful Sentinel #126007')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #126007
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('62131','Eden Reclaimed #212282')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62131','Eden Reclaimed #212282')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #212282
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('62129','Rise Beyond Ruins #195457')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62129','Rise Beyond Ruins #195457')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #195457
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('62126','Rise Beyond Ruins #351696')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62126','Rise Beyond Ruins #351696')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #351696
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('62116','Grace of the Unbroken #796973')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62116','Grace of the Unbroken #796973')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #796973
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62106','Prosperidad Azteca #915045')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62106','Prosperidad Azteca #915045')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #915045
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62105','Prosperidad Azteca #829700')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62105','Prosperidad Azteca #829700')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #829700
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62104','Prosperidad Azteca #653322')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62104','Prosperidad Azteca #653322')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #653322
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62103','Prosperidad Azteca #297359')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62103','Prosperidad Azteca #297359')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #297359
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62102','Prosperidad Azteca #297068')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62102','Prosperidad Azteca #297068')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #297068
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter d-none" data-price="250">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1763442979_2025.jpeg')" onclick="showLatestNFTs('62099','Prosperidad Azteca #933454')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62099','Prosperidad Azteca #933454')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1763442979_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Prosperidad Azteca #933454
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">250 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('62097','The Grateful Sentinel #576976')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62097','The Grateful Sentinel #576976')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #576976
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('62094','The Grateful Sentinel #399964')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62094','The Grateful Sentinel #399964')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #399964
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('62092','The First Light #560410')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62092','The First Light #560410')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #560410
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('62090','Rise Beyond Ruins #877549')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62090','Rise Beyond Ruins #877549')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #877549
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('62087','Rise Beyond Ruins #440259')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62087','Rise Beyond Ruins #440259')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #440259
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('62085','Path of Legacy #287460')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62085','Path of Legacy #287460')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #287460
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('62083','Rise Beyond Ruins #692432')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62083','Rise Beyond Ruins #692432')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #692432
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('62081','Eden Reclaimed #846563')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62081','Eden Reclaimed #846563')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #846563
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="100">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_27052025100.jpg')" onclick="showLatestNFTs('62073','Sydney Sunrise #160294')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62073','Sydney Sunrise #160294')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_27052025100.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sydney Sunrise #160294
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">100 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Heritage In Light</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('62068','Eden Reclaimed #726819')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62068','Eden Reclaimed #726819')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #726819
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('62060','Eden Reclaimed #892577')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62060','Eden Reclaimed #892577')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #892577
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('62053','Path of Legacy #815912')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62053','Path of Legacy #815912')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #815912
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('62041','The First Light #319056')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62041','The First Light #319056')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #319056
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('62026','The Grateful Sentinel #489150')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62026','The Grateful Sentinel #489150')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #489150
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('62020','Sanctuary Within #693197')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62020','Sanctuary Within #693197')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #693197
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('62015','The First Light #808850')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62015','The First Light #808850')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #808850
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('62010','Grace of the Unbroken #733044')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('62010','Grace of the Unbroken #733044')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #733044
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('61991','Grace of the Unbroken #726230')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61991','Grace of the Unbroken #726230')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #726230
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('61988','Path of Legacy #949834')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61988','Path of Legacy #949834')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #949834
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('61984','Grace of the Unbroken #203251')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61984','Grace of the Unbroken #203251')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #203251
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="750">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703324_2025.jpeg')" onclick="showLatestNFTs('61971','Rise Beyond Ruins #848211')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61971','Rise Beyond Ruins #848211')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703324_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Rise Beyond Ruins #848211
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">750 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('61954','Path of Legacy #803324')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61954','Path of Legacy #803324')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #803324
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751703675_2025.jpeg')" onclick="showLatestNFTs('61930','Grace of the Unbroken #264063')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61930','Grace of the Unbroken #264063')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751703675_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Grace of the Unbroken #264063
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">1,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('61925','Sanctuary Within #133204')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61925','Sanctuary Within #133204')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #133204
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('61908','Sanctuary Within #457471')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61908','Sanctuary Within #457471')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #457471
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('61858','The First Light #350994')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61858','The First Light #350994')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #350994
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="150">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751700940_2025.jpeg')" onclick="showLatestNFTs('61847','The First Light #327923')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61847','The First Light #327923')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751700940_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The First Light #327923
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">150 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('61759','Eden Reclaimed #909730')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61759','Eden Reclaimed #909730')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #909730
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('61729','Sanctuary Within #515674')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61729','Sanctuary Within #515674')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #515674
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="350">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751702438_2025.jpeg')" onclick="showLatestNFTs('61661','Path of Legacy #841764')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61661','Path of Legacy #841764')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751702438_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Path of Legacy #841764
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">350 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="7500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751704069_2025.jpeg')" onclick="showLatestNFTs('61226','Eden Reclaimed #861175')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61226','Eden Reclaimed #861175')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751704069_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Eden Reclaimed #861175
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">7,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="3500">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751790868_2025.jpeg')" onclick="showLatestNFTs('61220','Sanctuary Within #422653')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61220','Sanctuary Within #422653')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751790868_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sanctuary Within #422653
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">3,500 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('61215','The Grateful Sentinel #103253')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61215','The Grateful Sentinel #103253')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #103253
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="15000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1751791544_2025.jpeg')" onclick="showLatestNFTs('61211','The Grateful Sentinel #553096')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61211','The Grateful Sentinel #553096')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1751791544_2025.jpeg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										The Grateful Sentinel #553096
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-warning">15,000 OFT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Infinity Thanksgiving</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="100">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_27052025100.jpg')" onclick="showLatestNFTs('61048','Sydney Sunrise #751341')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('61048','Sydney Sunrise #751341')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_27052025100.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Sydney Sunrise #751341
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">100 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Heritage In Light</small>
+									</div>
+								</div>
+							</div>
+						</div></div></div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tabMynfts" role="tabpanel">
+
+                        <div class="mb-0">
+                            <ul class="nav nav-tabs capsuled" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#tabMynftlist" role="tab" aria-selected="true">
+                                        List of NFTs                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" id="tab_coupon" href="#tabCuppon" role="tab" aria-selected="false">
+                                        List of Coupon                                    </a>
+                                </li>
+
+                            </ul>
+                            <div class="tab-content mt-1">
+                                <div class="tab-pane fade active show" id="tabMynftlist" role="tabpanel">
+                                    
+                                    <div id="loadListing"></div>
+                                    <div class="transactions" id="listingNfts"></div>
+                                </div>
+
+                                <div class="tab-pane fade" id="tabCuppon" role="tabpanel">
+                                    <div id="loadListingCoupon"></div>
+
+                                    <div class="transactions" id="show_list_coupon"></div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    
+                    <div class="tab-pane fade" id="topRewardFOMO" role="tabpanel">
+                        <div class="clearfix mb-2">
+                            <div class="mb-3">
+                                <h3 class="section-heading text-center">NFT Reward Pool</h3>
+                                                                <p class="text-center text-muted mb-3">Massive rewards awaiting top contributors!</p>
+                            </div>
+
+                            <!-- Pool Statistics -->
+                            <div class="row mb-4 text-center">
+                                <div class="col-6">
+                                    <div class="stat-box">
+                                        <div class="title">
+                                            Total Pool                                        </div>
+                                        <span class="value" id="modalTotalPool"> 0.00 OHO</span>
+                                    </div>
+
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-box">
+                                        <div class="title">
+                                            Transactions                                        </div>
+                                        <span class="value" id="modalTotalTransactions">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5 class="mb-3">
+                                <i class="fas fa-history me-2"></i>Recent NFT Transactions                            </h5>
+                            <!-- Recent Transactions -->
+                            <div class="card mb-4">
+
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="nftTransactionsTable" class="table dataTable no-footer dtr-inline collapsed" role="grid" style="width: 100%;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th class="sorting_desc" tabindex="0" rowspan="1" colspan="1" style="width: 40px;" aria-sort="descending" aria-label="ID: activate to sort column ascending">ID</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 110px;" aria-label="Username: activate to sort column ascending">Username</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 80px;" aria-label="Amount: activate to sort column ascending">Amount</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 0px; display: none;" aria-label="Symbol: activate to sort column ascending">Symbol</th>
+                                                    <th class="sorting text-end" tabindex="0" rowspan="1" colspan="1" style="width: 0px; display: none;" aria-label="Date: activate to sort column ascending">Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="modalRecentTransactions">
+                                                <tr>
+                                                    <td colspan="5" class="text-end py-3">
+                                                        <i class="fas fa-spinner fa-spin me-2"></i>Loading...
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Top F1 Downline NFT Buyers -->
+                            <div class="mb-3">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-users me-2"></i>Rank                                </h5>
+                                <div class="transactions" id="topContributorsList">
+                                    <div class="text-center py-4">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Loading...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Last Updated -->
+                            
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="tabTopStake" role="tabpanel">
+                        <div class="section-heading">
+                            <h2 class="text-center title mb-0">Top 10 Stake OFT</h2>
+                            <a href="javascript:;" class="text-warning text-end" data-bs-toggle="modal" data-bs-target="#topRewardStake">
+                                Details Rewards                            </a>
+                        </div>
+
+                        <div class="table-responsive" style="border-radius:0px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th style="white-space: nowrap;" scope="col">Rank</th>
+                                        <th style="white-space: nowrap;" scope="col">Name</th>
+                                        <th class="text-end" scope="col" style="white-space: nowrap;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="">
+                                                                    </tbody>
+                            </table>
+                        </div>
+                        <!--
+                        <div class="row mt-1">
+                            <div class="col">Starts from: 22/05/2025</div>
+                            <div class="col text-end">Ends on: 21/06/2025</div>
+                        </div>
+                        -->
+                    </div>
+
+                    
+                                    </div>
+            </div>
+        </div>

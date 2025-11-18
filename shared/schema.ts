@@ -787,6 +787,90 @@ export type FractionalAssetWithDetails = FractionalAsset & {
   recentTrades?: FractionalTrade[];
 };
 
+// NFT Collections - Organized groups of NFTs
+export const nftCollections = pgTable("nft_collections", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  slug: varchar("slug", { length: 255 }).unique().notNull(),
+  imageUrl: text("image_url"),
+  featured: boolean("featured").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// NFTs - Individual NFT items
+export const nfts = pgTable("nfts", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  collectionId: integer("collection_id").notNull().references(() => nftCollections.id, { onDelete: 'cascade' }),
+  name: varchar("name", { length: 500 }).notNull(),
+  tokenId: varchar("token_id", { length: 255 }).unique().notNull(),
+  imageUrl: text("image_url").notNull(),
+  description: text("description"),
+  priceOFT: numeric("price_oft", { precision: 10, scale: 2 }).notNull(),
+  rarity: varchar("rarity", { length: 50 }),
+  attributes: jsonb("attributes"),
+  status: varchar("status", { length: 50 }).default('available'),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// NFT Ownership - Track who owns which NFTs
+export const nftOwnership = pgTable("nft_ownership", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  nftId: integer("nft_id").notNull().references(() => nfts.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  purchasePrice: numeric("purchase_price", { precision: 10, scale: 2 }),
+  purchasedAt: timestamp("purchased_at").defaultNow(),
+});
+
+// NFT Marketplace Listings - NFTs listed for sale
+export const nftListings = pgTable("nft_listings", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  nftId: integer("nft_id").notNull().references(() => nfts.id, { onDelete: 'cascade' }),
+  sellerId: varchar("seller_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  priceOFT: numeric("price_oft", { precision: 10, scale: 2 }).notNull(),
+  status: varchar("status", { length: 50 }).default('active'),
+  createdAt: timestamp("created_at").defaultNow(),
+  soldAt: timestamp("sold_at"),
+});
+
+export type NftCollection = typeof nftCollections.$inferSelect;
+export type InsertNftCollection = typeof nftCollections.$inferInsert;
+export type Nft = typeof nfts.$inferSelect;
+export type InsertNft = typeof nfts.$inferInsert;
+export type NftOwnership = typeof nftOwnership.$inferSelect;
+export type InsertNftOwnership = typeof nftOwnership.$inferInsert;
+export type NftListing = typeof nftListings.$inferSelect;
+export type InsertNftListing = typeof nftListings.$inferInsert;
+
+export const insertNftCollectionSchema = createInsertSchema(nftCollections).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertNftSchema = createInsertSchema(nfts).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertNftOwnershipSchema = createInsertSchema(nftOwnership).omit({
+  id: true,
+  purchasedAt: true,
+});
+
+export const insertNftListingSchema = createInsertSchema(nftListings).omit({
+  id: true,
+  createdAt: true,
+  soldAt: true,
+});
+
+export type NftWithDetails = Nft & {
+  collection?: NftCollection;
+  owner?: User;
+  isOwned?: boolean;
+  isListed?: boolean;
+  listingPrice?: string;
+};
+
 // Email Campaigns - For outreach to artists and collectors
 export const emailCampaigns = pgTable("email_campaigns", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),

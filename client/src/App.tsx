@@ -37,6 +37,7 @@ import EmailOutreachPage from "@/pages/email-outreach";
 import PortfolioPage from "@/pages/portfolio";
 import SecondaryMarketPage from "@/pages/secondary-market";
 import MettitechHoldingsPage from "@/pages/mettitech-holdings";
+import ONFAMarketplacePage from "@/pages/onfa-marketplace";
 
 function Router() {
   return (
@@ -44,6 +45,7 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/holdings" component={MettitechHoldingsPage} />
       <Route path="/mettitech" component={MettitechHoldingsPage} />
+      <Route path="/onfa" component={ONFAMarketplacePage} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/identify" component={Home} />
       <Route path="/catalog" component={CatalogPage} />

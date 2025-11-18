@@ -3234,6 +3234,152 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // NFT Marketplace API Endpoints
+  
+  // Get all NFT collections
+  app.get('/api/nft/collections', async (req, res) => {
+    try {
+      const { nftCollections } = await import('@shared/schema');
+      const collections = await db.select().from(nftCollections);
+      res.json(collections);
+    } catch (error) {
+      console.error("Error fetching NFT collections:", error);
+      res.status(500).json({ message: "Failed to fetch collections" });
+    }
+  });
+
+  // Get NFT listings (with filtering and sorting)
+  app.get('/api/nft/listings', async (req, res) => {
+    try {
+      const { nfts, nftCollections } = await import('@shared/schema');
+      const collectionId = req.query.collectionId ? parseInt(req.query.collectionId as string) : null;
+      const sortBy = req.query.sortBy as string || 'newest';
+
+      let query = db.select({
+        id: nfts.id,
+        collectionId: nfts.collectionId,
+        name: nfts.name,
+        tokenId: nfts.tokenId,
+        imageUrl: nfts.imageUrl,
+        description: nfts.description,
+        priceOFT: nfts.priceOFT,
+        rarity: nfts.rarity,
+        attributes: nfts.attributes,
+        status: nfts.status,
+        createdAt: nfts.createdAt,
+        collection: {
+          id: nftCollections.id,
+          name: nftCollections.name,
+          slug: nftCollections.slug,
+        },
+      })
+      .from(nfts)
+      .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
+      .where(eq(nfts.status, 'available'));
+
+      if (collectionId) {
+        query = query.where(eq(nfts.collectionId, collectionId));
+      }
+
+      // Apply sorting
+      if (sortBy === 'oldest') {
+        query = query.orderBy(sql`${nfts.createdAt} ASC`);
+      } else if (sortBy === 'pricea') {
+        query = query.orderBy(sql`${nfts.priceOFT} ASC`);
+      } else if (sortBy === 'priced') {
+        query = query.orderBy(sql`${nfts.priceOFT} DESC`);
+      } else if (sortBy.startsWith('price')) {
+        const maxPrice = parseInt(sortBy.replace('price', ''));
+        query = query.where(sql`${nfts.priceOFT} <= ${maxPrice}`);
+      } else {
+        query = query.orderBy(sql`${nfts.createdAt} DESC`);
+      }
+
+      const result = await query;
+      res.json(result);
+    } catch (error) {
+      console.error("Error fetching NFT listings:", error);
+      res.status(500).json({ message: "Failed to fetch listings" });
+    }
+  });
+
+  // Get user's owned NFTs
+  app.get('/api/nft/my-nfts', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { nfts, nftOwnership, nftCollections } = await import('@shared/schema');
+
+      const ownedNfts = await db.select({
+        id: nfts.id,
+        collectionId: nfts.collectionId,
+        name: nfts.name,
+        tokenId: nfts.tokenId,
+        imageUrl: nfts.imageUrl,
+        description: nfts.description,
+        priceOFT: nfts.priceOFT,
+        rarity: nfts.rarity,
+        attributes: nfts.attributes,
+        status: nfts.status,
+        createdAt: nfts.createdAt,
+        purchasePrice: nftOwnership.purchasePrice,
+        purchasedAt: nftOwnership.purchasedAt,
+        collection: {
+          id: nftCollections.id,
+          name: nftCollections.name,
+        },
+      })
+      .from(nftOwnership)
+      .leftJoin(nfts, eq(nftOwnership.nftId, nfts.id))
+      .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
+      .where(eq(nftOwnership.userId, userId))
+      .orderBy(sql`${nftOwnership.purchasedAt} DESC`);
+
+      res.json(ownedNfts);
+    } catch (error) {
+      console.error("Error fetching user's NFTs:", error);
+      res.status(500).json({ message: "Failed to fetch your NFTs" });
+    }
+  });
+
+  // Get single NFT details
+  app.get('/api/nft/:id', async (req, res) => {
+    try {
+      const nftId = parseInt(req.params.id);
+      const { nfts, nftCollections } = await import('@shared/schema');
+
+      const [nft] = await db.select({
+        id: nfts.id,
+        collectionId: nfts.collectionId,
+        name: nfts.name,
+        tokenId: nfts.tokenId,
+        imageUrl: nfts.imageUrl,
+        description: nfts.description,
+        priceOFT: nfts.priceOFT,
+        rarity: nfts.rarity,
+        attributes: nfts.attributes,
+        status: nfts.status,
+        createdAt: nfts.createdAt,
+        collection: {
+          id: nftCollections.id,
+          name: nftCollections.name,
+          description: nftCollections.description,
+        },
+      })
+      .from(nfts)
+      .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
+      .where(eq(nfts.id, nftId));
+
+      if (!nft) {
+        return res.status(404).json({ message: "NFT not found" });
+      }
+
+      res.json(nft);
+    } catch (error) {
+      console.error("Error fetching NFT details:", error);
+      res.status(500).json({ message: "Failed to fetch NFT details" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

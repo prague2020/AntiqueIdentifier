@@ -20,7 +20,7 @@ export default function MettitechHoldings() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/fractional">
+            <Link href="/onfa">
               <Button 
                 className="bg-green-600 hover:bg-green-700 text-white" 
                 size="sm"
@@ -68,7 +68,7 @@ export default function MettitechHoldings() {
             </p>
 
             <div className="pt-8">
-              <Link href="/fractional">
+              <Link href="/onfa">
                 <Button 
                   size="lg" 
                   className="bg-green-600 hover:bg-green-700 text-white text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
@@ -143,7 +143,7 @@ export default function MettitechHoldings() {
             NFT-based ownership, and exclusive investment opportunities.
           </p>
           <div className="pt-4">
-            <Link href="/fractional">
+            <Link href="/onfa">
               <Button 
                 size="lg"
                 className="bg-green-600 hover:bg-green-700 text-white text-lg px-10 py-6 h-auto font-semibold"
@@ -172,7 +172,7 @@ export default function MettitechHoldings() {
               <Link href="/">
                 <Button variant="ghost" size="sm">Metti Art</Button>
               </Link>
-              <Link href="/fractional">
+              <Link href="/onfa">
                 <Button variant="ghost" size="sm">ONFA Marketplace</Button>
               </Link>
               <Link href="/email-outreach">
