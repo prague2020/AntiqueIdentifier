@@ -62,16 +62,13 @@ export default function MettitechHoldings() {
             </div>
             
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-              Multi-Industry Corporation Driving Global Innovation
+              Driving Global Innovation
             </h2>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              MettiTech Group Holdings is a multi-industry corporation with over 26 subsidiary companies operating 
-              internationally, mainly focusing on Technology-Finance, Education-Healthcare, and Import-Export. 
-              In addition, the Group is actively engaged in investment, legal services, manufacturing, digital banking, 
-              community development and several other fields. With a sustainable and comprehensive orientation, 
-              MettiTech Group Holdings continuously affirms its international position, connects businesses and 
-              promotes innovation worldwide.
+              MettiTech Group Holdings is a multi-industry corporation with 26+ subsidiary companies operating 
+              internationally. Focusing on Technology-Finance, Education-Healthcare, and Import-Export, we connect 
+              businesses and promote innovation worldwide.
             </p>
 
             <div className="pt-8">
