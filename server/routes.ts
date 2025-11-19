@@ -3248,56 +3248,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get NFT listings (with filtering and sorting)
+  // Get NFT listings (secondary market only - user-listed NFTs)
   app.get('/api/nft/listings', async (req, res) => {
     try {
       const { nfts, nftCollections, nftListings } = await import('@shared/schema');
       const collectionId = req.query.collectionId ? parseInt(req.query.collectionId as string) : null;
       const sortBy = req.query.sortBy as string || 'newest';
 
-      // Get primary market NFTs (status 'available')
-      const primaryConditions = [eq(nfts.status, 'available')];
+      // Build conditions for secondary market listings
+      const conditions = [eq(nftListings.status, 'active')];
       if (collectionId) {
-        primaryConditions.push(eq(nfts.collectionId, collectionId));
+        conditions.push(eq(nfts.collectionId, collectionId));
       }
       if (sortBy.startsWith('price')) {
         const maxPrice = parseInt(sortBy.replace('price', ''));
-        primaryConditions.push(sql`${nfts.priceOFT} < ${maxPrice}`);
+        conditions.push(sql`${nftListings.priceOFT} < ${maxPrice}`);
       }
 
-      const primaryNfts = await db.select({
-        id: nfts.id,
-        collectionId: nfts.collectionId,
-        name: nfts.name,
-        tokenId: nfts.tokenId,
-        imageUrl: nfts.imageUrl,
-        description: nfts.description,
-        priceOFT: nfts.priceOFT,
-        rarity: nfts.rarity,
-        attributes: nfts.attributes,
-        status: nfts.status,
-        createdAt: nfts.createdAt,
-        collection: {
-          id: nftCollections.id,
-          name: nftCollections.name,
-          slug: nftCollections.slug,
-        },
-      })
-      .from(nfts)
-      .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
-      .where(and(...primaryConditions));
-
-      // Get secondary market listings (user-listed NFTs)
-      const secondaryConditions = [eq(nftListings.status, 'active')];
-      if (collectionId) {
-        secondaryConditions.push(eq(nfts.collectionId, collectionId));
-      }
-      if (sortBy.startsWith('price')) {
-        const maxPrice = parseInt(sortBy.replace('price', ''));
-        secondaryConditions.push(sql`${nftListings.priceOFT} < ${maxPrice}`);
-      }
-
-      const secondaryListings = await db.select({
+      // Get only user-listed NFTs from secondary market
+      let queryBuilder = db.select({
         id: nfts.id,
         collectionId: nfts.collectionId,
         name: nfts.name,
@@ -3307,8 +3276,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         priceOFT: nftListings.priceOFT, // Use listing price
         rarity: nfts.rarity,
         attributes: nfts.attributes,
-        status: sql<string>`'listed'`.as('status'), // Mark as listed
-        createdAt: nftListings.createdAt, // Use listing creation date
+        status: sql<string>`'listed'`.as('status'),
+        createdAt: nftListings.createdAt,
         collection: {
           id: nftCollections.id,
           name: nftCollections.name,
@@ -3318,22 +3287,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .from(nftListings)
       .innerJoin(nfts, eq(nftListings.nftId, nfts.id))
       .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
-      .where(and(...secondaryConditions));
+      .where(and(...conditions));
 
-      // Combine both results
-      const allListings = [...primaryNfts, ...secondaryListings];
-
-      // Apply sorting to combined results
-      let result = allListings;
+      // Apply sorting
+      let result;
       if (sortBy === 'oldest') {
-        result = allListings.sort((a, b) => new Date(a.createdAt!).getTime() - new Date(b.createdAt!).getTime());
+        result = await queryBuilder.orderBy(sql`${nftListings.createdAt} ASC`);
       } else if (sortBy === 'pricea') {
-        result = allListings.sort((a, b) => parseFloat(a.priceOFT) - parseFloat(b.priceOFT));
+        result = await queryBuilder.orderBy(sql`${nftListings.priceOFT} ASC`);
       } else if (sortBy === 'priced') {
-        result = allListings.sort((a, b) => parseFloat(b.priceOFT) - parseFloat(a.priceOFT));
+        result = await queryBuilder.orderBy(sql`${nftListings.priceOFT} DESC`);
       } else if (!sortBy.startsWith('price')) {
         // Default to newest
-        result = allListings.sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+        result = await queryBuilder.orderBy(sql`${nftListings.createdAt} DESC`);
+      } else {
+        result = await queryBuilder;
       }
 
       res.json(result);

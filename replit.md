@@ -6,7 +6,7 @@ A dual-platform ecosystem comprising:
 
 **Metti Art**: An AI-powered antique marketplace for buying, selling, and inventory management. It features a three-tier AI identification system (Nyckel AI, Google Lens, GPT-4) for automatic identification, description, and price estimation of antiques. Users can manage personal inventory and list items for sale via fixed-price or auction, with integrated Stripe payments and automatic commission handling.
 
-**Metti Group Holdings**: A corporate gateway for a multinational technology corporation, providing access to an internal Omnichain NFT Fractional Assets (ONFA) marketplace for investment opportunities. It emphasizes sustainable development, strategic innovation, and global connection.
+**Metti Group Holdings**: A corporate gateway for a multinational technology corporation, providing access to an internal ONFA (Omnichain NFT Fractional Assets) secondary marketplace where users can list and trade NFTs they own. It emphasizes sustainable development, strategic innovation, and global connection.
 
 ## User Preferences
 
@@ -34,6 +34,7 @@ The core system design revolves around the three-tier AI identification system f
 - **Fixed-Price Listings**: Buy Now functionality with configurable platform commissions.
 - **Auction Listings**: Real-time bidding, countdown timers, configurable commissions, and optional reserve fees. Features a classical auction catalog view with detailed descriptions and filtering options.
 - **Fractional Asset Marketplace**: Investment platform for shared ownership of high-value items, supporting both cash-based (e.g., museum-quality antiques) and NFT-based assets (e.g., real estate, art using OFT standard). Includes configurable package sizes, holder perks, and a dedicated secondary market for peer-to-peer share trading via a portfolio management system.
+- **ONFA Exchange (Secondary Market)**: Pure secondary marketplace where users can list their owned NFTs for sale at custom prices. No primary market - only user-listed NFTs appear in the exchange. Users set their own prices and can cancel listings at any time.
 - **Payment Flow**: Integrated Stripe for checkout sessions, webhook processing, and commission calculation.
 - **Search & Browse**: Advanced search with text, category, price, and listing type filters, multiple sort options, and pagination.
 - **Watchlist/Favorites**: Users can save and view listings, with watch counts displayed.
