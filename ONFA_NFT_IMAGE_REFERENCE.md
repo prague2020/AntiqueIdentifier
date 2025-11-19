@@ -4,17 +4,18 @@ This document maps all NFT collections to their respective images for future ref
 
 ## Collection 1: Infinity Thanksgiving
 **Theme**: Gratitude, legacy, and the eternal light of appreciation  
-**Images**:
-- `/attached_assets/stock_images/thanksgiving_gratitu_962d68ed.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_dd63a041.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_d65c7b8b.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_48cd6317.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_d777a15b.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_e593e22c.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_b276f822.jpg`
-- `/attached_assets/stock_images/thanksgiving_gratitu_372cc5f1.jpg`
+**Images** (From ONFA website - uses same images as Heritage collection):
+- `/attached_assets/stock_images/abstract_heritage_cu_ed29709e.jpg` - Gratitude Genesis
+- `/attached_assets/stock_images/abstract_heritage_cu_a4faec98.jpg` - Harvest Moon
+- `/attached_assets/stock_images/abstract_heritage_cu_5a94d10d.jpg` - Golden Legacy
+- `/attached_assets/stock_images/abstract_heritage_cu_f4dcd3df.jpg` - Eternal Thanks
+- `/attached_assets/stock_images/abstract_heritage_cu_f771a5c0.jpg` - Thanksgiving Spirit
+- `/attached_assets/stock_images/abstract_heritage_cu_c216df17.jpg` - Abundant Blessings
+- `/attached_assets/stock_images/abstract_heritage_cu_aa25d765.jpg` - Family Gathering
 
 **NFT Names**: Gratitude Genesis, Harvest Moon, Golden Legacy, Eternal Thanks, Thanksgiving Spirit, Abundant Blessings, Family Gathering
+
+**Note**: On the real ONFA website, the Infinity Thanksgiving collection reuses the same image set as Heritage In Light collection (NFT_1751700940_2025.jpeg through NFT_1763442979_2025.jpeg)
 
 ---
 
