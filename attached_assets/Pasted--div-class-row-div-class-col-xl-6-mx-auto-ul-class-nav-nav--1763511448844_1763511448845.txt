@@ -1,0 +1,1314 @@
+<div class="row">
+            <div class="col-xl-6 mx-auto">
+
+                <ul class="nav nav-tabs lined" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#tabOverview" role="tab">
+                            Collections                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" id="tab_mynfts" href="#tabMynfts" role="tab">
+                            My NFTs                        </a>
+                    </li>
+                   
+					 
+                    <li class="nav-item">
+                        <a class="nav-link" id="topRewardFOMO-tab" data-bs-toggle="tab" href="#topRewardFOMO" role="tab">
+                        	Competitions                        </a>
+                    </li>
+                    <!--
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#tabRegionStats" role="tab">
+                            Region                        </a>
+                    </li>
+                	-->
+                </ul>
+
+                <div class="tab-content mt-2">
+
+                    <div class="tab-pane fade show active" id="tabOverview" role="tabpanel">
+                        <div class="clearfix mb-2">
+                            <div class="dropdown d-inline" style="float:left;">
+                                <button class="btn btn-dark dropdown-toggle" type="button" id="buttonCategory" data-cat-id="3" data-title="Picasso" data-bs-toggle="dropdown" aria-expanded="false">Picasso</button>
+                                <div class="dropdown-menu" style="">
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('14','Infinity Thanksgiving')">
+                                                Infinity Thanksgiving                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('12','Heritage In Light')">
+                                                Heritage In Light                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('11','Gift')">
+                                                Gift                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                                <a class="dropdown-item" href="#" onclick="getLatestNFTs('3','Picasso')">
+                                                Picasso                                            </a>
+                                            <div class="dropdown-divider"></div>
+                                                                    </div>
+                            </div>
+                            <div class="dropdown d-inline" style="float:right;">
+                                <button class="btn btn-dark dropdown-toggle" id="sortCategory" type="button" data-bs-toggle="dropdown">
+                                    Sort By                                </button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="#" onclick="sortNft('newest','Newest')">
+                                        Newest                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('oldest','Oldest')">
+                                        Oldest                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('pricea','Price ↑')">
+                                        Price ↑                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="sortNft('priced','Price ↓')">
+                                        Price ↓                                    </a>
+
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(100,'100')">100</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(150,'150')">150</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(200,'200')">200</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(500,'500')">500</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(1000,'1,000')">1,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(2000,'2,000')">2,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(5000,'5,000')">5,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(10000,'10,000')">10,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(20000,'20,000')">20,000</a>
+                                    <a class="dropdown-item" href="#" onclick="priceFilter(36000,'36,000')">36,000</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="loadLatest" style="display: none;"><div class="text-center mt-5 mb-2"><i class="spinner-border text-secondary"></i></div></div>
+                        <div class="transactions" id="latestNfts" style=""><div class="row"><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('59741','Portrait of Francoise Gilot #556884')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('59741','Portrait of Francoise Gilot #556884')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #556884
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('54418','Portrait of Francoise Gilot #758899')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('54418','Portrait of Francoise Gilot #758899')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #758899
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('53230','Portrait of Francoise Gilot #320417')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('53230','Portrait of Francoise Gilot #320417')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #320417
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('53228','Portrait of Francoise Gilot #570823')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('53228','Portrait of Francoise Gilot #570823')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #570823
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('53227','Portrait of Francoise Gilot #989591')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('53227','Portrait of Francoise Gilot #989591')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #989591
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="5000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1723433213_2024.jpg')" onclick="showLatestNFTs('53226','Portrait of Francoise Gilot #460693')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('53226','Portrait of Francoise Gilot #460693')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1723433213_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Portrait of Francoise Gilot #460693
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">5,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22803','Picasso Painting #981394')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22803','Picasso Painting #981394')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #981394
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22801','Picasso Painting #483651')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22801','Picasso Painting #483651')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #483651
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22793','Picasso Painting #867102')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22793','Picasso Painting #867102')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #867102
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22791','Picasso Painting #127255')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22791','Picasso Painting #127255')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #127255
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22789','Picasso Painting #869120')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22789','Picasso Painting #869120')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #869120
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22788','Picasso Painting #310155')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22788','Picasso Painting #310155')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #310155
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22787','Picasso Painting #769311')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22787','Picasso Painting #769311')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #769311
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22784','Picasso Painting #891180')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22784','Picasso Painting #891180')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #891180
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22783','Picasso Painting #815762')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22783','Picasso Painting #815762')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #815762
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22780','Picasso Painting #225343')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22780','Picasso Painting #225343')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #225343
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22774','Picasso Painting #946051')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22774','Picasso Painting #946051')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #946051
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22773','Picasso Painting #154804')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22773','Picasso Painting #154804')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #154804
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22771','Picasso Painting #196971')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22771','Picasso Painting #196971')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #196971
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22770','Picasso Painting #485385')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22770','Picasso Painting #485385')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #485385
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22768','Picasso Painting #536250')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22768','Picasso Painting #536250')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #536250
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22767','Picasso Painting #791142')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22767','Picasso Painting #791142')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #791142
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22766','Picasso Painting #424152')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22766','Picasso Painting #424152')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #424152
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22762','Picasso Painting #829550')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22762','Picasso Painting #829550')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #829550
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22759','Picasso Painting #608610')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22759','Picasso Painting #608610')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #608610
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22756','Picasso Painting #207549')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22756','Picasso Painting #207549')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #207549
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22755','Picasso Painting #448240')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22755','Picasso Painting #448240')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #448240
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22753','Picasso Painting #584237')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22753','Picasso Painting #584237')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #584237
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22752','Picasso Painting #221906')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22752','Picasso Painting #221906')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #221906
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22751','Picasso Painting #475447')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22751','Picasso Painting #475447')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #475447
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22748','Picasso Painting #994518')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22748','Picasso Painting #994518')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #994518
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22747','Picasso Painting #367290')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22747','Picasso Painting #367290')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #367290
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22746','Picasso Painting #891551')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22746','Picasso Painting #891551')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #891551
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22745','Picasso Painting #379547')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22745','Picasso Painting #379547')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #379547
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22743','Picasso Painting #349522')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22743','Picasso Painting #349522')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #349522
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22739','Picasso Painting #178040')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22739','Picasso Painting #178040')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #178040
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22738','Picasso Painting #692451')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22738','Picasso Painting #692451')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #692451
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22737','Picasso Painting #538152')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22737','Picasso Painting #538152')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #538152
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22735','Picasso Painting #826670')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22735','Picasso Painting #826670')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #826670
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22734','Picasso Painting #988197')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22734','Picasso Painting #988197')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #988197
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22730','Picasso Painting #859006')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22730','Picasso Painting #859006')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #859006
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22728','Picasso Painting #777604')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22728','Picasso Painting #777604')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #777604
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22715','Picasso Painting #425760')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22715','Picasso Painting #425760')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #425760
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22710','Picasso Painting #815494')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22710','Picasso Painting #815494')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #815494
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22709','Picasso Painting #115921')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22709','Picasso Painting #115921')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #115921
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22708','Picasso Painting #634197')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22708','Picasso Painting #634197')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #634197
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22707','Picasso Painting #768820')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22707','Picasso Painting #768820')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #768820
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22706','Picasso Painting #294580')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22706','Picasso Painting #294580')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #294580
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22705','Picasso Painting #560278')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22705','Picasso Painting #560278')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #560278
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div><div class="col-6 item-filter " data-price="1000">
+							<div class="blog-card mb-2">
+								
+								<div class="bg-nft" style="background-image:url('/uploads/nfts/NFT_1709881793_2024.jpg')" onclick="showLatestNFTs('22704','Picasso Painting #240615')">
+									
+								</div>
+								
+								<a href="javascript:;" onclick="showLatestNFTs('22704','Picasso Painting #240615')" class="mb-0 d-none">
+									<img src="/uploads/nfts/NFT_1709881793_2024.jpg" alt="image" class="imaged w-100 img-nft">
+								</a>
+								<div class="text">
+									<h4 class="mb-1 mt-1  username-ellipsis">
+										Picasso Painting #240615
+									</h4>
+									<div class="mb-0 mt-1 price">Value: 
+										<span class="text-info">1,000 USDT</span>
+									</div>
+									<div class="price">
+										<small>Collection: Picasso</small>
+									</div>
+								</div>
+							</div>
+						</div></div></div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tabMynfts" role="tabpanel">
+
+                        <div class="mb-0">
+                            <ul class="nav nav-tabs capsuled" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#tabMynftlist" role="tab" aria-selected="true">
+                                        List of NFTs                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" id="tab_coupon" href="#tabCuppon" role="tab" aria-selected="false">
+                                        List of Coupon                                    </a>
+                                </li>
+
+                            </ul>
+                            <div class="tab-content mt-1">
+                                <div class="tab-pane fade active show" id="tabMynftlist" role="tabpanel">
+                                    
+                                    <div id="loadListing"></div>
+                                    <div class="transactions" id="listingNfts"></div>
+                                </div>
+
+                                <div class="tab-pane fade" id="tabCuppon" role="tabpanel">
+                                    <div id="loadListingCoupon"></div>
+
+                                    <div class="transactions" id="show_list_coupon"></div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    
+                    <div class="tab-pane fade" id="topRewardFOMO" role="tabpanel">
+                        <div class="clearfix mb-2">
+                            <div class="mb-3">
+                                <h3 class="section-heading text-center">NFT Reward Pool</h3>
+                                                                <p class="text-center text-muted mb-3">Massive rewards awaiting top contributors!</p>
+                            </div>
+
+                            <!-- Pool Statistics -->
+                            <div class="row mb-4 text-center">
+                                <div class="col-6">
+                                    <div class="stat-box">
+                                        <div class="title">
+                                            Total Pool                                        </div>
+                                        <span class="value" id="modalTotalPool"> 0.00 OHO</span>
+                                    </div>
+
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-box">
+                                        <div class="title">
+                                            Transactions                                        </div>
+                                        <span class="value" id="modalTotalTransactions">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5 class="mb-3">
+                                <i class="fas fa-history me-2"></i>Recent NFT Transactions                            </h5>
+                            <!-- Recent Transactions -->
+                            <div class="card mb-4">
+
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="nftTransactionsTable" class="table dataTable no-footer dtr-inline collapsed" role="grid" style="width: 100%;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th class="sorting_desc" tabindex="0" rowspan="1" colspan="1" style="width: 40px;" aria-sort="descending" aria-label="ID: activate to sort column ascending">ID</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 110px;" aria-label="Username: activate to sort column ascending">Username</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 80px;" aria-label="Amount: activate to sort column ascending">Amount</th>
+                                                    <th class="sorting" tabindex="0" rowspan="1" colspan="1" style="width: 0px; display: none;" aria-label="Symbol: activate to sort column ascending">Symbol</th>
+                                                    <th class="sorting text-end" tabindex="0" rowspan="1" colspan="1" style="width: 0px; display: none;" aria-label="Date: activate to sort column ascending">Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="modalRecentTransactions">
+                                                <tr>
+                                                    <td colspan="5" class="text-end py-3">
+                                                        <i class="fas fa-spinner fa-spin me-2"></i>Loading...
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Top F1 Downline NFT Buyers -->
+                            <div class="mb-3">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-users me-2"></i>Rank                                </h5>
+                                <div class="transactions" id="topContributorsList">
+                                    <div class="text-center py-4">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Loading...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Last Updated -->
+                            
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="tabTopStake" role="tabpanel">
+                        <div class="section-heading">
+                            <h2 class="text-center title mb-0">Top 10 Stake OFT</h2>
+                            <a href="javascript:;" class="text-warning text-end" data-bs-toggle="modal" data-bs-target="#topRewardStake">
+                                Details Rewards                            </a>
+                        </div>
+
+                        <div class="table-responsive" style="border-radius:0px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th style="white-space: nowrap;" scope="col">Rank</th>
+                                        <th style="white-space: nowrap;" scope="col">Name</th>
+                                        <th class="text-end" scope="col" style="white-space: nowrap;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="">
+                                                                    </tbody>
+                            </table>
+                        </div>
+                        <!--
+                        <div class="row mt-1">
+                            <div class="col">Starts from: 22/05/2025</div>
+                            <div class="col text-end">Ends on: 21/06/2025</div>
+                        </div>
+                        -->
+                    </div>
+
+                    
+                                    </div>
+            </div>
+        </div>
