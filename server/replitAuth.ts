@@ -31,7 +31,7 @@ export function getSession() {
     ttl: sessionTtl,
     tableName: "sessions",
   });
-  const isProduction = process.env.NODE_ENV === 'production';
+  const isProduction = process.env.REPLIT_DEPLOYMENT === '1';
   return session({
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
