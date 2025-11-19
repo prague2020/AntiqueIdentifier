@@ -13,16 +13,16 @@ export default function MettitechHoldings() {
       {/* Header */}
       <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <img 
               src={logoImage} 
               alt="MettiTech Group Holdings" 
-              className="h-16 w-auto"
+              className="h-14 w-auto"
               data-testid="img-logo"
             />
-            <div>
-              <h1 className="text-xl font-bold text-foreground">Metti Group Holdings</h1>
-              <p className="text-xs text-muted-foreground">Global Technology Solutions</p>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-bold text-foreground leading-tight">Metti Group Holdings</h1>
+              <p className="text-xs text-muted-foreground leading-tight">Global Technology Solutions</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
