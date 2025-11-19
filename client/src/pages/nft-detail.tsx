@@ -232,11 +232,11 @@ export default function NFTDetail() {
             )}
 
             {/* Attributes */}
-            {nft.attributes && Object.keys(nft.attributes).length > 0 && (
+            {nft.attributes && typeof nft.attributes === 'object' && Object.keys(nft.attributes).length > 0 && (
               <div>
                 <h3 className="font-semibold mb-3">Attributes</h3>
                 <div className="grid grid-cols-2 gap-3">
-                  {Object.entries(nft.attributes).map(([key, value]) => (
+                  {Object.entries(nft.attributes as Record<string, unknown>).map(([key, value]) => (
                     <Card key={key}>
                       <CardContent className="p-4">
                         <p className="text-xs text-muted-foreground uppercase mb-1">{key}</p>

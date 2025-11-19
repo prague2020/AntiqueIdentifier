@@ -3267,7 +3267,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         conditions.push(sql`${nfts.priceOFT} < ${maxPrice}`);
       }
 
-      let query = db.select({
+      let queryBuilder = db.select({
         id: nfts.id,
         collectionId: nfts.collectionId,
         name: nfts.name,
@@ -3290,18 +3290,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .where(and(...conditions));
 
       // Apply sorting
+      let result;
       if (sortBy === 'oldest') {
-        query = query.orderBy(sql`${nfts.createdAt} ASC`);
+        result = await queryBuilder.orderBy(sql`${nfts.createdAt} ASC`);
       } else if (sortBy === 'pricea') {
-        query = query.orderBy(sql`${nfts.priceOFT} ASC`);
+        result = await queryBuilder.orderBy(sql`${nfts.priceOFT} ASC`);
       } else if (sortBy === 'priced') {
-        query = query.orderBy(sql`${nfts.priceOFT} DESC`);
+        result = await queryBuilder.orderBy(sql`${nfts.priceOFT} DESC`);
       } else if (!sortBy.startsWith('price')) {
         // Default to newest if not a price filter
-        query = query.orderBy(sql`${nfts.createdAt} DESC`);
+        result = await queryBuilder.orderBy(sql`${nfts.createdAt} DESC`);
+      } else {
+        result = await queryBuilder;
       }
 
-      const result = await query;
       res.json(result);
     } catch (error) {
       console.error("Error fetching NFT listings:", error);
