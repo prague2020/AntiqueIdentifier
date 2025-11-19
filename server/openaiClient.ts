@@ -23,7 +23,7 @@ export class OpenAIClient {
       baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
     });
     
-    console.log('OpenAI client initialized via Replit AI Integrations');
+    console.log('OpenAI client initialized via AI Integrations');
   }
 
   async analyzeAntiqueFromGoogleLens(
