@@ -390,15 +390,67 @@ export async function seedDemoData() {
     console.log(`✅ Added ${fractionalAssetsData.length} cash-based assets`);
     console.log(`✅ Added ${nftAssetsData.length} NFT-based assets`);
 
+    // Seed ONFA Exchange (NFT secondary marketplace)
+    console.log("\n🎨 Seeding ONFA Exchange NFTs...");
+    const { nfts, nftOwnership, nftListings } = await import("@shared/schema");
+    
+    // Get existing NFTs
+    const existingNfts = await db.select().from(nfts).limit(40);
+    
+    if (existingNfts.length > 0) {
+      console.log(`📦 Found ${existingNfts.length} NFTs to distribute...`);
+      
+      // Distribute NFTs among demo users (user1, dealer1, admin)
+      const demoUsers = ["demo-user-1", "demo-dealer-1", "demo-admin"];
+      const ownershipData: any[] = [];
+      const listingsData: any[] = [];
+      
+      existingNfts.forEach((nft, index) => {
+        const ownerId = demoUsers[index % demoUsers.length];
+        
+        // Create ownership
+        ownershipData.push({
+          userId: ownerId,
+          nftId: nft.id,
+          purchasePrice: nft.priceOFT,
+          purchasedAt: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000), // Random within last 30 days
+        });
+        
+        // List about 75% of NFTs on the secondary market
+        if (Math.random() < 0.75) {
+          // Vary prices: some below original, some above
+          const priceFactor = 0.7 + Math.random() * 0.8; // 0.7x to 1.5x original price
+          const listingPrice = (parseFloat(nft.priceOFT) * priceFactor).toFixed(2);
+          
+          listingsData.push({
+            nftId: nft.id,
+            sellerId: ownerId,
+            priceOFT: listingPrice,
+            status: "active",
+          });
+        }
+      });
+      
+      // Insert ownership records
+      await db.insert(nftOwnership).values(ownershipData);
+      console.log(`✅ Created ${ownershipData.length} NFT ownership records`);
+      
+      // Insert listings for secondary market
+      await db.insert(nftListings).values(listingsData);
+      console.log(`✅ Created ${listingsData.length} active listings on ONFA Exchange`);
+    }
+
     console.log("\n🎉 Demo data seeded successfully!");
     console.log("\n📊 Summary:");
     console.log(`   - ${auctionListings.length} auction listings`);
     console.log(`   - ${catalogListings.length} catalog listings`);
     console.log(`   - ${fractionalAssetsData.length} cash fractional assets`);
     console.log(`   - ${nftAssetsData.length} NFT fractional assets`);
+    console.log(`   - ${existingNfts.length} ONFA NFTs distributed`);
     console.log("\n🔗 View at:");
     console.log("   - Auction Catalog: /auction-catalog");
     console.log("   - Fractional Marketplace: /fractional");
+    console.log("   - ONFA Exchange: /onfa");
 
   } catch (error) {
     console.error("❌ Error seeding data:", error);
