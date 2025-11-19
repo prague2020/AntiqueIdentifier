@@ -83,9 +83,6 @@ export default function MettitechHoldings() {
                   ONFA - INVEST NOW
                 </Button>
               </Link>
-              <p className="text-sm text-muted-foreground mt-4">
-                Access our Omnichain NFT Fractional Assets marketplace
-              </p>
             </div>
           </div>
         </div>

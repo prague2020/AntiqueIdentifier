@@ -109,7 +109,6 @@ export default function NFTDetail() {
             <Zap className="h-7 w-7 text-green-600" />
             <div>
               <h1 className="text-2xl font-bold text-foreground">ONFA Exchange</h1>
-              <p className="text-sm text-muted-foreground">Omnichain NFT Fractional Assets</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
