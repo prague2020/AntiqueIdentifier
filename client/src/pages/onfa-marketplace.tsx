@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,17 +12,33 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { Building2, ChevronDown, Trophy, Zap } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Building2, ChevronDown, Trophy, Zap, Tag, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { NftWithDetails, NftCollection } from "@shared/schema";
 
 export default function ONFAMarketplace() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
   const [selectedCollection, setSelectedCollection] = useState<number | null>(null);
   const [selectedCollectionName, setSelectedCollectionName] = useState("Collections");
   const [sortBy, setSortBy] = useState("newest");
   const [sortLabel, setSortLabel] = useState("Sort By");
+  const [listDialogOpen, setListDialogOpen] = useState(false);
+  const [selectedNft, setSelectedNft] = useState<NftWithDetails | null>(null);
+  const [listPrice, setListPrice] = useState("");
 
   const { data: collections } = useQuery<NftCollection[]>({
     queryKey: ['/api/nft/collections'],
@@ -58,6 +74,80 @@ export default function ONFAMarketplace() {
   const handleSort = (sort: string, label: string) => {
     setSortBy(sort);
     setSortLabel(label);
+  };
+
+  // List NFT for sale mutation
+  const listNftMutation = useMutation({
+    mutationFn: async ({ nftId, priceOFT }: { nftId: number; priceOFT: string }) => {
+      return await apiRequest('POST', `/api/nft/${nftId}/list`, { priceOFT });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "NFT listed for sale on the exchange",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/nft/my-nfts'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/nft/listings'] });
+      setListDialogOpen(false);
+      setListPrice("");
+      setSelectedNft(null);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Listing Failed",
+        description: error.message || "Failed to list NFT",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Cancel NFT listing mutation
+  const cancelListingMutation = useMutation({
+    mutationFn: async (nftId: number) => {
+      return await apiRequest('DELETE', `/api/nft/listing/${nftId}`, {});
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "Listing cancelled",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/nft/my-nfts'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/nft/listings'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to cancel listing",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleOpenListDialog = (nft: NftWithDetails, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedNft(nft);
+    setListPrice("");
+    setListDialogOpen(true);
+  };
+
+  const handleListNft = () => {
+    if (!selectedNft || !listPrice || parseFloat(listPrice) <= 0) {
+      toast({
+        title: "Invalid Price",
+        description: "Please enter a valid price",
+        variant: "destructive",
+      });
+      return;
+    }
+    listNftMutation.mutate({
+      nftId: selectedNft.id,
+      priceOFT: listPrice,
+    });
+  };
+
+  const handleCancelListing = (nftId: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    cancelListingMutation.mutate(nftId);
   };
 
   const getRarityColor = (rarity?: string) => {
@@ -244,16 +334,16 @@ export default function ONFAMarketplace() {
                 {myNfts?.map((nft) => (
                   <Card
                     key={nft.id}
-                    className="hover-elevate cursor-pointer overflow-hidden"
-                    onClick={() => setLocation(`/onfa/${nft.id}`)}
+                    className="hover-elevate overflow-hidden"
                     data-testid={`card-my-nft-${nft.id}`}
                   >
                     <CardContent className="p-0">
                       <div
-                        className="aspect-square bg-cover bg-center"
+                        className="aspect-square bg-cover bg-center cursor-pointer"
                         style={{ backgroundImage: `url(${nft.imageUrl})` }}
+                        onClick={() => setLocation(`/onfa/${nft.id}`)}
                       />
-                      <div className="p-4">
+                      <div className="p-4 space-y-2">
                         <h4 className="font-semibold mb-1 line-clamp-2 text-sm">
                           {nft.name}
                         </h4>
@@ -263,7 +353,40 @@ export default function ONFAMarketplace() {
                             {parseFloat(nft.priceOFT).toLocaleString()} OFT
                           </span>
                         </div>
-                        <Badge variant="secondary" className="text-xs">Owned</Badge>
+                        
+                        {nft.isListed ? (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <Badge className="bg-green-600 text-white text-xs">Listed</Badge>
+                              {nft.listingPrice && (
+                                <span className="text-xs font-semibold text-yellow-600">
+                                  {parseFloat(nft.listingPrice).toLocaleString()} OFT
+                                </span>
+                              )}
+                            </div>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="w-full"
+                              onClick={(e) => handleCancelListing(nft.id, e)}
+                              disabled={cancelListingMutation.isPending}
+                              data-testid={`button-cancel-listing-${nft.id}`}
+                            >
+                              <X className="h-3 w-3 mr-1" />
+                              Cancel Listing
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button
+                            size="sm"
+                            className="w-full bg-green-600 hover:bg-green-700 text-white"
+                            onClick={(e) => handleOpenListDialog(nft, e)}
+                            data-testid={`button-list-nft-${nft.id}`}
+                          >
+                            <Tag className="h-3 w-3 mr-1" />
+                            List for Sale
+                          </Button>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
@@ -293,6 +416,53 @@ export default function ONFAMarketplace() {
           </TabsContent>
         </Tabs>
       </main>
+
+      {/* List NFT Dialog */}
+      <Dialog open={listDialogOpen} onOpenChange={setListDialogOpen}>
+        <DialogContent data-testid="dialog-list-nft">
+          <DialogHeader>
+            <DialogTitle>List NFT for Sale</DialogTitle>
+            <DialogDescription>
+              Set a price for "{selectedNft?.name}" to list it on the ONFA Exchange
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="price">Price (OFT)</Label>
+              <Input
+                id="price"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Enter price in OFT"
+                value={listPrice}
+                onChange={(e) => setListPrice(e.target.value)}
+                data-testid="input-list-price"
+              />
+              <p className="text-xs text-muted-foreground">
+                Original value: {selectedNft && parseFloat(selectedNft.priceOFT).toLocaleString()} OFT
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setListDialogOpen(false)}
+              data-testid="button-cancel-list"
+            >
+              Cancel
+            </Button>
+            <Button
+              className="bg-green-600 hover:bg-green-700 text-white"
+              onClick={handleListNft}
+              disabled={listNftMutation.isPending}
+              data-testid="button-confirm-list"
+            >
+              {listNftMutation.isPending ? "Listing..." : "List NFT"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

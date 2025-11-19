@@ -3251,23 +3251,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get NFT listings (with filtering and sorting)
   app.get('/api/nft/listings', async (req, res) => {
     try {
-      const { nfts, nftCollections } = await import('@shared/schema');
+      const { nfts, nftCollections, nftListings } = await import('@shared/schema');
       const collectionId = req.query.collectionId ? parseInt(req.query.collectionId as string) : null;
       const sortBy = req.query.sortBy as string || 'newest';
 
-      // Build where conditions
-      const conditions = [eq(nfts.status, 'available')];
+      // Get primary market NFTs (status 'available')
+      const primaryConditions = [eq(nfts.status, 'available')];
       if (collectionId) {
-        conditions.push(eq(nfts.collectionId, collectionId));
+        primaryConditions.push(eq(nfts.collectionId, collectionId));
       }
-
-      // Apply price filter if needed
       if (sortBy.startsWith('price')) {
         const maxPrice = parseInt(sortBy.replace('price', ''));
-        conditions.push(sql`${nfts.priceOFT} < ${maxPrice}`);
+        primaryConditions.push(sql`${nfts.priceOFT} < ${maxPrice}`);
       }
 
-      let queryBuilder = db.select({
+      const primaryNfts = await db.select({
         id: nfts.id,
         collectionId: nfts.collectionId,
         name: nfts.name,
@@ -3287,21 +3285,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
       })
       .from(nfts)
       .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
-      .where(and(...conditions));
+      .where(and(...primaryConditions));
 
-      // Apply sorting
-      let result;
+      // Get secondary market listings (user-listed NFTs)
+      const secondaryConditions = [eq(nftListings.status, 'active')];
+      if (collectionId) {
+        secondaryConditions.push(eq(nfts.collectionId, collectionId));
+      }
+      if (sortBy.startsWith('price')) {
+        const maxPrice = parseInt(sortBy.replace('price', ''));
+        secondaryConditions.push(sql`${nftListings.priceOFT} < ${maxPrice}`);
+      }
+
+      const secondaryListings = await db.select({
+        id: nfts.id,
+        collectionId: nfts.collectionId,
+        name: nfts.name,
+        tokenId: nfts.tokenId,
+        imageUrl: nfts.imageUrl,
+        description: nfts.description,
+        priceOFT: nftListings.priceOFT, // Use listing price
+        rarity: nfts.rarity,
+        attributes: nfts.attributes,
+        status: sql<string>`'listed'`.as('status'), // Mark as listed
+        createdAt: nftListings.createdAt, // Use listing creation date
+        collection: {
+          id: nftCollections.id,
+          name: nftCollections.name,
+          slug: nftCollections.slug,
+        },
+      })
+      .from(nftListings)
+      .innerJoin(nfts, eq(nftListings.nftId, nfts.id))
+      .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
+      .where(and(...secondaryConditions));
+
+      // Combine both results
+      const allListings = [...primaryNfts, ...secondaryListings];
+
+      // Apply sorting to combined results
+      let result = allListings;
       if (sortBy === 'oldest') {
-        result = await queryBuilder.orderBy(sql`${nfts.createdAt} ASC`);
+        result = allListings.sort((a, b) => new Date(a.createdAt!).getTime() - new Date(b.createdAt!).getTime());
       } else if (sortBy === 'pricea') {
-        result = await queryBuilder.orderBy(sql`${nfts.priceOFT} ASC`);
+        result = allListings.sort((a, b) => parseFloat(a.priceOFT) - parseFloat(b.priceOFT));
       } else if (sortBy === 'priced') {
-        result = await queryBuilder.orderBy(sql`${nfts.priceOFT} DESC`);
+        result = allListings.sort((a, b) => parseFloat(b.priceOFT) - parseFloat(a.priceOFT));
       } else if (!sortBy.startsWith('price')) {
-        // Default to newest if not a price filter
-        result = await queryBuilder.orderBy(sql`${nfts.createdAt} DESC`);
-      } else {
-        result = await queryBuilder;
+        // Default to newest
+        result = allListings.sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
       }
 
       res.json(result);
@@ -3315,7 +3347,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/nft/my-nfts', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const { nfts, nftOwnership, nftCollections } = await import('@shared/schema');
+      const { nfts, nftOwnership, nftCollections, nftListings } = await import('@shared/schema');
 
       const ownedNfts = await db.select({
         id: nfts.id,
@@ -3331,6 +3363,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         createdAt: nfts.createdAt,
         purchasePrice: nftOwnership.purchasePrice,
         purchasedAt: nftOwnership.purchasedAt,
+        listingId: nftListings.id,
+        listingPrice: nftListings.priceOFT,
+        listingStatus: nftListings.status,
         collection: {
           id: nftCollections.id,
           name: nftCollections.name,
@@ -3339,10 +3374,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .from(nftOwnership)
       .leftJoin(nfts, eq(nftOwnership.nftId, nfts.id))
       .leftJoin(nftCollections, eq(nfts.collectionId, nftCollections.id))
+      .leftJoin(nftListings, and(
+        eq(nftListings.nftId, nfts.id),
+        eq(nftListings.sellerId, userId),
+        eq(nftListings.status, 'active')
+      ))
       .where(eq(nftOwnership.userId, userId))
       .orderBy(sql`${nftOwnership.purchasedAt} DESC`);
 
-      res.json(ownedNfts);
+      // Map to include isListed flag
+      const nftsWithListingInfo = ownedNfts.map(nft => ({
+        ...nft,
+        isListed: !!nft.listingId,
+      }));
+
+      res.json(nftsWithListingInfo);
     } catch (error) {
       console.error("Error fetching user's NFTs:", error);
       res.status(500).json({ message: "Failed to fetch your NFTs" });
@@ -3389,6 +3435,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Buy NFT
+  // List owned NFT for sale
+  app.post('/api/nft/:id/list', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const nftId = parseInt(req.params.id);
+      const { priceOFT } = req.body;
+      const { nfts, nftOwnership, nftListings } = await import('@shared/schema');
+      const { eq, and } = await import('drizzle-orm');
+
+      // Check if user owns this NFT
+      const [ownership] = await db.select()
+        .from(nftOwnership)
+        .where(and(
+          eq(nftOwnership.nftId, nftId),
+          eq(nftOwnership.userId, userId)
+        ));
+
+      if (!ownership) {
+        return res.status(403).json({ message: 'You do not own this NFT' });
+      }
+
+      // Check if already listed
+      const [existingListing] = await db.select()
+        .from(nftListings)
+        .where(and(
+          eq(nftListings.nftId, nftId),
+          eq(nftListings.status, 'active')
+        ));
+
+      if (existingListing) {
+        return res.status(400).json({ message: 'NFT is already listed for sale' });
+      }
+
+      // Create listing
+      const [listing] = await db.insert(nftListings).values({
+        nftId,
+        sellerId: userId,
+        priceOFT: priceOFT.toString(),
+        status: 'active',
+      }).returning();
+
+      res.json(listing);
+    } catch (error) {
+      console.error('Error listing NFT:', error);
+      res.status(500).json({ message: 'Failed to list NFT' });
+    }
+  });
+
+  // Cancel NFT listing
+  app.delete('/api/nft/listing/:nftId', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const nftId = parseInt(req.params.nftId);
+      const { nftListings } = await import('@shared/schema');
+      const { eq, and } = await import('drizzle-orm');
+
+      // Delete active listing for this NFT by this user
+      await db.delete(nftListings)
+        .where(and(
+          eq(nftListings.nftId, nftId),
+          eq(nftListings.sellerId, userId),
+          eq(nftListings.status, 'active')
+        ));
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error canceling listing:', error);
+      res.status(500).json({ message: 'Failed to cancel listing' });
+    }
+  });
+
   app.post('/api/nft/:id/buy', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.id;
