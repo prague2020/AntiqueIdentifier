@@ -20,11 +20,15 @@ export default function MettitechHoldings() {
               className="h-16 w-auto"
               data-testid="img-logo"
             />
+            <div>
+              <h1 className="text-xl font-bold text-foreground">Metti Group Holdings</h1>
+              <p className="text-xs text-muted-foreground">Global Technology Solutions</p>
+            </div>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/onfa">
               <Button 
-                className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700" 
+                className="bg-green-600 hover:bg-green-700 text-white border border-green-700" 
                 size="sm"
                 data-testid="button-onfa-header"
               >
@@ -73,7 +77,7 @@ export default function MettitechHoldings() {
               <Link href="/onfa">
                 <Button 
                   size="lg" 
-                  className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700 text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
+                  className="bg-green-600 hover:bg-green-700 text-white border border-green-700 text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
                   data-testid="button-onfa-invest"
                 >
                   <TrendingUp className="mr-3 h-6 w-6" />
@@ -148,7 +152,7 @@ export default function MettitechHoldings() {
             <Link href="/onfa">
               <Button 
                 size="lg"
-                className="bg-amber-600 hover:bg-amber-700 text-white border border-amber-700 text-lg px-10 py-6 h-auto font-semibold"
+                className="bg-green-600 hover:bg-green-700 text-white border border-green-700 text-lg px-10 py-6 h-auto font-semibold"
                 data-testid="button-enter-marketplace"
               >
                 Enter Marketplace
