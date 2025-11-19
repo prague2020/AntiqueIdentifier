@@ -1,40 +1,50 @@
 import { db } from "./db";
 import { listings, fractionalAssets } from "@shared/schema";
 import { sql } from "drizzle-orm";
+import { scrypt, randomBytes } from "crypto";
+import { promisify } from "util";
+
+const scryptAsync = promisify(scrypt);
+
+// Hash password to match auth.ts format: {hexHash}.{hexSalt}
+async function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+  return `${buf.toString("hex")}.${salt}`;
+}
 
 export async function seedDemoData() {
   try {
     console.log("🌱 Seeding demo data...");
 
-    // Create demo users
+    // Create demo users with properly hashed passwords
     const { users } = await import("@shared/schema");
+    const demoPassword = await hashPassword("demo123");
+    
     const demoUsersData = [
       {
-        id: "demo-user-1",
         email: "user1@demo.com",
         username: "user1",
-        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        password: demoPassword,
         firstName: "Regular",
         lastName: "User",
-        accountType: "individual",
+        accountType: "individual" as const,
       },
       {
-        id: "demo-dealer-1",
         email: "dealer1@demo.com",
         username: "dealer1",
-        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        password: demoPassword,
         firstName: "Professional",
         lastName: "Dealer",
-        accountType: "dealer",
+        accountType: "dealer" as const,
       },
       {
-        id: "demo-admin",
         email: "admin@demo.com",
         username: "admin",
-        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        password: demoPassword,
         firstName: "System",
         lastName: "Admin",
-        accountType: "dealer",
+        accountType: "dealer" as const,
         isAdmin: true,
       },
     ];
@@ -42,7 +52,9 @@ export async function seedDemoData() {
     await db.insert(users).values(demoUsersData).onConflictDoNothing();
     console.log(`👥 Created ${demoUsersData.length} demo users (password: demo123)`);
 
-    const demoUserId = "demo-dealer-1"; // Primary user for listings
+    // Get the actual dealer user ID after insertion
+    const dealerUser = await db.select().from(users).where(sql`username = 'dealer1'`).limit(1);
+    const demoUserId = dealerUser[0]?.id || "dealer1";
 
     // Auction Listings Data
     const auctionListings = [
@@ -501,8 +513,11 @@ export async function seedDemoData() {
     if (existingNfts.length > 0) {
       console.log(`📦 Found ${existingNfts.length} NFTs to distribute...`);
       
-      // Distribute NFTs among demo users (user1, dealer1, admin)
-      const demoUsers = ["demo-user-1", "demo-dealer-1", "demo-admin"];
+      // Get actual user IDs
+      const allDemoUsers = await db.select({ id: users.id, username: users.username }).from(users).where(
+        sql`username IN ('user1', 'dealer1', 'admin')`
+      );
+      const demoUsers = allDemoUsers.map(u => u.id);
       const ownershipData: any[] = [];
       const listingsData: any[] = [];
       
