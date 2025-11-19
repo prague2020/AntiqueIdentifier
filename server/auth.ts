@@ -99,16 +99,16 @@ export function setupAuth(app: Express) {
     passport.authenticate("local", (err: any, user: any, info: any) => {
       if (err) {
         console.error("❌ Login error:", err);
-        return next(err);
+        return res.status(500).json({ message: "Server error during login" });
       }
       if (!user) {
         console.log("❌ Authentication failed for:", req.body.username);
-        return res.status(401).json({ message: "Invalid username or password" });
+        return res.status(401).send("Invalid username or password");
       }
       req.login(user, (loginErr) => {
         if (loginErr) {
           console.error("❌ Session error:", loginErr);
-          return next(loginErr);
+          return res.status(500).json({ message: "Failed to create session" });
         }
         console.log("✅ Login successful:", user.username);
         res.status(200).json(user);
