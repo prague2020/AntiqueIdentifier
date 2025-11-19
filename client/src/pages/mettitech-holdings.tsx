@@ -20,9 +20,8 @@ export default function MettitechHoldings() {
               className="h-14 w-auto"
               data-testid="img-logo"
             />
-            <div className="absolute top-0 flex flex-col" style={{ left: '50px', zIndex: 10 }}>
+            <div className="absolute top-0" style={{ left: '60px', zIndex: 10 }}>
               <h1 className="text-lg font-bold text-foreground leading-tight">Metti Group Holdings</h1>
-              <p className="text-xs text-muted-foreground leading-tight">Global Technology Solutions</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
