@@ -6,22 +6,43 @@ export async function seedDemoData() {
   try {
     console.log("🌱 Seeding demo data...");
 
-    // Create a demo user
+    // Create demo users
     const { users } = await import("@shared/schema");
-    const [demoUser] = await db
-      .insert(users)
-      .values({
-        id: "demo-user-001",
-        email: "demo@antiqueauction.com",
-        firstName: "Demo",
-        lastName: "Seller",
+    const demoUsersData = [
+      {
+        id: "demo-user-1",
+        email: "user1@demo.com",
+        username: "user1",
+        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        firstName: "Regular",
+        lastName: "User",
+        accountType: "individual",
+      },
+      {
+        id: "demo-dealer-1",
+        email: "dealer1@demo.com",
+        username: "dealer1",
+        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        firstName: "Professional",
+        lastName: "Dealer",
         accountType: "dealer",
-      })
-      .onConflictDoNothing()
-      .returning();
+      },
+      {
+        id: "demo-admin",
+        email: "admin@demo.com",
+        username: "admin",
+        password: "$scrypt$N=16384,r=8,p=1$j8dZ0h9VeZ0p9kT8y5L6nA$cQ3K5M8b9R7qT2wN6hF4vP1xJ8yL5sZ3mD7tV9bC0nA",
+        firstName: "System",
+        lastName: "Admin",
+        accountType: "dealer",
+        isAdmin: true,
+      },
+    ];
     
-    const demoUserId = demoUser?.id || "demo-user-001";
-    console.log(`👤 Demo user: ${demoUserId}`);
+    await db.insert(users).values(demoUsersData).onConflictDoNothing();
+    console.log(`👥 Created ${demoUsersData.length} demo users (password: demo123)`);
+
+    const demoUserId = "demo-dealer-1"; // Primary user for listings
 
     // Auction Listings Data
     const auctionListings = [
@@ -392,10 +413,90 @@ export async function seedDemoData() {
 
     // Seed ONFA Exchange (NFT secondary marketplace)
     console.log("\n🎨 Seeding ONFA Exchange NFTs...");
-    const { nfts, nftOwnership, nftListings } = await import("@shared/schema");
+    const { nfts, nftCollections, nftOwnership, nftListings } = await import("@shared/schema");
+    
+    // Create NFT collections if they don't exist
+    const collectionsData = [
+      {
+        name: "Infinity Thanksgiving",
+        slug: "infinity-thanksgiving",
+        description: "A celebration of gratitude and legacy through timeless digital art",
+      },
+      {
+        name: "Heritage In Light",
+        slug: "heritage-in-light",
+        description: "Modern abstract pieces exploring cultural heritage through illumination",
+      },
+      {
+        name: "Gift",
+        slug: "gift",
+        description: "Luxury abstract representations of the universal joy of giving",
+      },
+      {
+        name: "Picasso",
+        slug: "picasso",
+        description: "Cubist masterpieces inspired by the revolutionary style of Pablo Picasso",
+      },
+    ];
+    
+    await db.insert(nftCollections).values(collectionsData).onConflictDoNothing();
+    console.log(`✅ Created ${collectionsData.length} NFT collections`);
+    
+    // Create NFTs with real ONFA images
+    const nftsData = [
+      // Infinity Thanksgiving Collection (7 NFTs)
+      { collectionId: 1, tokenId: "001", name: "Gratitude Genesis #001", imageUrl: "/attached_assets/stock_images/NFT_1751700940_2025.jpeg", priceOFT: "1200.00", rarity: "rare" },
+      { collectionId: 1, tokenId: "234", name: "Harvest Moon #234", imageUrl: "/attached_assets/stock_images/NFT_1751702438_2025.jpeg", priceOFT: "980.00", rarity: "rare" },
+      { collectionId: 1, tokenId: "567", name: "Golden Legacy #567", imageUrl: "/attached_assets/stock_images/NFT_1751703324_2025.jpeg", priceOFT: "850.00", rarity: "common" },
+      { collectionId: 1, tokenId: "892", name: "Eternal Thanks #892", imageUrl: "/attached_assets/stock_images/NFT_1751703675_2025.jpeg", priceOFT: "920.00", rarity: "common" },
+      { collectionId: 1, tokenId: "441", name: "Thanksgiving Spirit #441", imageUrl: "/attached_assets/stock_images/NFT_1751704069_2025.jpeg", priceOFT: "890.00", rarity: "common" },
+      { collectionId: 1, tokenId: "778", name: "Abundant Blessings #778", imageUrl: "/attached_assets/stock_images/NFT_1751790868_2025.jpeg", priceOFT: "950.00", rarity: "common" },
+      { collectionId: 1, tokenId: "923", name: "Family Gathering #923", imageUrl: "/attached_assets/stock_images/NFT_1751791544_2025.jpeg", priceOFT: "800.00", rarity: "common" },
+      
+      // Heritage In Light Collection (6 NFTs)
+      { collectionId: 2, tokenId: "585231", name: "The First Light #585231", imageUrl: "/attached_assets/stock_images/NFT_1751700940_2025.jpeg", priceOFT: "6500.00", rarity: "legendary" },
+      { collectionId: 2, tokenId: "218204", name: "Path of Legacy #218204", imageUrl: "/attached_assets/stock_images/NFT_1751702438_2025.jpeg", priceOFT: "4200.00", rarity: "epic" },
+      { collectionId: 2, tokenId: "808907", name: "Rise Beyond Ruins #808907", imageUrl: "/attached_assets/stock_images/NFT_1751703324_2025.jpeg", priceOFT: "2100.00", rarity: "rare" },
+      { collectionId: 2, tokenId: "494313", name: "Grace of the Unbroken #494313", imageUrl: "/attached_assets/stock_images/NFT_1751703675_2025.jpeg", priceOFT: "1900.00", rarity: "rare" },
+      { collectionId: 2, tokenId: "212282", name: "Eden Reclaimed #212282", imageUrl: "/attached_assets/stock_images/NFT_1751704069_2025.jpeg", priceOFT: "1600.00", rarity: "rare" },
+      { collectionId: 2, tokenId: "276632", name: "Sanctuary Within #276632", imageUrl: "/attached_assets/stock_images/NFT_1751790868_2025.jpeg", priceOFT: "1400.00", rarity: "common" },
+      
+      // Gift Collection (6 NFTs)
+      { collectionId: 3, tokenId: "001", name: "Ultimate Gift #001", imageUrl: "/attached_assets/stock_images/NFT_1747376355_2025.jpeg", priceOFT: "12000.00", rarity: "legendary" },
+      { collectionId: 3, tokenId: "156", name: "Generous Heart #156", imageUrl: "/attached_assets/stock_images/NFT_1747376780_2025.jpeg", priceOFT: "5500.00", rarity: "epic" },
+      { collectionId: 3, tokenId: "289", name: "Present Moment #289", imageUrl: "/attached_assets/stock_images/NFT_1747377086_2025.jpeg", priceOFT: "2800.00", rarity: "rare" },
+      { collectionId: 3, tokenId: "412", name: "Wrapped Wonder #412", imageUrl: "/attached_assets/stock_images/NFT_1747377485_2025.jpeg", priceOFT: "2200.00", rarity: "rare" },
+      { collectionId: 3, tokenId: "598", name: "Shared Joy #598", imageUrl: "/attached_assets/stock_images/NFT_1747377950_2025.jpeg", priceOFT: "1700.00", rarity: "rare" },
+      { collectionId: 3, tokenId: "732", name: "Ribbon of Dreams #732", imageUrl: "/attached_assets/stock_images/NFT_1747378226_2025.jpeg", priceOFT: "1350.00", rarity: "common" },
+    ];
+    
+    // Add Picasso NFTs (6 legendary + 44 rare)
+    for (let i = 1; i <= 6; i++) {
+      nftsData.push({
+        collectionId: 4,
+        tokenId: String(556884 + i),
+        name: `Portrait of Francoise Gilot #${556884 + i}`,
+        imageUrl: "/attached_assets/stock_images/NFT_1723433213_2024.jpg",
+        priceOFT: "5000.00",
+        rarity: "legendary",
+      });
+    }
+    for (let i = 1; i <= 44; i++) {
+      nftsData.push({
+        collectionId: 4,
+        tokenId: String(100000 + i),
+        name: `Picasso Painting #${100000 + i}`,
+        imageUrl: "/attached_assets/stock_images/NFT_1709881793_2024.jpg",
+        priceOFT: "1000.00",
+        rarity: "rare",
+      });
+    }
+    
+    await db.insert(nfts).values(nftsData).onConflictDoNothing();
+    console.log(`✅ Created ${nftsData.length} NFTs with real ONFA images`);
     
     // Get existing NFTs
-    const existingNfts = await db.select().from(nfts).limit(40);
+    const existingNfts = await db.select().from(nfts).limit(100);
     
     if (existingNfts.length > 0) {
       console.log(`📦 Found ${existingNfts.length} NFTs to distribute...`);
