@@ -3386,6 +3386,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Buy NFT
+  app.post('/api/nft/:id/buy', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const nftId = parseInt(req.params.id);
+      const { nfts, nftOwnership } = await import('@shared/schema');
+
+      // Check if NFT exists and is available
+      const [nft] = await db.select().from(nfts).where(eq(nfts.id, nftId));
+      
+      if (!nft) {
+        return res.status(404).json({ message: "NFT not found" });
+      }
+
+      if (nft.status !== 'available') {
+        return res.status(400).json({ message: "NFT is not available for purchase" });
+      }
+
+      // Check if user already owns this NFT
+      const [existing] = await db
+        .select()
+        .from(nftOwnership)
+        .where(and(eq(nftOwnership.nftId, nftId), eq(nftOwnership.userId, userId)));
+
+      if (existing) {
+        return res.status(400).json({ message: "You already own this NFT" });
+      }
+
+      // Create ownership record
+      await db.insert(nftOwnership).values({
+        userId,
+        nftId,
+        purchasePrice: nft.priceOFT,
+        purchasedAt: new Date(),
+      });
+
+      // Update NFT status to sold
+      await db.update(nfts).set({ status: 'sold' }).where(eq(nfts.id, nftId));
+
+      res.json({ 
+        message: "NFT purchased successfully",
+        nftId,
+        price: nft.priceOFT,
+      });
+    } catch (error) {
+      console.error("Error purchasing NFT:", error);
+      res.status(500).json({ message: "Failed to purchase NFT" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

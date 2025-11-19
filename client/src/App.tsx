@@ -38,6 +38,7 @@ import PortfolioPage from "@/pages/portfolio";
 import SecondaryMarketPage from "@/pages/secondary-market";
 import MettitechHoldingsPage from "@/pages/mettitech-holdings";
 import ONFAMarketplacePage from "@/pages/onfa-marketplace";
+import NFTDetailPage from "@/pages/nft-detail";
 
 function Router() {
   return (
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/holdings" component={MettitechHoldingsPage} />
       <Route path="/mettitech" component={MettitechHoldingsPage} />
       <Route path="/onfa" component={ONFAMarketplacePage} />
+      <Route path="/onfa/:id" component={NFTDetailPage} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/identify" component={Home} />
       <Route path="/catalog" component={CatalogPage} />
