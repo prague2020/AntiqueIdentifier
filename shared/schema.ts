@@ -530,9 +530,20 @@ export const insertUserSchema = createInsertSchema(users).omit({
   createdAt: true,
   updatedAt: true,
 });
-export const insertUserInventorySchema = createInsertSchema(userInventory);
-export const insertListingSchema = createInsertSchema(listings);
-export const insertBidSchema = createInsertSchema(bids);
+export const insertUserInventorySchema = createInsertSchema(userInventory).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export const insertListingSchema = createInsertSchema(listings).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export const insertBidSchema = createInsertSchema(bids).omit({
+  id: true,
+  createdAt: true,
+});
 export const insertTransactionSchema = createInsertSchema(transactions);
 export const insertMessageSchema = createInsertSchema(messages);
 export const insertAdminSettingSchema = createInsertSchema(adminSettings);

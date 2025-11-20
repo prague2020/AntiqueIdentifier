@@ -967,10 +967,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.id;
       const listingData = req.body;
       
-      const listing = await storage.createListing({
-        ...listingData,
+      // Validate required fields
+      if (!listingData.itemName) {
+        return res.status(400).json({ message: "Item name is required" });
+      }
+      if (!listingData.listingType) {
+        return res.status(400).json({ message: "Listing type is required" });
+      }
+      
+      // Clean up the data - remove any undefined/null fields that shouldn't be sent
+      const cleanedData = {
         userId,
-      });
+        inventoryId: listingData.inventoryId || null,
+        itemName: listingData.itemName,
+        category: listingData.category || null,
+        description: listingData.description || null,
+        imageUrl: listingData.imageUrl || null,
+        images: listingData.images || null,
+        listingType: listingData.listingType,
+        price: listingData.price || null,
+        reservePrice: listingData.reservePrice || null,
+        marketPrice: listingData.marketPrice || null,
+        currentBid: listingData.currentBid || null,
+        status: listingData.status || 'active',
+        auctionEndDate: listingData.auctionEndDate || null,
+        reserveFeePaid: listingData.reserveFeePaid || false,
+        featured: listingData.featured || false,
+        featuredUntil: listingData.featuredUntil || null,
+      };
+      
+      const listing = await storage.createListing(cleanedData);
       
       res.status(201).json(listing);
     } catch (error) {
