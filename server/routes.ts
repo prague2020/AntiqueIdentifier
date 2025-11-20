@@ -975,7 +975,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Listing type is required" });
       }
       
-      // Clean up the data - remove any undefined/null fields that shouldn't be sent
+      // Clean up the data - convert dates from strings to Date objects
       const cleanedData = {
         userId,
         inventoryId: listingData.inventoryId || null,
@@ -990,10 +990,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         marketPrice: listingData.marketPrice || null,
         currentBid: listingData.currentBid || null,
         status: listingData.status || 'active',
-        auctionEndDate: listingData.auctionEndDate || null,
+        auctionEndDate: listingData.auctionEndDate ? new Date(listingData.auctionEndDate) : null,
         reserveFeePaid: listingData.reserveFeePaid || false,
         featured: listingData.featured || false,
-        featuredUntil: listingData.featuredUntil || null,
+        featuredUntil: listingData.featuredUntil ? new Date(listingData.featuredUntil) : null,
       };
       
       const listing = await storage.createListing(cleanedData);
@@ -1001,7 +1001,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(listing);
     } catch (error) {
       console.error("Error creating listing:", error);
-      res.status(500).json({ message: "Failed to create listing" });
+      const errorMessage = error instanceof Error ? error.message : "Failed to create listing";
+      res.status(500).json({ message: errorMessage });
     }
   });
 
