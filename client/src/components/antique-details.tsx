@@ -10,7 +10,7 @@ import { Calendar, MapPin, User, Tag, DollarSign, TrendingUp, Clock, Info, Save,
 import { format } from "date-fns";
 import { useAuth } from "@/hooks/useAuth";
 import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Link } from "wouter";
@@ -94,6 +94,7 @@ export function AntiqueDetails({ antique }: AntiqueDetailsProps) {
       return await response.json();
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/inventory"] });
       setIsSaved(true);
       toast({
         title: "Saved to your inventory!",
