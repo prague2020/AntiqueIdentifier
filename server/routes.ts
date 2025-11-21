@@ -1392,7 +1392,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Listing not found" });
       }
 
-      if (listing.listingType !== 'fixed-price') {
+      if (listing.listingType !== 'fixed') {
         return res.status(400).json({ message: "Offers can only be made on fixed-price listings" });
       }
 

@@ -18,7 +18,7 @@ import { useAuth } from "@/hooks/useAuth";
 import type { UserInventory } from "@shared/schema";
 
 const listingFormSchema = z.object({
-  listingType: z.enum(["fixed-price", "auction"]),
+  listingType: z.enum(["fixed", "auction"]),
   price: z.string().optional(),
   reservePrice: z.string().optional(),
   auctionDuration: z.string().optional(),
@@ -160,7 +160,7 @@ export default function CreateListingPage() {
     }
 
     if (step === 2) {
-      if (listingType === "fixed-price" && !price) {
+      if (listingType === "fixed" && !price) {
         toast({
           variant: "destructive",
           title: "Price Required",
@@ -168,7 +168,7 @@ export default function CreateListingPage() {
         });
         return;
       }
-      if (listingType === "fixed-price" && parseFloat(price || "0") <= 0) {
+      if (listingType === "fixed" && parseFloat(price || "0") <= 0) {
         toast({
           variant: "destructive",
           title: "Invalid Price",
@@ -207,7 +207,7 @@ export default function CreateListingPage() {
       description: inventoryItem.description,
       imageUrl: inventoryItem.imageUrl,
       listingType,
-      price: listingType === "fixed-price" ? price : null,
+      price: listingType === "fixed" ? price : null,
       reservePrice: listingType === "auction" && reservePrice ? reservePrice : null,
       marketPrice: marketPrice.toString(),
       currentBid: null,
@@ -254,11 +254,11 @@ export default function CreateListingPage() {
               {/* Fixed-Price Card */}
               <Card
                 className={`cursor-pointer transition-all hover-elevate ${
-                  listingType === "fixed-price"
+                  listingType === "fixed"
                     ? "border-primary ring-2 ring-primary"
                     : ""
                 }`}
-                onClick={() => form.setValue("listingType", "fixed-price")}
+                onClick={() => form.setValue("listingType", "fixed")}
                 data-testid="card-fixed-price"
               >
                 <CardHeader className="text-center">
@@ -272,11 +272,11 @@ export default function CreateListingPage() {
                 </CardHeader>
                 <CardContent>
                   <Button
-                    variant={listingType === "fixed-price" ? "default" : "outline"}
+                    variant={listingType === "fixed" ? "default" : "outline"}
                     className="w-full"
                     data-testid="button-select-fixed-price"
                   >
-                    {listingType === "fixed-price" ? (
+                    {listingType === "fixed" ? (
                       <>
                         <Check className="w-4 h-4 mr-2" /> Selected
                       </>
@@ -377,7 +377,7 @@ export default function CreateListingPage() {
             </Card>
 
             {/* Fixed-Price Pricing */}
-            {listingType === "fixed-price" && (
+            {listingType === "fixed" && (
               <Card>
                 <CardHeader>
                   <CardTitle>Fixed Price</CardTitle>
@@ -553,7 +553,7 @@ export default function CreateListingPage() {
                       </Badge>
                     )}
                   </div>
-                  {listingType === "fixed-price" && price && (
+                  {listingType === "fixed" && price && (
                     <div className="text-3xl font-bold text-primary" data-testid="text-preview-price">
                       {formatCurrency(parseFloat(price))}
                     </div>
@@ -589,10 +589,10 @@ export default function CreateListingPage() {
                 <div className="flex justify-between" data-testid="summary-listing-type">
                   <span className="text-muted-foreground">Listing Type:</span>
                   <span className="font-medium capitalize">
-                    {listingType === "fixed-price" ? "Fixed-Price" : "Auction"}
+                    {listingType === "fixed" ? "Fixed-Price" : "Auction"}
                   </span>
                 </div>
-                {listingType === "fixed-price" && price && (
+                {listingType === "fixed" && price && (
                   <div className="flex justify-between" data-testid="summary-price">
                     <span className="text-muted-foreground">Price:</span>
                     <span className="font-medium">{formatCurrency(parseFloat(price))}</span>
@@ -617,7 +617,7 @@ export default function CreateListingPage() {
                 <div className="flex justify-between text-sm pt-2 border-t">
                   <span className="text-muted-foreground">Commission:</span>
                   <span>
-                    {listingType === "fixed-price"
+                    {listingType === "fixed"
                       ? "~2.5% (estimated)"
                       : "~10% (estimated)"}
                   </span>
