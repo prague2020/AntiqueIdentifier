@@ -281,12 +281,20 @@ export default function InventoryPage() {
                 My Inventory
               </h1>
             </div>
-            <Link href="/">
-              <Button data-testid="button-add-item">
-                <Plus className="h-4 w-4 mr-2" />
-                Add Item
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/identify">
+                <Button variant="outline" data-testid="link-identifier">
+                  <Search className="h-4 w-4 mr-2" />
+                  Identify Antique
+                </Button>
+              </Link>
+              <Link href="/identify">
+                <Button data-testid="button-add-item">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Item
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </header>
