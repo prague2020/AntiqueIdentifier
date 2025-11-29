@@ -83,6 +83,88 @@ export default function Home() {
     setIdentifiedAntique(null);
   };
 
+  // Show loading spinner while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  // Show login/signup prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
+              <Search className="h-10 w-10 text-primary" />
+            </div>
+            <h1 className="text-4xl font-bold mb-4">Antique Identifier</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Our AI-powered tool identifies antiques instantly. Upload a photo and get detailed 
+              information including estimated value, history, and more.
+            </p>
+          </div>
+
+          <Card className="max-w-md mx-auto mb-8">
+            <CardHeader className="text-center">
+              <CardTitle>Sign in to Continue</CardTitle>
+              <CardDescription>
+                Create a free account or log in to use the Antique Identifier and save items to your inventory.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Link href="/auth?redirect=/identify">
+                <Button className="w-full" size="lg" data-testid="button-login-to-identify">
+                  <LogIn className="h-5 w-5 mr-2" />
+                  Log In
+                </Button>
+              </Link>
+              <Link href="/auth?tab=register&redirect=/identify">
+                <Button variant="outline" className="w-full" size="lg" data-testid="button-signup-to-identify">
+                  <UserPlus className="h-5 w-5 mr-2" />
+                  Create Account
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            <div className="text-center p-6">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+                <Sparkles className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold mb-2">AI-Powered</h3>
+              <p className="text-sm text-muted-foreground">
+                Advanced AI analyzes your photos to identify antiques with high accuracy
+              </p>
+            </div>
+            <div className="text-center p-6">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+                <History className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold mb-2">Save to Inventory</h3>
+              <p className="text-sm text-muted-foreground">
+                Build your personal collection and track items you've identified
+              </p>
+            </div>
+            <div className="text-center p-6">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+                <Shield className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold mb-2">Free to Use</h3>
+              <p className="text-sm text-muted-foreground">
+                Create an account and start identifying antiques at no cost
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
