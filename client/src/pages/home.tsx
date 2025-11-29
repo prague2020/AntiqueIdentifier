@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { PhotoUpload } from "@/components/photo-upload";
@@ -9,8 +9,9 @@ import { AntiqueDetails } from "@/components/antique-details";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database, FlaskConical, Package } from "lucide-react";
+import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, History } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
@@ -28,6 +29,8 @@ export default function Home() {
   const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
   const [useNyckel, setUseNyckel] = useState(false);
   const { toast } = useToast();
+  const { user, isLoading, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
