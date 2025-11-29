@@ -62,8 +62,10 @@ import {
   Trash2,
   DollarSign,
   ImageIcon,
+  Tag,
+  ExternalLink,
 } from "lucide-react";
-import type { UserInventory } from "@shared/schema";
+import type { UserInventory, Listing } from "@shared/schema";
 
 const editFormSchema = z.object({
   itemName: z.string().min(1, "Item name is required"),
@@ -96,6 +98,23 @@ export default function InventoryPage() {
     queryKey: ["/api/inventory"],
     enabled: isAuthenticated,
   });
+
+  // Fetch user's listings to check which inventory items are already listed
+  const { data: userListings = [] } = useQuery<Listing[]>({
+    queryKey: ["/api/listings"],
+    enabled: isAuthenticated,
+  });
+
+  // Create a map of inventoryId -> active listing for quick lookup
+  const activeListingsByInventoryId = useMemo(() => {
+    const map = new Map<number, Listing>();
+    userListings.forEach((listing) => {
+      if (listing.inventoryId && listing.status === 'active') {
+        map.set(listing.inventoryId, listing);
+      }
+    });
+    return map;
+  }, [userListings]);
 
   // Edit form
   const form = useForm<EditFormData>({
@@ -466,11 +485,21 @@ export default function InventoryPage() {
                       <Edit className="h-4 w-4 mr-1" />
                       Edit
                     </Button>
-                    <Link href={`/list/${item.id}`} className="flex-1">
-                      <Button size="sm" className="w-full" data-testid={`button-sell-${item.id}`}>
-                        Sell
-                      </Button>
-                    </Link>
+                    {activeListingsByInventoryId.has(item.id) ? (
+                      <Link href={`/listing/${activeListingsByInventoryId.get(item.id)!.id}`} className="flex-1">
+                        <Button size="sm" variant="secondary" className="w-full" data-testid={`button-view-listing-${item.id}`}>
+                          <ExternalLink className="h-4 w-4 mr-1" />
+                          View Listing
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Link href={`/list/${item.id}`} className="flex-1">
+                        <Button size="sm" className="w-full" data-testid={`button-sell-${item.id}`}>
+                          <Tag className="h-4 w-4 mr-1" />
+                          Sell
+                        </Button>
+                      </Link>
+                    )}
                     <Button
                       variant="ghost"
                       size="sm"
