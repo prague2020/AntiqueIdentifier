@@ -1,7 +1,7 @@
 // Referenced from blueprint:javascript_auth_all_persistance
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { Redirect } from "wouter";
+import { Redirect, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,7 +28,12 @@ const registerSchema = insertUserSchema.extend({
 
 export default function AuthPage() {
   const { user, isLoading, loginMutation, registerMutation } = useAuth();
-  const [activeTab, setActiveTab] = useState("login");
+  const searchString = useSearch();
+  const searchParams = new URLSearchParams(searchString);
+  const redirectTo = searchParams.get("redirect") || "/";
+  const tabParam = searchParams.get("tab");
+  
+  const [activeTab, setActiveTab] = useState(tabParam === "register" ? "register" : "login");
 
   const loginForm = useForm({
     resolver: zodResolver(loginSchema),
@@ -53,7 +58,7 @@ export default function AuthPage() {
 
   // Redirect if already logged in (after all hooks)
   if (user) {
-    return <Redirect to="/" />;
+    return <Redirect to={redirectTo} />;
   }
 
   if (isLoading) {
