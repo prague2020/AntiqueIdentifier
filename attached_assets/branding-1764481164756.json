@@ -1,0 +1,79 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "Lato",
+      "role": "body"
+    },
+    {
+      "family": "Emilea",
+      "role": "display"
+    }
+  ],
+  "colors": {
+    "primary": "#446084",
+    "accent": "#D5B258",
+    "background": "#202217",
+    "textPrimary": "#000000",
+    "link": "#D5B258"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Lato",
+      "heading": "Emilea"
+    },
+    "fontStacks": {
+      "heading": [
+        "Emilea"
+      ],
+      "body": [
+        "Lato",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Lato",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "27.2px",
+      "h2": "25.6px",
+      "body": "16px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "32px"
+  },
+  "components": {
+    "input": {
+      "borderColor": "#CCCCCC",
+      "borderRadius": "32px"
+    }
+  },
+  "images": {
+    "logo": "https://mettiart.com/wp-content/uploads/2024/02/logo-01-1.png",
+    "favicon": "https://mettiart.com/wp-content/uploads/2024/02/cropped-logo-01-32x32.png",
+    "ogImage": null
+  },
+  "__framework_hints": [],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "The logo matches the brand name 'Metti Art' and is located in the header, linking to the homepage, making it the main brand logo.",
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "medium",
+    "targetAudience": "art enthusiasts and potential clients"
+  },
+  "designSystem": {
+    "framework": "unknown",
+    "componentLibrary": null
+  },
+  "confidence": {
+    "buttons": 0.9,
+    "colors": 0.95,
+    "overall": 0.925
+  }
+}
