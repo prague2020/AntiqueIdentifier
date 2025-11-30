@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const languages = [
+  { code: "en", name: "English", flag: "🇺🇸" },
   { code: "vi", name: "Tiếng Việt", flag: "🇻🇳" },
   { code: "zh-CN", name: "简体中文", flag: "🇨🇳" },
   { code: "zh-TW", name: "繁體中文", flag: "🇹🇼" },
