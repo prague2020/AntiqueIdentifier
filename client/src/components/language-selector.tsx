@@ -22,9 +22,23 @@ const languages = [
 
 export function LanguageSelector() {
   const handleTranslate = (langCode: string) => {
+    if (langCode === "en") {
+      // If English selected, go back to original site
+      const currentHost = window.location.host;
+      if (currentHost.includes("translate.goog")) {
+        // Extract original URL from translated page
+        const originalUrl = window.location.href.replace(/translate\.goog.*?\//g, '').replace(/_x_tr_.*$/g, '');
+        window.location.href = originalUrl;
+      }
+      // Already on original site, do nothing
+      return;
+    }
+    
+    // Redirect current window through Google Translate proxy
+    // This keeps all navigation translated
     const currentUrl = window.location.href;
     const translateUrl = `https://translate.google.com/translate?sl=en&tl=${langCode}&u=${encodeURIComponent(currentUrl)}`;
-    window.open(translateUrl, "_blank");
+    window.location.href = translateUrl;
   };
 
   return (
