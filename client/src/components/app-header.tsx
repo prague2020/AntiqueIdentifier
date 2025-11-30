@@ -87,11 +87,11 @@ export function AppHeader() {
           </div>
         </Link>
 
-        {/* Language Selector - Always Visible */}
-        <LanguageSelector />
-
         {/* Desktop Navigation - Hidden on Mobile */}
         <div className="hidden lg:flex items-center gap-3">
+          {/* Language Selector */}
+          <LanguageSelector />
+
           <Link href="/catalog">
             <Button variant="default" size="sm" data-testid="link-catalog">
               <Package className="h-4 w-4 mr-2" />
@@ -244,6 +244,14 @@ export function AppHeader() {
                     Invest
                   </Button>
                 </Link>
+              </div>
+
+              {/* Language Selector for Mobile */}
+              <div className="border-t pt-4">
+                <div className="px-2 py-1 text-sm font-medium text-muted-foreground mb-2">
+                  Translate Page
+                </div>
+                <LanguageSelector />
               </div>
 
               {isAuthenticated ? (
