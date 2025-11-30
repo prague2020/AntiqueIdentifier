@@ -5,20 +5,53 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Camera, Gavel, TrendingUp, Shield, Zap, ShoppingCart, Clock, MapPin, Phone, Mail, ExternalLink, Gem, Building2, Award } from 'lucide-react';
+import { Camera, Gavel, TrendingUp, Shield, Zap, ShoppingCart, Clock, MapPin, ExternalLink, Gem, Building2, Award } from 'lucide-react';
 import { differenceInDays, differenceInHours, format } from 'date-fns';
 import type { ListingWithDetails, FractionalAsset } from '@shared/schema';
 import antiqueImage from '@assets/stock_images/vintage_antique_vase_2fa387f6.jpg';
 
 export default function Landing() {
-  // Fetch the newest upcoming auction (lot auction)
-  const { data: featuredAuction, isLoading: auctionLoading } = useQuery<ListingWithDetails | null>({
-    queryKey: ['/api/listings/featured-upcoming-auction'],
+  // Fetch featured auctions
+  const { data: featuredAuctions = [], isLoading: auctionsLoading } = useQuery<ListingWithDetails[]>({
+    queryKey: ['/api/listings/featured-auctions'],
     queryFn: async () => {
       const params = new URLSearchParams();
       params.set('listingType', 'auction');
       params.set('status', 'active');
       params.set('sortBy', 'auctionEndDate');
+      params.set('limit', '3');
+      const response = await fetch(`/api/listings/search?${params.toString()}`);
+      if (!response.ok) throw new Error('Failed to fetch auctions');
+      const data = await response.json();
+      return (data.listings || []).slice(0, 3);
+    },
+  });
+
+  // Fetch featured catalog items
+  const { data: featuredCatalog = [], isLoading: catalogLoading } = useQuery<ListingWithDetails[]>({
+    queryKey: ['/api/listings/featured-catalog'],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      params.set('listingType', 'fixed');
+      params.set('status', 'active');
+      params.set('sortBy', 'createdAt');
+      params.set('limit', '3');
+      const response = await fetch(`/api/listings/search?${params.toString()}`);
+      if (!response.ok) throw new Error('Failed to fetch catalog');
+      const data = await response.json();
+      return (data.listings || []).slice(0, 3);
+    },
+  });
+
+  // Fetch the newest upcoming auction (lot auction)
+  const { data: featuredLotAuction, isLoading: lotAuctionLoading } = useQuery<ListingWithDetails | null>({
+    queryKey: ['/api/listings/featured-lot-auction'],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      params.set('listingType', 'auction');
+      params.set('status', 'active');
+      params.set('sortBy', 'createdAt');
+      params.set('sortOrder', 'desc');
       params.set('limit', '1');
       const response = await fetch(`/api/listings/search?${params.toString()}`);
       if (!response.ok) throw new Error('Failed to fetch auction');
@@ -27,7 +60,7 @@ export default function Landing() {
     },
   });
 
-  // Fetch showcase catalog items
+  // Fetch showcase items
   const { data: showcaseItems = [], isLoading: showcaseLoading } = useQuery<ListingWithDetails[]>({
     queryKey: ['/api/listings/showcase'],
     queryFn: async () => {
@@ -59,8 +92,8 @@ export default function Landing() {
     const days = differenceInDays(end, now);
     const hours = differenceInHours(end, now) % 24;
     
-    if (days > 0) return `${days}d ${hours}h remaining`;
-    if (hours > 0) return `${hours}h remaining`;
+    if (days > 0) return `${days}d ${hours}h`;
+    if (hours > 0) return `${hours}h`;
     return 'Ending soon';
   };
 
@@ -288,13 +321,13 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Featured Auction Section */}
+      {/* Featured Lot Auction Section */}
       <section className="py-16 border-b border-border">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <Badge variant="default" className="mb-4">
               <Gavel className="h-3 w-3 mr-1" />
-              Upcoming Auction
+              Newest Auction
             </Badge>
             <h2 className="text-3xl font-bold text-foreground mb-4">
               Featured Lot Auction
@@ -304,19 +337,19 @@ export default function Landing() {
             </p>
           </div>
           
-          {auctionLoading ? (
+          {lotAuctionLoading ? (
             <div className="max-w-3xl mx-auto">
               <Skeleton className="h-96 rounded-lg" />
             </div>
-          ) : featuredAuction ? (
-            <Link href={`/marketplace/${featuredAuction.id}`}>
-              <Card className="max-w-3xl mx-auto overflow-hidden hover-elevate active-elevate-2" data-testid="featured-auction">
+          ) : featuredLotAuction ? (
+            <Link href={`/marketplace/${featuredLotAuction.id}`}>
+              <Card className="max-w-3xl mx-auto overflow-hidden hover-elevate active-elevate-2" data-testid="featured-lot-auction">
                 <div className="grid md:grid-cols-2">
                   <div className="relative h-64 md:h-auto bg-muted">
-                    {featuredAuction.imageUrl ? (
+                    {featuredLotAuction.imageUrl ? (
                       <img
-                        src={featuredAuction.imageUrl}
-                        alt={featuredAuction.itemName}
+                        src={featuredLotAuction.imageUrl}
+                        alt={featuredLotAuction.itemName}
                         className="w-full h-full object-cover"
                       />
                     ) : (
@@ -326,29 +359,29 @@ export default function Landing() {
                     )}
                     <Badge className="absolute top-4 left-4 bg-destructive text-destructive-foreground">
                       <Clock className="h-3 w-3 mr-1" />
-                      {getTimeRemaining(featuredAuction.auctionEndDate)}
+                      {getTimeRemaining(featuredLotAuction.auctionEndDate)}
                     </Badge>
                   </div>
                   <CardContent className="p-6 flex flex-col justify-center space-y-4">
                     <div>
-                      {featuredAuction.category && (
-                        <Badge variant="outline" className="mb-2">{featuredAuction.category}</Badge>
+                      {featuredLotAuction.category && (
+                        <Badge variant="outline" className="mb-2">{featuredLotAuction.category}</Badge>
                       )}
-                      <h3 className="text-2xl font-bold text-foreground">{featuredAuction.itemName}</h3>
+                      <h3 className="text-2xl font-bold text-foreground">{featuredLotAuction.itemName}</h3>
                     </div>
-                    {featuredAuction.description && (
-                      <p className="text-muted-foreground line-clamp-3">{featuredAuction.description}</p>
+                    {featuredLotAuction.description && (
+                      <p className="text-muted-foreground line-clamp-3">{featuredLotAuction.description}</p>
                     )}
                     <div className="space-y-2">
                       <div className="flex items-baseline gap-2">
                         <span className="text-sm text-muted-foreground">Current Bid:</span>
                         <span className="text-3xl font-bold text-primary">
-                          ${parseFloat(featuredAuction.currentBid || featuredAuction.reservePrice || '0').toLocaleString()}
+                          ${parseFloat(featuredLotAuction.currentBid || featuredLotAuction.reservePrice || '0').toLocaleString()}
                         </span>
                       </div>
-                      {featuredAuction.auctionEndDate && (
+                      {featuredLotAuction.auctionEndDate && (
                         <p className="text-sm text-muted-foreground">
-                          Ends: {format(new Date(featuredAuction.auctionEndDate), 'PPP p')}
+                          Ends: {format(new Date(featuredLotAuction.auctionEndDate), 'PPP p')}
                         </p>
                       )}
                     </div>
@@ -446,6 +479,115 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Featured Auctions Section */}
+      {!auctionsLoading && featuredAuctions.length > 0 && (
+        <section className="py-16 border-b border-border">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-foreground">Live Auctions</h2>
+              <Link href="/auctions">
+                <Button variant="outline" data-testid="button-view-all-auctions">
+                  View All Auctions
+                </Button>
+              </Link>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredAuctions.map((listing) => (
+                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
+                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-auction-${listing.id}`}>
+                    <div className="relative h-48 bg-muted">
+                      {listing.imageUrl ? (
+                        <img
+                          src={listing.imageUrl}
+                          alt={listing.itemName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                          No Image
+                        </div>
+                      )}
+                      <Badge className="absolute bottom-2 right-2 bg-destructive text-destructive-foreground">
+                        <Clock className="h-3 w-3 mr-1" />
+                        {getTimeRemaining(listing.auctionEndDate)}
+                      </Badge>
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
+                      {listing.category && (
+                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
+                      )}
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-sm text-muted-foreground">Current Bid:</span>
+                        <span className="text-xl font-bold text-primary">
+                          ${parseFloat(listing.currentBid || listing.reservePrice || '0').toLocaleString()}
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Featured Catalog Items Section */}
+      {!catalogLoading && featuredCatalog.length > 0 && (
+        <section className="py-16 bg-muted/30 border-b border-border">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-foreground">Top Items For Sale</h2>
+              <Link href="/catalog">
+                <Button variant="outline" data-testid="button-view-all-catalog">
+                  View All Items
+                </Button>
+              </Link>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredCatalog.map((listing) => (
+                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
+                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-catalog-${listing.id}`}>
+                    <div className="relative h-48 bg-muted">
+                      {listing.imageUrl ? (
+                        <img
+                          src={listing.imageUrl}
+                          alt={listing.itemName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                          No Image
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
+                      {listing.category && (
+                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
+                      )}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-xl font-bold text-primary">
+                            ${parseFloat(listing.price || '0').toLocaleString()}
+                          </span>
+                        </div>
+                        <Button variant="default" size="sm">
+                          <ShoppingCart className="h-4 w-4 mr-1" />
+                          Buy Now
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Metti Fine Arts Gallery Section */}
       <section className="py-16 border-b border-border">
