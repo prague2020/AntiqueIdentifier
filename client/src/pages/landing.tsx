@@ -75,11 +75,11 @@ export default function Landing() {
     },
   });
 
-  // Fetch featured investments (fractional assets)
+  // Fetch investments preview (up to 10)
   const { data: investments = [], isLoading: investmentsLoading } = useQuery<FractionalAsset[]>({
-    queryKey: ['/api/fractional-assets/featured'],
+    queryKey: ['/api/fractional-assets/preview'],
     queryFn: async () => {
-      const response = await fetch('/api/fractional-assets?status=active&limit=3');
+      const response = await fetch('/api/fractional-assets?status=active&limit=10');
       if (!response.ok) throw new Error('Failed to fetch investments');
       return await response.json();
     },
@@ -255,6 +255,137 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Live Auctions Section */}
+      <section className="py-16 bg-muted/30 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-bold text-foreground">Live Auctions</h2>
+            <Link href="/auctions">
+              <Button variant="outline" data-testid="button-view-all-auctions">
+                View All Auctions
+              </Button>
+            </Link>
+          </div>
+          
+          {auctionsLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
+                <Skeleton key={i} className="h-72 rounded-lg" />
+              ))}
+            </div>
+          ) : featuredAuctions.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredAuctions.map((listing) => (
+                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
+                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-auction-${listing.id}`}>
+                    <div className="relative h-48 bg-muted">
+                      {listing.imageUrl ? (
+                        <img
+                          src={listing.imageUrl}
+                          alt={listing.itemName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                          No Image
+                        </div>
+                      )}
+                      <Badge className="absolute bottom-2 right-2 bg-destructive text-destructive-foreground">
+                        <Clock className="h-3 w-3 mr-1" />
+                        {getTimeRemaining(listing.auctionEndDate)}
+                      </Badge>
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
+                      {listing.category && (
+                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
+                      )}
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-sm text-muted-foreground">Current Bid:</span>
+                        <span className="text-xl font-bold text-primary">
+                          ${parseFloat(listing.currentBid || listing.reservePrice || '0').toLocaleString()}
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 text-muted-foreground">
+              <Gavel className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <p>No live auctions at the moment</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Top Items For Sale Section */}
+      <section className="py-16 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-bold text-foreground">Top Items For Sale</h2>
+            <Link href="/catalog">
+              <Button variant="outline" data-testid="button-view-all-catalog">
+                View All Items
+              </Button>
+            </Link>
+          </div>
+          
+          {catalogLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
+                <Skeleton key={i} className="h-72 rounded-lg" />
+              ))}
+            </div>
+          ) : featuredCatalog.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredCatalog.map((listing) => (
+                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
+                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-catalog-${listing.id}`}>
+                    <div className="relative h-48 bg-muted">
+                      {listing.imageUrl ? (
+                        <img
+                          src={listing.imageUrl}
+                          alt={listing.itemName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                          No Image
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="p-4">
+                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
+                      {listing.category && (
+                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
+                      )}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-xl font-bold text-primary">
+                            ${parseFloat(listing.price || '0').toLocaleString()}
+                          </span>
+                        </div>
+                        <Button variant="default" size="sm">
+                          <ShoppingCart className="h-4 w-4 mr-1" />
+                          Buy Now
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 text-muted-foreground">
+              <ShoppingCart className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <p>No items for sale at the moment</p>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Showcase Section */}
       <section className="py-16 bg-muted/30 border-b border-border">
         <div className="max-w-7xl mx-auto px-4">
@@ -405,34 +536,38 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Investments Section */}
+      {/* Investments Preview Section */}
       <section className="py-16 bg-muted/30 border-b border-border">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              Fractional Ownership
-            </Badge>
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              Investment Opportunities
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Own a piece of history. Invest in museum-quality antiques and rare collectibles with fractional shares.
-            </p>
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <Badge variant="outline" className="mb-2">
+                <TrendingUp className="h-3 w-3 mr-1" />
+                Fractional Ownership
+              </Badge>
+              <h2 className="text-3xl font-bold text-foreground">
+                Investment Opportunities
+              </h2>
+            </div>
+            <Link href="/invest">
+              <Button data-testid="button-view-all-investments">
+                View All Investments
+              </Button>
+            </Link>
           </div>
           
           {investmentsLoading ? (
-            <div className="grid md:grid-cols-3 gap-6">
-              {[...Array(3)].map((_, i) => (
-                <Skeleton key={i} className="h-64 rounded-lg" />
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {[...Array(10)].map((_, i) => (
+                <Skeleton key={i} className="h-32 rounded-lg" />
               ))}
             </div>
           ) : investments.length > 0 ? (
-            <div className="grid md:grid-cols-3 gap-6">
-              {investments.map((asset) => (
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {investments.slice(0, 10).map((asset) => (
                 <Link key={asset.id} href={`/invest/${asset.id}`}>
-                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`investment-${asset.id}`}>
-                    <div className="relative h-40 bg-muted">
+                  <Card className="overflow-hidden hover-elevate active-elevate-2 h-full" data-testid={`investment-${asset.id}`}>
+                    <div className="relative h-24 bg-muted">
                       {asset.imageUrl ? (
                         <img
                           src={asset.imageUrl}
@@ -441,23 +576,18 @@ export default function Landing() {
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center text-muted-foreground">
-                          <Building2 className="h-12 w-12 opacity-50" />
+                          <Building2 className="h-8 w-8 opacity-50" />
                         </div>
                       )}
-                      <Badge className="absolute top-2 right-2 bg-primary/90">
-                        {asset.assetType === 'nft' ? 'NFT Asset' : 'Cash Asset'}
+                      <Badge className="absolute top-1 right-1 text-xs bg-primary/90 px-1.5 py-0.5">
+                        {asset.assetType === 'nft' ? 'NFT' : 'Cash'}
                       </Badge>
                     </div>
-                    <CardContent className="p-4">
-                      <h3 className="font-bold text-lg mb-2 line-clamp-1">{asset.itemName}</h3>
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="text-muted-foreground">Share Price:</span>
-                        <span className="font-semibold text-primary">${parseFloat(asset.pricePerShare || '0').toLocaleString()}</span>
-                      </div>
-                      <div className="flex items-center justify-between text-sm mt-1">
-                        <span className="text-muted-foreground">Available:</span>
-                        <span className="font-medium">{asset.availableShares?.toLocaleString()} shares</span>
-                      </div>
+                    <CardContent className="p-2">
+                      <h3 className="font-semibold text-sm line-clamp-1">{asset.itemName}</h3>
+                      <p className="text-xs text-primary font-medium">
+                        ${parseFloat(asset.pricePerShare || '0').toLocaleString()}/share
+                      </p>
                     </CardContent>
                   </Card>
                 </Link>
@@ -469,125 +599,8 @@ export default function Landing() {
               <p>No investment opportunities available yet</p>
             </div>
           )}
-          
-          <div className="text-center mt-8">
-            <Link href="/invest">
-              <Button size="lg" data-testid="button-view-all-investments">
-                View All Investments
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
-
-      {/* Featured Auctions Section */}
-      {!auctionsLoading && featuredAuctions.length > 0 && (
-        <section className="py-16 border-b border-border">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-foreground">Live Auctions</h2>
-              <Link href="/auctions">
-                <Button variant="outline" data-testid="button-view-all-auctions">
-                  View All Auctions
-                </Button>
-              </Link>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredAuctions.map((listing) => (
-                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
-                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-auction-${listing.id}`}>
-                    <div className="relative h-48 bg-muted">
-                      {listing.imageUrl ? (
-                        <img
-                          src={listing.imageUrl}
-                          alt={listing.itemName}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
-                          No Image
-                        </div>
-                      )}
-                      <Badge className="absolute bottom-2 right-2 bg-destructive text-destructive-foreground">
-                        <Clock className="h-3 w-3 mr-1" />
-                        {getTimeRemaining(listing.auctionEndDate)}
-                      </Badge>
-                    </div>
-                    <CardContent className="p-4">
-                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
-                      {listing.category && (
-                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
-                      )}
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-sm text-muted-foreground">Current Bid:</span>
-                        <span className="text-xl font-bold text-primary">
-                          ${parseFloat(listing.currentBid || listing.reservePrice || '0').toLocaleString()}
-                        </span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Featured Catalog Items Section */}
-      {!catalogLoading && featuredCatalog.length > 0 && (
-        <section className="py-16 bg-muted/30 border-b border-border">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-foreground">Top Items For Sale</h2>
-              <Link href="/catalog">
-                <Button variant="outline" data-testid="button-view-all-catalog">
-                  View All Items
-                </Button>
-              </Link>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredCatalog.map((listing) => (
-                <Link key={listing.id} href={`/marketplace/${listing.id}`}>
-                  <Card className="overflow-hidden hover-elevate active-elevate-2" data-testid={`featured-catalog-${listing.id}`}>
-                    <div className="relative h-48 bg-muted">
-                      {listing.imageUrl ? (
-                        <img
-                          src={listing.imageUrl}
-                          alt={listing.itemName}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
-                          No Image
-                        </div>
-                      )}
-                    </div>
-                    <CardContent className="p-4">
-                      <h3 className="font-bold text-lg mb-1 line-clamp-1">{listing.itemName}</h3>
-                      {listing.category && (
-                        <Badge variant="outline" className="mb-2">{listing.category}</Badge>
-                      )}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-xl font-bold text-primary">
-                            ${parseFloat(listing.price || '0').toLocaleString()}
-                          </span>
-                        </div>
-                        <Button variant="default" size="sm">
-                          <ShoppingCart className="h-4 w-4 mr-1" />
-                          Buy Now
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Metti Fine Arts Gallery Section */}
       <section className="py-16 border-b border-border">
