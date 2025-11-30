@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/sheet";
 import { useState } from "react";
 import logoImage from "@assets/mettilog_1761963265949.png";
+import { LanguageSelector } from "@/components/language-selector";
 
 export function AppHeader() {
   const { user, logoutMutation } = useAuth();
@@ -86,8 +87,8 @@ export function AppHeader() {
           </div>
         </Link>
 
-        {/* Google Translate Widget - Always Visible */}
-        <div id="google_translate_element" className="flex-shrink-0" data-testid="google-translate"></div>
+        {/* Language Selector - Always Visible */}
+        <LanguageSelector />
 
         {/* Desktop Navigation - Hidden on Mobile */}
         <div className="hidden lg:flex items-center gap-3">
