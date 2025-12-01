@@ -69,15 +69,15 @@ export default function AuthPage() {
     );
   }
 
-  async function onLogin(data: z.infer<typeof loginSchema>) {
-    await loginMutation.mutateAsync({
+  function onLogin(data: z.infer<typeof loginSchema>) {
+    loginMutation.mutate({
       username: data.username,
       password: data.password,
     });
   }
 
-  async function onRegister(data: z.infer<typeof registerSchema>) {
-    await registerMutation.mutateAsync({
+  function onRegister(data: z.infer<typeof registerSchema>) {
+    registerMutation.mutate({
       username: data.username,
       password: data.password,
       email: data.email,
