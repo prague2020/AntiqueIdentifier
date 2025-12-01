@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <rect width="96" height="96" fill="#202217"/>
+  <circle cx="48" cy="48" r="33.599999999999994" fill="#446084"/>
+  <text x="48" y="55.68" 
+        font-family="Georgia, serif" 
+        font-size="24px" 
+        font-weight="bold"
+        fill="#D5B258" 
+        text-anchor="middle">M</text>
+  <text x="48" y="69.12" 
+        font-family="Arial, sans-serif" 
+        font-size="7.68px" 
+        fill="#D5B258" 
+        text-anchor="middle">ART</text>
+</svg>
