@@ -17,7 +17,7 @@ export default function MettitechHoldings() {
             <img 
               src={logoImage} 
               alt="MettiTech Group Holdings" 
-              className="h-14 w-auto"
+              className="h-28 w-auto"
               data-testid="img-logo"
             />
             <div className="absolute top-0" style={{ left: '60px', zIndex: 10 }}>
