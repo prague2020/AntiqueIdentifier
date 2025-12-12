@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TrendingUp, Users, Globe, Target, Award, LogIn, Building2, Microscope, Shield, FileText, Landmark, Home, Building, Plane, Calculator } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
-import logoImage from "@assets/image_1763508985575.png";
+import logoImage from "@assets/newlogo.png";
 
 export default function MettitechHoldings() {
   const { user } = useAuth();

@@ -31,7 +31,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useState } from "react";
-import logoImage from "@assets/mettilog_1761963265949.png";
+import logoImage from "@assets/newlogo.png";
 import { LanguageSelector } from "@/components/language-selector";
 
 export function AppHeader() {

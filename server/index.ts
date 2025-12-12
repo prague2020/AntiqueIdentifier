@@ -112,6 +112,27 @@ app.use((req, res, next) => {
         } catch (error: any) {
           log(`⚠️ Auto-seed error (non-fatal): ${error.message || error}`);
         }
+        
+        // Check and seed NFT/ONFA data separately
+        try {
+          const { nftListings } = await import("@shared/schema");
+          const nftResult = await db.select({ 
+            count: sql<number>`count(*)`
+          }).from(nftListings);
+          
+          const nftCount = Number(nftResult[0]?.count || 0);
+          
+          if (nftCount === 0) {
+            log("🎨 No ONFA NFT listings found - seeding NFT data...");
+            const { seedDemoData } = await import("./seed-demo-data");
+            await seedDemoData();
+            log("✅ ONFA NFT data seeded!");
+          } else {
+            log(`🎨 Found ${nftCount} ONFA NFT listings`);
+          }
+        } catch (error: any) {
+          log(`⚠️ ONFA seed error (non-fatal): ${error.message || error}`);
+        }
       });
     });
   } catch (error: any) {
