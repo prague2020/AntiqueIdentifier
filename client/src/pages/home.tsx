@@ -11,7 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, History } from "lucide-react";
+import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, History, Camera, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
@@ -24,6 +24,8 @@ type IdentificationResult = AntiqueWithDetails & {
   message?: string;
 };
 
+const CONFIDENCE_THRESHOLD = 92; // Threshold for prompting second pass
+
 export default function Home() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
@@ -31,6 +33,11 @@ export default function Home() {
   const { toast } = useToast();
   const { user, isLoading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
+  
+  // Second pass state
+  const [firstPassResult, setFirstPassResult] = useState<IdentificationResult | null>(null);
+  const [isSecondPass, setIsSecondPass] = useState(false);
+  const [showSecondPassPrompt, setShowSecondPassPrompt] = useState(false);
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
@@ -47,20 +54,65 @@ export default function Home() {
     },
     onSuccess: (data) => {
       console.log('onSuccess received data:', data);
-      setIdentifiedAntique(data);
-      if (data.id) {
-        toast({
-          title: "Antique Identified",
-          description: "Successfully identified the antique item in our database.",
-        });
-      } else if (data.topMatch) {
-        const matchScore = data.topMatch.distance !== undefined 
-          ? ((1 - data.topMatch.distance) * 100).toFixed(1)
-          : 'high';
-        toast({
-          title: "Item Recognized",
-          description: `Nyckel identified this as: ${data.topMatch.label} (${matchScore}% match)`,
-        });
+      
+      // Get confidence score from the result
+      const confidence = data.gptAnalysis?.confidence || 
+        (data.topMatch?.distance !== undefined ? (1 - data.topMatch.distance) * 100 : 0);
+      
+      if (isSecondPass && firstPassResult) {
+        // Compare with first pass result
+        const firstConfidence = firstPassResult.gptAnalysis?.confidence || 
+          (firstPassResult.topMatch?.distance !== undefined ? (1 - firstPassResult.topMatch.distance) * 100 : 0);
+        
+        console.log(`Comparing: First pass ${firstConfidence}% vs Second pass ${confidence}%`);
+        
+        if (confidence > firstConfidence) {
+          setIdentifiedAntique(data);
+          toast({
+            title: "Better Match Found",
+            description: `Second angle provided higher confidence (${confidence.toFixed(0)}% vs ${firstConfidence.toFixed(0)}%)`,
+          });
+        } else {
+          setIdentifiedAntique(firstPassResult);
+          toast({
+            title: "Using First Result",
+            description: `First angle had higher confidence (${firstConfidence.toFixed(0)}% vs ${confidence.toFixed(0)}%)`,
+          });
+        }
+        // Reset second pass state
+        setIsSecondPass(false);
+        setFirstPassResult(null);
+        setShowSecondPassPrompt(false);
+      } else {
+        // First pass - check if confidence is below threshold
+        setIdentifiedAntique(data);
+        
+        if (confidence < CONFIDENCE_THRESHOLD) {
+          // Low confidence - prompt for second photo
+          setFirstPassResult(data);
+          setShowSecondPassPrompt(true);
+          toast({
+            title: "Low Confidence Detection",
+            description: `Confidence: ${confidence.toFixed(0)}%. Consider taking another photo from a different angle for better accuracy.`,
+          });
+        } else {
+          // High confidence - no second pass needed
+          setShowSecondPassPrompt(false);
+          if (data.id) {
+            toast({
+              title: "Antique Identified",
+              description: "Successfully identified the antique item in our database.",
+            });
+          } else if (data.topMatch) {
+            const matchScore = data.topMatch.distance !== undefined 
+              ? ((1 - data.topMatch.distance) * 100).toFixed(1)
+              : 'high';
+            toast({
+              title: "Item Recognized",
+              description: `Nyckel identified this as: ${data.topMatch.label} (${matchScore}% match)`,
+            });
+          }
+        }
       }
     },
     onError: (error: Error) => {
@@ -74,13 +126,29 @@ export default function Home() {
 
   const handlePhotoSelected = (file: File) => {
     setSelectedFile(file);
-    setIdentifiedAntique(null);
+    if (!isSecondPass) {
+      setIdentifiedAntique(null);
+    }
     analyzeImage.mutate(file);
   };
 
   const handleNewSearch = () => {
     setSelectedFile(null);
     setIdentifiedAntique(null);
+    setFirstPassResult(null);
+    setIsSecondPass(false);
+    setShowSecondPassPrompt(false);
+  };
+  
+  const handleSecondPass = () => {
+    setIsSecondPass(true);
+    setShowSecondPassPrompt(false);
+    setSelectedFile(null); // Clear to allow new photo
+  };
+  
+  const handleSkipSecondPass = () => {
+    setShowSecondPassPrompt(false);
+    setFirstPassResult(null);
   };
 
   // Show loading spinner while checking authentication
@@ -253,7 +321,7 @@ export default function Home() {
               </Card>
             )}
 
-            {!analyzeImage.isPending && !identifiedAntique && !selectedFile && (
+            {!analyzeImage.isPending && !identifiedAntique && !selectedFile && !isSecondPass && (
               <Card>
                 <CardContent className="p-12 text-center">
                   <div className="flex flex-col items-center gap-4">
@@ -270,6 +338,31 @@ export default function Home() {
                 </CardContent>
               </Card>
             )}
+            
+            {/* Second Pass Mode - Waiting for second photo */}
+            {isSecondPass && !selectedFile && !analyzeImage.isPending && (
+              <Card className="border-amber-500/50 bg-amber-500/5">
+                <CardContent className="p-8 text-center">
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="h-16 w-16 rounded-full bg-amber-500/20 flex items-center justify-center">
+                      <Camera className="h-8 w-8 text-amber-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">Take Another Photo</h3>
+                      <p className="text-muted-foreground mb-4">
+                        Upload a photo from a different angle for better accuracy
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        We'll compare both results and use the one with higher confidence
+                      </p>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={handleNewSearch} data-testid="button-cancel-second-pass">
+                      Cancel & Keep Current Result
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             {!analyzeImage.isPending && !identifiedAntique && selectedFile && (
               <Alert variant="destructive">
@@ -282,7 +375,46 @@ export default function Home() {
             )}
 
             {identifiedAntique && (
-              <AntiqueDetails antique={identifiedAntique} />
+              <>
+                <AntiqueDetails antique={identifiedAntique} />
+                
+                {/* Second Pass Prompt - Show when confidence is below threshold */}
+                {showSecondPassPrompt && (
+                  <Card className="mt-4 border-amber-500/50 bg-amber-500/5">
+                    <CardContent className="p-6">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div className="h-12 w-12 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                          <RefreshCw className="h-6 w-6 text-amber-600" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold mb-1">Want Better Accuracy?</h3>
+                          <p className="text-sm text-muted-foreground">
+                            The confidence score is below 92%. Take another photo from a different angle to improve accuracy.
+                          </p>
+                        </div>
+                        <div className="flex gap-2 w-full sm:w-auto">
+                          <Button 
+                            onClick={handleSecondPass} 
+                            size="sm"
+                            data-testid="button-take-another-angle"
+                          >
+                            <Camera className="h-4 w-4 mr-2" />
+                            Take Another Angle
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={handleSkipSecondPass}
+                            data-testid="button-skip-second-pass"
+                          >
+                            Skip
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </>
             )}
           </div>
         </div>
