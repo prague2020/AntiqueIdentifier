@@ -772,8 +772,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Image file or URL is required" });
       }
 
-      // Upload to Nyckel with externalId containing the brand name
-      const externalId = `brand=${category.name}`;
+      // Upload to Nyckel with unique externalId containing the brand name
+      const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+      const externalId = `brand=${category.name}_${uniqueId}`;
       const sampleId = await nyckelClient.uploadTrainingSample(imageData, category.name, externalId);
       
       // Update sample count in local database
