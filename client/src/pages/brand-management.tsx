@@ -461,30 +461,37 @@ export default function BrandManagement() {
                           {samples.map((sample) => (
                             <div
                               key={sample.id}
-                              className="relative group aspect-square rounded-lg overflow-hidden bg-muted"
+                              className="flex flex-col"
                               data-testid={`sample-image-${sample.id}`}
                             >
-                              {sample.data ? (
-                                <img
-                                  src={sample.data}
-                                  alt="Sample"
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center">
-                                  <ImageIcon className="h-8 w-8 text-muted-foreground" />
-                                </div>
+                              <div className="relative group aspect-square rounded-lg overflow-hidden bg-muted">
+                                {sample.data ? (
+                                  <img
+                                    src={sample.data}
+                                    alt="Sample"
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center">
+                                    <ImageIcon className="h-8 w-8 text-muted-foreground" />
+                                  </div>
+                                )}
+                                <Button
+                                  variant="destructive"
+                                  size="icon"
+                                  className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8"
+                                  onClick={() => deleteSampleMutation.mutate(sample.id)}
+                                  disabled={deleteSampleMutation.isPending}
+                                  data-testid={`button-delete-sample-${sample.id}`}
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                              {sample.nyckelId && (
+                                <p className="text-xs text-muted-foreground mt-1 truncate" title={sample.nyckelId}>
+                                  ID: {sample.nyckelId}
+                                </p>
                               )}
-                              <Button
-                                variant="destructive"
-                                size="icon"
-                                className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8"
-                                onClick={() => deleteSampleMutation.mutate(sample.id)}
-                                disabled={deleteSampleMutation.isPending}
-                                data-testid={`button-delete-sample-${sample.id}`}
-                              >
-                                <X className="h-4 w-4" />
-                              </Button>
                             </div>
                           ))}
                         </div>
