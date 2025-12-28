@@ -6,10 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Shield, Loader2, Database } from "lucide-react";
+import { Shield, Loader2, Database, Tag, ChevronRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
+import { Link } from "wouter";
 
 type AdminSetting = {
   id: number;
@@ -214,6 +215,43 @@ export default function AdminPanel() {
                         </>
                       )}
                     </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Tag className="h-5 w-5" />
+                    Brand Category Management
+                  </CardTitle>
+                  <CardDescription>
+                    Train AI to identify authentic vs. counterfeit luxury items
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="rounded-md border border-border bg-muted/30 p-4">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Create brand classes (e.g., "Louis Vuitton" and "Fake Louis Vuitton") and add sample images 
+                        to train the AI recognition system.
+                      </p>
+                      <ul className="text-sm text-muted-foreground space-y-1 mb-4">
+                        <li>• Create authentic and counterfeit classes for each brand</li>
+                        <li>• Upload 10-20+ sample images per class</li>
+                        <li>• AI automatically retrains when images are added</li>
+                      </ul>
+                    </div>
+                    <Link href="/admin/brands">
+                      <Button
+                        className="w-full"
+                        data-testid="button-go-brand-management"
+                      >
+                        <Tag className="h-4 w-4 mr-2" />
+                        Manage Brand Categories
+                        <ChevronRight className="h-4 w-4 ml-auto" />
+                      </Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
