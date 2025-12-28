@@ -641,6 +641,94 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Nyckel Brand Category Management Routes (Admin only)
+  app.get('/api/admin/nyckel/labels', isAdmin, async (req: any, res) => {
+    try {
+      const labels = await nyckelClient.getLabels();
+      res.json(labels);
+    } catch (error) {
+      console.error("Error fetching Nyckel labels:", error);
+      res.status(500).json({ message: "Failed to fetch brand categories" });
+    }
+  });
+
+  app.post('/api/admin/nyckel/labels', isAdmin, async (req: any, res) => {
+    try {
+      const { name } = req.body;
+      if (!name || typeof name !== 'string') {
+        return res.status(400).json({ message: "Name is required" });
+      }
+      const label = await nyckelClient.createLabel(name);
+      res.json(label);
+    } catch (error) {
+      console.error("Error creating Nyckel label:", error);
+      res.status(500).json({ message: "Failed to create brand category" });
+    }
+  });
+
+  app.delete('/api/admin/nyckel/labels/:labelId', isAdmin, async (req: any, res) => {
+    try {
+      const { labelId } = req.params;
+      await nyckelClient.deleteLabel(labelId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting Nyckel label:", error);
+      res.status(500).json({ message: "Failed to delete brand category" });
+    }
+  });
+
+  app.get('/api/admin/nyckel/samples', isAdmin, async (req: any, res) => {
+    try {
+      const { labelId, limit } = req.query;
+      const samples = await nyckelClient.getSamples(
+        labelId as string | undefined,
+        limit ? parseInt(limit as string) : 100
+      );
+      res.json(samples);
+    } catch (error) {
+      console.error("Error fetching Nyckel samples:", error);
+      res.status(500).json({ message: "Failed to fetch samples" });
+    }
+  });
+
+  app.post('/api/admin/nyckel/samples', isAdmin, upload.single('image'), async (req: any, res) => {
+    try {
+      const { labelId, imageUrl } = req.body;
+      
+      if (!labelId) {
+        return res.status(400).json({ message: "Label ID is required" });
+      }
+
+      let imageData: string;
+      
+      if (req.file) {
+        const base64Image = req.file.buffer.toString('base64');
+        imageData = `data:${req.file.mimetype};base64,${base64Image}`;
+      } else if (imageUrl) {
+        imageData = imageUrl;
+      } else {
+        return res.status(400).json({ message: "Image file or URL is required" });
+      }
+
+      const sampleId = await nyckelClient.addSampleWithAnnotation(imageData, labelId);
+      res.json({ id: sampleId, success: true });
+    } catch (error) {
+      console.error("Error adding Nyckel sample:", error);
+      res.status(500).json({ message: "Failed to add sample image" });
+    }
+  });
+
+  app.delete('/api/admin/nyckel/samples/:sampleId', isAdmin, async (req: any, res) => {
+    try {
+      const { sampleId } = req.params;
+      await nyckelClient.deleteSample(sampleId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting Nyckel sample:", error);
+      res.status(500).json({ message: "Failed to delete sample" });
+    }
+  });
+
   // Image identification endpoint
   app.post('/api/search/identify', upload.single('image'), async (req: any, res) => {
     try {
