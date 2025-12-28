@@ -9,6 +9,21 @@ interface NyckelResponse {
   error?: string;
 }
 
+interface NyckelLabel {
+  id: string;
+  name: string;
+}
+
+interface NyckelSample {
+  id: string;
+  externalId?: string;
+  data?: string;
+  annotation?: {
+    labelId: string;
+    labelName?: string;
+  };
+}
+
 // Helper to extract label from externalId
 export function extractLabel(result: NyckelSearchResult): string {
   if (result.externalId) {
@@ -18,7 +33,7 @@ export function extractLabel(result: NyckelSearchResult): string {
   return result.sampleId;
 }
 
-export type { NyckelSearchResult, NyckelResponse };
+export type { NyckelSearchResult, NyckelResponse, NyckelLabel, NyckelSample };
 
 export class NyckelClient {
   private clientId: string;
@@ -179,6 +194,191 @@ export class NyckelClient {
       return data.id || data.sampleId;
     } catch (error) {
       console.error('Error uploading to Nyckel:', error);
+      throw error;
+    }
+  }
+
+  // Label (Class) Management Methods
+  async getLabels(): Promise<NyckelLabel[]> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const labelsUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/labels`;
+      
+      const response = await fetch(labelsUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel get labels error: ${errorText}`);
+        throw new Error(`Failed to get labels: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error getting Nyckel labels:', error);
+      throw error;
+    }
+  }
+
+  async createLabel(name: string): Promise<NyckelLabel> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const labelsUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/labels`;
+      
+      console.log(`Creating Nyckel label: ${name}`);
+
+      const response = await fetch(labelsUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name }),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel create label error: ${errorText}`);
+        throw new Error(`Failed to create label: ${response.status} - ${errorText}`);
+      }
+
+      const data = await response.json();
+      console.log(`Created Nyckel label: ${name} with id: ${data.id}`);
+      return data;
+    } catch (error) {
+      console.error('Error creating Nyckel label:', error);
+      throw error;
+    }
+  }
+
+  async deleteLabel(labelId: string): Promise<void> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const labelUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/labels/${labelId}`;
+      
+      console.log(`Deleting Nyckel label: ${labelId}`);
+
+      const response = await fetch(labelUrl, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel delete label error: ${errorText}`);
+        throw new Error(`Failed to delete label: ${response.status}`);
+      }
+
+      console.log(`Deleted Nyckel label: ${labelId}`);
+    } catch (error) {
+      console.error('Error deleting Nyckel label:', error);
+      throw error;
+    }
+  }
+
+  // Sample (Image) Management Methods
+  async getSamples(labelId?: string, limit: number = 100): Promise<NyckelSample[]> {
+    try {
+      const accessToken = await this.getAccessToken();
+      let samplesUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples?limit=${limit}`;
+      
+      if (labelId) {
+        samplesUrl += `&annotationLabelId=${labelId}`;
+      }
+      
+      const response = await fetch(samplesUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel get samples error: ${errorText}`);
+        throw new Error(`Failed to get samples: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error getting Nyckel samples:', error);
+      throw error;
+    }
+  }
+
+  async addSampleWithAnnotation(imageData: string, labelId: string, externalId?: string): Promise<string> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const samplesUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples`;
+      
+      const body: any = {
+        data: imageData,
+        annotation: {
+          labelId: labelId,
+        },
+      };
+
+      if (externalId) {
+        body.externalId = externalId;
+      }
+
+      console.log(`Adding sample to Nyckel with label: ${labelId}`);
+
+      const response = await fetch(samplesUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel add sample error: ${errorText}`);
+        throw new Error(`Failed to add sample: ${response.status} - ${errorText}`);
+      }
+
+      const data = await response.json();
+      console.log(`Added sample with id: ${data.id}`);
+      return data.id;
+    } catch (error) {
+      console.error('Error adding sample to Nyckel:', error);
+      throw error;
+    }
+  }
+
+  async deleteSample(sampleId: string): Promise<void> {
+    try {
+      const accessToken = await this.getAccessToken();
+      const sampleUrl = `https://www.nyckel.com/v1/functions/${this.functionId}/samples/${sampleId}`;
+      
+      console.log(`Deleting Nyckel sample: ${sampleId}`);
+
+      const response = await fetch(sampleUrl, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Nyckel delete sample error: ${errorText}`);
+        throw new Error(`Failed to delete sample: ${response.status}`);
+      }
+
+      console.log(`Deleted Nyckel sample: ${sampleId}`);
+    } catch (error) {
+      console.error('Error deleting Nyckel sample:', error);
       throw error;
     }
   }
