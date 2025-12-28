@@ -1,6 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
 import { AppHeader } from "@/components/app-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,10 +20,14 @@ import {
   Info,
   ChevronRight,
   X,
-  CheckCircle
+  CheckCircle,
+  Lock
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+
+const ADMIN_PASSWORD = "Metti";
+const STORAGE_KEY = "brand_management_access";
 
 type NyckelLabel = {
   id: string;
@@ -42,27 +45,43 @@ type NyckelSample = {
 };
 
 export default function BrandManagement() {
-  const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [passwordInput, setPasswordInput] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const [newClassName, setNewClassName] = useState("");
   const [selectedLabel, setSelectedLabel] = useState<NyckelLabel | null>(null);
   const [imageUrl, setImageUrl] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: adminCheck, isLoading: isCheckingAdmin } = useQuery<{ isAdmin: boolean }>({
-    queryKey: ['/api/admin/check'],
-    enabled: isAuthenticated,
-  });
+  // Check if already authorized from session storage
+  useEffect(() => {
+    const authorized = sessionStorage.getItem(STORAGE_KEY);
+    if (authorized === "true") {
+      setIsAuthorized(true);
+    }
+  }, []);
+
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passwordInput === ADMIN_PASSWORD) {
+      setIsAuthorized(true);
+      sessionStorage.setItem(STORAGE_KEY, "true");
+      setPasswordError("");
+    } else {
+      setPasswordError("Incorrect password");
+    }
+  };
 
   const { data: labels, isLoading: isLoadingLabels } = useQuery<NyckelLabel[]>({
     queryKey: ['/api/admin/nyckel/labels'],
-    enabled: isAuthenticated && adminCheck?.isAdmin === true,
+    enabled: isAuthorized,
   });
 
   const { data: samples, isLoading: isLoadingSamples } = useQuery<NyckelSample[]>({
     queryKey: ['/api/admin/nyckel/samples', selectedLabel?.id],
-    enabled: isAuthenticated && adminCheck?.isAdmin === true && !!selectedLabel,
+    enabled: isAuthorized && !!selectedLabel,
   });
 
   const createLabelMutation = useMutation({
@@ -213,44 +232,39 @@ export default function BrandManagement() {
     addSampleMutation.mutate({ labelId: selectedLabel.id, file });
   };
 
-  if (!isAuthenticated) {
+  // Simple password gate
+  if (!isAuthorized) {
     return (
       <>
         <AppHeader />
         <div className="min-h-screen bg-background flex items-center justify-center p-4">
-          <Card className="max-w-md">
-            <CardHeader>
-              <CardTitle>Authentication Required</CardTitle>
-              <CardDescription>Please log in to access the brand management dashboard.</CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
-      </>
-    );
-  }
-
-  if (isCheckingAdmin) {
-    return (
-      <>
-        <AppHeader />
-        <div className="min-h-screen bg-background flex items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </>
-    );
-  }
-
-  if (!adminCheck?.isAdmin) {
-    return (
-      <>
-        <AppHeader />
-        <div className="min-h-screen bg-background flex items-center justify-center p-4">
-          <Card className="max-w-md">
+          <Card className="max-w-md w-full">
             <CardHeader className="text-center">
-              <Shield className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <CardTitle>Admin Access Required</CardTitle>
-              <CardDescription>You don't have permission to access this page.</CardDescription>
+              <Lock className="h-12 w-12 text-primary mx-auto mb-4" />
+              <CardTitle>Brand Management</CardTitle>
+              <CardDescription>Enter password to access the dashboard</CardDescription>
             </CardHeader>
+            <CardContent>
+              <form onSubmit={handlePasswordSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    placeholder="Enter password"
+                    data-testid="input-password"
+                  />
+                  {passwordError && (
+                    <p className="text-sm text-destructive">{passwordError}</p>
+                  )}
+                </div>
+                <Button type="submit" className="w-full" data-testid="button-submit-password">
+                  Access Dashboard
+                </Button>
+              </form>
+            </CardContent>
           </Card>
         </div>
       </>

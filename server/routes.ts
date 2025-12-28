@@ -645,7 +645,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Brand categories are stored locally in the database
   // Sample images are stored in Nyckel with externalId containing the brand name
   
-  app.get('/api/admin/nyckel/labels', isAdmin, async (req: any, res) => {
+  app.get('/api/admin/nyckel/labels', async (req: any, res) => {
     try {
       const categories = await db.select().from(brandCategories).orderBy(brandCategories.name);
       // Map to the expected format
@@ -661,7 +661,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/admin/nyckel/labels', isAdmin, async (req: any, res) => {
+  app.post('/api/admin/nyckel/labels', async (req: any, res) => {
     try {
       const { name } = req.body;
       if (!name || typeof name !== 'string') {
@@ -689,7 +689,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/admin/nyckel/labels/:labelId', isAdmin, async (req: any, res) => {
+  app.delete('/api/admin/nyckel/labels/:labelId', async (req: any, res) => {
     try {
       const { labelId } = req.params;
       const categoryId = parseInt(labelId);
@@ -711,7 +711,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/admin/nyckel/samples', isAdmin, async (req: any, res) => {
+  app.get('/api/admin/nyckel/samples', async (req: any, res) => {
     try {
       const { labelId, limit } = req.query;
       
@@ -742,7 +742,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/admin/nyckel/samples', isAdmin, upload.single('image'), async (req: any, res) => {
+  app.post('/api/admin/nyckel/samples', upload.single('image'), async (req: any, res) => {
     try {
       const { labelId, imageUrl } = req.body;
       
@@ -788,7 +788,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/admin/nyckel/samples/:sampleId', isAdmin, async (req: any, res) => {
+  app.delete('/api/admin/nyckel/samples/:sampleId', async (req: any, res) => {
     try {
       const { sampleId } = req.params;
       const { labelId } = req.query;
