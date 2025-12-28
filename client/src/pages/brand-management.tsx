@@ -312,7 +312,8 @@ export default function BrandManagement() {
                 <li>Different products (bags, wallets, accessories) from the brand</li>
                 <li>Clear, high-quality photos with good lighting</li>
               </ul>
-              <p><strong>3. Training:</strong> The AI model automatically retrains after adding samples. More samples = better accuracy.</p>
+              <p><strong>3. Delete Incorrect Images:</strong> Hover over any image and click the red X to remove samples that don't belong. This also removes them from the Nyckel AI training set.</p>
+              <p><strong>4. Training:</strong> The AI model automatically retrains after adding/removing samples. More quality samples = better accuracy.</p>
             </AlertDescription>
           </Alert>
 
