@@ -211,6 +211,15 @@ export const brandCategories = pgTable("brand_categories", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Brand training samples - stores image data locally for display
+export const brandSamples = pgTable("brand_samples", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  categoryId: integer("category_id").notNull().references(() => brandCategories.id, { onDelete: 'cascade' }),
+  nyckelSampleId: varchar("nyckel_sample_id", { length: 255 }),
+  imageData: text("image_data"), // base64 or URL
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Saved searches with alert configuration
 export const savedSearches = pgTable("saved_searches", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -561,6 +570,10 @@ export const insertBrandCategorySchema = createInsertSchema(brandCategories).omi
   createdAt: true,
   sampleCount: true,
 });
+export const insertBrandSampleSchema = createInsertSchema(brandSamples).omit({
+  id: true,
+  createdAt: true,
+});
 export const insertPosSaleSchema = createInsertSchema(posSales).omit({
   id: true,
   createdAt: true,
@@ -625,6 +638,8 @@ export type InsertAdminSetting = z.infer<typeof insertAdminSettingSchema>;
 
 export type BrandCategory = typeof brandCategories.$inferSelect;
 export type InsertBrandCategory = z.infer<typeof insertBrandCategorySchema>;
+export type BrandSample = typeof brandSamples.$inferSelect;
+export type InsertBrandSample = z.infer<typeof insertBrandSampleSchema>;
 
 export type PosSale = typeof posSales.$inferSelect;
 export type InsertPosSale = z.infer<typeof insertPosSaleSchema>;

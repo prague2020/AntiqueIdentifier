@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, insertBrandCategorySchema, type BrandCategory } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample } from "@shared/schema";
 import { eq, and, ne, sql } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -713,31 +713,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/admin/nyckel/samples', async (req: any, res) => {
     try {
-      const { labelId, limit } = req.query;
+      const { labelId } = req.query;
       
-      // Get all samples from Nyckel
-      const allSamples = await nyckelClient.getSamples(
-        undefined,
-        limit ? parseInt(limit as string) : 500
-      );
-      
-      // If labelId is provided, filter by externalId containing the brand name
-      if (labelId) {
-        const categoryId = parseInt(labelId as string);
-        const [category] = await db.select().from(brandCategories).where(eq(brandCategories.id, categoryId));
-        
-        if (category) {
-          const brandName = category.name;
-          const filteredSamples = allSamples.filter(sample => 
-            sample.externalId && sample.externalId.includes(`brand=${brandName}`)
-          );
-          return res.json(filteredSamples);
-        }
+      if (!labelId) {
+        // Return all samples from local DB
+        const allSamples = await db.select().from(brandSamples);
+        const formattedSamples = allSamples.map(s => ({
+          id: s.id.toString(),
+          data: s.imageData,
+          nyckelId: s.nyckelSampleId,
+        }));
+        return res.json(formattedSamples);
       }
       
-      res.json(allSamples);
+      // Get samples for specific category from local DB
+      const categoryId = parseInt(labelId as string);
+      if (isNaN(categoryId)) {
+        return res.status(400).json({ message: "Invalid category ID" });
+      }
+      
+      const samples = await db.select().from(brandSamples).where(eq(brandSamples.categoryId, categoryId));
+      const formattedSamples = samples.map(s => ({
+        id: s.id.toString(),
+        data: s.imageData,
+        nyckelId: s.nyckelSampleId,
+      }));
+      
+      res.json(formattedSamples);
     } catch (error) {
-      console.error("Error fetching Nyckel samples:", error);
+      console.error("Error fetching samples:", error);
       res.status(500).json({ message: "Failed to fetch samples" });
     }
   });
@@ -775,16 +779,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Upload to Nyckel with unique externalId containing the brand name
       const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
       const externalId = `brand=${category.name}_${uniqueId}`;
-      const sampleId = await nyckelClient.uploadTrainingSample(imageData, category.name, externalId);
+      let nyckelSampleId: string | null = null;
+      
+      try {
+        nyckelSampleId = await nyckelClient.uploadTrainingSample(imageData, category.name, externalId);
+      } catch (nyckelError) {
+        console.error("Nyckel upload failed, saving locally only:", nyckelError);
+      }
+      
+      // Save to local database for display
+      const [newSample] = await db.insert(brandSamples).values({
+        categoryId: categoryId,
+        nyckelSampleId: nyckelSampleId,
+        imageData: imageData,
+      }).returning();
       
       // Update sample count in local database
       await db.update(brandCategories)
         .set({ sampleCount: sql`COALESCE(${brandCategories.sampleCount}, 0) + 1` })
         .where(eq(brandCategories.id, categoryId));
       
-      res.json({ id: sampleId, success: true });
+      res.json({ id: newSample.id.toString(), success: true });
     } catch (error) {
-      console.error("Error adding Nyckel sample:", error);
+      console.error("Error adding sample:", error);
       res.status(500).json({ message: "Failed to add sample image" });
     }
   });
@@ -792,23 +809,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/admin/nyckel/samples/:sampleId', async (req: any, res) => {
     try {
       const { sampleId } = req.params;
-      const { labelId } = req.query;
+      const localSampleId = parseInt(sampleId);
       
-      await nyckelClient.deleteSample(sampleId);
+      if (isNaN(localSampleId)) {
+        return res.status(400).json({ message: "Invalid sample ID" });
+      }
       
-      // Decrement sample count if labelId is provided
-      if (labelId) {
-        const categoryId = parseInt(labelId as string);
-        if (!isNaN(categoryId)) {
-          await db.update(brandCategories)
-            .set({ sampleCount: sql`GREATEST(COALESCE(${brandCategories.sampleCount}, 0) - 1, 0)` })
-            .where(eq(brandCategories.id, categoryId));
+      // Get the sample to find category and Nyckel ID
+      const [sample] = await db.select().from(brandSamples).where(eq(brandSamples.id, localSampleId));
+      
+      if (!sample) {
+        return res.status(404).json({ message: "Sample not found" });
+      }
+      
+      // Try to delete from Nyckel if we have the ID
+      if (sample.nyckelSampleId) {
+        try {
+          await nyckelClient.deleteSample(sample.nyckelSampleId);
+        } catch (nyckelError) {
+          console.error("Nyckel delete failed:", nyckelError);
         }
       }
       
+      // Delete from local database
+      await db.delete(brandSamples).where(eq(brandSamples.id, localSampleId));
+      
+      // Decrement sample count
+      await db.update(brandCategories)
+        .set({ sampleCount: sql`GREATEST(COALESCE(${brandCategories.sampleCount}, 0) - 1, 0)` })
+        .where(eq(brandCategories.id, sample.categoryId));
+      
       res.json({ success: true });
     } catch (error) {
-      console.error("Error deleting Nyckel sample:", error);
+      console.error("Error deleting sample:", error);
       res.status(500).json({ message: "Failed to delete sample" });
     }
   });
