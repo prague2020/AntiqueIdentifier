@@ -217,6 +217,7 @@ export const brandSamples = pgTable("brand_samples", {
   categoryId: integer("category_id").notNull().references(() => brandCategories.id, { onDelete: 'cascade' }),
   nyckelSampleId: varchar("nyckel_sample_id", { length: 255 }),
   imageData: text("image_data"), // base64 or URL
+  label: varchar("label", { length: 255 }), // custom label/annotation for the image
   createdAt: timestamp("created_at").defaultNow(),
 });
 

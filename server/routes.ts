@@ -737,6 +737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         id: s.id.toString(),
         data: s.imageData,
         nyckelId: s.nyckelSampleId,
+        label: s.label,
       }));
       
       res.json(formattedSamples);
@@ -748,7 +749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/admin/nyckel/samples', upload.single('image'), async (req: any, res) => {
     try {
-      const { labelId, imageUrl } = req.body;
+      const { labelId, imageUrl, label } = req.body;
       
       if (!labelId) {
         return res.status(400).json({ message: "Category ID is required" });
@@ -792,6 +793,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         categoryId: categoryId,
         nyckelSampleId: nyckelSampleId,
         imageData: imageData,
+        label: label || null,
       }).returning();
       
       // Update sample count in local database

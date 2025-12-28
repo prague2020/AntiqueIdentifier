@@ -38,6 +38,8 @@ type NyckelSample = {
   id: string;
   externalId?: string;
   data?: string;
+  nyckelId?: string;
+  label?: string;
   annotation?: {
     labelId: string;
     labelName?: string;
@@ -53,6 +55,7 @@ export default function BrandManagement() {
   const [newClassName, setNewClassName] = useState("");
   const [selectedLabel, setSelectedLabel] = useState<NyckelLabel | null>(null);
   const [imageUrl, setImageUrl] = useState("");
+  const [sampleLabel, setSampleLabel] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Check if already authorized from session storage
@@ -81,6 +84,11 @@ export default function BrandManagement() {
 
   const { data: samples, isLoading: isLoadingSamples } = useQuery<NyckelSample[]>({
     queryKey: ['/api/admin/nyckel/samples', selectedLabel?.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/admin/nyckel/samples?labelId=${selectedLabel?.id}`);
+      if (!response.ok) throw new Error('Failed to fetch samples');
+      return response.json();
+    },
     enabled: isAuthorized && !!selectedLabel,
   });
 
@@ -129,11 +137,14 @@ export default function BrandManagement() {
   });
 
   const addSampleMutation = useMutation({
-    mutationFn: async ({ labelId, imageUrl, file }: { labelId: string; imageUrl?: string; file?: File }) => {
+    mutationFn: async ({ labelId, imageUrl, file, label }: { labelId: string; imageUrl?: string; file?: File; label?: string }) => {
       if (file) {
         const formData = new FormData();
         formData.append('image', file);
         formData.append('labelId', labelId);
+        if (label) {
+          formData.append('label', label);
+        }
         
         const response = await fetch('/api/admin/nyckel/samples', {
           method: 'POST',
@@ -148,12 +159,13 @@ export default function BrandManagement() {
         
         return response.json();
       } else {
-        return await apiRequest('POST', '/api/admin/nyckel/samples', { labelId, imageUrl });
+        return await apiRequest('POST', '/api/admin/nyckel/samples', { labelId, imageUrl, label });
       }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/nyckel/samples', selectedLabel?.id] });
       setImageUrl("");
+      setSampleLabel("");
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
@@ -213,7 +225,7 @@ export default function BrandManagement() {
       });
       return;
     }
-    addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim() });
+    addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim(), label: sampleLabel.trim() || undefined });
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -229,7 +241,7 @@ export default function BrandManagement() {
       return;
     }
     
-    addSampleMutation.mutate({ labelId: selectedLabel.id, file });
+    addSampleMutation.mutate({ labelId: selectedLabel.id, file, label: sampleLabel.trim() || undefined });
   };
 
   // Simple password gate
@@ -408,6 +420,19 @@ export default function BrandManagement() {
               <CardContent>
                 {selectedLabel ? (
                   <div className="space-y-4">
+                    {/* Label Input */}
+                    <div className="space-y-2">
+                      <Label>Image Label (Optional)</Label>
+                      <Input
+                        placeholder="e.g., Logo close-up, Full bag front view, Date stamp..."
+                        value={sampleLabel}
+                        onChange={(e) => setSampleLabel(e.target.value)}
+                        disabled={addSampleMutation.isPending}
+                        data-testid="input-sample-label"
+                      />
+                      <p className="text-xs text-muted-foreground">Add a descriptive label for this image</p>
+                    </div>
+
                     {/* Upload Section */}
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
@@ -487,8 +512,13 @@ export default function BrandManagement() {
                                   <X className="h-4 w-4" />
                                 </Button>
                               </div>
+                              {sample.label && (
+                                <p className="text-xs font-medium mt-1 truncate" title={sample.label}>
+                                  {sample.label}
+                                </p>
+                              )}
                               {sample.nyckelId && (
-                                <p className="text-xs text-muted-foreground mt-1 truncate" title={sample.nyckelId}>
+                                <p className="text-xs text-muted-foreground truncate" title={sample.nyckelId}>
                                   ID: {sample.nyckelId}
                                 </p>
                               )}
