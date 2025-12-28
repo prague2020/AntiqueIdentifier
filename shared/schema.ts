@@ -202,6 +202,15 @@ export const offers = pgTable("offers", {
   respondedAt: timestamp("responded_at"),
 });
 
+// Brand categories for AI training (stored locally, samples stored in Nyckel)
+export const brandCategories = pgTable("brand_categories", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar("name", { length: 255 }).notNull().unique(),
+  description: text("description"),
+  sampleCount: integer("sample_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Saved searches with alert configuration
 export const savedSearches = pgTable("saved_searches", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -547,6 +556,11 @@ export const insertBidSchema = createInsertSchema(bids).omit({
 export const insertTransactionSchema = createInsertSchema(transactions);
 export const insertMessageSchema = createInsertSchema(messages);
 export const insertAdminSettingSchema = createInsertSchema(adminSettings);
+export const insertBrandCategorySchema = createInsertSchema(brandCategories).omit({
+  id: true,
+  createdAt: true,
+  sampleCount: true,
+});
 export const insertPosSaleSchema = createInsertSchema(posSales).omit({
   id: true,
   createdAt: true,
@@ -608,6 +622,9 @@ export type InsertMessage = z.infer<typeof insertMessageSchema>;
 
 export type AdminSetting = typeof adminSettings.$inferSelect;
 export type InsertAdminSetting = z.infer<typeof insertAdminSettingSchema>;
+
+export type BrandCategory = typeof brandCategories.$inferSelect;
+export type InsertBrandCategory = z.infer<typeof insertBrandCategorySchema>;
 
 export type PosSale = typeof posSales.$inferSelect;
 export type InsertPosSale = z.infer<typeof insertPosSaleSchema>;

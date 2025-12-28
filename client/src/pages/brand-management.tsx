@@ -154,7 +154,8 @@ export default function BrandManagement() {
 
   const deleteSampleMutation = useMutation({
     mutationFn: async (sampleId: string) => {
-      return await apiRequest('DELETE', `/api/admin/nyckel/samples/${sampleId}`);
+      const labelId = selectedLabel?.id || '';
+      return await apiRequest('DELETE', `/api/admin/nyckel/samples/${sampleId}?labelId=${labelId}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/nyckel/samples', selectedLabel?.id] });

@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, insertBrandCategorySchema, type BrandCategory } from "@shared/schema";
 import { eq, and, ne, sql } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -642,12 +642,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Nyckel Brand Category Management Routes (Admin only)
+  // Brand categories are stored locally in the database
+  // Sample images are stored in Nyckel with externalId containing the brand name
+  
   app.get('/api/admin/nyckel/labels', isAdmin, async (req: any, res) => {
     try {
-      const labels = await nyckelClient.getLabels();
+      const categories = await db.select().from(brandCategories).orderBy(brandCategories.name);
+      // Map to the expected format
+      const labels = categories.map(cat => ({
+        id: cat.id.toString(),
+        name: cat.name,
+        sampleCount: cat.sampleCount || 0,
+      }));
       res.json(labels);
     } catch (error) {
-      console.error("Error fetching Nyckel labels:", error);
+      console.error("Error fetching brand categories:", error);
       res.status(500).json({ message: "Failed to fetch brand categories" });
     }
   });
@@ -658,10 +667,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!name || typeof name !== 'string') {
         return res.status(400).json({ message: "Name is required" });
       }
-      const label = await nyckelClient.createLabel(name);
-      res.json(label);
+      
+      // Check if category already exists
+      const existing = await db.select().from(brandCategories).where(eq(brandCategories.name, name.trim()));
+      if (existing.length > 0) {
+        return res.status(400).json({ message: "A category with this name already exists" });
+      }
+      
+      const [newCategory] = await db.insert(brandCategories).values({
+        name: name.trim(),
+      }).returning();
+      
+      res.json({
+        id: newCategory.id.toString(),
+        name: newCategory.name,
+        sampleCount: 0,
+      });
     } catch (error) {
-      console.error("Error creating Nyckel label:", error);
+      console.error("Error creating brand category:", error);
       res.status(500).json({ message: "Failed to create brand category" });
     }
   });
@@ -669,10 +692,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/admin/nyckel/labels/:labelId', isAdmin, async (req: any, res) => {
     try {
       const { labelId } = req.params;
-      await nyckelClient.deleteLabel(labelId);
+      const categoryId = parseInt(labelId);
+      
+      if (isNaN(categoryId)) {
+        return res.status(400).json({ message: "Invalid category ID" });
+      }
+      
+      // Delete the category from local database
+      await db.delete(brandCategories).where(eq(brandCategories.id, categoryId));
+      
+      // Note: Samples in Nyckel with this brand's externalId will remain
+      // They can be cleaned up manually if needed
+      
       res.json({ success: true });
     } catch (error) {
-      console.error("Error deleting Nyckel label:", error);
+      console.error("Error deleting brand category:", error);
       res.status(500).json({ message: "Failed to delete brand category" });
     }
   });
@@ -680,11 +714,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/admin/nyckel/samples', isAdmin, async (req: any, res) => {
     try {
       const { labelId, limit } = req.query;
-      const samples = await nyckelClient.getSamples(
-        labelId as string | undefined,
-        limit ? parseInt(limit as string) : 100
+      
+      // Get all samples from Nyckel
+      const allSamples = await nyckelClient.getSamples(
+        undefined,
+        limit ? parseInt(limit as string) : 500
       );
-      res.json(samples);
+      
+      // If labelId is provided, filter by externalId containing the brand name
+      if (labelId) {
+        const categoryId = parseInt(labelId as string);
+        const [category] = await db.select().from(brandCategories).where(eq(brandCategories.id, categoryId));
+        
+        if (category) {
+          const brandName = category.name;
+          const filteredSamples = allSamples.filter(sample => 
+            sample.externalId && sample.externalId.includes(`brand=${brandName}`)
+          );
+          return res.json(filteredSamples);
+        }
+      }
+      
+      res.json(allSamples);
     } catch (error) {
       console.error("Error fetching Nyckel samples:", error);
       res.status(500).json({ message: "Failed to fetch samples" });
@@ -696,7 +747,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { labelId, imageUrl } = req.body;
       
       if (!labelId) {
-        return res.status(400).json({ message: "Label ID is required" });
+        return res.status(400).json({ message: "Category ID is required" });
+      }
+
+      const categoryId = parseInt(labelId);
+      if (isNaN(categoryId)) {
+        return res.status(400).json({ message: "Invalid category ID" });
+      }
+      
+      // Get the brand category name
+      const [category] = await db.select().from(brandCategories).where(eq(brandCategories.id, categoryId));
+      if (!category) {
+        return res.status(404).json({ message: "Category not found" });
       }
 
       let imageData: string;
@@ -710,7 +772,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Image file or URL is required" });
       }
 
-      const sampleId = await nyckelClient.addSampleWithAnnotation(imageData, labelId);
+      // Upload to Nyckel with externalId containing the brand name
+      const externalId = `brand=${category.name}`;
+      const sampleId = await nyckelClient.uploadTrainingSample(imageData, category.name, externalId);
+      
+      // Update sample count in local database
+      await db.update(brandCategories)
+        .set({ sampleCount: sql`COALESCE(${brandCategories.sampleCount}, 0) + 1` })
+        .where(eq(brandCategories.id, categoryId));
+      
       res.json({ id: sampleId, success: true });
     } catch (error) {
       console.error("Error adding Nyckel sample:", error);
@@ -721,7 +791,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/admin/nyckel/samples/:sampleId', isAdmin, async (req: any, res) => {
     try {
       const { sampleId } = req.params;
+      const { labelId } = req.query;
+      
       await nyckelClient.deleteSample(sampleId);
+      
+      // Decrement sample count if labelId is provided
+      if (labelId) {
+        const categoryId = parseInt(labelId as string);
+        if (!isNaN(categoryId)) {
+          await db.update(brandCategories)
+            .set({ sampleCount: sql`GREATEST(COALESCE(${brandCategories.sampleCount}, 0) - 1, 0)` })
+            .where(eq(brandCategories.id, categoryId));
+        }
+      }
+      
       res.json({ success: true });
     } catch (error) {
       console.error("Error deleting Nyckel sample:", error);
