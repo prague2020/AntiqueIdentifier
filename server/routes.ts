@@ -808,6 +808,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bulk upload samples from local stock images
+  app.post('/api/admin/nyckel/bulk-upload', async (req: any, res) => {
+    try {
+      const { categoryId, imagePaths, labels } = req.body;
+      
+      if (!categoryId || !imagePaths || !Array.isArray(imagePaths)) {
+        return res.status(400).json({ message: "Category ID and image paths array required" });
+      }
+      
+      const catId = parseInt(categoryId);
+      const [category] = await db.select().from(brandCategories).where(eq(brandCategories.id, catId));
+      if (!category) {
+        return res.status(404).json({ message: "Category not found" });
+      }
+      
+      const fs = await import('fs');
+      const path = await import('path');
+      const results: any[] = [];
+      
+      for (let i = 0; i < imagePaths.length; i++) {
+        const imagePath = imagePaths[i];
+        const label = labels?.[i] || path.basename(imagePath);
+        
+        try {
+          const fullPath = path.join(process.cwd(), imagePath);
+          if (!fs.existsSync(fullPath)) {
+            results.push({ path: imagePath, success: false, error: "File not found" });
+            continue;
+          }
+          
+          const imageBuffer = fs.readFileSync(fullPath);
+          const base64Image = imageBuffer.toString('base64');
+          const ext = path.extname(imagePath).toLowerCase();
+          const mimeType = ext === '.png' ? 'image/png' : 'image/jpeg';
+          const imageData = `data:${mimeType};base64,${base64Image}`;
+          
+          // Upload to Nyckel
+          const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+          const externalId = `brand=${category.name}_${uniqueId}`;
+          let nyckelSampleId: string | null = null;
+          
+          try {
+            nyckelSampleId = await nyckelClient.uploadTrainingSample(imageData, category.name, externalId);
+          } catch (nyckelError) {
+            console.error("Nyckel upload failed for", imagePath, nyckelError);
+          }
+          
+          // Save to local database
+          const [newSample] = await db.insert(brandSamples).values({
+            categoryId: catId,
+            nyckelSampleId: nyckelSampleId,
+            imageData: imageData,
+            label: label,
+          }).returning();
+          
+          results.push({ path: imagePath, success: true, id: newSample.id, nyckelId: nyckelSampleId });
+        } catch (err: any) {
+          results.push({ path: imagePath, success: false, error: err.message });
+        }
+      }
+      
+      // Update sample count
+      const successCount = results.filter(r => r.success).length;
+      await db.update(brandCategories)
+        .set({ sampleCount: sql`COALESCE(${brandCategories.sampleCount}, 0) + ${successCount}` })
+        .where(eq(brandCategories.id, catId));
+      
+      res.json({ success: true, results, totalAdded: successCount });
+    } catch (error) {
+      console.error("Error in bulk upload:", error);
+      res.status(500).json({ message: "Failed to bulk upload samples" });
+    }
+  });
+
   app.delete('/api/admin/nyckel/samples/:sampleId', async (req: any, res) => {
     try {
       const { sampleId } = req.params;
