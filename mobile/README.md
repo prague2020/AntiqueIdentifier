@@ -92,6 +92,41 @@ When you update the web app at mettiart.live, the mobile app automatically shows
 
 The app includes the Capacitor Camera plugin for native photo capture. The web app's existing camera functionality will work enhanced in the native wrapper.
 
+## GitHub Actions (Cloud Build)
+
+You can build iOS and Android apps automatically using GitHub Actions - no Mac required!
+
+### Setup Steps
+
+1. **Push to GitHub**: Push this `/mobile` folder to a GitHub repository
+2. **Automatic Builds**: On every push to `main`, GitHub will:
+   - Build an iOS simulator app (free)
+   - Build an Android debug APK (free)
+3. **Download Builds**: Go to Actions tab > select workflow > download artifacts
+
+### For Signed Builds (App Store/Play Store)
+
+You need to add secrets to your GitHub repo (Settings > Secrets > Actions):
+
+**iOS Secrets:**
+- `BUILD_CERTIFICATE_BASE64` - Your Apple distribution certificate (.p12 encoded as base64)
+- `P12_PASSWORD` - Password for the certificate
+- `PROVISIONING_PROFILE_BASE64` - Provisioning profile encoded as base64
+- `KEYCHAIN_PASSWORD` - Any password (for temporary keychain)
+
+**Android Secrets:**
+- `ANDROID_KEYSTORE_BASE64` - Your keystore file encoded as base64
+- `KEYSTORE_PASSWORD` - Keystore password
+- `KEY_ALIAS` - Key alias name
+- `KEY_PASSWORD` - Key password
+
+### Running Signed Builds
+
+1. Go to Actions tab in your GitHub repo
+2. Select "Build iOS App" or "Build Android App"
+3. Click "Run workflow" button
+4. Download the signed IPA/APK/AAB from artifacts
+
 ## Troubleshooting
 
 ### App shows blank screen
