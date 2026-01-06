@@ -45,9 +45,9 @@ const upload = multer({
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Backup download route
-  app.get('/download-backup', (req, res) => {
-    const path = require('path');
-    const fs = require('fs');
+  app.get('/download-backup', async (req, res) => {
+    const path = await import('path');
+    const fs = await import('fs');
     const backupPath = path.join(process.cwd(), 'public', 'metti-backup-20260106.tar.gz');
     if (fs.existsSync(backupPath)) {
       res.download(backupPath, 'metti-backup-20260106.tar.gz');
