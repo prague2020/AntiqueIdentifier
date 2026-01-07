@@ -155,7 +155,7 @@ export default function MettiAI() {
       </div>
 
       {/* Token Details Section */}
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 py-16">
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
             <Badge variant="outline" className="mb-4">
