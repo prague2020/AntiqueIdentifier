@@ -40,6 +40,7 @@ import MettitechHoldingsPage from "@/pages/mettitech-holdings";
 import ONFAMarketplacePage from "@/pages/onfa-marketplace";
 import NFTDetailPage from "@/pages/nft-detail";
 import BrandManagementPage from "@/pages/brand-management";
+import MettiInvestmentPage from "@/pages/metti-investment";
 
 function Router() {
   return (
@@ -81,6 +82,7 @@ function Router() {
       <Route path="/seed-demo" component={SeedDemo} />
       <Route path="/pos" component={PosPage} />
       <Route path="/email-outreach" component={EmailOutreachPage} />
+      <Route path="/metti-investment" component={MettiInvestmentPage} />
       <Route component={NotFound} />
     </Switch>
   );

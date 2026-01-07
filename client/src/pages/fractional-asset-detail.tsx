@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
-import { ArrowLeft, Zap, TrendingUp, CheckCircle2, Shield, DollarSign } from 'lucide-react';
+import { ArrowLeft, Zap, TrendingUp, CheckCircle2, Shield, DollarSign, ExternalLink } from 'lucide-react';
 import { Link } from 'wouter';
 import type { FractionalAssetWithDetails } from '@shared/schema';
 
@@ -198,6 +198,17 @@ export default function FractionalAssetDetailPage() {
                   <div className="pt-4 border-t border-border">
                     <p className="text-sm text-muted-foreground mb-2">Provenance</p>
                     <p className="text-sm">{asset.provenance}</p>
+                  </div>
+                )}
+
+                {asset.itemName === 'Metti Art AI Platform' && (
+                  <div className="pt-4 border-t border-border">
+                    <Link href="/metti-investment">
+                      <Button className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600" data-testid="button-view-investment">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View Full Investment Details
+                      </Button>
+                    </Link>
                   </div>
                 )}
               </CardContent>
