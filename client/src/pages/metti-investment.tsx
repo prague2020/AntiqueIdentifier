@@ -903,187 +903,326 @@ export default function MettiInvestment() {
             <DollarSign className="w-4 h-4 mr-2" />
             Revenue Model
           </Badge>
-          <h2 className="text-3xl font-bold mb-4 text-foreground">How We Generate Profit</h2>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Three Billion-Dollar Revenue Engines</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Multiple diversified revenue streams ensure sustainable growth and token holder returns
+            Our revenue comes from transaction fees at massive scale - think eBay meets Sotheby's, plus a new asset class
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {/* Subscription Tiers */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-primary" />
-                AI Identification Subscriptions
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Free Tier</div>
-                    <div className="text-sm text-muted-foreground">5 scans/month</div>
-                  </div>
-                  <Badge variant="secondary">$0</Badge>
-                </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Pro</div>
-                    <div className="text-sm text-muted-foreground">50 scans/month + inventory</div>
-                  </div>
-                  <Badge variant="secondary">$19.99/mo</Badge>
-                </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Dealer</div>
-                    <div className="text-sm text-muted-foreground">Unlimited + POS + API</div>
-                  </div>
-                  <Badge variant="secondary">$99.99/mo</Badge>
-                </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-primary/10 border border-primary/30">
-                  <div>
-                    <div className="font-semibold text-foreground">Enterprise</div>
-                    <div className="text-sm text-muted-foreground">White-label + custom training</div>
-                  </div>
-                  <Badge>Custom</Badge>
-                </div>
+        {/* Primary Revenue - Three Big Ones */}
+        <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+          {/* Auction House */}
+          <Card className="border-2 border-primary/30">
+            <CardHeader className="bg-primary/5">
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <Gavel className="w-5 h-5 text-primary" />
+                  Auction House
+                </CardTitle>
+                <Badge className="bg-primary text-primary-foreground">Primary</Badge>
               </div>
-              <p className="text-sm text-muted-foreground mt-4">
-                Projected 5-8% free-to-paid conversion based on SaaS benchmarks
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Transaction Fees */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Store className="w-5 h-5 text-primary" />
-                Marketplace Transaction Fees
-              </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Fixed-Price Sale</div>
-                    <div className="text-sm text-muted-foreground">Avg. transaction $350</div>
-                  </div>
+            <CardContent className="p-6">
+              <p className="text-muted-foreground text-sm mb-4">
+                eBay-scale volume with 8-10% commission on every transaction. Millions of items changing hands.
+              </p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Fixed-Price Sales</span>
                   <Badge variant="secondary">8%</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Auction Sale</div>
-                    <div className="text-sm text-muted-foreground">Avg. transaction $750</div>
-                  </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Auction Sales</span>
                   <Badge variant="secondary">10%</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Reserve Fee</div>
-                    <div className="text-sm text-muted-foreground">Optional for auctions</div>
-                  </div>
-                  <Badge variant="secondary">$25 flat</Badge>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Featured Listings</span>
+                  <Badge variant="secondary">$15-50</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Featured Listing</div>
-                    <div className="text-sm text-muted-foreground">Premium placement</div>
-                  </div>
-                  <Badge variant="secondary">$15 flat</Badge>
-                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-border">
+                <div className="text-xs text-muted-foreground">Year 5 Target GMV</div>
+                <div className="text-2xl font-bold text-primary">$20B+</div>
               </div>
             </CardContent>
           </Card>
 
-          {/* B2B Services */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-primary" />
-                B2B / Enterprise Services
-              </CardTitle>
+          {/* Premium Auctions */}
+          <Card className="border-2 border-accent/30">
+            <CardHeader className="bg-accent/5">
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <Award className="w-5 h-5 text-primary" />
+                  Premium Auctions
+                </CardTitle>
+                <Badge variant="outline">High-Value</Badge>
+              </div>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">API Access</div>
-                    <div className="text-sm text-muted-foreground">Auction houses, pawn shops</div>
-                  </div>
-                  <Badge variant="secondary">$0.25-0.50/scan</Badge>
+            <CardContent className="p-6">
+              <p className="text-muted-foreground text-sm mb-4">
+                Sotheby's-style curated events for museum-quality pieces. Higher commissions, white-glove service.
+              </p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Seller Commission</span>
+                  <Badge variant="secondary">15%</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">White-Label Solution</div>
-                    <div className="text-sm text-muted-foreground">Insurance, banks</div>
-                  </div>
-                  <Badge variant="secondary">$2,500+/mo</Badge>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Buyer Premium</span>
+                  <Badge variant="secondary">20%</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Custom Model Training</div>
-                    <div className="text-sm text-muted-foreground">Specialty dealers</div>
-                  </div>
-                  <Badge variant="secondary">$10,000+</Badge>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Reserve Fee</span>
+                  <Badge variant="secondary">$100+</Badge>
                 </div>
-                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <div className="font-semibold text-foreground">Auth Certificates</div>
-                    <div className="text-sm text-muted-foreground">All users</div>
-                  </div>
-                  <Badge variant="secondary">$5-15 each</Badge>
-                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-border">
+                <div className="text-xs text-muted-foreground">Avg. Lot Value</div>
+                <div className="text-2xl font-bold text-primary">$50,000+</div>
               </div>
             </CardContent>
           </Card>
 
-          {/* Revenue Mix */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <PieChart className="w-5 h-5 text-primary" />
-                Projected Revenue Mix
-              </CardTitle>
+          {/* Fractional Assets */}
+          <Card className="border-2 border-green-500/30">
+            <CardHeader className="bg-green-500/5">
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <PieChart className="w-5 h-5 text-primary" />
+                  Fractional Assets
+                </CardTitle>
+                <Badge variant="outline" className="border-green-500 text-green-600">New Asset Class</Badge>
+              </div>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-foreground">AI Scan Subscriptions</span>
-                    <span className="text-muted-foreground">35%</span>
-                  </div>
-                  <Progress value={35} className="h-3" />
+            <CardContent className="p-6">
+              <p className="text-muted-foreground text-sm mb-4">
+                Tokenize high-value antiques. Enable anyone to own a piece of a $10M painting or rare artifact.
+              </p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Primary Sale Fee</span>
+                  <Badge variant="secondary">5%</Badge>
                 </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-foreground">Marketplace Commissions</span>
-                    <span className="text-muted-foreground">30%</span>
-                  </div>
-                  <Progress value={30} className="h-3" />
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Secondary Trading</span>
+                  <Badge variant="secondary">1%</Badge>
                 </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-foreground">Fractional Asset Fees</span>
-                    <span className="text-muted-foreground">20%</span>
-                  </div>
-                  <Progress value={20} className="h-3" />
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Management Fee</span>
+                  <Badge variant="secondary">0.5%/yr</Badge>
                 </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-foreground">Enterprise/API Licensing</span>
-                    <span className="text-muted-foreground">15%</span>
-                  </div>
-                  <Progress value={15} className="h-3" />
-                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-border">
+                <div className="text-xs text-muted-foreground">Market Opportunity</div>
+                <div className="text-2xl font-bold text-primary">$500B+</div>
               </div>
             </CardContent>
           </Card>
         </div>
+
+        {/* Secondary Revenue Streams */}
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-xl font-bold mb-6 text-foreground text-center">Additional Revenue Streams</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* App Subscriptions - Minor */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-primary" />
+                  App Subscriptions
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Basic (AI ID)</span>
+                    <span className="font-medium">Free</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Premium Features</span>
+                    <span className="font-medium">$9/mo</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Fake Detection</span>
+                    <span className="font-medium">$20/mo</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Authentication Certificates */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-primary" />
+                  Authentication Certificates
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Standard Certificate</span>
+                    <span className="font-medium">$25</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Premium (Expert Review)</span>
+                    <span className="font-medium">$99</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Provenance Report</span>
+                    <span className="font-medium">$199</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Insurance Partnerships */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-primary" />
+                  Insurance Partnerships
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Policy Referral</span>
+                    <span className="font-medium">10% commission</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Valuation Services</span>
+                    <span className="font-medium">Per-item fee</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Claims Support</span>
+                    <span className="font-medium">Hourly rate</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* API Licensing */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-primary" />
+                  API Licensing
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Per Scan</span>
+                    <span className="font-medium">$0.25-0.50</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">White-Label</span>
+                    <span className="font-medium">$5,000+/mo</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Custom Training</span>
+                    <span className="font-medium">$25,000+</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Data Licensing */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-primary" />
+                  Data & Insights
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Market Reports</span>
+                    <span className="font-medium">$500-5,000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Price Index Access</span>
+                    <span className="font-medium">$1,000/mo</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Trend Analytics</span>
+                    <span className="font-medium">Enterprise</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Dealer Storefronts */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Store className="w-4 h-4 text-primary" />
+                  Dealer Storefronts
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-2">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Basic Storefront</span>
+                    <span className="font-medium">$49/mo</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Premium Branding</span>
+                    <span className="font-medium">$199/mo</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Custom Domain</span>
+                    <span className="font-medium">$299/mo</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Revenue Mix */}
+        <Card className="max-w-3xl mx-auto mt-12 bg-primary/5 border-primary/20">
+          <CardHeader>
+            <CardTitle className="text-center">Projected Revenue Mix at Scale</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-foreground font-medium">Auction House Commissions</span>
+                  <span className="text-primary font-bold">50%</span>
+                </div>
+                <Progress value={50} className="h-4" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-foreground font-medium">Fractional Asset Fees</span>
+                  <span className="text-primary font-bold">25%</span>
+                </div>
+                <Progress value={25} className="h-4" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-foreground font-medium">Premium Auction Events</span>
+                  <span className="text-primary font-bold">15%</span>
+                </div>
+                <Progress value={15} className="h-4" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-foreground font-medium">Subscriptions, API & Other</span>
+                  <span className="text-muted-foreground">10%</span>
+                </div>
+                <Progress value={10} className="h-4" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Financial Projections */}
+      {/* Financial Projections - Updated for Multi-Billion Scale */}
       <div className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -1091,37 +1230,34 @@ export default function MettiInvestment() {
               <BarChart3 className="w-4 h-4 mr-2" />
               Financial Projections
             </Badge>
-            <h2 className="text-3xl font-bold mb-4 text-foreground">Growth Trajectory</h2>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Path to Multi-Billion Valuation</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Conservative projections based on market analysis and industry benchmarks
+              With eBay-scale transaction volume and Sotheby's-level premiums, plus a new fractional asset class
             </p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
+          <div className="grid md:grid-cols-5 gap-4 max-w-6xl mx-auto mb-12">
             {[
-              { year: "Year 1", users: "50,000", subscribers: "2,500", gmv: "$2.5M", revenue: "$425K", phase: "Foundation" },
-              { year: "Year 2", users: "200,000", subscribers: "15,000", gmv: "$15M", revenue: "$2.8M", phase: "Growth" },
-              { year: "Year 3", users: "750,000", subscribers: "60,000", gmv: "$75M", revenue: "$12.5M", phase: "Scale" },
-              { year: "Year 5", users: "2,500,000", subscribers: "250,000", gmv: "$400M", revenue: "$65M", phase: "Maturity" }
+              { year: "Year 1", gmv: "$50M", revenue: "$5M", users: "100K", phase: "Launch" },
+              { year: "Year 2", gmv: "$500M", revenue: "$50M", users: "1M", phase: "Growth" },
+              { year: "Year 3", gmv: "$2.5B", revenue: "$250M", users: "5M", phase: "Scale" },
+              { year: "Year 4", gmv: "$10B", revenue: "$1B", users: "15M", phase: "Expansion" },
+              { year: "Year 5", gmv: "$25B+", revenue: "$2.5B+", users: "50M+", phase: "Dominance" }
             ].map((data, index) => (
-              <Card key={index} className="hover-elevate">
-                <CardContent className="p-6 text-center">
-                  <Badge variant="secondary" className="mb-3">{data.phase}</Badge>
+              <Card key={index} className={index === 4 ? "border-2 border-primary" : ""}>
+                <CardContent className="p-4 text-center">
+                  <Badge variant={index === 4 ? "default" : "secondary"} className="mb-2">{data.phase}</Badge>
                   <div className="text-sm text-muted-foreground mb-1">{data.year}</div>
-                  <div className="text-3xl font-bold text-primary mb-4">{data.revenue}</div>
-                  <Separator className="my-3" />
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Users</span>
-                      <span className="font-semibold">{data.users}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Subscribers</span>
-                      <span className="font-semibold">{data.subscribers}</span>
-                    </div>
+                  <div className="text-2xl font-bold text-primary mb-2">{data.revenue}</div>
+                  <Separator className="my-2" />
+                  <div className="space-y-1 text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">GMV</span>
                       <span className="font-semibold">{data.gmv}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Users</span>
+                      <span className="font-semibold">{data.users}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -1129,49 +1265,54 @@ export default function MettiInvestment() {
             ))}
           </div>
 
-          {/* Token Holder Returns */}
-          <Card className="max-w-3xl mx-auto border-primary/30 bg-primary/5">
+          {/* Token Holder Returns - Updated */}
+          <Card className="max-w-4xl mx-auto border-primary/30 bg-primary/5">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 justify-center">
                 <Coins className="w-5 h-5 text-primary" />
-                What This Means for Token Holders
+                Token Holder Profit Pool (15% of Net Revenue)
               </CardTitle>
             </CardHeader>
             <CardContent className="text-center">
               <p className="text-muted-foreground mb-6">
-                With 15% of profits distributed quarterly to token holders, here's what the pool could look like:
+                Quarterly distributions grow exponentially as the platform scales
               </p>
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-5 gap-4">
                 <div>
                   <div className="text-sm text-muted-foreground">Year 1</div>
-                  <div className="text-xl font-bold text-primary">$63.7K</div>
-                  <div className="text-xs text-muted-foreground">pool</div>
+                  <div className="text-xl font-bold text-primary">$750K</div>
+                  <div className="text-xs text-muted-foreground">$187K/quarter</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Year 2</div>
-                  <div className="text-xl font-bold text-primary">$420K</div>
-                  <div className="text-xs text-muted-foreground">pool</div>
+                  <div className="text-xl font-bold text-primary">$7.5M</div>
+                  <div className="text-xs text-muted-foreground">$1.87M/quarter</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Year 3</div>
-                  <div className="text-xl font-bold text-primary">$1.87M</div>
-                  <div className="text-xs text-muted-foreground">pool</div>
+                  <div className="text-xl font-bold text-primary">$37.5M</div>
+                  <div className="text-xs text-muted-foreground">$9.4M/quarter</div>
                 </div>
                 <div>
+                  <div className="text-sm text-muted-foreground">Year 4</div>
+                  <div className="text-xl font-bold text-primary">$150M</div>
+                  <div className="text-xs text-muted-foreground">$37.5M/quarter</div>
+                </div>
+                <div className="bg-primary/10 rounded-lg p-2">
                   <div className="text-sm text-muted-foreground">Year 5</div>
-                  <div className="text-xl font-bold text-primary">$9.75M</div>
-                  <div className="text-xs text-muted-foreground">pool</div>
+                  <div className="text-2xl font-bold text-primary">$375M+</div>
+                  <div className="text-xs text-muted-foreground">$93M+/quarter</div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mt-6">
-                * Distributed proportionally based on token ownership. Your share depends on how many tokens you hold.
+                * Distributed proportionally based on token ownership. Own 0.1% of tokens = receive 0.1% of pool.
               </p>
             </CardContent>
           </Card>
         </div>
       </div>
 
-      {/* Use of Funds */}
+      {/* Use of Funds - Keep but continue from here */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <Badge variant="outline" className="mb-4">
