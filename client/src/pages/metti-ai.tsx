@@ -104,7 +104,7 @@ export default function MettiAI() {
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
-            Metti Art Token Opportunity
+            BUY Metti Art Tokens
           </h1>
           
           <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
