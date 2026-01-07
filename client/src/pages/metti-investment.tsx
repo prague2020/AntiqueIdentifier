@@ -304,134 +304,280 @@ export default function MettiInvestment() {
         </div>
       </div>
 
-      {/* The Problem We Solve */}
+      {/* How It Works - User Journey */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <Badge variant="outline" className="mb-4">
-            <ShieldCheck className="w-4 h-4 mr-2" />
-            The Problem
+            <Camera className="w-4 h-4 mr-2" />
+            How It Works
           </Badge>
-          <h2 className="text-3xl font-bold mb-4 text-foreground">Why the Market Needs Metti Art</h2>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Snap. Identify. Sell.</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            AI makes everything effortless - from discovering what you have to selling it at the best price
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {[
-            {
-              icon: Scale,
-              title: "Authentication Complexity",
-              description: "Distinguishing authentic pieces from reproductions requires years of specialized expertise that most people don't have"
-            },
-            {
-              icon: DollarSign,
-              title: "Expert Scarcity",
-              description: "Qualified appraisers charge $50-500+ per item and are geographically limited to major cities"
-            },
-            {
-              icon: Shield,
-              title: "Fraud Prevalence",
-              description: "Counterfeit luxury goods and fake antiques cost consumers billions annually with no easy way to verify"
-            },
-            {
-              icon: TrendingUp,
-              title: "Market Friction",
-              description: "Uncertainty about authenticity depresses prices and trading volume across the entire market"
-            },
-            {
-              icon: Users,
-              title: "Barrier to Entry",
-              description: "New collectors hesitate to enter the market without expert guidance, limiting market growth"
-            },
-            {
-              icon: Clock,
-              title: "Time Delays",
-              description: "Traditional authentication takes days or weeks, slowing transactions and frustrating buyers/sellers"
-            }
-          ].map((problem, index) => (
-            <Card key={index}>
-              <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
-                  <problem.icon className="w-6 h-6 text-destructive" />
+        <div className="max-w-5xl mx-auto">
+          {/* User Journey Steps */}
+          <div className="grid md:grid-cols-6 gap-2 mb-12">
+            {[
+              { step: 1, icon: Camera, title: "Take a Photo", desc: "Snap a picture of any antique or collectible" },
+              { step: 2, icon: Brain, title: "AI Identifies", desc: "Instantly know what it is and what it's worth" },
+              { step: 3, icon: ShieldCheck, title: "Fake Detection", desc: "AI tells you if it's authentic or counterfeit" },
+              { step: 4, icon: Briefcase, title: "Add to Portfolio", desc: "One tap to save to your private collection" },
+              { step: 5, icon: Gavel, title: "List for Sale", desc: "Ready-made listings for marketplace or auction" },
+              { step: 6, icon: DollarSign, title: "Get Paid", desc: "Secure payments with Stripe integration" }
+            ].map((item, index) => (
+              <div key={index} className="text-center">
+                <div className="relative">
+                  <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-3">
+                    <item.icon className="w-6 h-6 text-primary-foreground" />
+                  </div>
+                  <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
+                    {item.step}
+                  </div>
                 </div>
-                <h3 className="text-lg font-semibold mb-2 text-foreground">{problem.title}</h3>
-                <p className="text-muted-foreground text-sm">{problem.description}</p>
+                <h4 className="font-semibold text-sm text-foreground mb-1">{item.title}</h4>
+                <p className="text-xs text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* For Collectors vs For Dealers */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card className="border-2 border-primary/30">
+              <CardHeader className="bg-primary/5">
+                <CardTitle className="flex items-center gap-2">
+                  <Users className="w-5 h-5 text-primary" />
+                  For Collectors
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-3">
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Take pictures to discover what items are and what they're worth</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Detect fakes before you buy - avoid costly mistakes</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Build your private portfolio with AI-verified items</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">List items for auction when you're ready to sell</span>
+                </div>
               </CardContent>
             </Card>
-          ))}
+
+            <Card className="border-2 border-accent/30">
+              <CardHeader className="bg-accent/5">
+                <CardTitle className="flex items-center gap-2">
+                  <Store className="w-5 h-5 text-primary" />
+                  For Dealers
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-3">
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Create in-house inventory by scanning your entire stock</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">AI writes descriptions and suggests pricing automatically</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Built-in POS system for in-person sales at your shop</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground">Unlimited scans with API access for high-volume operations</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Key Value Prop */}
+          <Card className="mt-8 bg-primary text-primary-foreground">
+            <CardContent className="p-8 text-center">
+              <Sparkles className="w-10 h-10 mx-auto mb-4" />
+              <h3 className="text-2xl font-bold mb-3">AI Makes Everything Easier</h3>
+              <p className="text-primary-foreground/90 max-w-2xl mx-auto">
+                No expertise required. Just point your camera. Our AI handles identification, valuation, 
+                fake detection, description writing, and listing creation. What used to take hours of research 
+                now takes seconds.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
 
-      {/* The AI Flywheel */}
+      {/* The Problem We Solve */}
       <div className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <Badge variant="outline" className="mb-4">
-              <RefreshCw className="w-4 h-4 mr-2" />
-              The AI Flywheel
+              <ShieldCheck className="w-4 h-4 mr-2" />
+              The Problem
             </Badge>
-            <h2 className="text-3xl font-bold mb-4 text-foreground">How AI Creates Our User Base</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our AI identification system creates a powerful growth flywheel - users naturally upload items, 
-              which trains our AI, making it more accurate, attracting more users.
-            </p>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Why the Market Needs Metti Art</h2>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="grid md:grid-cols-4 gap-4">
-              <Card className="text-center">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[
+              {
+                icon: Scale,
+                title: "Authentication Complexity",
+                description: "Distinguishing authentic pieces from reproductions requires years of specialized expertise that most people don't have"
+              },
+              {
+                icon: DollarSign,
+                title: "Expert Scarcity",
+                description: "Qualified appraisers charge $50-500+ per item and are geographically limited to major cities"
+              },
+              {
+                icon: Shield,
+                title: "Fraud Prevalence",
+                description: "Counterfeit luxury goods and fake antiques cost consumers billions annually with no easy way to verify"
+              },
+              {
+                icon: TrendingUp,
+                title: "Market Friction",
+                description: "Uncertainty about authenticity depresses prices and trading volume across the entire market"
+              },
+              {
+                icon: Users,
+                title: "Barrier to Entry",
+                description: "New collectors hesitate to enter the market without expert guidance, limiting market growth"
+              },
+              {
+                icon: Clock,
+                title: "Time Delays",
+                description: "Traditional authentication takes days or weeks, slowing transactions and frustrating buyers/sellers"
+              }
+            ].map((problem, index) => (
+              <Card key={index}>
                 <CardContent className="p-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                    <Camera className="w-8 h-8 text-primary" />
+                  <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
+                    <problem.icon className="w-6 h-6 text-destructive" />
                   </div>
-                  <h4 className="font-semibold mb-2 text-foreground">User Uploads</h4>
-                  <p className="text-sm text-muted-foreground">Users naturally photograph items they want identified</p>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{problem.title}</h3>
+                  <p className="text-muted-foreground text-sm">{problem.description}</p>
                 </CardContent>
               </Card>
-              
-              <div className="hidden md:flex items-center justify-center">
-                <ArrowRight className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <div className="md:hidden flex justify-center py-2">
-                <ArrowDown className="w-6 h-6 text-muted-foreground" />
-              </div>
-              
-              <Card className="text-center">
-                <CardContent className="p-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                    <Brain className="w-8 h-8 text-primary" />
-                  </div>
-                  <h4 className="font-semibold mb-2 text-foreground">AI Learns</h4>
-                  <p className="text-sm text-muted-foreground">Each upload trains and improves our models</p>
-                </CardContent>
-              </Card>
-              
-              <div className="hidden md:flex items-center justify-center">
-                <ArrowRight className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <div className="md:hidden flex justify-center py-2">
-                <ArrowDown className="w-6 h-6 text-muted-foreground" />
-              </div>
-              
-              <Card className="text-center">
-                <CardContent className="p-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                    <Zap className="w-8 h-8 text-primary" />
-                  </div>
-                  <h4 className="font-semibold mb-2 text-foreground">Better Results</h4>
-                  <p className="text-sm text-muted-foreground">More accurate authentication attracts more users</p>
-                </CardContent>
-              </Card>
-            </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-            <Card className="mt-8 bg-primary/5 border-primary/20">
+      {/* The AI Flywheel */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="mb-4">
+            <RefreshCw className="w-4 h-4 mr-2" />
+            The Growth Engine
+          </Badge>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Why Users Will Come to Us Naturally</h2>
+          <p className="text-muted-foreground max-w-3xl mx-auto">
+            People want to know what they have and what it's worth. Every photo they take to satisfy that curiosity 
+            becomes training data that makes our AI smarter - which attracts even more users.
+          </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-5 gap-4 items-center">
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
+                  <Camera className="w-7 h-7 text-blue-500" />
+                </div>
+                <h4 className="font-semibold mb-1 text-foreground">Natural Curiosity</h4>
+                <p className="text-xs text-muted-foreground">"What is this? What's it worth?"</p>
+              </CardContent>
+            </Card>
+            
+            <div className="hidden md:flex items-center justify-center">
+              <ArrowRight className="w-6 h-6 text-muted-foreground" />
+            </div>
+            <div className="md:hidden flex justify-center py-2">
+              <ArrowDown className="w-5 h-5 text-muted-foreground" />
+            </div>
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-14 h-14 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
+                  <Upload className="w-7 h-7 text-purple-500" />
+                </div>
+                <h4 className="font-semibold mb-1 text-foreground">User Uploads</h4>
+                <p className="text-xs text-muted-foreground">Every scan = training data</p>
+              </CardContent>
+            </Card>
+            
+            <div className="hidden md:flex items-center justify-center">
+              <ArrowRight className="w-6 h-6 text-muted-foreground" />
+            </div>
+            <div className="md:hidden flex justify-center py-2">
+              <ArrowDown className="w-5 h-5 text-muted-foreground" />
+            </div>
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-3">
+                  <Brain className="w-7 h-7 text-green-500" />
+                </div>
+                <h4 className="font-semibold mb-1 text-foreground">AI Gets Smarter</h4>
+                <p className="text-xs text-muted-foreground">More data = better results</p>
+              </CardContent>
+            </Card>
+            
+            <div className="hidden md:flex items-center justify-center">
+              <ArrowRight className="w-6 h-6 text-muted-foreground" />
+            </div>
+            <div className="md:hidden flex justify-center py-2">
+              <ArrowDown className="w-5 h-5 text-muted-foreground" />
+            </div>
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-14 h-14 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-3">
+                  <Users className="w-7 h-7 text-orange-500" />
+                </div>
+                <h4 className="font-semibold mb-1 text-foreground">More Users Join</h4>
+                <p className="text-xs text-muted-foreground">Word spreads, cycle repeats</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mt-8">
+            <Card className="bg-primary/5 border-primary/20">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
                   <Network className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-foreground mb-2">Network Effects Drive Growth</h4>
-                    <p className="text-muted-foreground">
-                      More users = more training data = better accuracy. More sellers = more buyers = higher GMV. 
-                      More authenticated items = larger reference database. This creates compounding value that 
-                      accelerates over time and makes it increasingly difficult for competitors to catch up.
+                    <h4 className="font-semibold text-foreground mb-2">Natural User Acquisition</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Unlike apps that require users to change behavior, we meet them where they already are. 
+                      Found something at an estate sale? Inherited antiques from grandma? See something at a flea market? 
+                      The instinct to photograph and identify is already there - we just make it actionable.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-accent/5 border-accent/20">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <TrendingUp className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">Compounding Advantage</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Every scan strengthens our moat. More data = better AI = more users = more data. 
+                      Competitors can't catch up without the same volume of real-world images and user corrections. 
+                      We're not just building an app - we're building an unassailable data asset.
                     </p>
                   </div>
                 </div>
