@@ -99,16 +99,16 @@ export default function MettiAI() {
           <div className="flex items-center justify-center gap-2 mb-6">
             <Badge className="bg-primary text-primary-foreground px-4 py-1">
               <Coins className="w-4 h-4 mr-2" />
-              Fractional NFT Token
+              Platform Token
             </Badge>
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
-            METTI Token Opportunity
+            Metti Art Token Opportunity
           </h1>
           
           <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
-            Own fractional NFT tokens in the AI platform revolutionizing the $50 billion antiques market. 
+            Own tokens in the AI platform revolutionizing the $50 billion antiques market. 
             Token holders receive quarterly profit distributions directly to their wallet.
           </p>
           
@@ -120,7 +120,7 @@ export default function MettiAI() {
               data-testid="button-acquire-tokens"
             >
               <Wallet className="w-5 h-5 mr-2" />
-              Acquire METTI Tokens
+              Acquire Metti Art Tokens
             </Button>
           </div>
 
@@ -166,7 +166,7 @@ export default function MettiAI() {
               What You're Acquiring
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              METTI tokens are fractional NFT ownership units in the Metti Art AI Platform. 
+              Metti Art Tokens are ownership units in the Metti Art AI Platform. 
               This is not a traditional investment - it's a digital token that represents 
               a share in the platform's profit distribution pool.
             </p>
@@ -863,8 +863,8 @@ export default function MettiAI() {
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
                       <Coins className="w-5 h-5 text-primary mt-0.5" />
                       <div>
-                        <div className="font-semibold text-foreground">NFT-Based Ownership</div>
-                        <div className="text-sm text-muted-foreground">OFT standard for cross-chain compatibility</div>
+                        <div className="font-semibold text-foreground">Token-Based Ownership</div>
+                        <div className="text-sm text-muted-foreground">Cross-chain compatible digital assets</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
@@ -1431,7 +1431,7 @@ export default function MettiAI() {
       <div className="bg-primary py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 text-primary-foreground">
-            Acquire Your METTI Tokens
+            Acquire Your Metti Art Tokens
           </h2>
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
             Join the token holders who will share in the success of Metti Art. 
@@ -1469,7 +1469,7 @@ export default function MettiAI() {
       {/* Disclaimer */}
       <div className="container mx-auto px-4 py-8 text-center text-muted-foreground text-sm">
         <p>
-          METTI tokens represent fractional NFT ownership in the Metti Art platform. 
+          Metti Art Tokens represent ownership shares in the Metti Art platform. 
           Token values and distributions are not guaranteed and depend on platform performance. 
           Digital assets involve risk. This is not financial advice. Projections are estimates 
           based on market research and industry benchmarks. Actual results may vary.
@@ -1483,7 +1483,7 @@ export default function MettiAI() {
       <Dialog open={showWalletDialog} onOpenChange={setShowWalletDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Acquire METTI Tokens</DialogTitle>
+            <DialogTitle>Acquire Metti Art Tokens</DialogTitle>
             <DialogDescription>
               Choose your wallet and enter the amount of tokens you want to acquire.
             </DialogDescription>
@@ -1574,7 +1574,7 @@ export default function MettiAI() {
                   data-testid="button-confirm-purchase"
                 >
                   <Coins className="w-4 h-4 mr-2" />
-                  Acquire {tokenAmount.toLocaleString()} METTI Tokens
+                  Acquire {tokenAmount.toLocaleString()} Metti Art Tokens
                 </Button>
               </>
             )}
