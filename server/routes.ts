@@ -56,14 +56,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Business overview download route
+  // Business overview HTML page
   app.get('/business-overview', async (req, res) => {
-    const path = await import('path');
     const fs = await import('fs');
-    const filePath = path.join(process.cwd(), 'public', 'METTI_ART_BUSINESS_OVERVIEW.md');
-    if (fs.existsSync(filePath)) {
-      res.download(filePath, 'METTI_ART_BUSINESS_OVERVIEW.md');
-    } else {
+    const path = await import('path');
+    const filePath = path.join(process.cwd(), 'METTI_ART_BUSINESS_OVERVIEW.md');
+    
+    try {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      // Simple markdown to HTML conversion
+      const html = content
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^#### (.*$)/gm, '<h4>$1</h4>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/```[\s\S]*?```/g, (match) => `<pre>${match.slice(3, -3)}</pre>`)
+        .replace(/\|(.+)\|/g, (match) => `<tr>${match.split('|').filter(c => c.trim()).map(c => `<td>${c.trim()}</td>`).join('')}</tr>`)
+        .replace(/^- (.*$)/gm, '<li>$1</li>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/---/g, '<hr>');
+      
+      res.send(`
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Metti Art Business Overview</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
+    h1 { color: #1a365d; border-bottom: 3px solid #3182ce; padding-bottom: 10px; }
+    h2 { color: #2c5282; margin-top: 40px; }
+    h3 { color: #2b6cb0; }
+    table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+    td, th { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+    tr:nth-child(even) { background: #f7fafc; }
+    pre { background: #1a202c; color: #e2e8f0; padding: 20px; border-radius: 8px; overflow-x: auto; }
+    li { margin: 8px 0; }
+    hr { border: none; border-top: 2px solid #e2e8f0; margin: 40px 0; }
+    strong { color: #2d3748; }
+  </style>
+</head>
+<body>
+${html}
+</body>
+</html>`);
+    } catch (err) {
       res.status(404).send('File not found');
     }
   });
