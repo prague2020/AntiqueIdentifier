@@ -319,7 +319,7 @@ export default function MettiInvestment() {
 
         <div className="max-w-5xl mx-auto">
           {/* User Journey Steps */}
-          <div className="grid md:grid-cols-6 gap-2 mb-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
             {[
               { step: 1, icon: Camera, title: "Take a Photo", desc: "Snap a picture of any antique or collectible" },
               { step: 2, icon: Brain, title: "AI Identifies", desc: "Instantly know what it is and what it's worth" },
@@ -329,11 +329,11 @@ export default function MettiInvestment() {
               { step: 6, icon: DollarSign, title: "Get Paid", desc: "Secure payments with Stripe integration" }
             ].map((item, index) => (
               <div key={index} className="text-center">
-                <div className="relative">
+                <div className="relative inline-block">
                   <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-3">
                     <item.icon className="w-6 h-6 text-primary-foreground" />
                   </div>
-                  <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
+                  <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
                     {item.step}
                   </div>
                 </div>
@@ -488,7 +488,7 @@ export default function MettiInvestment() {
         </div>
 
         <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-5 gap-4 items-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <Card className="text-center">
               <CardContent className="p-6">
                 <div className="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
@@ -498,13 +498,6 @@ export default function MettiInvestment() {
                 <p className="text-xs text-muted-foreground">"What is this? What's it worth?"</p>
               </CardContent>
             </Card>
-            
-            <div className="hidden md:flex items-center justify-center">
-              <ArrowRight className="w-6 h-6 text-muted-foreground" />
-            </div>
-            <div className="md:hidden flex justify-center py-2">
-              <ArrowDown className="w-5 h-5 text-muted-foreground" />
-            </div>
             
             <Card className="text-center">
               <CardContent className="p-6">
@@ -516,13 +509,6 @@ export default function MettiInvestment() {
               </CardContent>
             </Card>
             
-            <div className="hidden md:flex items-center justify-center">
-              <ArrowRight className="w-6 h-6 text-muted-foreground" />
-            </div>
-            <div className="md:hidden flex justify-center py-2">
-              <ArrowDown className="w-5 h-5 text-muted-foreground" />
-            </div>
-            
             <Card className="text-center">
               <CardContent className="p-6">
                 <div className="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-3">
@@ -532,13 +518,6 @@ export default function MettiInvestment() {
                 <p className="text-xs text-muted-foreground">More data = better results</p>
               </CardContent>
             </Card>
-            
-            <div className="hidden md:flex items-center justify-center">
-              <ArrowRight className="w-6 h-6 text-muted-foreground" />
-            </div>
-            <div className="md:hidden flex justify-center py-2">
-              <ArrowDown className="w-5 h-5 text-muted-foreground" />
-            </div>
             
             <Card className="text-center">
               <CardContent className="p-6">
