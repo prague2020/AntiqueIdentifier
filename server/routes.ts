@@ -56,6 +56,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Business overview download route
+  app.get('/business-overview', async (req, res) => {
+    const path = await import('path');
+    const fs = await import('fs');
+    const filePath = path.join(process.cwd(), 'public', 'METTI_ART_BUSINESS_OVERVIEW.md');
+    if (fs.existsSync(filePath)) {
+      res.download(filePath, 'METTI_ART_BUSINESS_OVERVIEW.md');
+    } else {
+      res.status(404).send('File not found');
+    }
+  });
+
   // Stripe webhook - MUST be before express.json() middleware
   app.post('/api/webhooks/stripe', 
     express.raw({ type: 'application/json' }),
