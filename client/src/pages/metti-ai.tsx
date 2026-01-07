@@ -49,7 +49,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 
-export default function MettiInvestment() {
+export default function MettiAI() {
   const [showWalletDialog, setShowWalletDialog] = useState(false);
   const [selectedWallet, setSelectedWallet] = useState<'onfa' | 'metamask' | null>(null);
   const [tokenAmount, setTokenAmount] = useState(1000);

@@ -203,7 +203,7 @@ export default function FractionalAssetDetailPage() {
 
                 {asset.itemName === 'Metti Art AI Platform' && (
                   <div className="pt-4 border-t border-border">
-                    <Link href="/metti-investment">
+                    <Link href="/metti-ai">
                       <Button className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600" data-testid="button-view-investment">
                         <ExternalLink className="h-4 w-4 mr-2" />
                         View Full Investment Details
