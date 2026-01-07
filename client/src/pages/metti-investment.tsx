@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { AppHeader } from "@/components/app-header";
 import { 
   Brain, 
   TrendingUp, 
@@ -14,452 +19,385 @@ import {
   CheckCircle,
   ArrowRight,
   Sparkles,
-  Building2,
-  Scale,
   Clock,
-  Target,
   Award,
-  LineChart,
   Layers,
-  Lock
+  Lock,
+  Coins,
+  ArrowLeft
 } from "lucide-react";
+import { Link } from "wouter";
 
 export default function MettiInvestment() {
+  const [showWalletDialog, setShowWalletDialog] = useState(false);
+  const [selectedWallet, setSelectedWallet] = useState<'onfa' | 'metamask' | null>(null);
+  const [tokenAmount, setTokenAmount] = useState(1000);
+  const [walletAddress, setWalletAddress] = useState('');
+
+  const PRICE_PER_TOKEN = 1.00;
+  const TOTAL_RAISE = 1000000;
+  const PROFIT_SHARE = 15;
+  const TOKENS_AVAILABLE = 1000000;
+
+  const handleWalletSelect = (wallet: 'onfa' | 'metamask') => {
+    setSelectedWallet(wallet);
+  };
+
+  const handlePurchase = () => {
+    if (!selectedWallet || !walletAddress || tokenAmount < 100) return;
+    setShowWalletDialog(false);
+    setSelectedWallet(null);
+    setWalletAddress('');
+    setTokenAmount(1000);
+  };
+
   const features = [
     {
       icon: Brain,
-      title: "Three-Tier AI Authentication",
-      description: "Our proprietary cascade system combines Nyckel neural networks, Google Lens, and GPT-4 Vision for 92%+ accuracy"
+      title: "Three-Tier AI System",
+      description: "Nyckel neural networks, Google visual search, and GPT-4 Vision working together for 92%+ accuracy"
     },
     {
       icon: Zap,
-      title: "Instant Results",
-      description: "What takes human experts days, our AI delivers in seconds - enabling massive scale"
+      title: "Instant Authentication",
+      description: "What takes human experts days, our AI delivers in seconds"
     },
     {
       icon: Globe,
-      title: "Global Reach",
-      description: "24/7 authentication accessible anywhere in the world via mobile app"
+      title: "Global Access",
+      description: "24/7 authentication from anywhere via our mobile app"
     },
     {
       icon: Shield,
-      title: "Fraud Prevention",
-      description: "Trained on thousands of authentic and counterfeit samples to protect buyers"
+      title: "Fraud Protection",
+      description: "Trained on thousands of authentic and counterfeit samples"
     }
   ];
 
-  const advantages = [
-    {
-      competitor: "Christie's & Sotheby's",
-      theirWay: "Human experts charge $500+ per authentication, weeks of wait time, limited to major cities",
-      ourWay: "AI authentication in seconds for a fraction of the cost, accessible globally via smartphone"
-    },
-    {
-      competitor: "eBay & Online Marketplaces",
-      theirWay: "No authentication - buyers take all the risk, rampant counterfeits, no trust",
-      ourWay: "Every item verified by AI before listing, confidence scores displayed, buyer protection"
-    },
-    {
-      competitor: "Traditional Appraisers",
-      theirWay: "Expensive hourly rates, geographic limitations, subjective opinions, no scalability",
-      ourWay: "Consistent AI analysis, unlimited scale, continuous learning from new data"
-    }
-  ];
-
-  const tokenomics = [
-    { label: "Token Symbol", value: "METTI" },
-    { label: "Total Supply", value: "10,000,000" },
-    { label: "Available for Sale", value: "4,000,000 (40%)" },
-    { label: "Team & Advisors", value: "2,000,000 (20%)" },
-    { label: "Platform Development", value: "2,500,000 (25%)" },
-    { label: "Community Rewards", value: "1,500,000 (15%)" }
-  ];
-
-  const revenueStreams = [
-    { source: "AI Scan Subscriptions", percentage: 35, color: "bg-blue-500" },
-    { source: "Marketplace Commissions", percentage: 30, color: "bg-green-500" },
-    { source: "Fractional Asset Fees", percentage: 20, color: "bg-purple-500" },
-    { source: "Enterprise/API Licensing", percentage: 15, color: "bg-orange-500" }
+  const holderBenefits = [
+    "Quarterly profit distributions via smart contract",
+    "Governance voting rights on platform decisions",
+    "Priority access to new features and services",
+    "Reduced marketplace transaction fees",
+    "Exclusive investor community access",
+    "Early access to fractional asset offerings"
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div className="min-h-screen bg-background">
+      <AppHeader />
+      
+      <div className="container mx-auto px-4 py-6">
+        <Link href="/fractional/49">
+          <Button variant="ghost" className="mb-4" data-testid="button-back-fractional">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Asset
+          </Button>
+        </Link>
+      </div>
+
       {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-900/10 via-transparent to-orange-900/10" />
-        
-        <div className="container mx-auto px-4 py-16 relative z-10">
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-background border-b border-border">
+        <div className="container mx-auto px-4 py-12 relative z-10">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 px-4 py-1">
-              <Sparkles className="w-4 h-4 mr-2" />
-              Fractional Ownership Opportunity
+            <Badge className="bg-primary text-primary-foreground px-4 py-1">
+              <Coins className="w-4 h-4 mr-2" />
+              Fractional NFT Token
             </Badge>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-center mb-6 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 bg-clip-text text-transparent">
-            Own a Piece of the Future
+          <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
+            METTI Token Opportunity
           </h1>
           
-          <p className="text-xl md:text-2xl text-center text-slate-300 max-w-3xl mx-auto mb-8">
-            Invest in Metti Art - the AI-powered platform revolutionizing the $50 billion antiques market
+          <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
+            Own fractional NFT tokens in the AI platform revolutionizing the $50 billion antiques market. 
+            Token holders receive quarterly profit distributions directly to their wallet.
           </p>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <Button size="lg" className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-lg px-8" data-testid="button-invest-onfa">
+            <Button 
+              size="lg" 
+              className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8" 
+              onClick={() => setShowWalletDialog(true)}
+              data-testid="button-acquire-tokens"
+            >
               <Wallet className="w-5 h-5 mr-2" />
-              Invest with ONFA
-            </Button>
-            <Button size="lg" variant="outline" className="border-amber-500 text-amber-400 hover:bg-amber-500/10 text-lg px-8" data-testid="button-invest-metamask">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask" className="w-5 h-5 mr-2" />
-              Connect MetaMask
+              Acquire METTI Tokens
             </Button>
           </div>
 
-          {/* Stats Cards */}
+          {/* Key Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
+            <Card>
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-amber-400">$50B+</div>
-                <div className="text-slate-400 text-sm">Market Size</div>
+                <div className="text-3xl font-bold text-primary">${(TOTAL_RAISE / 1000000).toFixed(0)}M</div>
+                <div className="text-muted-foreground text-sm">Token Raise Target</div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
+            <Card>
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-green-400">92%</div>
-                <div className="text-slate-400 text-sm">AI Accuracy</div>
+                <div className="text-3xl font-bold text-primary">{PROFIT_SHARE}%</div>
+                <div className="text-muted-foreground text-sm">Profit Share Pool</div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
+            <Card>
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-blue-400">3-Tier</div>
-                <div className="text-slate-400 text-sm">AI System</div>
+                <div className="text-3xl font-bold text-primary">4x</div>
+                <div className="text-muted-foreground text-sm">Yearly Distributions</div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
+            <Card>
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-purple-400">2x/Year</div>
-                <div className="text-slate-400 text-sm">Profit Distribution</div>
+                <div className="text-3xl font-bold text-primary">92%</div>
+                <div className="text-muted-foreground text-sm">AI Accuracy</div>
               </CardContent>
             </Card>
           </div>
         </div>
       </div>
 
-      {/* Why Invest Section */}
+      {/* Token Details Section */}
       <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Invest in Metti Art?</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Be part of the AI revolution that's disrupting a centuries-old industry dominated by gatekeepers
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <Card key={index} className="bg-slate-800/50 border-slate-700 hover:border-amber-500/50 transition-colors">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-amber-400" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                <p className="text-slate-400 text-sm">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {/* AI Revolution Section */}
-      <div className="bg-gradient-to-r from-amber-900/20 via-orange-900/20 to-amber-900/20 py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 mb-4">
-                <Brain className="w-4 h-4 mr-2" />
-                Revolutionary Technology
-              </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                The AI That's Changing Everything
-              </h2>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                For centuries, authenticating antiques and luxury goods required expensive human experts 
-                with decades of specialized knowledge. This created an exclusive market where only the 
-                wealthy could participate with confidence.
-              </p>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                <strong className="text-amber-400">Metti Art changes everything.</strong> Our three-tier 
-                AI system democratizes authentication, making it accessible to everyone. We're not just 
-                competing with auction houses - we're making them obsolete.
-              </p>
-              
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
-                  <div>
-                    <div className="font-semibold">Nyckel Neural Network</div>
-                    <div className="text-slate-400 text-sm">Custom-trained on authenticated antiques and known fakes</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
-                  <div>
-                    <div className="font-semibold">Google Lens Integration</div>
-                    <div className="text-slate-400 text-sm">Fallback visual search for items outside our specialty</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
-                  <div>
-                    <div className="font-semibold">GPT-4 Vision Analysis</div>
-                    <div className="text-slate-400 text-sm">Detailed descriptions, historical context, and valuations</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div className="grid lg:grid-cols-2 gap-12">
+          <div>
+            <Badge variant="outline" className="mb-4">
+              <Coins className="w-4 h-4 mr-2" />
+              Token Details
+            </Badge>
+            <h2 className="text-3xl font-bold mb-6 text-foreground">
+              What You're Acquiring
+            </h2>
+            <p className="text-muted-foreground mb-6 leading-relaxed">
+              METTI tokens are fractional NFT ownership units in the Metti Art AI Platform. 
+              This is not a traditional investment - it's a digital token that represents 
+              a share in the platform's profit distribution pool.
+            </p>
             
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-2xl blur-3xl" />
-              <Card className="relative bg-slate-800/80 border-slate-700 overflow-hidden">
-                <CardContent className="p-8">
-                  <div className="text-center mb-6">
-                    <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-4">
-                      <Brain className="w-10 h-10 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold">AI Authentication Flow</h3>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-700/50">
-                      <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">1</div>
-                      <div>
-                        <div className="font-semibold">Upload Image</div>
-                        <div className="text-slate-400 text-sm">User captures photo of item</div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-6 h-6 mx-auto text-slate-500" />
-                    <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-700/50">
-                      <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">2</div>
-                      <div>
-                        <div className="font-semibold">AI Analysis</div>
-                        <div className="text-slate-400 text-sm">Three-tier cascade processing</div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-6 h-6 mx-auto text-slate-500" />
-                    <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-700/50">
-                      <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold">3</div>
-                      <div>
-                        <div className="font-semibold">Instant Results</div>
-                        <div className="text-slate-400 text-sm">Confidence score + valuation</div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Competitive Advantages */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <Badge className="bg-red-500/20 text-red-400 border-red-500/30 mb-4">
-            <Target className="w-4 h-4 mr-2" />
-            Competitive Analysis
-          </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why We Win</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            See how Metti Art disrupts the established players in the antiques and collectibles market
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {advantages.map((advantage, index) => (
-            <Card key={index} className="bg-slate-800/50 border-slate-700 overflow-hidden">
-              <CardContent className="p-0">
-                <div className="grid md:grid-cols-3">
-                  <div className="p-6 bg-slate-700/50 flex items-center justify-center">
-                    <div className="text-center">
-                      <Building2 className="w-8 h-8 mx-auto mb-2 text-slate-400" />
-                      <div className="font-bold text-lg">{advantage.competitor}</div>
-                    </div>
-                  </div>
-                  <div className="p-6 border-l border-slate-700">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center">
-                        <span className="text-red-400 text-xs font-bold">X</span>
-                      </div>
-                      <span className="text-slate-400 text-sm font-semibold">Their Way</span>
-                    </div>
-                    <p className="text-slate-300">{advantage.theirWay}</p>
-                  </div>
-                  <div className="p-6 border-l border-slate-700 bg-gradient-to-r from-green-900/20 to-transparent">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center">
-                        <CheckCircle className="w-4 h-4 text-green-400" />
-                      </div>
-                      <span className="text-green-400 text-sm font-semibold">Metti Art Way</span>
-                    </div>
-                    <p className="text-slate-300">{advantage.ourWay}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {/* Revenue Distribution */}
-      <div className="bg-slate-800/50 py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            <div>
-              <Badge className="bg-green-500/20 text-green-400 border-green-500/30 mb-4">
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Revenue Model
-              </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Transparent Profit Sharing
-              </h2>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                As a METTI token holder, you receive your share of platform profits distributed 
-                directly to your ONFA or MetaMask wallet. No intermediaries, no delays - 
-                just transparent, automated distributions via smart contract.
-              </p>
-              
-              <div className="space-y-4 mb-8">
-                <div className="flex items-center gap-3">
-                  <Scale className="w-5 h-5 text-amber-400" />
-                  <span><strong className="text-amber-400">Bi-Annual Audits:</strong> Independent verification of all revenues</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Lock className="w-5 h-5 text-amber-400" />
-                  <span><strong className="text-amber-400">Smart Contract:</strong> Automated, trustless distribution</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Wallet className="w-5 h-5 text-amber-400" />
-                  <span><strong className="text-amber-400">Direct to Wallet:</strong> ONFA or MetaMask compatible</span>
+            <div className="space-y-4 mb-8">
+              <div className="flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <div className="font-semibold text-foreground">$1 Per Token</div>
+                  <div className="text-muted-foreground text-sm">Fixed price during token offering</div>
                 </div>
               </div>
-
-              <Card className="bg-slate-700/50 border-slate-600">
-                <CardContent className="p-6">
-                  <h4 className="font-semibold mb-4">Revenue Streams</h4>
-                  <div className="space-y-3">
-                    {revenueStreams.map((stream, index) => (
-                      <div key={index}>
-                        <div className="flex justify-between text-sm mb-1">
-                          <span>{stream.source}</span>
-                          <span className="text-slate-400">{stream.percentage}%</span>
-                        </div>
-                        <Progress value={stream.percentage} className="h-2" />
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <div className="font-semibold text-foreground">1,000,000 Tokens Available</div>
+                  <div className="text-muted-foreground text-sm">Limited supply for this offering round</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <div className="font-semibold text-foreground">15% Profit Share Pool</div>
+                  <div className="text-muted-foreground text-sm">Distributed proportionally to all token holders</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <div className="font-semibold text-foreground">Quarterly Smart Contract Distributions</div>
+                  <div className="text-muted-foreground text-sm">Automatic payments to your ONFA or MetaMask wallet</div>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <Card className="bg-gradient-to-br from-amber-900/30 to-orange-900/30 border-amber-500/30">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-amber-400" />
-                    Token Distribution
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {tokenomics.map((item, index) => (
-                      <div key={index} className="flex justify-between items-center p-3 rounded-lg bg-slate-800/50">
-                        <span className="text-slate-300">{item.label}</span>
-                        <span className="font-mono font-bold text-amber-400">{item.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <div className="mt-6 p-4 rounded-lg bg-green-900/30 border border-green-500/30">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Award className="w-5 h-5 text-green-400" />
-                      <span className="font-semibold text-green-400">Holder Benefits</span>
+            <Card className="bg-accent/10 border-accent/30">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-3">
+                  <TrendingUp className="w-5 h-5 text-primary" />
+                  <span className="font-semibold text-foreground">Our Vision</span>
+                </div>
+                <p className="text-muted-foreground">
+                  We're building Metti Art to become a multi-billion dollar enterprise. 
+                  As we scale, token holders share in the profits proportionally - 
+                  the more the platform grows, the larger your quarterly distributions.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div>
+            <Card className="border-primary/30">
+              <CardHeader className="border-b border-border">
+                <CardTitle className="flex items-center gap-2">
+                  <Layers className="w-5 h-5 text-primary" />
+                  Token Holder Benefits
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  {holderBenefits.map((benefit, index) => (
+                    <div key={index} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
+                      <Award className="w-5 h-5 text-primary flex-shrink-0" />
+                      <span className="text-foreground">{benefit}</span>
                     </div>
-                    <ul className="text-sm text-slate-300 space-y-1">
-                      <li>Proportional profit share (2x yearly)</li>
-                      <li>Governance voting rights</li>
-                      <li>Priority access to new features</li>
-                      <li>Reduced marketplace fees</li>
-                    </ul>
+                  ))}
+                </div>
+                
+                <div className="mt-6 pt-6 border-t border-border">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lock className="w-5 h-5 text-primary" />
+                    <span className="font-semibold text-foreground">Smart Contract Secured</span>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
+                  <p className="text-sm text-muted-foreground">
+                    All distributions are automated via smart contract - no intermediaries, 
+                    no manual processes. Your tokens, your wallet, your distributions.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
 
-      {/* Growth Projections */}
+      {/* Why Metti Art Section */}
+      <div className="bg-muted/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4 text-foreground">The Platform Behind the Token</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Metti Art is disrupting a centuries-old industry with AI technology
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <Card key={index} className="hover-elevate">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                    <feature.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* How It Works */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30 mb-4">
-            <LineChart className="w-4 h-4 mr-2" />
-            Financial Projections
+          <Badge variant="outline" className="mb-4">
+            <Wallet className="w-4 h-4 mr-2" />
+            How Token Distributions Work
           </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Growth Trajectory</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Conservative projections based on market analysis and industry benchmarks
-          </p>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Quarterly Profit Sharing</h2>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-6">
-          {[
-            { year: "Year 1", users: "50K", revenue: "$425K", status: "Foundation" },
-            { year: "Year 2", users: "200K", revenue: "$2.8M", status: "Growth" },
-            { year: "Year 3", users: "750K", revenue: "$12.5M", status: "Scale" },
-            { year: "Year 5", users: "2.5M", revenue: "$65M", status: "Maturity" }
-          ].map((projection, index) => (
-            <Card key={index} className="bg-slate-800/50 border-slate-700 hover:border-blue-500/50 transition-all hover:scale-105">
-              <CardContent className="p-6 text-center">
-                <div className="text-sm text-slate-400 mb-2">{projection.year}</div>
-                <div className="text-3xl font-bold text-blue-400 mb-1">{projection.revenue}</div>
-                <div className="text-lg text-slate-300 mb-2">{projection.users} Users</div>
-                <Badge variant="outline" className="border-slate-600">
-                  {projection.status}
-                </Badge>
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-4">
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">1</span>
+                </div>
+                <h4 className="font-semibold mb-2 text-foreground">Platform Earns</h4>
+                <p className="text-sm text-muted-foreground">Revenue from AI scans, marketplace fees, and services</p>
               </CardContent>
             </Card>
-          ))}
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">2</span>
+                </div>
+                <h4 className="font-semibold mb-2 text-foreground">15% Allocated</h4>
+                <p className="text-sm text-muted-foreground">Profits pooled for token holder distribution</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">3</span>
+                </div>
+                <h4 className="font-semibold mb-2 text-foreground">Smart Contract</h4>
+                <p className="text-sm text-muted-foreground">Calculates each holder's share automatically</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">4</span>
+                </div>
+                <h4 className="font-semibold mb-2 text-foreground">Direct to Wallet</h4>
+                <p className="text-sm text-muted-foreground">Funds sent to your ONFA or MetaMask quarterly</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+
+      {/* Growth Potential */}
+      <div className="bg-muted/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <BarChart3 className="w-4 h-4 mr-2" />
+              Growth Trajectory
+            </Badge>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Building a Multi-Billion Enterprise</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our goal is to become the global standard for antique authentication
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { year: "Year 1", revenue: "$425K", milestone: "Platform Launch" },
+              { year: "Year 2", revenue: "$2.8M", milestone: "National Expansion" },
+              { year: "Year 3", revenue: "$12.5M", milestone: "Global Reach" },
+              { year: "Year 5", revenue: "$65M+", milestone: "Market Leader" }
+            ].map((projection, index) => (
+              <Card key={index} className="hover-elevate">
+                <CardContent className="p-6 text-center">
+                  <div className="text-sm text-muted-foreground mb-2">{projection.year}</div>
+                  <div className="text-2xl font-bold text-primary mb-1">{projection.revenue}</div>
+                  <Badge variant="secondary">{projection.milestone}</Badge>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* CTA Section */}
-      <div className="bg-gradient-to-r from-amber-600 to-orange-600 py-16">
+      <div className="bg-primary py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Join the Revolution
+          <h2 className="text-3xl font-bold mb-4 text-primary-foreground">
+            Acquire Your METTI Tokens
           </h2>
-          <p className="text-xl text-amber-100 max-w-2xl mx-auto mb-8">
-            Don't miss your chance to own a piece of the platform that's democratizing 
-            the antiques market. Early investors benefit the most.
+          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
+            Join the token holders who will share in the success of Metti Art. 
+            Connect your wallet and acquire tokens today.
           </p>
           
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
-            <Button size="lg" className="bg-white text-amber-600 hover:bg-amber-50 text-lg px-8" data-testid="button-invest-now">
-              <Wallet className="w-5 h-5 mr-2" />
-              Invest Now
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8" data-testid="button-download-whitepaper">
-              Download Whitepaper
-            </Button>
-          </div>
+          <Button 
+            size="lg" 
+            variant="secondary"
+            className="text-lg px-8" 
+            onClick={() => setShowWalletDialog(true)}
+            data-testid="button-acquire-tokens-bottom"
+          >
+            <Wallet className="w-5 h-5 mr-2" />
+            Choose Your Wallet
+          </Button>
           
-          <div className="flex flex-wrap justify-center gap-8 text-amber-100">
+          <div className="flex flex-wrap justify-center gap-8 mt-8 text-primary-foreground/80">
             <div className="flex items-center gap-2">
               <Shield className="w-5 h-5" />
               <span>Smart Contract Secured</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
-              <span>2x Yearly Distributions</span>
+              <span>Quarterly Distributions</span>
             </div>
             <div className="flex items-center gap-2">
               <Users className="w-5 h-5" />
@@ -469,16 +407,124 @@ export default function MettiInvestment() {
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="container mx-auto px-4 py-8 text-center text-slate-500 text-sm">
+      {/* Disclaimer */}
+      <div className="container mx-auto px-4 py-8 text-center text-muted-foreground text-sm">
         <p>
-          Investment involves risk. Past performance is not indicative of future results. 
-          Cryptocurrency and token investments are highly volatile.
+          METTI tokens represent fractional NFT ownership in the Metti Art platform. 
+          Token values and distributions are not guaranteed and depend on platform performance. 
+          Digital assets involve risk. This is not financial advice.
         </p>
         <p className="mt-2">
           Metti Art - Revolutionizing Antique Authentication Through AI
         </p>
       </div>
+
+      {/* Wallet Selection Dialog */}
+      <Dialog open={showWalletDialog} onOpenChange={setShowWalletDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Acquire METTI Tokens</DialogTitle>
+            <DialogDescription>
+              Choose your wallet and enter the amount of tokens you want to acquire.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6 py-4">
+            {/* Wallet Selection */}
+            <div className="space-y-3">
+              <Label>Select Your Wallet</Label>
+              <div className="grid grid-cols-2 gap-3">
+                <Button
+                  type="button"
+                  variant={selectedWallet === 'onfa' ? 'default' : 'outline'}
+                  className="h-20 flex flex-col gap-2"
+                  onClick={() => handleWalletSelect('onfa')}
+                  data-testid="button-select-onfa"
+                >
+                  <Wallet className="w-6 h-6" />
+                  <span>ONFA Wallet</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant={selectedWallet === 'metamask' ? 'default' : 'outline'}
+                  className="h-20 flex flex-col gap-2"
+                  onClick={() => handleWalletSelect('metamask')}
+                  data-testid="button-select-metamask"
+                >
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" 
+                    alt="MetaMask" 
+                    className="w-6 h-6" 
+                  />
+                  <span>MetaMask</span>
+                </Button>
+              </div>
+            </div>
+
+            {selectedWallet && (
+              <>
+                {/* Wallet Address */}
+                <div className="space-y-2">
+                  <Label htmlFor="wallet-address">
+                    {selectedWallet === 'onfa' ? 'ONFA' : 'MetaMask'} Wallet Address
+                  </Label>
+                  <Input
+                    id="wallet-address"
+                    placeholder="0x..."
+                    value={walletAddress}
+                    onChange={(e) => setWalletAddress(e.target.value)}
+                    data-testid="input-wallet-address"
+                  />
+                </div>
+
+                {/* Token Amount */}
+                <div className="space-y-2">
+                  <Label htmlFor="token-amount">Number of Tokens (min. 100)</Label>
+                  <Input
+                    id="token-amount"
+                    type="number"
+                    min={100}
+                    max={100000}
+                    value={tokenAmount}
+                    onChange={(e) => setTokenAmount(parseInt(e.target.value) || 0)}
+                    data-testid="input-token-amount"
+                  />
+                </div>
+
+                {/* Summary */}
+                <Card className="bg-muted/50">
+                  <CardContent className="p-4 space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Price per Token</span>
+                      <span className="font-medium">${PRICE_PER_TOKEN.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Tokens</span>
+                      <span className="font-medium">{tokenAmount.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between pt-2 border-t border-border">
+                      <span className="font-semibold">Total</span>
+                      <span className="font-bold text-primary">
+                        ${(tokenAmount * PRICE_PER_TOKEN).toLocaleString()}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Button 
+                  className="w-full" 
+                  onClick={handlePurchase}
+                  disabled={!walletAddress || tokenAmount < 100}
+                  data-testid="button-confirm-purchase"
+                >
+                  <Coins className="w-4 h-4 mr-2" />
+                  Acquire {tokenAmount.toLocaleString()} METTI Tokens
+                </Button>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
