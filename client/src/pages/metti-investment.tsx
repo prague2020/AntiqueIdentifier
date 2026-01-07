@@ -6,6 +6,8 @@ import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AppHeader } from "@/components/app-header";
 import { 
   Brain, 
@@ -18,13 +20,32 @@ import {
   Wallet,
   CheckCircle,
   ArrowRight,
-  Sparkles,
+  ArrowDown,
   Clock,
   Award,
   Layers,
   Lock,
   Coins,
-  ArrowLeft
+  ArrowLeft,
+  Target,
+  Briefcase,
+  Camera,
+  Package,
+  Store,
+  Gavel,
+  PieChart,
+  DollarSign,
+  Smartphone,
+  Building2,
+  Lightbulb,
+  Network,
+  ShieldCheck,
+  Sparkles,
+  Eye,
+  RefreshCw,
+  Scale,
+  FileText,
+  Upload
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -37,7 +58,6 @@ export default function MettiInvestment() {
   const PRICE_PER_TOKEN = 1.00;
   const TOTAL_RAISE = 1000000;
   const PROFIT_SHARE = 15;
-  const TOKENS_AVAILABLE = 1000000;
 
   const handleWalletSelect = (wallet: 'onfa' | 'metamask') => {
     setSelectedWallet(wallet);
@@ -50,29 +70,6 @@ export default function MettiInvestment() {
     setWalletAddress('');
     setTokenAmount(1000);
   };
-
-  const features = [
-    {
-      icon: Brain,
-      title: "Three-Tier AI System",
-      description: "Nyckel neural networks, Google visual search, and GPT-4 Vision working together for 92%+ accuracy"
-    },
-    {
-      icon: Zap,
-      title: "Instant Authentication",
-      description: "What takes human experts days, our AI delivers in seconds"
-    },
-    {
-      icon: Globe,
-      title: "Global Access",
-      description: "24/7 authentication from anywhere via our mobile app"
-    },
-    {
-      icon: Shield,
-      title: "Fraud Protection",
-      description: "Trained on thousands of authentic and counterfeit samples"
-    }
-  ];
 
   const holderBenefits = [
     "Quarterly profit distributions via smart contract",
@@ -254,116 +251,912 @@ export default function MettiInvestment() {
         </div>
       </div>
 
-      {/* Why Metti Art Section */}
+      {/* ========== THE PLATFORM BEHIND THE TOKEN - EXPANDED ========== */}
+      
+      {/* Mission & Vision */}
       <div className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <Target className="w-4 h-4 mr-2" />
+              Mission & Vision
+            </Badge>
             <h2 className="text-3xl font-bold mb-4 text-foreground">The Platform Behind the Token</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Metti Art is disrupting a centuries-old industry with AI technology
+            <p className="text-muted-foreground max-w-3xl mx-auto">
+              Metti Art is a comprehensive digital platform ecosystem revolutionizing the antiques and collectibles 
+              market through AI-powered authentication, marketplace services, and fractional asset ownership.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <Card key={index} className="hover-elevate">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2 text-foreground">{feature.title}</h3>
-                  <p className="text-muted-foreground text-sm">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Lightbulb className="w-5 h-5 text-primary" />
+                  Our Mission
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed">
+                  Democratize access to the antiques market by solving the authentication problem that has 
+                  historically required expensive human experts, while creating new revenue streams through 
+                  marketplace commissions and fractional ownership of high-value assets.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Eye className="w-5 h-5 text-primary" />
+                  Our Vision
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed">
+                  Become the global standard for antique authentication and trading. We envision a world where 
+                  anyone can confidently buy, sell, and collect antiques with AI-powered trust - making the 
+                  $50+ billion market accessible to everyone, not just experts.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
 
-      {/* How It Works */}
+      {/* The Problem We Solve */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <Badge variant="outline" className="mb-4">
-            <Wallet className="w-4 h-4 mr-2" />
-            How Token Distributions Work
+            <ShieldCheck className="w-4 h-4 mr-2" />
+            The Problem
           </Badge>
-          <h2 className="text-3xl font-bold mb-4 text-foreground">Quarterly Profit Sharing</h2>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Why the Market Needs Metti Art</h2>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-4">
-            <Card className="text-center">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {[
+            {
+              icon: Scale,
+              title: "Authentication Complexity",
+              description: "Distinguishing authentic pieces from reproductions requires years of specialized expertise that most people don't have"
+            },
+            {
+              icon: DollarSign,
+              title: "Expert Scarcity",
+              description: "Qualified appraisers charge $50-500+ per item and are geographically limited to major cities"
+            },
+            {
+              icon: Shield,
+              title: "Fraud Prevalence",
+              description: "Counterfeit luxury goods and fake antiques cost consumers billions annually with no easy way to verify"
+            },
+            {
+              icon: TrendingUp,
+              title: "Market Friction",
+              description: "Uncertainty about authenticity depresses prices and trading volume across the entire market"
+            },
+            {
+              icon: Users,
+              title: "Barrier to Entry",
+              description: "New collectors hesitate to enter the market without expert guidance, limiting market growth"
+            },
+            {
+              icon: Clock,
+              title: "Time Delays",
+              description: "Traditional authentication takes days or weeks, slowing transactions and frustrating buyers/sellers"
+            }
+          ].map((problem, index) => (
+            <Card key={index}>
               <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-primary font-bold text-xl">1</span>
+                <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
+                  <problem.icon className="w-6 h-6 text-destructive" />
                 </div>
-                <h4 className="font-semibold mb-2 text-foreground">Platform Earns</h4>
-                <p className="text-sm text-muted-foreground">Revenue from AI scans, marketplace fees, and services</p>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">{problem.title}</h3>
+                <p className="text-muted-foreground text-sm">{problem.description}</p>
               </CardContent>
             </Card>
-            
-            <Card className="text-center">
+          ))}
+        </div>
+      </div>
+
+      {/* The AI Flywheel */}
+      <div className="bg-muted/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <RefreshCw className="w-4 h-4 mr-2" />
+              The AI Flywheel
+            </Badge>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">How AI Creates Our User Base</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our AI identification system creates a powerful growth flywheel - users naturally upload items, 
+              which trains our AI, making it more accurate, attracting more users.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-4 gap-4">
+              <Card className="text-center">
+                <CardContent className="p-6">
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                    <Camera className="w-8 h-8 text-primary" />
+                  </div>
+                  <h4 className="font-semibold mb-2 text-foreground">User Uploads</h4>
+                  <p className="text-sm text-muted-foreground">Users naturally photograph items they want identified</p>
+                </CardContent>
+              </Card>
+              
+              <div className="hidden md:flex items-center justify-center">
+                <ArrowRight className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <div className="md:hidden flex justify-center py-2">
+                <ArrowDown className="w-6 h-6 text-muted-foreground" />
+              </div>
+              
+              <Card className="text-center">
+                <CardContent className="p-6">
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                    <Brain className="w-8 h-8 text-primary" />
+                  </div>
+                  <h4 className="font-semibold mb-2 text-foreground">AI Learns</h4>
+                  <p className="text-sm text-muted-foreground">Each upload trains and improves our models</p>
+                </CardContent>
+              </Card>
+              
+              <div className="hidden md:flex items-center justify-center">
+                <ArrowRight className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <div className="md:hidden flex justify-center py-2">
+                <ArrowDown className="w-6 h-6 text-muted-foreground" />
+              </div>
+              
+              <Card className="text-center">
+                <CardContent className="p-6">
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                    <Zap className="w-8 h-8 text-primary" />
+                  </div>
+                  <h4 className="font-semibold mb-2 text-foreground">Better Results</h4>
+                  <p className="text-sm text-muted-foreground">More accurate authentication attracts more users</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="mt-8 bg-primary/5 border-primary/20">
               <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-primary font-bold text-xl">2</span>
+                <div className="flex items-start gap-4">
+                  <Network className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">Network Effects Drive Growth</h4>
+                    <p className="text-muted-foreground">
+                      More users = more training data = better accuracy. More sellers = more buyers = higher GMV. 
+                      More authenticated items = larger reference database. This creates compounding value that 
+                      accelerates over time and makes it increasingly difficult for competitors to catch up.
+                    </p>
+                  </div>
                 </div>
-                <h4 className="font-semibold mb-2 text-foreground">15% Allocated</h4>
-                <p className="text-sm text-muted-foreground">Profits pooled for token holder distribution</p>
-              </CardContent>
-            </Card>
-            
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-primary font-bold text-xl">3</span>
-                </div>
-                <h4 className="font-semibold mb-2 text-foreground">Smart Contract</h4>
-                <p className="text-sm text-muted-foreground">Calculates each holder's share automatically</p>
-              </CardContent>
-            </Card>
-            
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-primary font-bold text-xl">4</span>
-                </div>
-                <h4 className="font-semibold mb-2 text-foreground">Direct to Wallet</h4>
-                <p className="text-sm text-muted-foreground">Funds sent to your ONFA or MetaMask quarterly</p>
               </CardContent>
             </Card>
           </div>
         </div>
       </div>
 
-      {/* Growth Potential */}
+      {/* Three-Tier AI System */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="mb-4">
+            <Brain className="w-4 h-4 mr-2" />
+            Core Technology
+          </Badge>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Three-Tier AI Authentication System</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Our proprietary cascade architecture combines multiple AI systems for maximum accuracy
+          </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6">
+            <Card className="border-2 border-blue-500/30">
+              <CardHeader className="bg-blue-500/10">
+                <CardTitle className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">1</div>
+                  Nyckel Neural Network
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                    <span>Custom-trained on authenticated antiques and known counterfeits</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                    <span>Brand/category detection with confidence scoring</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                    <span>92% minimum threshold for automatic authentication</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                    <span>Specialized models for Louis Vuitton, Gucci, Chanel, etc.</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-purple-500/30">
+              <CardHeader className="bg-purple-500/10">
+                <CardTitle className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">2</div>
+                  Google Visual Search
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <span>Fallback when Tier 1 confidence falls below threshold</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <span>Visual similarity matching against billions of images</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <span>Web reference discovery for verification</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                    <span>Identifies items outside trained model specialty</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-green-500/30">
+              <CardHeader className="bg-green-500/10">
+                <CardTitle className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">3</div>
+                  GPT-4 Vision Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Detailed item descriptions and historical context</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Estimated valuations based on market data</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Listing-ready content for marketplace</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Natural language output users can understand</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+
+      {/* Platform Features - Portfolio, Marketplace, Auction */}
+      <div className="bg-muted/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <Package className="w-4 h-4 mr-2" />
+              Platform Ecosystem
+            </Badge>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Complete Antique Management Platform</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              From identification to sale - everything a collector or dealer needs in one place
+            </p>
+          </div>
+
+          <Tabs defaultValue="portfolio" className="max-w-5xl mx-auto">
+            <TabsList className="grid grid-cols-4 mb-8">
+              <TabsTrigger value="portfolio" className="flex items-center gap-2">
+                <Briefcase className="w-4 h-4" />
+                <span className="hidden sm:inline">Portfolio</span>
+              </TabsTrigger>
+              <TabsTrigger value="marketplace" className="flex items-center gap-2">
+                <Store className="w-4 h-4" />
+                <span className="hidden sm:inline">Marketplace</span>
+              </TabsTrigger>
+              <TabsTrigger value="auction" className="flex items-center gap-2">
+                <Gavel className="w-4 h-4" />
+                <span className="hidden sm:inline">Auction</span>
+              </TabsTrigger>
+              <TabsTrigger value="fractional" className="flex items-center gap-2">
+                <PieChart className="w-4 h-4" />
+                <span className="hidden sm:inline">Fractional</span>
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="portfolio">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Briefcase className="w-5 h-5 text-primary" />
+                    Private Portfolio Management
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground">
+                    Users can manage their personal antique collections with full AI authentication. 
+                    Items stay private until they decide to list them for sale.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Upload className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">AI-Powered Inventory</div>
+                        <div className="text-sm text-muted-foreground">Upload photos and get instant identification, descriptions, and valuations</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Shield className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Private Until Ready</div>
+                        <div className="text-sm text-muted-foreground">Your collection stays private - you decide when to list items for sale</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <TrendingUp className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Value Tracking</div>
+                        <div className="text-sm text-muted-foreground">Monitor your collection's worth over time with market-based valuations</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <FileText className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Authentication Records</div>
+                        <div className="text-sm text-muted-foreground">Permanent record of AI authentication for provenance</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="marketplace">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Store className="w-5 h-5 text-primary" />
+                    Fixed-Price Marketplace
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground">
+                    List items from your portfolio at fixed prices. Every item comes with AI authentication 
+                    so buyers can purchase with confidence.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <CheckCircle className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">AI-Verified Listings</div>
+                        <div className="text-sm text-muted-foreground">Every item shows confidence scores and authenticity verification</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <DollarSign className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">8% Commission</div>
+                        <div className="text-sm text-muted-foreground">Competitive rates on successful sales</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Users className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Buyer-Seller Messaging</div>
+                        <div className="text-sm text-muted-foreground">In-platform communication for negotiations</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Sparkles className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Featured Listings</div>
+                        <div className="text-sm text-muted-foreground">Premium placement options for faster sales</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="auction">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Gavel className="w-5 h-5 text-primary" />
+                    Auction House
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground">
+                    Full-featured auction system with real-time bidding, countdown timers, and reserve prices. 
+                    Perfect for rare items where competitive bidding drives higher prices.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Clock className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Real-Time Bidding</div>
+                        <div className="text-sm text-muted-foreground">Live countdown timers and instant bid updates</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <DollarSign className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">10% Commission</div>
+                        <div className="text-sm text-muted-foreground">Plus optional $25 reserve fee</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Shield className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Reserve Prices</div>
+                        <div className="text-sm text-muted-foreground">Set minimum prices to protect valuable items</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Eye className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Catalog View</div>
+                        <div className="text-sm text-muted-foreground">Classical auction house presentation</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="fractional">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <PieChart className="w-5 h-5 text-primary" />
+                    Fractional Asset Marketplace
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground">
+                    High-value antiques tokenized and sold as fractional shares. Enables investment in museum-quality 
+                    pieces that would otherwise be inaccessible to most collectors.
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Coins className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">NFT-Based Ownership</div>
+                        <div className="text-sm text-muted-foreground">OFT standard for cross-chain compatibility</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <DollarSign className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">3-5% Platform Fee</div>
+                        <div className="text-sm text-muted-foreground">Based on asset value tier</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <RefreshCw className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Secondary Trading</div>
+                        <div className="text-sm text-muted-foreground">1% fee on peer-to-peer share trades</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50">
+                      <Award className="w-5 h-5 text-primary mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-foreground">Holder Perks</div>
+                        <div className="text-sm text-muted-foreground">Special benefits based on ownership level</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+
+      {/* Revenue Model */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="mb-4">
+            <DollarSign className="w-4 h-4 mr-2" />
+            Revenue Model
+          </Badge>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">How We Generate Profit</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Multiple diversified revenue streams ensure sustainable growth and token holder returns
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {/* Subscription Tiers */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="w-5 h-5 text-primary" />
+                AI Identification Subscriptions
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Free Tier</div>
+                    <div className="text-sm text-muted-foreground">5 scans/month</div>
+                  </div>
+                  <Badge variant="secondary">$0</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Pro</div>
+                    <div className="text-sm text-muted-foreground">50 scans/month + inventory</div>
+                  </div>
+                  <Badge variant="secondary">$19.99/mo</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Dealer</div>
+                    <div className="text-sm text-muted-foreground">Unlimited + POS + API</div>
+                  </div>
+                  <Badge variant="secondary">$99.99/mo</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-primary/10 border border-primary/30">
+                  <div>
+                    <div className="font-semibold text-foreground">Enterprise</div>
+                    <div className="text-sm text-muted-foreground">White-label + custom training</div>
+                  </div>
+                  <Badge>Custom</Badge>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mt-4">
+                Projected 5-8% free-to-paid conversion based on SaaS benchmarks
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Transaction Fees */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Store className="w-5 h-5 text-primary" />
+                Marketplace Transaction Fees
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Fixed-Price Sale</div>
+                    <div className="text-sm text-muted-foreground">Avg. transaction $350</div>
+                  </div>
+                  <Badge variant="secondary">8%</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Auction Sale</div>
+                    <div className="text-sm text-muted-foreground">Avg. transaction $750</div>
+                  </div>
+                  <Badge variant="secondary">10%</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Reserve Fee</div>
+                    <div className="text-sm text-muted-foreground">Optional for auctions</div>
+                  </div>
+                  <Badge variant="secondary">$25 flat</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Featured Listing</div>
+                    <div className="text-sm text-muted-foreground">Premium placement</div>
+                  </div>
+                  <Badge variant="secondary">$15 flat</Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* B2B Services */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-primary" />
+                B2B / Enterprise Services
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">API Access</div>
+                    <div className="text-sm text-muted-foreground">Auction houses, pawn shops</div>
+                  </div>
+                  <Badge variant="secondary">$0.25-0.50/scan</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">White-Label Solution</div>
+                    <div className="text-sm text-muted-foreground">Insurance, banks</div>
+                  </div>
+                  <Badge variant="secondary">$2,500+/mo</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Custom Model Training</div>
+                    <div className="text-sm text-muted-foreground">Specialty dealers</div>
+                  </div>
+                  <Badge variant="secondary">$10,000+</Badge>
+                </div>
+                <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
+                  <div>
+                    <div className="font-semibold text-foreground">Auth Certificates</div>
+                    <div className="text-sm text-muted-foreground">All users</div>
+                  </div>
+                  <Badge variant="secondary">$5-15 each</Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Revenue Mix */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <PieChart className="w-5 h-5 text-primary" />
+                Projected Revenue Mix
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-foreground">AI Scan Subscriptions</span>
+                    <span className="text-muted-foreground">35%</span>
+                  </div>
+                  <Progress value={35} className="h-3" />
+                </div>
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-foreground">Marketplace Commissions</span>
+                    <span className="text-muted-foreground">30%</span>
+                  </div>
+                  <Progress value={30} className="h-3" />
+                </div>
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-foreground">Fractional Asset Fees</span>
+                    <span className="text-muted-foreground">20%</span>
+                  </div>
+                  <Progress value={20} className="h-3" />
+                </div>
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-foreground">Enterprise/API Licensing</span>
+                    <span className="text-muted-foreground">15%</span>
+                  </div>
+                  <Progress value={15} className="h-3" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Financial Projections */}
       <div className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <Badge variant="outline" className="mb-4">
               <BarChart3 className="w-4 h-4 mr-2" />
-              Growth Trajectory
+              Financial Projections
             </Badge>
-            <h2 className="text-3xl font-bold mb-4 text-foreground">Building a Multi-Billion Enterprise</h2>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Growth Trajectory</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our goal is to become the global standard for antique authentication
+              Conservative projections based on market analysis and industry benchmarks
             </p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
             {[
-              { year: "Year 1", revenue: "$425K", milestone: "Platform Launch" },
-              { year: "Year 2", revenue: "$2.8M", milestone: "National Expansion" },
-              { year: "Year 3", revenue: "$12.5M", milestone: "Global Reach" },
-              { year: "Year 5", revenue: "$65M+", milestone: "Market Leader" }
-            ].map((projection, index) => (
+              { year: "Year 1", users: "50,000", subscribers: "2,500", gmv: "$2.5M", revenue: "$425K", phase: "Foundation" },
+              { year: "Year 2", users: "200,000", subscribers: "15,000", gmv: "$15M", revenue: "$2.8M", phase: "Growth" },
+              { year: "Year 3", users: "750,000", subscribers: "60,000", gmv: "$75M", revenue: "$12.5M", phase: "Scale" },
+              { year: "Year 5", users: "2,500,000", subscribers: "250,000", gmv: "$400M", revenue: "$65M", phase: "Maturity" }
+            ].map((data, index) => (
               <Card key={index} className="hover-elevate">
                 <CardContent className="p-6 text-center">
-                  <div className="text-sm text-muted-foreground mb-2">{projection.year}</div>
-                  <div className="text-2xl font-bold text-primary mb-1">{projection.revenue}</div>
-                  <Badge variant="secondary">{projection.milestone}</Badge>
+                  <Badge variant="secondary" className="mb-3">{data.phase}</Badge>
+                  <div className="text-sm text-muted-foreground mb-1">{data.year}</div>
+                  <div className="text-3xl font-bold text-primary mb-4">{data.revenue}</div>
+                  <Separator className="my-3" />
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Users</span>
+                      <span className="font-semibold">{data.users}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Subscribers</span>
+                      <span className="font-semibold">{data.subscribers}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">GMV</span>
+                      <span className="font-semibold">{data.gmv}</span>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* Token Holder Returns */}
+          <Card className="max-w-3xl mx-auto border-primary/30 bg-primary/5">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 justify-center">
+                <Coins className="w-5 h-5 text-primary" />
+                What This Means for Token Holders
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-muted-foreground mb-6">
+                With 15% of profits distributed quarterly to token holders, here's what the pool could look like:
+              </p>
+              <div className="grid grid-cols-4 gap-4">
+                <div>
+                  <div className="text-sm text-muted-foreground">Year 1</div>
+                  <div className="text-xl font-bold text-primary">$63.7K</div>
+                  <div className="text-xs text-muted-foreground">pool</div>
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">Year 2</div>
+                  <div className="text-xl font-bold text-primary">$420K</div>
+                  <div className="text-xs text-muted-foreground">pool</div>
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">Year 3</div>
+                  <div className="text-xl font-bold text-primary">$1.87M</div>
+                  <div className="text-xs text-muted-foreground">pool</div>
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">Year 5</div>
+                  <div className="text-xl font-bold text-primary">$9.75M</div>
+                  <div className="text-xs text-muted-foreground">pool</div>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mt-6">
+                * Distributed proportionally based on token ownership. Your share depends on how many tokens you hold.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Use of Funds */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="mb-4">
+            <Briefcase className="w-4 h-4 mr-2" />
+            Use of Funds
+          </Badge>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">How We'll Use the $1M Raise</h2>
+        </div>
+
+        <div className="grid md:grid-cols-5 gap-6 max-w-5xl mx-auto">
+          {[
+            { label: "AI Development", percentage: 35, description: "Model training, accuracy improvement, new categories", icon: Brain },
+            { label: "Marketing", percentage: 25, description: "User acquisition, brand partnerships, influencer campaigns", icon: Users },
+            { label: "Engineering", percentage: 20, description: "Platform features, mobile apps, infrastructure", icon: Smartphone },
+            { label: "Operations", percentage: 10, description: "Customer support, legal, compliance", icon: Building2 },
+            { label: "Reserve", percentage: 10, description: "Working capital, contingencies", icon: Shield }
+          ].map((item, index) => (
+            <Card key={index} className="text-center">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="w-6 h-6 text-primary" />
+                </div>
+                <div className="text-3xl font-bold text-primary mb-1">{item.percentage}%</div>
+                <div className="font-semibold text-foreground mb-2">{item.label}</div>
+                <p className="text-xs text-muted-foreground">{item.description}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Competitive Advantages */}
+      <div className="bg-muted/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">
+              <Target className="w-4 h-4 mr-2" />
+              Competitive Advantages
+            </Badge>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Why We Win</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Brain className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">Proprietary AI Pipeline</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Continuous improvement through user feedback, brand-specific specialization, 
+                      and expanding counterfeit database. Each scan makes the system smarter.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Network className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">Network Effects</h4>
+                    <p className="text-muted-foreground text-sm">
+                      More users = more training data = better accuracy. More sellers = more buyers = higher GMV. 
+                      More authenticated items = larger reference database.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Layers className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">Vertical Integration</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Authentication feeds directly into marketplace listings. Inventory management creates 
+                      switching costs. Fractional ownership creates long-term engagement.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">First-Mover Advantage</h4>
+                    <p className="text-muted-foreground text-sm">
+                      No major competitor offers AI-powered authentication + marketplace + fractional ownership 
+                      in one platform. Early brand partnerships create defensible moats.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
@@ -412,7 +1205,8 @@ export default function MettiInvestment() {
         <p>
           METTI tokens represent fractional NFT ownership in the Metti Art platform. 
           Token values and distributions are not guaranteed and depend on platform performance. 
-          Digital assets involve risk. This is not financial advice.
+          Digital assets involve risk. This is not financial advice. Projections are estimates 
+          based on market research and industry benchmarks. Actual results may vary.
         </p>
         <p className="mt-2">
           Metti Art - Revolutionizing Antique Authentication Through AI
@@ -430,7 +1224,6 @@ export default function MettiInvestment() {
           </DialogHeader>
           
           <div className="space-y-6 py-4">
-            {/* Wallet Selection */}
             <div className="space-y-3">
               <Label>Select Your Wallet</Label>
               <div className="grid grid-cols-2 gap-3">
@@ -463,7 +1256,6 @@ export default function MettiInvestment() {
 
             {selectedWallet && (
               <>
-                {/* Wallet Address */}
                 <div className="space-y-2">
                   <Label htmlFor="wallet-address">
                     {selectedWallet === 'onfa' ? 'ONFA' : 'MetaMask'} Wallet Address
@@ -477,7 +1269,6 @@ export default function MettiInvestment() {
                   />
                 </div>
 
-                {/* Token Amount */}
                 <div className="space-y-2">
                   <Label htmlFor="token-amount">Number of Tokens (min. 100)</Label>
                   <Input
@@ -491,7 +1282,6 @@ export default function MettiInvestment() {
                   />
                 </div>
 
-                {/* Summary */}
                 <Card className="bg-muted/50">
                   <CardContent className="p-4 space-y-2">
                     <div className="flex justify-between text-sm">
