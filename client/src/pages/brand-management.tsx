@@ -24,8 +24,10 @@ import {
   Lock,
   Scissors,
   ArrowLeft,
-  ArrowRight
+  ArrowRight,
+  BookOpen
 } from "lucide-react";
+import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -476,12 +478,20 @@ export default function BrandManagement() {
       <AppHeader />
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-8">
-          <div className="flex items-center gap-3 mb-6">
-            <Shield className="h-8 w-8 text-primary" />
-            <div>
-              <h1 className="text-2xl font-bold">Brand Category Management</h1>
-              <p className="text-muted-foreground">Train AI to identify authentic vs. counterfeit luxury items</p>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <Shield className="h-8 w-8 text-primary" />
+              <div>
+                <h1 className="text-2xl font-bold">Brand Category Management</h1>
+                <p className="text-muted-foreground">Train AI to identify authentic vs. counterfeit luxury items</p>
+              </div>
             </div>
+            <Link href="/admin/brands/instructions">
+              <Button variant="outline" data-testid="button-view-instructions">
+                <BookOpen className="h-4 w-4 mr-2" />
+                Full Instructions
+              </Button>
+            </Link>
           </div>
 
           {/* Instructions Card */}
