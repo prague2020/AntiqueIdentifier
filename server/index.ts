@@ -133,6 +133,48 @@ app.use((req, res, next) => {
         } catch (error: any) {
           log(`⚠️ ONFA seed error (non-fatal): ${error.message || error}`);
         }
+        
+        // Check and seed brand categories for fake detection training
+        try {
+          const { brandCategories } = await import("@shared/schema");
+          const brandResult = await db.select({ 
+            count: sql<number>`count(*)`
+          }).from(brandCategories);
+          
+          const brandCount = Number(brandResult[0]?.count || 0);
+          
+          if (brandCount === 0) {
+            log("🏷️ No brand categories found - seeding luxury brands...");
+            
+            const luxuryBrands = [
+              { name: "Louis Vuitton", description: "French luxury fashion house and company" },
+              { name: "Gucci", description: "Italian luxury fashion house" },
+              { name: "Chanel", description: "French luxury fashion house" },
+              { name: "Hermès", description: "French luxury goods manufacturer" },
+              { name: "Prada", description: "Italian luxury fashion house" },
+              { name: "Dior", description: "French luxury goods company" },
+              { name: "Burberry", description: "British luxury fashion house" },
+              { name: "Fendi", description: "Italian luxury fashion house" },
+              { name: "Balenciaga", description: "Spanish luxury fashion house" },
+              { name: "Rolex", description: "Swiss luxury watchmaker" },
+              { name: "Cartier", description: "French luxury goods conglomerate" },
+              { name: "Tiffany & Co.", description: "American luxury jewelry company" },
+              { name: "Versace", description: "Italian luxury fashion company" },
+              { name: "Givenchy", description: "French luxury fashion house" },
+              { name: "Saint Laurent", description: "French luxury fashion house" },
+            ];
+            
+            for (const brand of luxuryBrands) {
+              await db.insert(brandCategories).values(brand);
+            }
+            
+            log(`✅ Seeded ${luxuryBrands.length} luxury brand categories!`);
+          } else {
+            log(`🏷️ Found ${brandCount} brand categories`);
+          }
+        } catch (error: any) {
+          log(`⚠️ Brand seed error (non-fatal): ${error.message || error}`);
+        }
       });
     });
   } catch (error: any) {

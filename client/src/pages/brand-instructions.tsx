@@ -81,9 +81,14 @@ export default function BrandInstructions() {
             <CardContent className="space-y-2">
               <div className="flex items-center gap-2">
                 <span className="font-medium">Production URL:</span>
-                <code className="bg-muted px-2 py-1 rounded text-sm">
-                  https://mettiart.live/admin/brands
-                </code>
+                <a 
+                  href="https://mettiart.live/admin/brands" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-muted px-2 py-1 rounded text-sm hover:underline"
+                >
+                  mettiart.live/admin/brands
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-medium">Password:</span>
