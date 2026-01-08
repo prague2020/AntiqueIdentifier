@@ -21,7 +21,10 @@ import {
   X,
   CheckCircle,
   Lock,
-  RefreshCw
+  RefreshCw,
+  Scissors,
+  ArrowLeft,
+  ArrowRight
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -66,7 +69,17 @@ export default function LabelManagement() {
   const [labelToDelete, setLabelToDelete] = useState<BrandLabel | null>(null);
   const [uploadLabelId, setUploadLabelId] = useState<string>("");
   
+  // Split image state
+  const [splitImagePreview, setSplitImagePreview] = useState<string | null>(null);
+  const [splitLeftPreview, setSplitLeftPreview] = useState<string | null>(null);
+  const [splitRightPreview, setSplitRightPreview] = useState<string | null>(null);
+  const [splitRealLabelId, setSplitRealLabelId] = useState<string>("");
+  const [splitFakeLabelId, setSplitFakeLabelId] = useState<string>("");
+  const [isSplitting, setIsSplitting] = useState(false);
+  const [isUploadingSplit, setIsUploadingSplit] = useState(false);
+  
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const splitFileInputRef = useRef<HTMLInputElement>(null);
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -302,6 +315,177 @@ export default function LabelManagement() {
   const confirmDelete = (label: BrandLabel) => {
     setLabelToDelete(label);
     setShowDeleteDialog(true);
+  };
+
+  // Split image handlers
+  const handleSplitFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith('image/')) {
+      toast({
+        title: "Invalid File",
+        description: "Please select an image file",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      setSplitImagePreview(dataUrl);
+      setSplitLeftPreview(null);
+      setSplitRightPreview(null);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSplitImage = () => {
+    if (!splitImagePreview) return;
+    
+    setIsSplitting(true);
+    
+    const img = new Image();
+    img.onload = () => {
+      const halfWidth = Math.floor(img.width / 2);
+      
+      // Create left half canvas (Real)
+      const leftCanvas = document.createElement('canvas');
+      leftCanvas.width = halfWidth;
+      leftCanvas.height = img.height;
+      const leftCtx = leftCanvas.getContext('2d');
+      if (leftCtx) {
+        leftCtx.drawImage(img, 0, 0, halfWidth, img.height, 0, 0, halfWidth, img.height);
+        setSplitLeftPreview(leftCanvas.toDataURL('image/jpeg', 0.9));
+      }
+      
+      // Create right half canvas (Fake)
+      const rightCanvas = document.createElement('canvas');
+      rightCanvas.width = img.width - halfWidth;
+      rightCanvas.height = img.height;
+      const rightCtx = rightCanvas.getContext('2d');
+      if (rightCtx) {
+        rightCtx.drawImage(img, halfWidth, 0, img.width - halfWidth, img.height, 0, 0, img.width - halfWidth, img.height);
+        setSplitRightPreview(rightCanvas.toDataURL('image/jpeg', 0.9));
+      }
+      
+      setIsSplitting(false);
+      toast({
+        title: "Image Split",
+        description: "Image has been split into Real (left) and Fake (right) halves.",
+      });
+    };
+    img.onerror = () => {
+      setIsSplitting(false);
+      toast({
+        title: "Error",
+        description: "Failed to process image",
+        variant: "destructive",
+      });
+    };
+    img.src = splitImagePreview;
+  };
+
+  const dataURLtoBlob = (dataURL: string): Blob => {
+    const arr = dataURL.split(',');
+    const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/jpeg';
+    const bstr = atob(arr[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) {
+      u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new Blob([u8arr], { type: mime });
+  };
+
+  const handleUploadSplitImages = async () => {
+    if (!splitLeftPreview || !splitRightPreview) {
+      toast({
+        title: "Split First",
+        description: "Please split the image first",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!splitRealLabelId || !splitFakeLabelId) {
+      toast({
+        title: "Labels Required",
+        description: "Please select labels for both Real and Fake images",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsUploadingSplit(true);
+    
+    try {
+      // Upload Real (left) image
+      const leftBlob = dataURLtoBlob(splitLeftPreview);
+      const leftFormData = new FormData();
+      leftFormData.append('image', leftBlob, 'real_image.jpg');
+      
+      const leftResponse = await fetch(`/api/brand-labels/${splitRealLabelId}/samples`, {
+        method: 'POST',
+        body: leftFormData,
+        credentials: 'include',
+      });
+      
+      if (!leftResponse.ok) {
+        throw new Error('Failed to upload Real image');
+      }
+      
+      // Upload Fake (right) image
+      const rightBlob = dataURLtoBlob(splitRightPreview);
+      const rightFormData = new FormData();
+      rightFormData.append('image', rightBlob, 'fake_image.jpg');
+      
+      const rightResponse = await fetch(`/api/brand-labels/${splitFakeLabelId}/samples`, {
+        method: 'POST',
+        body: rightFormData,
+        credentials: 'include',
+      });
+      
+      if (!rightResponse.ok) {
+        throw new Error('Failed to upload Fake image');
+      }
+      
+      // Clear state and refresh
+      queryClient.invalidateQueries({ queryKey: ['/api/brand-labels'] });
+      setSplitImagePreview(null);
+      setSplitLeftPreview(null);
+      setSplitRightPreview(null);
+      setSplitRealLabelId("");
+      setSplitFakeLabelId("");
+      if (splitFileInputRef.current) {
+        splitFileInputRef.current.value = "";
+      }
+      
+      toast({
+        title: "Images Uploaded",
+        description: "Both Real and Fake images have been uploaded successfully.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Upload Failed",
+        description: error.message || "Failed to upload split images",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUploadingSplit(false);
+    }
+  };
+
+  const clearSplitState = () => {
+    setSplitImagePreview(null);
+    setSplitLeftPreview(null);
+    setSplitRightPreview(null);
+    setSplitRealLabelId("");
+    setSplitFakeLabelId("");
+    if (splitFileInputRef.current) {
+      splitFileInputRef.current.value = "";
+    }
   };
 
   if (!isAuthorized) {
@@ -617,6 +801,170 @@ export default function LabelManagement() {
               </CardContent>
             </Card>
           </div>
+
+          {/* Split Image Tool */}
+          <Card className="mt-6">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2">
+                <Scissors className="h-5 w-5" />
+                Split Side-by-Side Image
+              </CardTitle>
+              <CardDescription>
+                Upload comparison photos with Real on left, Fake on right. The tool will split them into separate training images.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Upload and Split Section */}
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label>Upload Side-by-Side Image</Label>
+                    <div className="border-2 border-dashed rounded-lg p-6 text-center">
+                      <input
+                        ref={splitFileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleSplitFileSelect}
+                        className="hidden"
+                        id="split-file-upload"
+                        data-testid="input-split-file-upload"
+                      />
+                      <label
+                        htmlFor="split-file-upload"
+                        className="cursor-pointer flex flex-col items-center"
+                      >
+                        <Scissors className="h-12 w-12 text-muted-foreground mb-2" />
+                        <span className="text-sm text-muted-foreground">
+                          Click to upload a side-by-side comparison image
+                        </span>
+                        <span className="text-xs text-muted-foreground mt-1">
+                          Real on LEFT, Fake on RIGHT
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {splitImagePreview && (
+                    <div className="space-y-2">
+                      <Label>Original Image</Label>
+                      <div className="relative rounded-lg overflow-hidden border">
+                        <img
+                          src={splitImagePreview}
+                          alt="Original side-by-side"
+                          className="w-full h-auto max-h-48 object-contain"
+                        />
+                        <Button
+                          size="icon"
+                          variant="destructive"
+                          className="absolute top-2 right-2 h-6 w-6"
+                          onClick={clearSplitState}
+                          data-testid="button-clear-split"
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                      <Button
+                        onClick={handleSplitImage}
+                        disabled={isSplitting || !!splitLeftPreview}
+                        className="w-full"
+                        data-testid="button-split-image"
+                      >
+                        {isSplitting ? (
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                          <Scissors className="h-4 w-4 mr-2" />
+                        )}
+                        Split Image
+                      </Button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Split Results Section */}
+                <div className="space-y-4">
+                  {splitLeftPreview && splitRightPreview ? (
+                    <>
+                      <div className="grid grid-cols-2 gap-4">
+                        {/* Real (Left) Half */}
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <ArrowLeft className="h-4 w-4 text-green-500" />
+                            <Label className="text-green-600 font-medium">Real (Left)</Label>
+                          </div>
+                          <div className="rounded-lg overflow-hidden border border-green-500">
+                            <img
+                              src={splitLeftPreview}
+                              alt="Real (left half)"
+                              className="w-full h-32 object-cover"
+                            />
+                          </div>
+                          <Select value={splitRealLabelId} onValueChange={setSplitRealLabelId}>
+                            <SelectTrigger data-testid="select-split-real-label">
+                              <SelectValue placeholder="Select label for Real..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {labels?.map((label) => (
+                                <SelectItem key={label.id} value={label.id.toString()}>
+                                  {label.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* Fake (Right) Half */}
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <ArrowRight className="h-4 w-4 text-red-500" />
+                            <Label className="text-red-600 font-medium">Fake (Right)</Label>
+                          </div>
+                          <div className="rounded-lg overflow-hidden border border-red-500">
+                            <img
+                              src={splitRightPreview}
+                              alt="Fake (right half)"
+                              className="w-full h-32 object-cover"
+                            />
+                          </div>
+                          <Select value={splitFakeLabelId} onValueChange={setSplitFakeLabelId}>
+                            <SelectTrigger data-testid="select-split-fake-label">
+                              <SelectValue placeholder="Select label for Fake..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {labels?.map((label) => (
+                                <SelectItem key={label.id} value={label.id.toString()}>
+                                  {label.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <Button
+                        onClick={handleUploadSplitImages}
+                        disabled={isUploadingSplit || !splitRealLabelId || !splitFakeLabelId}
+                        className="w-full"
+                        data-testid="button-upload-split"
+                      >
+                        {isUploadingSplit ? (
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                          <Upload className="h-4 w-4 mr-2" />
+                        )}
+                        Upload Both Images
+                      </Button>
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full py-8 text-muted-foreground">
+                      <Scissors className="h-12 w-12 mb-4 opacity-50" />
+                      <p className="text-center">Upload an image and click "Split" to see the results</p>
+                      <p className="text-sm text-center mt-1">Each half will be saved with its own label</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
 
