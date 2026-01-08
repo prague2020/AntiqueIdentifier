@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample } from "@shared/schema";
 import { eq, and, ne, sql } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -3892,6 +3892,319 @@ ${html}
     } catch (error) {
       console.error("Error purchasing NFT:", error);
       res.status(500).json({ message: "Failed to purchase NFT" });
+    }
+  });
+
+  // ============================================
+  // Brand Label Management for Fake Detection
+  // ============================================
+  
+  // Get all brand labels with sample counts
+  app.get('/api/brand-labels', async (req, res) => {
+    try {
+      const labels = await db
+        .select({
+          id: brandLabels.id,
+          name: brandLabels.name,
+          nyckelLabelId: brandLabels.nyckelLabelId,
+          category: brandLabels.category,
+          createdAt: brandLabels.createdAt,
+        })
+        .from(brandLabels)
+        .orderBy(brandLabels.name);
+
+      // Get sample counts for each label
+      const labelsWithCounts = await Promise.all(
+        labels.map(async (label) => {
+          const [countResult] = await db
+            .select({ count: sql<number>`count(*)::int` })
+            .from(trainingSamples)
+            .where(eq(trainingSamples.labelId, label.id));
+          return { ...label, sampleCount: countResult?.count || 0 };
+        })
+      );
+
+      res.json(labelsWithCounts);
+    } catch (error) {
+      console.error('Error fetching brand labels:', error);
+      res.status(500).json({ message: 'Failed to fetch labels' });
+    }
+  });
+
+  // Create a new brand label
+  app.post('/api/brand-labels', isAuthenticated, async (req: any, res) => {
+    try {
+      const { name, category } = req.body;
+      
+      if (!name || typeof name !== 'string' || name.trim().length === 0) {
+        return res.status(400).json({ message: 'Label name is required' });
+      }
+
+      // Check if label already exists
+      const [existing] = await db
+        .select()
+        .from(brandLabels)
+        .where(eq(brandLabels.name, name.trim()));
+
+      if (existing) {
+        return res.status(400).json({ message: 'Label with this name already exists' });
+      }
+
+      // Create label in Nyckel first
+      let nyckelLabelId: string | undefined;
+      try {
+        const nyckelLabel = await nyckelClient.createLabel(name.trim());
+        nyckelLabelId = nyckelLabel.id;
+        console.log(`Created Nyckel label: ${name} with ID: ${nyckelLabelId}`);
+      } catch (nyckelError) {
+        console.error('Error creating Nyckel label:', nyckelError);
+        // Continue even if Nyckel fails - we can sync later
+      }
+
+      // Create in database
+      const [newLabel] = await db
+        .insert(brandLabels)
+        .values({
+          name: name.trim(),
+          category: category || null,
+          nyckelLabelId: nyckelLabelId || null,
+        })
+        .returning();
+
+      res.json({ ...newLabel, sampleCount: 0 });
+    } catch (error) {
+      console.error('Error creating brand label:', error);
+      res.status(500).json({ message: 'Failed to create label' });
+    }
+  });
+
+  // Update a brand label
+  app.patch('/api/brand-labels/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const labelId = parseInt(req.params.id);
+      const { name, category } = req.body;
+
+      if (!name || typeof name !== 'string' || name.trim().length === 0) {
+        return res.status(400).json({ message: 'Label name is required' });
+      }
+
+      // Check if label exists
+      const [existing] = await db
+        .select()
+        .from(brandLabels)
+        .where(eq(brandLabels.id, labelId));
+
+      if (!existing) {
+        return res.status(404).json({ message: 'Label not found' });
+      }
+
+      // Check for name conflict
+      const [conflict] = await db
+        .select()
+        .from(brandLabels)
+        .where(and(eq(brandLabels.name, name.trim()), ne(brandLabels.id, labelId)));
+
+      if (conflict) {
+        return res.status(400).json({ message: 'Another label with this name already exists' });
+      }
+
+      // Update in database
+      const [updated] = await db
+        .update(brandLabels)
+        .set({
+          name: name.trim(),
+          category: category || null,
+          updatedAt: new Date(),
+        })
+        .where(eq(brandLabels.id, labelId))
+        .returning();
+
+      res.json(updated);
+    } catch (error) {
+      console.error('Error updating brand label:', error);
+      res.status(500).json({ message: 'Failed to update label' });
+    }
+  });
+
+  // Delete a brand label
+  app.delete('/api/brand-labels/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const labelId = parseInt(req.params.id);
+
+      // Check if label exists
+      const [existing] = await db
+        .select()
+        .from(brandLabels)
+        .where(eq(brandLabels.id, labelId));
+
+      if (!existing) {
+        return res.status(404).json({ message: 'Label not found' });
+      }
+
+      // Delete from Nyckel if we have the ID
+      if (existing.nyckelLabelId) {
+        try {
+          await nyckelClient.deleteLabel(existing.nyckelLabelId);
+          console.log(`Deleted Nyckel label: ${existing.nyckelLabelId}`);
+        } catch (nyckelError) {
+          console.error('Error deleting Nyckel label:', nyckelError);
+          // Continue even if Nyckel fails
+        }
+      }
+
+      // Delete from database (cascade will handle training samples)
+      await db.delete(brandLabels).where(eq(brandLabels.id, labelId));
+
+      res.json({ message: 'Label deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting brand label:', error);
+      res.status(500).json({ message: 'Failed to delete label' });
+    }
+  });
+
+  // Get training samples for a label
+  app.get('/api/brand-labels/:id/samples', async (req, res) => {
+    try {
+      const labelId = parseInt(req.params.id);
+
+      const samples = await db
+        .select()
+        .from(trainingSamples)
+        .where(eq(trainingSamples.labelId, labelId))
+        .orderBy(trainingSamples.createdAt);
+
+      res.json(samples);
+    } catch (error) {
+      console.error('Error fetching training samples:', error);
+      res.status(500).json({ message: 'Failed to fetch samples' });
+    }
+  });
+
+  // Upload a training sample with label
+  app.post('/api/brand-labels/:id/samples', isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      const labelId = parseInt(req.params.id);
+      const userId = req.user?.id;
+
+      if (!req.file) {
+        return res.status(400).json({ message: 'Image file is required' });
+      }
+
+      // Check if label exists
+      const [label] = await db
+        .select()
+        .from(brandLabels)
+        .where(eq(brandLabels.id, labelId));
+
+      if (!label) {
+        return res.status(404).json({ message: 'Label not found' });
+      }
+
+      // Convert image to base64 data URI
+      const base64Image = req.file.buffer.toString('base64');
+      const dataUri = `data:${req.file.mimetype};base64,${base64Image}`;
+
+      // Upload to Nyckel with annotation if we have the label ID
+      let nyckelSampleId: string | undefined;
+      if (label.nyckelLabelId) {
+        try {
+          nyckelSampleId = await nyckelClient.addSampleWithAnnotation(
+            dataUri,
+            label.nyckelLabelId,
+            `sample_${Date.now()}`
+          );
+          console.log(`Uploaded sample to Nyckel with ID: ${nyckelSampleId}`);
+        } catch (nyckelError) {
+          console.error('Error uploading to Nyckel:', nyckelError);
+          // Continue even if Nyckel fails
+        }
+      }
+
+      // Store in database
+      const [newSample] = await db
+        .insert(trainingSamples)
+        .values({
+          labelId,
+          imageUrl: dataUri,
+          nyckelSampleId: nyckelSampleId || null,
+          uploadedBy: userId || null,
+        })
+        .returning();
+
+      res.json(newSample);
+    } catch (error) {
+      console.error('Error uploading training sample:', error);
+      res.status(500).json({ message: 'Failed to upload sample' });
+    }
+  });
+
+  // Delete a training sample
+  app.delete('/api/training-samples/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const sampleId = parseInt(req.params.id);
+
+      // Check if sample exists
+      const [existing] = await db
+        .select()
+        .from(trainingSamples)
+        .where(eq(trainingSamples.id, sampleId));
+
+      if (!existing) {
+        return res.status(404).json({ message: 'Sample not found' });
+      }
+
+      // Delete from Nyckel if we have the sample ID
+      if (existing.nyckelSampleId) {
+        try {
+          await nyckelClient.deleteSample(existing.nyckelSampleId);
+          console.log(`Deleted Nyckel sample: ${existing.nyckelSampleId}`);
+        } catch (nyckelError) {
+          console.error('Error deleting Nyckel sample:', nyckelError);
+          // Continue even if Nyckel fails
+        }
+      }
+
+      // Delete from database
+      await db.delete(trainingSamples).where(eq(trainingSamples.id, sampleId));
+
+      res.json({ message: 'Sample deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting training sample:', error);
+      res.status(500).json({ message: 'Failed to delete sample' });
+    }
+  });
+
+  // Sync labels with Nyckel
+  app.post('/api/brand-labels/sync-nyckel', isAuthenticated, async (req: any, res) => {
+    try {
+      // Get labels from Nyckel
+      const nyckelLabels = await nyckelClient.getLabels();
+      
+      // Get our local labels
+      const localLabels = await db.select().from(brandLabels);
+      
+      // Update local labels with Nyckel IDs if they match by name
+      for (const localLabel of localLabels) {
+        const matchingNyckel = nyckelLabels.find(
+          nl => nl.name.toLowerCase() === localLabel.name.toLowerCase()
+        );
+        
+        if (matchingNyckel && localLabel.nyckelLabelId !== matchingNyckel.id) {
+          await db
+            .update(brandLabels)
+            .set({ nyckelLabelId: matchingNyckel.id, updatedAt: new Date() })
+            .where(eq(brandLabels.id, localLabel.id));
+        }
+      }
+
+      res.json({ 
+        message: 'Labels synced with Nyckel',
+        nyckelLabels: nyckelLabels.length,
+        localLabels: localLabels.length,
+      });
+    } catch (error) {
+      console.error('Error syncing with Nyckel:', error);
+      res.status(500).json({ message: 'Failed to sync with Nyckel' });
     }
   });
 
