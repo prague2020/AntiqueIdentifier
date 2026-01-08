@@ -3932,7 +3932,7 @@ ${html}
   });
 
   // Create a new brand label
-  app.post('/api/brand-labels', isAuthenticated, async (req: any, res) => {
+  app.post('/api/brand-labels', async (req: any, res) => {
     try {
       const { name, category } = req.body;
       
@@ -3979,7 +3979,7 @@ ${html}
   });
 
   // Update a brand label
-  app.patch('/api/brand-labels/:id', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/brand-labels/:id', async (req: any, res) => {
     try {
       const labelId = parseInt(req.params.id);
       const { name, category } = req.body;
@@ -4027,7 +4027,7 @@ ${html}
   });
 
   // Delete a brand label
-  app.delete('/api/brand-labels/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/brand-labels/:id', async (req: any, res) => {
     try {
       const labelId = parseInt(req.params.id);
 
@@ -4081,7 +4081,7 @@ ${html}
   });
 
   // Upload a training sample with label
-  app.post('/api/brand-labels/:id/samples', isAuthenticated, upload.single('image'), async (req: any, res) => {
+  app.post('/api/brand-labels/:id/samples', upload.single('image'), async (req: any, res) => {
     try {
       const labelId = parseInt(req.params.id);
       const userId = req.user?.id;
@@ -4139,7 +4139,7 @@ ${html}
   });
 
   // Delete a training sample
-  app.delete('/api/training-samples/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/training-samples/:id', async (req: any, res) => {
     try {
       const sampleId = parseInt(req.params.id);
 
@@ -4175,7 +4175,7 @@ ${html}
   });
 
   // Sync labels with Nyckel
-  app.post('/api/brand-labels/sync-nyckel', isAuthenticated, async (req: any, res) => {
+  app.post('/api/brand-labels/sync-nyckel', async (req: any, res) => {
     try {
       // Get labels from Nyckel
       const nyckelLabels = await nyckelClient.getLabels();
