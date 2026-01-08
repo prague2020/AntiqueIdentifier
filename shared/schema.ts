@@ -972,3 +972,58 @@ export type EmailCampaignWithStats = EmailCampaign & {
   totalRecipients?: number;
   successRate?: number;
 };
+
+// Brand Labels for Fake Detection Training
+export const brandLabels = pgTable("brand_labels", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar("name", { length: 255 }).notNull().unique(),
+  nyckelLabelId: varchar("nyckel_label_id", { length: 255 }),
+  category: varchar("category", { length: 100 }),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type BrandLabel = typeof brandLabels.$inferSelect;
+export type InsertBrandLabel = typeof brandLabels.$inferInsert;
+
+export const insertBrandLabelSchema = createInsertSchema(brandLabels).omit({
+  id: true,
+  nyckelLabelId: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+// Training Samples - Photos with assigned labels for AI training
+export const trainingSamples = pgTable("training_samples", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  labelId: integer("label_id").references(() => brandLabels.id, { onDelete: 'cascade' }),
+  imageUrl: text("image_url").notNull(),
+  nyckelSampleId: varchar("nyckel_sample_id", { length: 255 }),
+  uploadedBy: varchar("uploaded_by").references(() => users.id, { onDelete: 'set null' }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type TrainingSample = typeof trainingSamples.$inferSelect;
+export type InsertTrainingSample = typeof trainingSamples.$inferInsert;
+
+export const insertTrainingSampleSchema = createInsertSchema(trainingSamples).omit({
+  id: true,
+  nyckelSampleId: true,
+  createdAt: true,
+});
+
+// Relations
+export const brandLabelsRelations = relations(brandLabels, ({ many }) => ({
+  samples: many(trainingSamples),
+}));
+
+export const trainingSamplesRelations = relations(trainingSamples, ({ one }) => ({
+  label: one(brandLabels, {
+    fields: [trainingSamples.labelId],
+    references: [brandLabels.id],
+  }),
+  uploader: one(users, {
+    fields: [trainingSamples.uploadedBy],
+    references: [users.id],
+  }),
+}));
