@@ -486,12 +486,20 @@ export default function BrandManagement() {
                 <p className="text-muted-foreground">Train AI to identify authentic vs. counterfeit luxury items</p>
               </div>
             </div>
-            <Link href="/admin/brands/instructions">
-              <Button variant="outline" data-testid="button-view-instructions">
-                <BookOpen className="h-4 w-4 mr-2" />
-                Full Instructions
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/admin/labels">
+                <Button variant="outline" data-testid="button-label-management">
+                  <Tag className="h-4 w-4 mr-2" />
+                  Label Management
+                </Button>
+              </Link>
+              <Link href="/admin/brands/instructions">
+                <Button variant="outline" data-testid="button-view-instructions">
+                  <BookOpen className="h-4 w-4 mr-2" />
+                  Full Instructions
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* Instructions Card */}
