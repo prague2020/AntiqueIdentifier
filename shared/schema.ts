@@ -976,9 +976,11 @@ export type EmailCampaignWithStats = EmailCampaign & {
 // Brand Labels for Fake Detection Training
 export const brandLabels = pgTable("brand_labels", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar("name", { length: 255 }).notNull().unique(),
+  name: varchar("name", { length: 255 }).notNull(),
+  brandId: integer("brand_id").references(() => brandCategories.id, { onDelete: 'cascade' }),
   nyckelLabelId: varchar("nyckel_label_id", { length: 255 }),
-  category: varchar("category", { length: 100 }),
+  isAuthentic: boolean("is_authentic").default(true), // true = real, false = fake
+  category: varchar("category", { length: 100 }), // product type: "Speedy 25", "Neverfull", "General"
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -1013,7 +1015,11 @@ export const insertTrainingSampleSchema = createInsertSchema(trainingSamples).om
 });
 
 // Relations
-export const brandLabelsRelations = relations(brandLabels, ({ many }) => ({
+export const brandLabelsRelations = relations(brandLabels, ({ one, many }) => ({
+  brand: one(brandCategories, {
+    fields: [brandLabels.brandId],
+    references: [brandCategories.id],
+  }),
   samples: many(trainingSamples),
 }));
 

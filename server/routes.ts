@@ -4,7 +4,7 @@ import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
 import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample } from "@shared/schema";
-import { eq, and, ne, sql } from "drizzle-orm";
+import { eq, and, ne, sql, inArray } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
 // Middleware to check if user is authenticated
@@ -3899,19 +3899,29 @@ ${html}
   // Brand Label Management for Fake Detection
   // ============================================
   
-  // Get all brand labels with sample counts
+  // Get all brand labels with sample counts (optionally filtered by brandId)
   app.get('/api/brand-labels', async (req, res) => {
     try {
-      const labels = await db
+      const { brandId } = req.query;
+      
+      let query = db
         .select({
           id: brandLabels.id,
           name: brandLabels.name,
+          brandId: brandLabels.brandId,
           nyckelLabelId: brandLabels.nyckelLabelId,
+          isAuthentic: brandLabels.isAuthentic,
           category: brandLabels.category,
           createdAt: brandLabels.createdAt,
         })
-        .from(brandLabels)
-        .orderBy(brandLabels.name);
+        .from(brandLabels);
+
+      let labels;
+      if (brandId) {
+        labels = await query.where(eq(brandLabels.brandId, parseInt(brandId as string))).orderBy(brandLabels.name);
+      } else {
+        labels = await query.orderBy(brandLabels.name);
+      }
 
       // Get sample counts for each label
       const labelsWithCounts = await Promise.all(
@@ -3930,24 +3940,176 @@ ${html}
       res.status(500).json({ message: 'Failed to fetch labels' });
     }
   });
+  
+  // Get all training samples for a brand (filtered by labels belonging to that brand)
+  app.get('/api/brand-labels/samples', async (req, res) => {
+    try {
+      const { brandId } = req.query;
+      
+      if (!brandId) {
+        return res.status(400).json({ message: 'brandId is required' });
+      }
+
+      // Get all labels for this brand
+      const brandLabelIds = await db
+        .select({ id: brandLabels.id })
+        .from(brandLabels)
+        .where(eq(brandLabels.brandId, parseInt(brandId as string)));
+
+      if (brandLabelIds.length === 0) {
+        return res.json([]);
+      }
+
+      const labelIds = brandLabelIds.map(l => l.id);
+      
+      const samples = await db
+        .select({
+          id: trainingSamples.id,
+          labelId: trainingSamples.labelId,
+          imageUrl: trainingSamples.imageUrl,
+          nyckelSampleId: trainingSamples.nyckelSampleId,
+          createdAt: trainingSamples.createdAt,
+        })
+        .from(trainingSamples)
+        .where(inArray(trainingSamples.labelId, labelIds))
+        .orderBy(trainingSamples.createdAt);
+
+      res.json(samples);
+    } catch (error) {
+      console.error('Error fetching brand samples:', error);
+      res.status(500).json({ message: 'Failed to fetch samples' });
+    }
+  });
+  
+  // Add a training sample (not tied to a specific label path)
+  app.post('/api/brand-labels/samples', upload.single('image'), async (req: any, res) => {
+    try {
+      const { labelId, imageUrl } = req.body;
+      const userId = req.user?.id;
+
+      if (!labelId) {
+        return res.status(400).json({ message: 'labelId is required' });
+      }
+
+      // Get the label info
+      const [label] = await db
+        .select()
+        .from(brandLabels)
+        .where(eq(brandLabels.id, parseInt(labelId)));
+
+      if (!label) {
+        return res.status(404).json({ message: 'Label not found' });
+      }
+
+      let finalImageUrl: string;
+      if (req.file) {
+        const base64 = req.file.buffer.toString('base64');
+        finalImageUrl = `data:${req.file.mimetype};base64,${base64}`;
+      } else if (imageUrl) {
+        finalImageUrl = imageUrl;
+      } else {
+        return res.status(400).json({ message: 'Image file or URL is required' });
+      }
+
+      // Upload to Nyckel if label has nyckelLabelId
+      let nyckelSampleId: string | null = null;
+      if (label.nyckelLabelId) {
+        try {
+          nyckelSampleId = await nyckelClient.addSampleWithAnnotation(
+            finalImageUrl,
+            label.nyckelLabelId,
+            `label=${label.name}_${Date.now()}`
+          );
+        } catch (nyckelError) {
+          console.error('Error uploading to Nyckel:', nyckelError);
+        }
+      }
+
+      // Save to database
+      const [newSample] = await db
+        .insert(trainingSamples)
+        .values({
+          labelId: parseInt(labelId),
+          imageUrl: finalImageUrl,
+          nyckelSampleId,
+          uploadedBy: userId || null,
+        })
+        .returning();
+
+      res.json(newSample);
+    } catch (error) {
+      console.error('Error adding training sample:', error);
+      res.status(500).json({ message: 'Failed to add sample' });
+    }
+  });
+  
+  // Update a sample's label
+  app.patch('/api/brand-labels/samples/:id', async (req: any, res) => {
+    try {
+      const sampleId = parseInt(req.params.id);
+      const { labelId } = req.body;
+
+      if (!labelId) {
+        return res.status(400).json({ message: 'labelId is required' });
+      }
+
+      const [updated] = await db
+        .update(trainingSamples)
+        .set({ labelId: parseInt(labelId) })
+        .where(eq(trainingSamples.id, sampleId))
+        .returning();
+
+      if (!updated) {
+        return res.status(404).json({ message: 'Sample not found' });
+      }
+
+      res.json(updated);
+    } catch (error) {
+      console.error('Error updating sample label:', error);
+      res.status(500).json({ message: 'Failed to update sample' });
+    }
+  });
+  
+  // Delete a training sample
+  app.delete('/api/brand-labels/samples/:id', async (req: any, res) => {
+    try {
+      const sampleId = parseInt(req.params.id);
+
+      // Get sample to check for Nyckel ID
+      const [sample] = await db
+        .select()
+        .from(trainingSamples)
+        .where(eq(trainingSamples.id, sampleId));
+
+      if (!sample) {
+        return res.status(404).json({ message: 'Sample not found' });
+      }
+
+      // Delete from Nyckel if we have the ID
+      if (sample.nyckelSampleId) {
+        try {
+          await nyckelClient.deleteSample(sample.nyckelSampleId);
+        } catch (nyckelError) {
+          console.error('Error deleting from Nyckel:', nyckelError);
+        }
+      }
+
+      await db.delete(trainingSamples).where(eq(trainingSamples.id, sampleId));
+
+      res.json({ message: 'Sample deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting sample:', error);
+      res.status(500).json({ message: 'Failed to delete sample' });
+    }
+  });
 
   // Create a new brand label
   app.post('/api/brand-labels', async (req: any, res) => {
     try {
-      const { name, category } = req.body;
+      const { name, category, brandId, isAuthentic } = req.body;
       
       if (!name || typeof name !== 'string' || name.trim().length === 0) {
         return res.status(400).json({ message: 'Label name is required' });
-      }
-
-      // Check if label already exists
-      const [existing] = await db
-        .select()
-        .from(brandLabels)
-        .where(eq(brandLabels.name, name.trim()));
-
-      if (existing) {
-        return res.status(400).json({ message: 'Label with this name already exists' });
       }
 
       // Create label in Nyckel first
@@ -3967,6 +4129,8 @@ ${html}
         .values({
           name: name.trim(),
           category: category || null,
+          brandId: brandId ? parseInt(brandId) : null,
+          isAuthentic: isAuthentic !== undefined ? isAuthentic : true,
           nyckelLabelId: nyckelLabelId || null,
         })
         .returning();
