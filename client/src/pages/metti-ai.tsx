@@ -108,8 +108,7 @@ export default function MettiAI() {
           </h1>
           
           <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
-            Own tokens in the AI platform revolutionizing authentication for antiques, art, and luxury brands. 
-            Our three-tier AI detects counterfeits across the $500+ billion collectibles and luxury goods market. 
+            Own tokens in the AI platform revolutionizing the $50 billion antiques market. 
             Token holders receive quarterly profit distributions directly to their wallet.
           </p>
           
@@ -264,8 +263,8 @@ export default function MettiAI() {
             </Badge>
             <h2 className="text-3xl font-bold mb-4 text-foreground">The Platform Behind the Token</h2>
             <p className="text-muted-foreground max-w-3xl mx-auto">
-              Metti Art is a comprehensive digital platform ecosystem revolutionizing authentication for antiques, 
-              art, and luxury brands through AI-powered fake detection, marketplace services, and fractional asset ownership.
+              Metti Art is a comprehensive digital platform ecosystem revolutionizing the antiques, art, and collectibles 
+              market through AI-powered identification, marketplace services, and fractional asset ownership.
             </p>
           </div>
 
@@ -279,9 +278,9 @@ export default function MettiAI() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Democratize access to the antiques, art, and luxury goods markets by solving the authentication problem that has 
-                  historically required expensive human experts. Our AI detects counterfeit luxury brands like Louis Vuitton, 
-                  Gucci, and Chanel while creating revenue through marketplace commissions and fractional ownership.
+                  Democratize access to the antiques, art, and collectibles market by solving the identification problem that has 
+                  historically required expensive human experts, while creating new revenue streams through 
+                  marketplace commissions, fractional ownership, and luxury brand fraud detection services.
                 </p>
               </CardContent>
             </Card>
@@ -295,9 +294,9 @@ export default function MettiAI() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Become the global standard for authentication of antiques, art, and luxury brands. We envision a world where 
-                  anyone can confidently verify authenticity with AI-powered trust - making the 
-                  $500+ billion collectibles and luxury goods market accessible to everyone, not just experts.
+                  Become the global standard for antique, art, and collectible identification. We envision a world where 
+                  anyone can confidently buy, sell, and collect with AI-powered trust - making the 
+                  $50+ billion market accessible to everyone, not just experts.
                 </p>
               </CardContent>
             </Card>
@@ -322,9 +321,9 @@ export default function MettiAI() {
           {/* User Journey Steps */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
             {[
-              { step: 1, icon: Camera, title: "Take a Photo", desc: "Snap a picture of any antique, art, or luxury item" },
+              { step: 1, icon: Camera, title: "Take a Photo", desc: "Snap a picture of any antique, art, or collectible" },
               { step: 2, icon: Brain, title: "AI Identifies", desc: "Instantly know what it is and what it's worth" },
-              { step: 3, icon: ShieldCheck, title: "Fake Detection", desc: "AI detects counterfeit antiques and luxury brands" },
+              { step: 3, icon: ShieldCheck, title: "Fake Detection", desc: "AI tells you if it's authentic or counterfeit" },
               { step: 4, icon: Briefcase, title: "Add to Portfolio", desc: "One tap to save to your private collection" },
               { step: 5, icon: Gavel, title: "List for Sale", desc: "Ready-made listings for marketplace or auction" },
               { step: 6, icon: DollarSign, title: "Get Paid", desc: "Secure payments with Stripe integration" }
@@ -441,8 +440,8 @@ export default function MettiAI() {
               },
               {
                 icon: Shield,
-                title: "Luxury Brand Counterfeiting",
-                description: "Fake Louis Vuitton, Gucci, Chanel, and other luxury brands cost consumers $500B+ annually with no easy verification"
+                title: "Fraud Prevalence",
+                description: "Counterfeit goods and fake antiques cost consumers billions annually with no easy way to verify"
               },
               {
                 icon: TrendingUp,
@@ -574,9 +573,9 @@ export default function MettiAI() {
             <Brain className="w-4 h-4 mr-2" />
             Core Technology
           </Badge>
-          <h2 className="text-3xl font-bold mb-4 text-foreground">Three-Tier AI Authentication System</h2>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Three-Tier AI Identification System</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Our proprietary cascade architecture identifies and authenticates antiques, art, and luxury brand items with 92%+ accuracy
+            Our proprietary cascade architecture combines multiple AI systems for maximum accuracy
           </p>
         </div>
 
@@ -593,19 +592,19 @@ export default function MettiAI() {
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <span>Custom-trained on antiques, art, and luxury brand items</span>
+                    <span>Custom-trained on antiques, art, and collectibles</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <span>Luxury brand fake detection for Louis Vuitton, Gucci, Chanel, Hermès, and more</span>
+                    <span>Category detection with confidence scoring</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <span>92% minimum threshold for automatic authentication</span>
+                    <span>92% minimum threshold for automatic identification</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <span>Continuously trained with real vs. counterfeit examples</span>
+                    <span>Separate luxury brand fraud detection models</span>
                   </li>
                 </ul>
               </CardContent>
@@ -680,9 +679,9 @@ export default function MettiAI() {
               <Package className="w-4 h-4 mr-2" />
               Platform Ecosystem
             </Badge>
-            <h2 className="text-3xl font-bold mb-4 text-foreground">Complete Authentication & Trading Platform</h2>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Complete Antique Management Platform</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              From identifying antiques, art, and luxury brands to selling them - everything a collector or dealer needs
+              From identification to sale - everything a collector or dealer needs in one place
             </p>
           </div>
 
