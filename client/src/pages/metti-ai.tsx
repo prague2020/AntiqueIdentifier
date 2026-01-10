@@ -1312,6 +1312,112 @@ export default function MettiAI() {
         </div>
       </div>
 
+      {/* Tokenomics */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="mb-4">
+            <PieChart className="w-4 h-4 mr-2" />
+            Tokenomics
+          </Badge>
+          <h2 className="text-3xl font-bold mb-4 text-foreground">Metti Art Token Distribution</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Total Supply: 10,000,000 Metti Art Tokens
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Token Allocation */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Coins className="w-5 h-5 text-primary" />
+                Token Allocation
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {[
+                { label: "Public Sale", percentage: 10, color: "bg-primary", description: "Current offering - $1M raise" },
+                { label: "Team & Founders", percentage: 20, color: "bg-blue-500", description: "4-year vesting, 1-year cliff" },
+                { label: "Platform Reserve", percentage: 30, color: "bg-green-500", description: "Future development & partnerships" },
+                { label: "Community Rewards", percentage: 15, color: "bg-purple-500", description: "User incentives & airdrops" },
+                { label: "Advisors", percentage: 10, color: "bg-orange-500", description: "2-year vesting, 6-month cliff" },
+                { label: "Liquidity Pool", percentage: 15, color: "bg-pink-500", description: "Exchange listings & trading" }
+              ].map((item, index) => (
+                <div key={index} className="space-y-1">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-foreground">{item.label}</span>
+                    <span className="text-sm font-bold text-primary">{item.percentage}%</span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div className={`${item.color} h-2 rounded-full`} style={{ width: `${item.percentage}%` }} />
+                  </div>
+                  <p className="text-xs text-muted-foreground">{item.description}</p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* Token Utility & Vesting */}
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  Token Utility
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {[
+                  "Quarterly profit share distributions (15% of net revenue)",
+                  "Governance voting on platform decisions",
+                  "Reduced marketplace transaction fees",
+                  "Priority access to premium auctions",
+                  "Early access to fractional asset offerings",
+                  "Staking rewards for long-term holders"
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                    <span className="text-sm text-muted-foreground">{item}</span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-primary" />
+                  Vesting Schedule
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Public Sale</span>
+                    <span className="font-medium">No lock-up</span>
+                  </div>
+                  <Separator />
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Team & Founders</span>
+                    <span className="font-medium">48 months (12mo cliff)</span>
+                  </div>
+                  <Separator />
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Advisors</span>
+                    <span className="font-medium">24 months (6mo cliff)</span>
+                  </div>
+                  <Separator />
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Community</span>
+                    <span className="font-medium">Released over 36 months</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+
       {/* Use of Funds - Keep but continue from here */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
