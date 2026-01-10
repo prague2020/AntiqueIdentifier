@@ -1336,9 +1336,9 @@ export default function MettiAI() {
             </CardHeader>
             <CardContent className="space-y-4">
               {[
-                { label: "Public Sale", percentage: 10, color: "bg-primary", description: "Current offering - $1M raise" },
+                { label: "Public Sale", percentage: 15, color: "bg-primary", description: "Current offering - $1M raise" },
                 { label: "Team & Founders", percentage: 20, color: "bg-blue-500", description: "4-year vesting, 1-year cliff" },
-                { label: "Platform Reserve", percentage: 30, color: "bg-green-500", description: "Future development & partnerships" },
+                { label: "Platform Reserve", percentage: 25, color: "bg-green-500", description: "Future development & partnerships" },
                 { label: "Community Rewards", percentage: 15, color: "bg-purple-500", description: "User incentives & airdrops" },
                 { label: "Advisors", percentage: 10, color: "bg-orange-500", description: "2-year vesting, 6-month cliff" },
                 { label: "Liquidity Pool", percentage: 15, color: "bg-pink-500", description: "Exchange listings & trading" }
