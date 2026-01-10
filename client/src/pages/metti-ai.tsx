@@ -73,11 +73,11 @@ export default function MettiAI() {
 
   const holderBenefits = [
     "Quarterly profit distributions via smart contract",
-    "Governance voting rights on platform decisions",
     "Priority access to new features and services",
     "Reduced marketplace transaction fees",
     "Exclusive investor community access",
-    "Early access to fractional asset offerings"
+    "Early access to fractional asset offerings",
+    "Staking rewards for long-term holders"
   ];
 
   return (
@@ -1369,10 +1369,10 @@ export default function MettiAI() {
               <CardContent className="space-y-3">
                 {[
                   "Quarterly profit share distributions (15% of net revenue)",
-                  "Governance voting on platform decisions",
                   "Reduced marketplace transaction fees",
                   "Priority access to premium auctions",
                   "Early access to fractional asset offerings",
+                  "Exclusive investor community access",
                   "Staking rewards for long-term holders"
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
