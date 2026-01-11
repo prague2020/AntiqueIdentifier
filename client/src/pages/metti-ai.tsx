@@ -1321,7 +1321,7 @@ export default function MettiAI() {
           </Badge>
           <h2 className="text-3xl font-bold mb-4 text-foreground">Metti Art Token Distribution</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Total Supply: 10,000,000 Metti Art Tokens
+            Total Supply: 6,666,667 Metti Art Tokens
           </p>
         </div>
 
