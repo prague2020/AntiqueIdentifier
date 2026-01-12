@@ -46,15 +46,260 @@ import {
   Scale,
   FileText,
   Upload,
-  ClipboardList
+  ClipboardList,
+  Languages
 } from "lucide-react";
 import { Link } from "wouter";
+
+type Language = 'en' | 'vi';
+
+const translations = {
+  en: {
+    platformToken: "Platform Token",
+    heroTitle: "BUY Metti Art Tokens",
+    heroSubtitle: "Own tokens in the AI platform revolutionizing the $50 billion antiques market. Token holders receive quarterly profit distributions directly to their wallet.",
+    buyTokens: "Buy Metti Art Tokens",
+    tokenRaiseTarget: "Token Raise Target",
+    profitSharePool: "Profit Share Pool",
+    yearlyDistributions: "Yearly Distributions",
+    aiAccuracy: "AI Accuracy",
+    tokenDetails: "Token Details",
+    whatYoureGetting: "What You're Getting",
+    tokenDetailsDesc: "Metti Art Tokens represent ownership in the Metti Art platform ecosystem. Each token entitles you to a proportional share of the platform's quarterly profit distributions, reduced transaction fees, and exclusive access to premium features.",
+    tokenPrice: "Token Price",
+    perToken: "per token",
+    publicSale: "Public Sale",
+    tokens: "tokens",
+    totalSupply: "Total Supply",
+    profitShare: "Profit Share",
+    ofNetRevenue: "of net revenue",
+    minimum: "Minimum",
+    holderBenefitsTitle: "Token Holder Benefits",
+    benefit1: "Quarterly profit distributions via smart contract",
+    benefit2: "Priority access to new features and services",
+    benefit3: "Reduced marketplace transaction fees",
+    benefit4: "Exclusive investor community access",
+    benefit5: "Early access to fractional asset offerings",
+    benefit6: "Staking rewards for long-term holders",
+    tokenDistribution: "Token Distribution",
+    distributionDesc: "Fair allocation designed for long-term value creation",
+    publicSaleDesc: "Available for public purchase at $1 per token",
+    platformDevelopment: "Platform Development",
+    platformDevDesc: "Ongoing platform improvements and features",
+    teamAdvisors: "Team & Advisors",
+    teamDesc: "Core team with 4-year vesting, 1-year cliff",
+    communityRewards: "Community Rewards",
+    communityDesc: "User incentives and loyalty programs",
+    reserve: "Reserve",
+    reserveDesc: "Future partnerships and opportunities",
+    howItWorks: "How It Works",
+    howItWorksDesc: "Simple steps to start earning from the antiques market",
+    step1Title: "Buy Tokens",
+    step1Desc: "Purchase Metti Art Tokens using your preferred wallet",
+    step2Title: "Hold & Earn",
+    step2Desc: "Receive quarterly distributions proportional to your holdings",
+    step3Title: "Benefit",
+    step3Desc: "Enjoy reduced fees, priority access, and community perks",
+    thePlatform: "The Platform",
+    platformDesc: "A comprehensive ecosystem for antiques and art",
+    aiIdentification: "AI Identification",
+    aiIdentificationDesc: "Three-tier AI system (Nyckel + Google Lens + GPT-4) provides 92%+ accuracy in identifying and valuing antiques.",
+    marketplace: "Marketplace",
+    marketplaceDesc: "Buy and sell antiques through fixed-price listings, auctions, and fractional ownership opportunities.",
+    inventoryManagement: "Inventory Management",
+    inventoryDesc: "Professional tools for dealers to catalog, track, and list their collections with AI assistance.",
+    fractionalOwnership: "Fractional Ownership",
+    fractionalDesc: "Own shares in high-value antiques and art pieces, making premium items accessible to all investors.",
+    brandAuthentication: "Brand Authentication",
+    brandAuthDesc: "Specialized AI for detecting counterfeit luxury goods with high accuracy fraud detection.",
+    mobileApps: "Mobile Apps",
+    mobileAppsDesc: "Native iOS and Android apps for on-the-go identification, inventory management, and trading.",
+    revenueModel: "Revenue Model",
+    revenueModelDesc: "Diversified income streams powering your profit distributions",
+    auctionCommissions: "Auction Commissions",
+    auctionCommissionsDesc: "Platform fees on auction sales",
+    fractionalMarketplace: "Fractional Marketplace",
+    fractionalMarketplaceDesc: "Fees on fractional trades",
+    premiumAuctions: "Premium Auctions",
+    premiumAuctionsDesc: "Featured listing fees",
+    appSubscriptions: "App Subscriptions",
+    appSubscriptionsDesc: "Premium dealer features",
+    tokenomics: "Tokenomics",
+    tokenomicsDesc: "Transparent token economics designed for sustainable growth",
+    vestingSchedule: "Vesting Schedule",
+    teamVesting: "Team: 4-year vesting with 1-year cliff",
+    advisorVesting: "Advisors: 2-year vesting with 6-month cliff",
+    communityVesting: "Community: 36-month gradual release",
+    publicNoVesting: "Public Sale: No lock-up period",
+    profitDistribution: "Profit Distribution",
+    profitDistributionDesc: "15% of net revenue distributed quarterly to token holders proportional to their holdings. Smart contract ensures transparent, automatic distributions.",
+    investmentHighlights: "Investment Highlights",
+    investmentDesc: "Key factors that make Metti Art an attractive opportunity",
+    marketOpportunity: "Market Opportunity",
+    marketOpportunityDesc: "The $50B+ antiques market is fragmented, underserved by technology, and ripe for AI disruption. No major platform combines AI authentication with marketplace and fractional ownership.",
+    verticalIntegration: "Vertical Integration",
+    verticalIntegrationDesc: "Authentication feeds directly into marketplace listings. Inventory management creates switching costs. Fractional ownership creates long-term engagement.",
+    firstMoverAdvantage: "First-Mover Advantage",
+    firstMoverAdvantageDesc: "No major competitor offers AI-powered authentication + marketplace + fractional ownership in one platform. Early brand partnerships create defensible moats.",
+    ctaTitle: "Buy Your Metti Art Tokens",
+    ctaSubtitle: "Join the token holders who will share in the success of Metti Art. Connect your wallet and buy tokens today.",
+    chooseWallet: "Choose Your Wallet",
+    smartContractSecured: "Smart Contract Secured",
+    quarterlyDistributions: "Quarterly Distributions",
+    communityGoverned: "Community Governed",
+    disclaimer: "Metti Art Tokens represent ownership shares in the Metti Art platform. Token values and distributions are not guaranteed and depend on platform performance. Digital assets involve risk. This is not financial advice. Projections are estimates based on market research and industry benchmarks. Actual results may vary.",
+    disclaimerTagline: "Metti Art - Revolutionizing Antique Authentication Through AI",
+    dialogTitle: "Buy Metti Art Tokens",
+    dialogDesc: "Choose your wallet and enter the amount of tokens you want to buy.",
+    selectWallet: "Select Your Wallet",
+    onfaWallet: "ONFA Wallet",
+    metaMask: "MetaMask",
+    walletAddress: "Wallet Address",
+    numberOfTokens: "Number of Tokens (min. 100)",
+    pricePerToken: "Price per Token",
+    total: "Total",
+    buyTokensButton: "Buy Metti Art Tokens",
+    backToAsset: "Back to Asset",
+    marketingLaunchpad: "Marketing Launchpad",
+    platformTokenBadge: "Platform Token",
+    marketSize: "Market Size",
+    marketSizeValue: "$50B+",
+    growthRate: "Growth Rate",
+    annuallyLabel: "annually",
+    targetUsers: "Target Users",
+    targetUsersValue: "Dealers & Collectors",
+    globalReach: "Global Reach",
+    globalReachValue: "Worldwide",
+    ofRevenue: "of revenue"
+  },
+  vi: {
+    platformToken: "Token Nền Tảng",
+    heroTitle: "MUA Token Metti Art",
+    heroSubtitle: "Sở hữu token trong nền tảng AI đang cách mạng hóa thị trường đồ cổ trị giá 50 tỷ đô la. Chủ sở hữu token nhận được phân phối lợi nhuận hàng quý trực tiếp vào ví của họ.",
+    buyTokens: "Mua Token Metti Art",
+    tokenRaiseTarget: "Mục Tiêu Huy Động",
+    profitSharePool: "Quỹ Chia Sẻ Lợi Nhuận",
+    yearlyDistributions: "Phân Phối Hàng Năm",
+    aiAccuracy: "Độ Chính Xác AI",
+    tokenDetails: "Chi Tiết Token",
+    whatYoureGetting: "Những Gì Bạn Nhận Được",
+    tokenDetailsDesc: "Token Metti Art đại diện cho quyền sở hữu trong hệ sinh thái nền tảng Metti Art. Mỗi token cho phép bạn nhận phần chia lợi nhuận hàng quý theo tỷ lệ, giảm phí giao dịch và quyền truy cập độc quyền vào các tính năng cao cấp.",
+    tokenPrice: "Giá Token",
+    perToken: "mỗi token",
+    publicSale: "Bán Công Khai",
+    tokens: "token",
+    totalSupply: "Tổng Cung",
+    profitShare: "Chia Sẻ Lợi Nhuận",
+    ofNetRevenue: "doanh thu ròng",
+    minimum: "Tối Thiểu",
+    holderBenefitsTitle: "Quyền Lợi Chủ Sở Hữu Token",
+    benefit1: "Phân phối lợi nhuận hàng quý qua hợp đồng thông minh",
+    benefit2: "Ưu tiên truy cập các tính năng và dịch vụ mới",
+    benefit3: "Giảm phí giao dịch trên thị trường",
+    benefit4: "Truy cập cộng đồng nhà đầu tư độc quyền",
+    benefit5: "Truy cập sớm các đợt phát hành tài sản phân đoạn",
+    benefit6: "Phần thưởng staking cho người nắm giữ dài hạn",
+    tokenDistribution: "Phân Phối Token",
+    distributionDesc: "Phân bổ công bằng được thiết kế để tạo giá trị dài hạn",
+    publicSaleDesc: "Có sẵn để mua công khai với giá $1 mỗi token",
+    platformDevelopment: "Phát Triển Nền Tảng",
+    platformDevDesc: "Cải tiến và tính năng nền tảng liên tục",
+    teamAdvisors: "Đội Ngũ & Cố Vấn",
+    teamDesc: "Đội ngũ cốt lõi với vesting 4 năm, cliff 1 năm",
+    communityRewards: "Phần Thưởng Cộng Đồng",
+    communityDesc: "Khuyến khích người dùng và chương trình khách hàng thân thiết",
+    reserve: "Dự Trữ",
+    reserveDesc: "Đối tác và cơ hội trong tương lai",
+    howItWorks: "Cách Thức Hoạt Động",
+    howItWorksDesc: "Các bước đơn giản để bắt đầu kiếm tiền từ thị trường đồ cổ",
+    step1Title: "Mua Token",
+    step1Desc: "Mua Token Metti Art bằng ví ưa thích của bạn",
+    step2Title: "Giữ & Kiếm Tiền",
+    step2Desc: "Nhận phân phối hàng quý tỷ lệ với số token nắm giữ",
+    step3Title: "Hưởng Lợi",
+    step3Desc: "Tận hưởng phí giảm, quyền truy cập ưu tiên và đặc quyền cộng đồng",
+    thePlatform: "Nền Tảng",
+    platformDesc: "Một hệ sinh thái toàn diện cho đồ cổ và nghệ thuật",
+    aiIdentification: "Nhận Dạng AI",
+    aiIdentificationDesc: "Hệ thống AI ba tầng (Nyckel + Google Lens + GPT-4) cung cấp độ chính xác 92%+ trong việc nhận dạng và định giá đồ cổ.",
+    marketplace: "Thị Trường",
+    marketplaceDesc: "Mua và bán đồ cổ thông qua danh sách giá cố định, đấu giá và cơ hội sở hữu phân đoạn.",
+    inventoryManagement: "Quản Lý Kho",
+    inventoryDesc: "Công cụ chuyên nghiệp cho các đại lý để lập danh mục, theo dõi và liệt kê bộ sưu tập của họ với sự hỗ trợ của AI.",
+    fractionalOwnership: "Sở Hữu Phân Đoạn",
+    fractionalDesc: "Sở hữu cổ phần trong các món đồ cổ và tác phẩm nghệ thuật có giá trị cao, giúp các mặt hàng cao cấp trở nên dễ tiếp cận với tất cả nhà đầu tư.",
+    brandAuthentication: "Xác Thực Thương Hiệu",
+    brandAuthDesc: "AI chuyên biệt để phát hiện hàng xa xỉ giả với độ chính xác cao trong phát hiện gian lận.",
+    mobileApps: "Ứng Dụng Di Động",
+    mobileAppsDesc: "Ứng dụng iOS và Android gốc để nhận dạng, quản lý kho và giao dịch khi di chuyển.",
+    revenueModel: "Mô Hình Doanh Thu",
+    revenueModelDesc: "Các nguồn thu nhập đa dạng cung cấp phân phối lợi nhuận của bạn",
+    auctionCommissions: "Hoa Hồng Đấu Giá",
+    auctionCommissionsDesc: "Phí nền tảng trên doanh số đấu giá",
+    fractionalMarketplace: "Thị Trường Phân Đoạn",
+    fractionalMarketplaceDesc: "Phí giao dịch phân đoạn",
+    premiumAuctions: "Đấu Giá Cao Cấp",
+    premiumAuctionsDesc: "Phí danh sách nổi bật",
+    appSubscriptions: "Đăng Ký Ứng Dụng",
+    appSubscriptionsDesc: "Tính năng đại lý cao cấp",
+    tokenomics: "Tokenomics",
+    tokenomicsDesc: "Kinh tế token minh bạch được thiết kế cho tăng trưởng bền vững",
+    vestingSchedule: "Lịch Trình Vesting",
+    teamVesting: "Đội ngũ: Vesting 4 năm với cliff 1 năm",
+    advisorVesting: "Cố vấn: Vesting 2 năm với cliff 6 tháng",
+    communityVesting: "Cộng đồng: Phát hành dần trong 36 tháng",
+    publicNoVesting: "Bán công khai: Không có thời gian khóa",
+    profitDistribution: "Phân Phối Lợi Nhuận",
+    profitDistributionDesc: "15% doanh thu ròng được phân phối hàng quý cho chủ sở hữu token theo tỷ lệ nắm giữ. Hợp đồng thông minh đảm bảo phân phối minh bạch, tự động.",
+    investmentHighlights: "Điểm Nổi Bật Đầu Tư",
+    investmentDesc: "Các yếu tố chính làm cho Metti Art trở thành cơ hội hấp dẫn",
+    marketOpportunity: "Cơ Hội Thị Trường",
+    marketOpportunityDesc: "Thị trường đồ cổ trị giá $50B+ bị phân mảnh, thiếu công nghệ và sẵn sàng cho sự gián đoạn AI. Không có nền tảng lớn nào kết hợp xác thực AI với thị trường và sở hữu phân đoạn.",
+    verticalIntegration: "Tích Hợp Dọc",
+    verticalIntegrationDesc: "Xác thực kết nối trực tiếp vào danh sách thị trường. Quản lý kho tạo ra chi phí chuyển đổi. Sở hữu phân đoạn tạo ra sự tương tác dài hạn.",
+    firstMoverAdvantage: "Lợi Thế Người Đi Đầu",
+    firstMoverAdvantageDesc: "Không có đối thủ lớn nào cung cấp xác thực AI + thị trường + sở hữu phân đoạn trong một nền tảng. Các đối tác thương hiệu sớm tạo ra hào bảo vệ.",
+    ctaTitle: "Mua Token Metti Art Của Bạn",
+    ctaSubtitle: "Tham gia cùng các chủ sở hữu token sẽ chia sẻ thành công của Metti Art. Kết nối ví của bạn và mua token ngay hôm nay.",
+    chooseWallet: "Chọn Ví Của Bạn",
+    smartContractSecured: "Bảo Mật Hợp Đồng Thông Minh",
+    quarterlyDistributions: "Phân Phối Hàng Quý",
+    communityGoverned: "Cộng Đồng Quản Lý",
+    disclaimer: "Token Metti Art đại diện cho cổ phần sở hữu trong nền tảng Metti Art. Giá trị token và phân phối không được đảm bảo và phụ thuộc vào hiệu suất nền tảng. Tài sản số có rủi ro. Đây không phải là lời khuyên tài chính. Các dự báo là ước tính dựa trên nghiên cứu thị trường và tiêu chuẩn ngành. Kết quả thực tế có thể khác.",
+    disclaimerTagline: "Metti Art - Cách Mạng Hóa Xác Thực Đồ Cổ Thông Qua AI",
+    dialogTitle: "Mua Token Metti Art",
+    dialogDesc: "Chọn ví của bạn và nhập số lượng token bạn muốn mua.",
+    selectWallet: "Chọn Ví Của Bạn",
+    onfaWallet: "Ví ONFA",
+    metaMask: "MetaMask",
+    walletAddress: "Địa Chỉ Ví",
+    numberOfTokens: "Số Lượng Token (tối thiểu 100)",
+    pricePerToken: "Giá Mỗi Token",
+    total: "Tổng Cộng",
+    buyTokensButton: "Mua Token Metti Art",
+    backToAsset: "Quay Lại Tài Sản",
+    marketingLaunchpad: "Bệ Phóng Marketing",
+    platformTokenBadge: "Token Nền Tảng",
+    marketSize: "Quy Mô Thị Trường",
+    marketSizeValue: "$50B+",
+    growthRate: "Tỷ Lệ Tăng Trưởng",
+    annuallyLabel: "hàng năm",
+    targetUsers: "Người Dùng Mục Tiêu",
+    targetUsersValue: "Đại Lý & Nhà Sưu Tập",
+    globalReach: "Phạm Vi Toàn Cầu",
+    globalReachValue: "Toàn Thế Giới",
+    ofRevenue: "doanh thu"
+  }
+};
 
 export default function MettiAI() {
   const [showWalletDialog, setShowWalletDialog] = useState(false);
   const [selectedWallet, setSelectedWallet] = useState<'onfa' | 'metamask' | null>(null);
   const [tokenAmount, setTokenAmount] = useState(1000);
   const [walletAddress, setWalletAddress] = useState('');
+  const [language, setLanguage] = useState<Language>('en');
+
+  const t = translations[language];
 
   const PRICE_PER_TOKEN = 1.00;
   const TOTAL_RAISE = 1000000;
@@ -73,12 +318,12 @@ export default function MettiAI() {
   };
 
   const holderBenefits = [
-    "Quarterly profit distributions via smart contract",
-    "Priority access to new features and services",
-    "Reduced marketplace transaction fees",
-    "Exclusive investor community access",
-    "Early access to fractional asset offerings",
-    "Staking rewards for long-term holders"
+    t.benefit1,
+    t.benefit2,
+    t.benefit3,
+    t.benefit4,
+    t.benefit5,
+    t.benefit6
   ];
 
   return (
@@ -86,19 +331,43 @@ export default function MettiAI() {
       <AppHeader />
       
       <div className="container mx-auto px-4 py-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <Link href="/fractional/49">
             <Button variant="ghost" className="mb-4" data-testid="button-back-fractional">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Asset
+              {t.backToAsset}
             </Button>
           </Link>
-          <Link href="/marketing-launchpad">
-            <Button variant="outline" size="sm" data-testid="button-marketing-launchpad">
-              <ClipboardList className="h-4 w-4 mr-2" />
-              Marketing Launchpad
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center border rounded-lg overflow-hidden" data-testid="language-toggle">
+              <Button
+                variant={language === 'en' ? 'default' : 'ghost'}
+                size="sm"
+                className="rounded-none"
+                onClick={() => setLanguage('en')}
+                data-testid="button-lang-en"
+              >
+                <span className="mr-1">🇺🇸</span>
+                EN
+              </Button>
+              <Button
+                variant={language === 'vi' ? 'default' : 'ghost'}
+                size="sm"
+                className="rounded-none"
+                onClick={() => setLanguage('vi')}
+                data-testid="button-lang-vi"
+              >
+                <span className="mr-1">🇻🇳</span>
+                VI
+              </Button>
+            </div>
+            <Link href="/marketing-launchpad">
+              <Button variant="outline" size="sm" data-testid="button-marketing-launchpad">
+                <ClipboardList className="h-4 w-4 mr-2" />
+                {t.marketingLaunchpad}
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -108,17 +377,16 @@ export default function MettiAI() {
           <div className="flex items-center justify-center gap-2 mb-6">
             <Badge className="bg-primary text-primary-foreground px-4 py-1">
               <Coins className="w-4 h-4 mr-2" />
-              Platform Token
+              {t.platformToken}
             </Badge>
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
-            BUY Metti Art Tokens
+            {t.heroTitle}
           </h1>
           
           <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
-            Own tokens in the AI platform revolutionizing the $50 billion antiques market. 
-            Token holders receive quarterly profit distributions directly to their wallet.
+            {t.heroSubtitle}
           </p>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -129,7 +397,7 @@ export default function MettiAI() {
               data-testid="button-buy-tokens"
             >
               <Wallet className="w-5 h-5 mr-2" />
-              Buy Metti Art Tokens
+              {t.buyTokens}
             </Button>
           </div>
 
@@ -138,25 +406,25 @@ export default function MettiAI() {
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-primary">${(TOTAL_RAISE / 1000000).toFixed(0)}M</div>
-                <div className="text-muted-foreground text-sm">Token Raise Target</div>
+                <div className="text-muted-foreground text-sm">{t.tokenRaiseTarget}</div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-primary">{PROFIT_SHARE}%</div>
-                <div className="text-muted-foreground text-sm">Profit Share Pool</div>
+                <div className="text-muted-foreground text-sm">{t.profitSharePool}</div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-primary">4x</div>
-                <div className="text-muted-foreground text-sm">Yearly Distributions</div>
+                <div className="text-muted-foreground text-sm">{t.yearlyDistributions}</div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-primary">92%</div>
-                <div className="text-muted-foreground text-sm">AI Accuracy</div>
+                <div className="text-muted-foreground text-sm">{t.aiAccuracy}</div>
               </CardContent>
             </Card>
           </div>
@@ -1546,11 +1814,10 @@ export default function MettiAI() {
       <div className="bg-primary py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 text-primary-foreground">
-            Buy Your Metti Art Tokens
+            {t.ctaTitle}
           </h2>
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
-            Join the token holders who will share in the success of Metti Art. 
-            Connect your wallet and buy tokens today.
+            {t.ctaSubtitle}
           </p>
           
           <Button 
@@ -1561,21 +1828,21 @@ export default function MettiAI() {
             data-testid="button-buy-tokens-bottom"
           >
             <Wallet className="w-5 h-5 mr-2" />
-            Choose Your Wallet
+            {t.chooseWallet}
           </Button>
           
           <div className="flex flex-wrap justify-center gap-8 mt-8 text-primary-foreground/80">
             <div className="flex items-center gap-2">
               <Shield className="w-5 h-5" />
-              <span>Smart Contract Secured</span>
+              <span>{t.smartContractSecured}</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
-              <span>Quarterly Distributions</span>
+              <span>{t.quarterlyDistributions}</span>
             </div>
             <div className="flex items-center gap-2">
               <Users className="w-5 h-5" />
-              <span>Community Governed</span>
+              <span>{t.communityGoverned}</span>
             </div>
           </div>
         </div>
@@ -1584,13 +1851,10 @@ export default function MettiAI() {
       {/* Disclaimer */}
       <div className="container mx-auto px-4 py-8 text-center text-muted-foreground text-sm">
         <p>
-          Metti Art Tokens represent ownership shares in the Metti Art platform. 
-          Token values and distributions are not guaranteed and depend on platform performance. 
-          Digital assets involve risk. This is not financial advice. Projections are estimates 
-          based on market research and industry benchmarks. Actual results may vary.
+          {t.disclaimer}
         </p>
         <p className="mt-2">
-          Metti Art - Revolutionizing Antique Authentication Through AI
+          {t.disclaimerTagline}
         </p>
       </div>
 
@@ -1598,15 +1862,15 @@ export default function MettiAI() {
       <Dialog open={showWalletDialog} onOpenChange={setShowWalletDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Buy Metti Art Tokens</DialogTitle>
+            <DialogTitle>{t.dialogTitle}</DialogTitle>
             <DialogDescription>
-              Choose your wallet and enter the amount of tokens you want to buy.
+              {t.dialogDesc}
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-6 py-4">
             <div className="space-y-3">
-              <Label>Select Your Wallet</Label>
+              <Label>{t.selectWallet}</Label>
               <div className="grid grid-cols-2 gap-3">
                 <Button
                   type="button"
@@ -1616,7 +1880,7 @@ export default function MettiAI() {
                   data-testid="button-select-onfa"
                 >
                   <Wallet className="w-6 h-6" />
-                  <span>ONFA Wallet</span>
+                  <span>{t.onfaWallet}</span>
                 </Button>
                 <Button
                   type="button"
@@ -1630,7 +1894,7 @@ export default function MettiAI() {
                     alt="MetaMask" 
                     className="w-6 h-6" 
                   />
-                  <span>MetaMask</span>
+                  <span>{t.metaMask}</span>
                 </Button>
               </div>
             </div>
@@ -1639,7 +1903,7 @@ export default function MettiAI() {
               <>
                 <div className="space-y-2">
                   <Label htmlFor="wallet-address">
-                    {selectedWallet === 'onfa' ? 'ONFA' : 'MetaMask'} Wallet Address
+                    {selectedWallet === 'onfa' ? 'ONFA' : 'MetaMask'} {t.walletAddress}
                   </Label>
                   <Input
                     id="wallet-address"
@@ -1651,7 +1915,7 @@ export default function MettiAI() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="token-amount">Number of Tokens (min. 100)</Label>
+                  <Label htmlFor="token-amount">{t.numberOfTokens}</Label>
                   <Input
                     id="token-amount"
                     type="number"
@@ -1666,15 +1930,15 @@ export default function MettiAI() {
                 <Card className="bg-muted/50">
                   <CardContent className="p-4 space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Price per Token</span>
+                      <span className="text-muted-foreground">{t.pricePerToken}</span>
                       <span className="font-medium">${PRICE_PER_TOKEN.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Tokens</span>
+                      <span className="text-muted-foreground">{t.tokens}</span>
                       <span className="font-medium">{tokenAmount.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-border">
-                      <span className="font-semibold">Total</span>
+                      <span className="font-semibold">{t.total}</span>
                       <span className="font-bold text-primary">
                         ${(tokenAmount * PRICE_PER_TOKEN).toLocaleString()}
                       </span>
@@ -1689,7 +1953,7 @@ export default function MettiAI() {
                   data-testid="button-confirm-purchase"
                 >
                   <Coins className="w-4 h-4 mr-2" />
-                  Buy {tokenAmount.toLocaleString()} Metti Art Tokens
+                  {t.buyTokensButton} ({tokenAmount.toLocaleString()})
                 </Button>
               </>
             )}
