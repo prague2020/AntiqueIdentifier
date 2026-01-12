@@ -126,10 +126,10 @@ export default function MettiAI() {
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8" 
               onClick={() => setShowWalletDialog(true)}
-              data-testid="button-acquire-tokens"
+              data-testid="button-buy-tokens"
             >
               <Wallet className="w-5 h-5 mr-2" />
-              Acquire Metti Art Tokens
+              Buy Metti Art Tokens
             </Button>
           </div>
 
@@ -1546,11 +1546,11 @@ export default function MettiAI() {
       <div className="bg-primary py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4 text-primary-foreground">
-            Acquire Your Metti Art Tokens
+            Buy Your Metti Art Tokens
           </h2>
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
             Join the token holders who will share in the success of Metti Art. 
-            Connect your wallet and acquire tokens today.
+            Connect your wallet and buy tokens today.
           </p>
           
           <Button 
@@ -1558,7 +1558,7 @@ export default function MettiAI() {
             variant="secondary"
             className="text-lg px-8" 
             onClick={() => setShowWalletDialog(true)}
-            data-testid="button-acquire-tokens-bottom"
+            data-testid="button-buy-tokens-bottom"
           >
             <Wallet className="w-5 h-5 mr-2" />
             Choose Your Wallet
@@ -1598,9 +1598,9 @@ export default function MettiAI() {
       <Dialog open={showWalletDialog} onOpenChange={setShowWalletDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Acquire Metti Art Tokens</DialogTitle>
+            <DialogTitle>Buy Metti Art Tokens</DialogTitle>
             <DialogDescription>
-              Choose your wallet and enter the amount of tokens you want to acquire.
+              Choose your wallet and enter the amount of tokens you want to buy.
             </DialogDescription>
           </DialogHeader>
           
@@ -1689,7 +1689,7 @@ export default function MettiAI() {
                   data-testid="button-confirm-purchase"
                 >
                   <Coins className="w-4 h-4 mr-2" />
-                  Acquire {tokenAmount.toLocaleString()} Metti Art Tokens
+                  Buy {tokenAmount.toLocaleString()} Metti Art Tokens
                 </Button>
               </>
             )}
