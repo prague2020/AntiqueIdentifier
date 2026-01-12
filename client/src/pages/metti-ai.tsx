@@ -45,7 +45,8 @@ import {
   RefreshCw,
   Scale,
   FileText,
-  Upload
+  Upload,
+  ClipboardList
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -85,12 +86,20 @@ export default function MettiAI() {
       <AppHeader />
       
       <div className="container mx-auto px-4 py-6">
-        <Link href="/fractional/49">
-          <Button variant="ghost" className="mb-4" data-testid="button-back-fractional">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Asset
-          </Button>
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link href="/fractional/49">
+            <Button variant="ghost" className="mb-4" data-testid="button-back-fractional">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Asset
+            </Button>
+          </Link>
+          <Link href="/marketing-launchpad">
+            <Button variant="outline" size="sm" data-testid="button-marketing-launchpad">
+              <ClipboardList className="h-4 w-4 mr-2" />
+              Marketing Launchpad
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Hero Section */}
