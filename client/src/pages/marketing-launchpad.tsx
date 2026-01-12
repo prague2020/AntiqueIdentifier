@@ -28,7 +28,15 @@ import {
   ClipboardList,
   Download,
   ExternalLink,
-  Sparkles
+  Sparkles,
+  Radio,
+  Send,
+  UserPlus,
+  Languages,
+  Handshake,
+  MapPin,
+  Crown,
+  Mic
 } from "lucide-react";
 
 interface ChecklistItem {
@@ -94,14 +102,52 @@ export default function MarketingLaunchpad() {
 
   const teamCoordination: ChecklistItem[] = [
     { id: "t1", title: "Shared marketing calendar", description: "Coordinated schedule for campaigns, posts, and launches", priority: "high", team: "both", status: "pending" },
-    { id: "t2", title: "Vietnamese translations", description: "Localized content for Vietnam market", priority: "high", team: "vietnam", status: "pending" },
-    { id: "t3", title: "Campaign tracking dashboard", description: "Analytics to measure marketing performance", priority: "medium", team: "both", status: "pending" },
-    { id: "t4", title: "Unified messaging document", description: "Key talking points and messaging guidelines for consistency", priority: "high", team: "both", status: "pending" },
-    { id: "t5", title: "Weekly sync meetings", description: "Regular US-Vietnam coordination calls", priority: "medium", team: "both", status: "pending" },
-    { id: "t6", title: "Content approval workflow", description: "Process for reviewing and approving marketing materials", priority: "medium", team: "both", status: "pending" },
+    { id: "t2", title: "Campaign tracking dashboard", description: "Analytics to measure marketing performance", priority: "medium", team: "both", status: "pending" },
+    { id: "t3", title: "Unified messaging document", description: "Key talking points and messaging guidelines for consistency", priority: "high", team: "both", status: "pending" },
+    { id: "t4", title: "Weekly sync meetings", description: "Regular US-Vietnam coordination calls", priority: "medium", team: "both", status: "pending" },
+    { id: "t5", title: "Content approval workflow", description: "Process for reviewing and approving marketing materials", priority: "medium", team: "both", status: "pending" },
   ];
 
-  const allItems = [...visualAssets, ...contentAssets, ...pageImprovements, ...marketingTools, ...teamCoordination];
+  const communicationPlan: ChecklistItem[] = [
+    { id: "comm1", title: "Twitter/X content calendar", description: "Schedule of daily/weekly posts, announcements, and engagement", priority: "high", team: "both", status: "pending" },
+    { id: "comm2", title: "Telegram community posts", description: "Regular updates, announcements, and community engagement", priority: "high", team: "both", status: "pending" },
+    { id: "comm3", title: "AMA Session #1 - Founders", description: "Live Q&A with founders explaining the vision and opportunity", priority: "high", team: "us", status: "pending" },
+    { id: "comm4", title: "AMA Session #2 - Technical", description: "Deep dive into AI technology and platform features", priority: "medium", team: "both", status: "pending" },
+    { id: "comm5", title: "AMA Session #3 - Investment", description: "Focus on tokenomics, profit sharing, and investor benefits", priority: "high", team: "us", status: "pending" },
+    { id: "comm6", title: "Weekly Twitter Spaces", description: "Regular live audio discussions with the community", priority: "medium", team: "us", status: "pending" },
+    { id: "comm7", title: "Instagram content strategy", description: "Visual content showcasing antiques, AI demos, and behind-the-scenes", priority: "medium", team: "both", status: "pending" },
+    { id: "comm8", title: "LinkedIn thought leadership", description: "Professional articles and company updates for business audience", priority: "medium", team: "us", status: "pending" },
+    { id: "comm9", title: "YouTube video series", description: "Educational content about antiques, AI, and investing", priority: "low", team: "both", status: "pending" },
+    { id: "comm10", title: "Email newsletter schedule", description: "Regular investor updates and platform news", priority: "high", team: "both", status: "pending" },
+  ];
+
+  const outreachPlan: ChecklistItem[] = [
+    { id: "out1", title: "California VIP contact list", description: "Compile list of art collectors, dealers, and investors in California network", priority: "high", team: "us", status: "pending" },
+    { id: "out2", title: "Personal outreach emails - California", description: "Personalized invitations to VIP friends and connections", priority: "high", team: "us", status: "pending" },
+    { id: "out3", title: "Art community events - California", description: "Identify and attend local art shows, auctions, and gallery openings", priority: "medium", team: "us", status: "pending" },
+    { id: "out4", title: "Asian VIP contact list", description: "Compile list of art collectors, dealers, and investors in Asia network", priority: "high", team: "both", status: "pending" },
+    { id: "out5", title: "Personal outreach - Asia connections", description: "Personalized invitations to VIP friends and connections in Asia", priority: "high", team: "both", status: "pending" },
+    { id: "out6", title: "Art dealer partnerships", description: "Reach out to established antique dealers for platform partnerships", priority: "high", team: "both", status: "pending" },
+    { id: "out7", title: "Gallery owner introductions", description: "Connect with gallery owners who may benefit from AI identification", priority: "medium", team: "us", status: "pending" },
+    { id: "out8", title: "Auction house relationships", description: "Build connections with auction houses for potential integrations", priority: "medium", team: "both", status: "pending" },
+    { id: "out9", title: "Investor referral program", description: "Incentivize existing investors to bring in new participants", priority: "high", team: "both", status: "pending" },
+    { id: "out10", title: "Private investor presentations", description: "Schedule one-on-one or small group presentations for high-value prospects", priority: "high", team: "us", status: "pending" },
+  ];
+
+  const vietnameseTranslations: ChecklistItem[] = [
+    { id: "vn1", title: "Token offering page - Vietnamese", description: "Full translation of the main investment page", priority: "high", team: "vietnam", status: "pending" },
+    { id: "vn2", title: "One-pager PDF - Vietnamese", description: "Investor summary document in Vietnamese", priority: "high", team: "vietnam", status: "pending" },
+    { id: "vn3", title: "FAQ document - Vietnamese", description: "All investor questions answered in Vietnamese", priority: "high", team: "vietnam", status: "pending" },
+    { id: "vn4", title: "Platform UI - Vietnamese", description: "Translate key interface elements for Vietnamese users", priority: "medium", team: "vietnam", status: "pending" },
+    { id: "vn5", title: "Video subtitles - Vietnamese", description: "Add Vietnamese subtitles to all marketing videos", priority: "medium", team: "vietnam", status: "pending" },
+    { id: "vn6", title: "Social media templates - Vietnamese", description: "Localized versions of all social media graphics", priority: "medium", team: "vietnam", status: "pending" },
+    { id: "vn7", title: "Email templates - Vietnamese", description: "Newsletter and outreach emails in Vietnamese", priority: "medium", team: "vietnam", status: "pending" },
+    { id: "vn8", title: "Talking points - Vietnamese", description: "Translated messaging guide for Vietnam team", priority: "high", team: "vietnam", status: "pending" },
+    { id: "vn9", title: "Press release - Vietnamese", description: "Official announcement for Vietnamese media", priority: "medium", team: "vietnam", status: "pending" },
+    { id: "vn10", title: "Legal disclaimers - Vietnamese", description: "Investment disclaimers and terms in Vietnamese", priority: "high", team: "vietnam", status: "pending" },
+  ];
+
+  const allItems = [...visualAssets, ...contentAssets, ...pageImprovements, ...marketingTools, ...teamCoordination, ...communicationPlan, ...outreachPlan, ...vietnameseTranslations];
   const completedCount = checkedItems.size;
   const totalCount = allItems.length;
   const progressPercentage = Math.round((completedCount / totalCount) * 100);
@@ -305,25 +351,37 @@ export default function MarketingLaunchpad() {
           </Card>
 
           <Tabs defaultValue="visual" className="space-y-6">
-            <TabsList className="grid grid-cols-5 w-full">
-              <TabsTrigger value="visual" className="flex items-center gap-2" data-testid="tab-visual">
-                <Palette className="w-4 h-4" />
+            <TabsList className="grid grid-cols-4 md:grid-cols-8 w-full h-auto gap-1">
+              <TabsTrigger value="visual" className="flex items-center gap-1 text-xs" data-testid="tab-visual">
+                <Palette className="w-3 h-3" />
                 <span className="hidden sm:inline">Visual</span>
               </TabsTrigger>
-              <TabsTrigger value="content" className="flex items-center gap-2" data-testid="tab-content">
-                <Video className="w-4 h-4" />
+              <TabsTrigger value="content" className="flex items-center gap-1 text-xs" data-testid="tab-content">
+                <Video className="w-3 h-3" />
                 <span className="hidden sm:inline">Content</span>
               </TabsTrigger>
-              <TabsTrigger value="page" className="flex items-center gap-2" data-testid="tab-page">
-                <Layout className="w-4 h-4" />
+              <TabsTrigger value="page" className="flex items-center gap-1 text-xs" data-testid="tab-page">
+                <Layout className="w-3 h-3" />
                 <span className="hidden sm:inline">Page</span>
               </TabsTrigger>
-              <TabsTrigger value="tools" className="flex items-center gap-2" data-testid="tab-tools">
-                <Megaphone className="w-4 h-4" />
+              <TabsTrigger value="tools" className="flex items-center gap-1 text-xs" data-testid="tab-tools">
+                <Megaphone className="w-3 h-3" />
                 <span className="hidden sm:inline">Tools</span>
               </TabsTrigger>
-              <TabsTrigger value="team" className="flex items-center gap-2" data-testid="tab-team">
-                <Users className="w-4 h-4" />
+              <TabsTrigger value="comms" className="flex items-center gap-1 text-xs" data-testid="tab-comms">
+                <Radio className="w-3 h-3" />
+                <span className="hidden sm:inline">Comms</span>
+              </TabsTrigger>
+              <TabsTrigger value="outreach" className="flex items-center gap-1 text-xs" data-testid="tab-outreach">
+                <Handshake className="w-3 h-3" />
+                <span className="hidden sm:inline">Outreach</span>
+              </TabsTrigger>
+              <TabsTrigger value="vietnamese" className="flex items-center gap-1 text-xs" data-testid="tab-vietnamese">
+                <Languages className="w-3 h-3" />
+                <span className="hidden sm:inline">Vietnamese</span>
+              </TabsTrigger>
+              <TabsTrigger value="team" className="flex items-center gap-1 text-xs" data-testid="tab-team">
+                <Users className="w-3 h-3" />
                 <span className="hidden sm:inline">Team</span>
               </TabsTrigger>
             </TabsList>
@@ -361,6 +419,33 @@ export default function MarketingLaunchpad() {
                 <Megaphone className="w-5 h-5 text-primary" />,
                 "Marketing Tools",
                 "Systems to capture leads, track referrals, and build community"
+              )}
+            </TabsContent>
+
+            <TabsContent value="comms">
+              {renderChecklist(
+                communicationPlan,
+                <Radio className="w-5 h-5 text-primary" />,
+                "Communication Plan",
+                "AMAs, social media posts, and community engagement schedule"
+              )}
+            </TabsContent>
+
+            <TabsContent value="outreach">
+              {renderChecklist(
+                outreachPlan,
+                <Handshake className="w-5 h-5 text-primary" />,
+                "VIP Outreach (California & Asia)",
+                "Personal connections, art community events, and investor introductions"
+              )}
+            </TabsContent>
+
+            <TabsContent value="vietnamese">
+              {renderChecklist(
+                vietnameseTranslations,
+                <Languages className="w-5 h-5 text-primary" />,
+                "Vietnamese Translations",
+                "Localized content and materials for the Vietnam market"
               )}
             </TabsContent>
 
