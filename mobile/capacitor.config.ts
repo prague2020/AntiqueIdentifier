@@ -5,8 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Metti Art',
   webDir: 'www',
   server: {
-    // Point to your live deployed site
-    url: 'https://mettiart.live',
+    url: 'https://mettiart.live/identify',
     cleartext: false
   },
   plugins: {

@@ -30,7 +30,7 @@ export default function AuthPage() {
   const { user, isLoading, loginMutation, registerMutation } = useAuth();
   const searchString = useSearch();
   const searchParams = new URLSearchParams(searchString);
-  const redirectTo = searchParams.get("redirect") || "/";
+  const redirectTo = searchParams.get("redirect") || "/identify";
   const tabParam = searchParams.get("tab");
   
   const [activeTab, setActiveTab] = useState(tabParam === "register" ? "register" : "login");

@@ -127,6 +127,52 @@ You need to add secrets to your GitHub repo (Settings > Secrets > Actions):
 3. Click "Run workflow" button
 4. Download the signed IPA/APK/AAB from artifacts
 
+## Codemagic CI/CD (Recommended)
+
+Codemagic provides cloud-based iOS and Android builds without needing a Mac.
+
+### Setup Steps for Codemagic
+
+1. **Create Codemagic Account**: Go to https://codemagic.io and sign up (free tier available)
+
+2. **Connect Repository**: 
+   - Link your GitHub/GitLab/Bitbucket repository containing the `/mobile` folder
+   - Or use the Codemagic CLI to upload directly
+
+3. **Import codemagic.yaml**: The `codemagic.yaml` file is already configured with three workflows:
+   - **iOS Simulator Build (Free)**: Builds a debug app for iOS Simulator testing
+   - **iOS Build**: Builds a signed IPA for App Store/TestFlight
+   - **Android Build**: Builds a signed AAB for Google Play
+
+4. **Configure Code Signing** (for production builds):
+
+   **For iOS App Store builds:**
+   - Go to Codemagic > Settings > Code signing identities
+   - Add your Apple Distribution certificate (.p12)
+   - Add your provisioning profile
+   - Set up App Store Connect API integration
+
+   **For Android Play Store builds:**
+   - Add your keystore file
+   - Configure Google Play API credentials
+
+5. **Run Build**:
+   - Go to your app in Codemagic
+   - Select the workflow (iOS Simulator, iOS, or Android)
+   - Click "Start new build"
+
+### Codemagic Workflow Details
+
+| Workflow | Purpose | Signing Required | Output |
+|----------|---------|------------------|--------|
+| iOS Simulator Build | Testing | No | .app file |
+| iOS Build | App Store | Yes | .ipa file |
+| Android Build | Play Store | Yes | .aab file |
+
+### App Entry Point
+
+The app opens directly to the **Antique Identifier** page (`/identify`) after login. Users who aren't logged in will see the login/signup screen first, then be redirected to the identifier.
+
 ## Troubleshooting
 
 ### App shows blank screen
@@ -140,3 +186,8 @@ You need to add secrets to your GitHub repo (Settings > Secrets > Actions):
 ### Build errors
 - Run `npx cap sync` after any config changes
 - Ensure Xcode/Android Studio are up to date
+
+### Codemagic build fails
+- Check that all required secrets are configured
+- Verify code signing certificates are valid
+- Review build logs for specific errors
