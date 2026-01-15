@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AppHeader } from "@/components/app-header";
+import nftCardsImage from "@assets/cards.webp";
 import { 
   Brain, 
   TrendingUp, 
@@ -394,6 +395,16 @@ export default function MettiAI() {
           <p className="text-lg md:text-xl text-center text-muted-foreground max-w-3xl mx-auto mb-8">
             {t.heroSubtitle}
           </p>
+
+          {/* NFT Cards Row */}
+          <div className="flex justify-center mb-8">
+            <img 
+              src={nftCardsImage} 
+              alt="NFT Cards" 
+              className="max-w-full h-auto max-h-48 object-contain"
+              data-testid="img-nft-cards"
+            />
+          </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <Button 
