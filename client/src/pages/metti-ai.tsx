@@ -397,11 +397,11 @@ export default function MettiAI() {
           </p>
 
           {/* NFT Cards Row */}
-          <div className="flex justify-center mb-4 -mt-2">
+          <div className="flex justify-center mb-4 -mt-6 overflow-hidden">
             <img 
               src={nftCardsImage} 
               alt="NFT Cards" 
-              className="w-full max-w-3xl h-auto object-contain"
+              className="w-full max-w-3xl h-auto object-contain -mt-12"
               data-testid="img-nft-cards"
             />
           </div>
