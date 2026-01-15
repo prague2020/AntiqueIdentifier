@@ -481,9 +481,9 @@ export default function MettiAI() {
                   <span className="text-muted-foreground">{t.tokensAvailable}</span>
                   <span className="font-medium">333,333</span>
                 </div>
-                <Progress value={25} className="h-3 bg-green-100 dark:bg-green-900/50" />
+                <Progress value={5} className="h-3 bg-green-100 dark:bg-green-900/50" />
                 <div className="text-right text-sm text-green-600 dark:text-green-400 font-medium">
-                  25% {t.sold}
+                  5% {t.sold}
                 </div>
               </div>
               <Button 
