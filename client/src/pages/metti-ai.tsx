@@ -401,7 +401,7 @@ export default function MettiAI() {
             <img 
               src={nftCardsImage} 
               alt="NFT Cards" 
-              className="w-full max-w-4xl h-auto object-contain -mt-16 -mb-14"
+              className="w-full max-w-4xl h-auto object-contain -mt-16 -mb-24"
               data-testid="img-nft-cards"
             />
           </div>
