@@ -409,11 +409,11 @@ export default function MettiAI() {
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <Button 
               size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white text-lg px-10 rounded-full" 
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xl px-14 py-6 rounded-full" 
               onClick={() => setShowWalletDialog(true)}
               data-testid="button-buy-tokens"
             >
-              <Wallet className="w-5 h-5 mr-2" />
+              <Wallet className="w-6 h-6 mr-3" />
               {t.buyTokens}
             </Button>
           </div>
