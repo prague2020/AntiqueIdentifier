@@ -352,43 +352,34 @@ export default function MettiAI() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <Link href="/fractional/49">
-            <Button variant="ghost" className="mb-4" data-testid="button-back-fractional">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              {t.backToAsset}
-            </Button>
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center border rounded-lg overflow-hidden" data-testid="language-toggle">
-              <Button
-                variant={language === 'en' ? 'default' : 'ghost'}
-                size="sm"
-                className="rounded-none"
-                onClick={() => setLanguage('en')}
-                data-testid="button-lang-en"
-              >
-                <span className="mr-1">🇺🇸</span>
-                EN
-              </Button>
-              <Button
-                variant={language === 'vi' ? 'default' : 'ghost'}
-                size="sm"
-                className="rounded-none"
-                onClick={() => setLanguage('vi')}
-                data-testid="button-lang-vi"
-              >
-                <span className="mr-1">🇻🇳</span>
-                VI
-              </Button>
-            </div>
-            <Link href="/marketing-launchpad">
-              <Button variant="outline" size="sm" data-testid="button-marketing-launchpad">
-                <ClipboardList className="h-4 w-4 mr-2" />
-                {t.marketingLaunchpad}
-              </Button>
-            </Link>
+      <div className="container mx-auto px-4 py-4">
+        <div className="flex justify-end">
+          <div 
+            className="inline-flex items-center bg-muted rounded-full p-1" 
+            data-testid="language-toggle"
+          >
+            <button
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                language === 'en' 
+                  ? 'bg-background text-foreground shadow-sm' 
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+              onClick={() => setLanguage('en')}
+              data-testid="button-lang-en"
+            >
+              EN
+            </button>
+            <button
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                language === 'vi' 
+                  ? 'bg-background text-foreground shadow-sm' 
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+              onClick={() => setLanguage('vi')}
+              data-testid="button-lang-vi"
+            >
+              VI
+            </button>
           </div>
         </div>
       </div>
