@@ -386,7 +386,7 @@ export default function MettiAI() {
       </div>
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-background border-b border-border">
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-background">
         <div className="container mx-auto px-4 py-12 relative z-10">
           <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
             {t.heroTitle}
