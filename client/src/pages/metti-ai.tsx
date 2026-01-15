@@ -449,29 +449,22 @@ export default function MettiAI() {
       </div>
 
       {/* Token Offering Rounds Section */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="text-center mb-8">
-          <Badge variant="outline" className="mb-4">
-            <Coins className="w-4 h-4 mr-2" />
-            {t.tokenOfferingRounds}
-          </Badge>
-        </div>
-        
+      <div className="container mx-auto px-4 py-6">
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* Round 1 - Current */}
-          <Card className="relative overflow-hidden border-2 border-green-500/50 bg-gradient-to-br from-green-50/80 to-emerald-50/50 dark:from-green-950/30 dark:to-emerald-950/20">
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-green-50/60 to-emerald-50/40 dark:from-green-950/20 dark:to-emerald-950/10 p-6">
             <div className="absolute top-3 right-3">
               <Badge className="bg-green-500 text-white animate-pulse">
                 {t.currentRound}
               </Badge>
             </div>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-2xl text-green-700 dark:text-green-400">
+            <div className="pb-2">
+              <h3 className="text-2xl font-bold text-green-700 dark:text-green-400">
                 {t.round} 1
-              </CardTitle>
+              </h3>
               <p className="text-sm text-green-600 dark:text-green-500">{t.round1Bonus}</p>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            </div>
+            <div className="space-y-4">
               <div className="text-center py-4">
                 <div className="text-4xl font-bold text-green-600 dark:text-green-400">$0.60</div>
                 <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
@@ -494,23 +487,23 @@ export default function MettiAI() {
                 <Wallet className="w-4 h-4 mr-2" />
                 {t.buyTokens}
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {/* Round 2 - Upcoming */}
-          <Card className="relative overflow-hidden bg-gradient-to-br from-blue-50/80 to-indigo-50/50 dark:from-blue-950/30 dark:to-indigo-950/20 opacity-80">
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-50/60 to-indigo-50/40 dark:from-blue-950/20 dark:to-indigo-950/10 p-6 opacity-80">
             <div className="absolute top-3 right-3">
               <Badge variant="secondary">
                 {t.upcoming}
               </Badge>
             </div>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-2xl text-blue-700 dark:text-blue-400">
+            <div className="pb-2">
+              <h3 className="text-2xl font-bold text-blue-700 dark:text-blue-400">
                 {t.round} 2
-              </CardTitle>
+              </h3>
               <p className="text-sm text-blue-600 dark:text-blue-500">{t.round2Bonus}</p>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            </div>
+            <div className="space-y-4">
               <div className="text-center py-4">
                 <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">$1.00</div>
                 <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
@@ -533,23 +526,23 @@ export default function MettiAI() {
                 <Clock className="w-4 h-4 mr-2" />
                 {t.upcoming}
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {/* Round 3 - Upcoming */}
-          <Card className="relative overflow-hidden bg-gradient-to-br from-purple-50/80 to-violet-50/50 dark:from-purple-950/30 dark:to-violet-950/20 opacity-80">
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-50/60 to-violet-50/40 dark:from-purple-950/20 dark:to-violet-950/10 p-6 opacity-80">
             <div className="absolute top-3 right-3">
               <Badge variant="secondary">
                 {t.upcoming}
               </Badge>
             </div>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-2xl text-purple-700 dark:text-purple-400">
+            <div className="pb-2">
+              <h3 className="text-2xl font-bold text-purple-700 dark:text-purple-400">
                 {t.round} 3
-              </CardTitle>
+              </h3>
               <p className="text-sm text-purple-600 dark:text-purple-500">{t.round3Bonus}</p>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            </div>
+            <div className="space-y-4">
               <div className="text-center py-4">
                 <div className="text-4xl font-bold text-purple-600 dark:text-purple-400">$1.40</div>
                 <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
@@ -572,8 +565,8 @@ export default function MettiAI() {
                 <Clock className="w-4 h-4 mr-2" />
                 {t.upcoming}
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
 
