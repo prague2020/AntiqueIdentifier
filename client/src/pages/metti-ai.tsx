@@ -170,7 +170,18 @@ const translations = {
     targetUsersValue: "Dealers & Collectors",
     globalReach: "Global Reach",
     globalReachValue: "Worldwide",
-    ofRevenue: "of revenue"
+    ofRevenue: "of revenue",
+    tokenOfferingRounds: "Token Offering Rounds",
+    round: "Round",
+    currentRound: "CURRENT",
+    upcoming: "Upcoming",
+    completed: "Completed",
+    pricePerTokenLabel: "Price per Token",
+    tokensAvailable: "Tokens Available",
+    sold: "Sold",
+    round1Bonus: "Early Investor Bonus",
+    round2Bonus: "Growth Phase",
+    round3Bonus: "Final Round"
   },
   vi: {
     platformToken: "Token Nền Tảng",
@@ -288,7 +299,18 @@ const translations = {
     targetUsersValue: "Đại Lý & Nhà Sưu Tập",
     globalReach: "Phạm Vi Toàn Cầu",
     globalReachValue: "Toàn Thế Giới",
-    ofRevenue: "doanh thu"
+    ofRevenue: "doanh thu",
+    tokenOfferingRounds: "Các Vòng Phát Hành Token",
+    round: "Vòng",
+    currentRound: "HIỆN TẠI",
+    upcoming: "Sắp Tới",
+    completed: "Hoàn Thành",
+    pricePerTokenLabel: "Giá Mỗi Token",
+    tokensAvailable: "Token Khả Dụng",
+    sold: "Đã Bán",
+    round1Bonus: "Ưu Đãi Nhà Đầu Tư Sớm",
+    round2Bonus: "Giai Đoạn Tăng Trưởng",
+    round3Bonus: "Vòng Cuối Cùng"
   }
 };
 
@@ -301,7 +323,7 @@ export default function MettiAI() {
 
   const t = translations[language];
 
-  const PRICE_PER_TOKEN = 1.00;
+  const PRICE_PER_TOKEN = 0.60; // Round 1 pricing
   const TOTAL_RAISE = 1000000;
   const PROFIT_SHARE = 15;
 
@@ -428,6 +450,135 @@ export default function MettiAI() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </div>
+
+      {/* Token Offering Rounds Section */}
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center mb-8">
+          <Badge variant="outline" className="mb-4">
+            <Coins className="w-4 h-4 mr-2" />
+            {t.tokenOfferingRounds}
+          </Badge>
+        </div>
+        
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {/* Round 1 - Current */}
+          <Card className="relative overflow-hidden border-2 border-green-500/50 bg-gradient-to-br from-green-50/80 to-emerald-50/50 dark:from-green-950/30 dark:to-emerald-950/20">
+            <div className="absolute top-3 right-3">
+              <Badge className="bg-green-500 text-white animate-pulse">
+                {t.currentRound}
+              </Badge>
+            </div>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-2xl text-green-700 dark:text-green-400">
+                {t.round} 1
+              </CardTitle>
+              <p className="text-sm text-green-600 dark:text-green-500">{t.round1Bonus}</p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-center py-4">
+                <div className="text-4xl font-bold text-green-600 dark:text-green-400">$0.60</div>
+                <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">{t.tokensAvailable}</span>
+                  <span className="font-medium">333,333</span>
+                </div>
+                <Progress value={25} className="h-3 bg-green-100 dark:bg-green-900/50" />
+                <div className="text-right text-sm text-green-600 dark:text-green-400 font-medium">
+                  25% {t.sold}
+                </div>
+              </div>
+              <Button 
+                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                onClick={() => setShowWalletDialog(true)}
+                data-testid="button-buy-round1"
+              >
+                <Wallet className="w-4 h-4 mr-2" />
+                {t.buyTokens}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Round 2 - Upcoming */}
+          <Card className="relative overflow-hidden bg-gradient-to-br from-blue-50/80 to-indigo-50/50 dark:from-blue-950/30 dark:to-indigo-950/20 opacity-80">
+            <div className="absolute top-3 right-3">
+              <Badge variant="secondary">
+                {t.upcoming}
+              </Badge>
+            </div>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-2xl text-blue-700 dark:text-blue-400">
+                {t.round} 2
+              </CardTitle>
+              <p className="text-sm text-blue-600 dark:text-blue-500">{t.round2Bonus}</p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-center py-4">
+                <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">$1.00</div>
+                <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">{t.tokensAvailable}</span>
+                  <span className="font-medium">333,333</span>
+                </div>
+                <Progress value={0} className="h-3 bg-blue-100 dark:bg-blue-900/50" />
+                <div className="text-right text-sm text-muted-foreground">
+                  0% {t.sold}
+                </div>
+              </div>
+              <Button 
+                className="w-full"
+                variant="outline"
+                disabled
+              >
+                <Clock className="w-4 h-4 mr-2" />
+                {t.upcoming}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Round 3 - Upcoming */}
+          <Card className="relative overflow-hidden bg-gradient-to-br from-purple-50/80 to-violet-50/50 dark:from-purple-950/30 dark:to-violet-950/20 opacity-80">
+            <div className="absolute top-3 right-3">
+              <Badge variant="secondary">
+                {t.upcoming}
+              </Badge>
+            </div>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-2xl text-purple-700 dark:text-purple-400">
+                {t.round} 3
+              </CardTitle>
+              <p className="text-sm text-purple-600 dark:text-purple-500">{t.round3Bonus}</p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-center py-4">
+                <div className="text-4xl font-bold text-purple-600 dark:text-purple-400">$1.40</div>
+                <div className="text-sm text-muted-foreground">{t.pricePerTokenLabel}</div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">{t.tokensAvailable}</span>
+                  <span className="font-medium">333,334</span>
+                </div>
+                <Progress value={0} className="h-3 bg-purple-100 dark:bg-purple-900/50" />
+                <div className="text-right text-sm text-muted-foreground">
+                  0% {t.sold}
+                </div>
+              </div>
+              <Button 
+                className="w-full"
+                variant="outline"
+                disabled
+              >
+                <Clock className="w-4 h-4 mr-2" />
+                {t.upcoming}
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
 
