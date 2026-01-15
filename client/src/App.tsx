@@ -43,7 +43,7 @@ import BrandManagementPage from "@/pages/brand-management";
 import BrandInstructionsPage from "@/pages/brand-instructions";
 import LabelManagementPage from "@/pages/label-management";
 import MettiAIPage from "@/pages/metti-ai";
-import MarketingLaunchpadPage from "@/pages/marketing-launchpad";
+import RoadmapPage from "@/pages/roadmap";
 
 function Router() {
   return (
@@ -89,7 +89,7 @@ function Router() {
       <Route path="/email-outreach" component={EmailOutreachPage} />
       <Route path="/metti-ai" component={MettiAIPage} />
       <Route path="/nft-offering" component={MettiAIPage} />
-      <Route path="/marketing-launchpad" component={MarketingLaunchpadPage} />
+      <Route path="/roadmap" component={RoadmapPage} />
       <Route component={NotFound} />
     </Switch>
   );

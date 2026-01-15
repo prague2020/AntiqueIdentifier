@@ -48,7 +48,7 @@ interface ChecklistItem {
   status: "pending" | "in-progress" | "completed";
 }
 
-export default function MarketingLaunchpad() {
+export default function Roadmap() {
   const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
 
   const toggleItem = (id: string) => {
@@ -216,7 +216,7 @@ export default function MarketingLaunchpad() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-xl font-bold text-foreground">Marketing Launchpad</h1>
+                <h1 className="text-xl font-bold text-foreground">Roadmap</h1>
                 <p className="text-sm text-muted-foreground">Metti Art Token Launch Campaign</p>
               </div>
             </div>
