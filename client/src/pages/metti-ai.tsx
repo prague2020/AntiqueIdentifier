@@ -396,13 +396,6 @@ export default function MettiAI() {
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-background border-b border-border">
         <div className="container mx-auto px-4 py-12 relative z-10">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <Badge className="bg-primary text-primary-foreground px-4 py-1">
-              <Coins className="w-4 h-4 mr-2" />
-              {t.platformToken}
-            </Badge>
-          </div>
-          
           <h1 className="text-4xl md:text-6xl font-bold text-center mb-6 text-foreground">
             {t.heroTitle}
           </h1>
@@ -414,7 +407,7 @@ export default function MettiAI() {
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <Button 
               size="lg" 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8" 
+              className="bg-blue-600 hover:bg-blue-700 text-white text-lg px-10 rounded-full" 
               onClick={() => setShowWalletDialog(true)}
               data-testid="button-buy-tokens"
             >
