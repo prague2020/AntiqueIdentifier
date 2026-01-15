@@ -57,7 +57,7 @@ type Language = 'en' | 'vi';
 const translations = {
   en: {
     platformToken: "Platform Token",
-    heroTitle: "BUY Metti Art Tokens",
+    heroTitle: "Metti Art Tokens",
     heroSubtitle: "Own tokens in the AI platform revolutionizing the $50 billion antiques market. Token holders receive quarterly profit distributions directly to their wallet.",
     buyTokens: "Buy Metti Art Tokens",
     tokenRaiseTarget: "Token Raise Target",
@@ -186,7 +186,7 @@ const translations = {
   },
   vi: {
     platformToken: "Token Nền Tảng",
-    heroTitle: "MUA Token Metti Art",
+    heroTitle: "Token Metti Art",
     heroSubtitle: "Sở hữu token trong nền tảng AI đang cách mạng hóa thị trường đồ cổ trị giá 50 tỷ đô la. Chủ sở hữu token nhận được phân phối lợi nhuận hàng quý trực tiếp vào ví của họ.",
     buyTokens: "Mua Token Metti Art",
     tokenRaiseTarget: "Mục Tiêu Huy Động",
