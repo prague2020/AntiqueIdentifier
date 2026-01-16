@@ -619,50 +619,79 @@ export default function BrandManagement() {
               <CardContent>
                 {selectedBrand ? (
                   <div className="space-y-4">
-                    {/* Add Single Image Section */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Plus className="h-5 w-5 text-primary" />
-                        <span className="font-medium">Add Item</span>
-                      </div>
-                      {selectedLabel ? (
-                        <>
-                          <Label>Adding to: {selectedLabel.name}</Label>
+                    {/* Add Single Image Section - Only shows when label selected */}
+                    {selectedLabel && (
+                      <div className="space-y-3 border rounded-lg p-4 bg-muted/30">
+                        <div className="flex items-center gap-2">
+                          <Plus className="h-5 w-5 text-primary" />
+                          <span className="font-medium">Add Item</span>
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-sm">Select Type:</Label>
                           <div className="flex gap-2">
-                            <Input
-                              ref={fileInputRef}
-                              type="file"
-                              accept="image/*"
-                              onChange={handleFileUpload}
-                              disabled={addSampleMutation.isPending}
-                              data-testid="input-single-image"
-                            />
-                          </div>
-                          <div className="flex gap-2">
-                            <Input
-                              placeholder="Or paste image URL..."
-                              value={imageUrl}
-                              onChange={(e) => setImageUrl(e.target.value)}
-                              data-testid="input-image-url"
-                            />
                             <Button
-                              onClick={() => imageUrl.trim() && addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim() })}
-                              disabled={addSampleMutation.isPending || !imageUrl.trim()}
-                              size="icon"
-                              data-testid="button-add-item"
+                              variant={selectedLabel.isAuthentic ? "default" : "outline"}
+                              size="sm"
+                              className={selectedLabel.isAuthentic ? "bg-green-600 hover:bg-green-700" : ""}
+                              onClick={() => {
+                                const realLabel = realLabels.find(l => l.category === selectedLabel.category);
+                                if (realLabel) setSelectedLabel(realLabel);
+                              }}
+                              data-testid="button-select-real"
                             >
-                              <Upload className="h-4 w-4" />
+                              <Check className="h-4 w-4 mr-1" />
+                              Real (Authentic)
+                            </Button>
+                            <Button
+                              variant={!selectedLabel.isAuthentic ? "default" : "outline"}
+                              size="sm"
+                              className={!selectedLabel.isAuthentic ? "bg-red-600 hover:bg-red-700" : ""}
+                              onClick={() => {
+                                const fakeLabel = fakeLabels.find(l => l.category === selectedLabel.category);
+                                if (fakeLabel) setSelectedLabel(fakeLabel);
+                              }}
+                              data-testid="button-select-fake"
+                            >
+                              <XCircle className="h-4 w-4 mr-1" />
+                              Fake (Counterfeit)
                             </Button>
                           </div>
-                        </>
-                      ) : (
-                        <div className="text-center py-4 text-muted-foreground border-2 border-dashed rounded-lg">
-                          <p className="text-sm">Select a label from the left panel to add single images</p>
                         </div>
-                      )}
-                    </div>
+                        <div className="text-sm text-muted-foreground">
+                          Adding to: <span className={selectedLabel.isAuthentic ? "text-green-600 font-medium" : "text-red-600 font-medium"}>{selectedLabel.name}</span>
+                        </div>
+                        <div className="flex gap-2">
+                          <Input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileUpload}
+                            disabled={addSampleMutation.isPending}
+                            data-testid="input-single-image"
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Or paste image URL..."
+                            value={imageUrl}
+                            onChange={(e) => setImageUrl(e.target.value)}
+                            data-testid="input-image-url"
+                          />
+                          <Button
+                            onClick={() => imageUrl.trim() && addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim() })}
+                            disabled={addSampleMutation.isPending || !imageUrl.trim()}
+                            size="icon"
+                            data-testid="button-add-item"
+                          >
+                            <Upload className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
 
-                    <Separator />
+                    {!selectedLabel && (
+                      <Separator />
+                    )}
 
                     {/* Split Image Tool - Below Add Item */}
                     <div className="border-2 border-dashed border-primary/30 rounded-lg p-4 bg-primary/5">
