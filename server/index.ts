@@ -6,8 +6,8 @@ import { listings } from "@shared/schema";
 import { sql } from "drizzle-orm";
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
 // Serve attached assets (images, etc)
 import path from "path";
