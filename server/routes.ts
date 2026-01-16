@@ -4205,7 +4205,25 @@ ${html}
         return res.status(404).json({ message: 'Label not found' });
       }
 
-      // Delete from Nyckel if we have the ID
+      // Get all samples for this label to delete from Nyckel
+      const samples = await db
+        .select()
+        .from(trainingSamples)
+        .where(eq(trainingSamples.labelId, labelId));
+
+      // Delete all samples from Nyckel
+      for (const sample of samples) {
+        if (sample.nyckelSampleId) {
+          try {
+            await nyckelClient.deleteSample(sample.nyckelSampleId);
+            console.log(`Deleted Nyckel sample: ${sample.nyckelSampleId}`);
+          } catch (nyckelError) {
+            console.error('Error deleting Nyckel sample:', nyckelError);
+          }
+        }
+      }
+
+      // Delete label from Nyckel if we have the ID
       if (existing.nyckelLabelId) {
         try {
           await nyckelClient.deleteLabel(existing.nyckelLabelId);
@@ -4216,10 +4234,13 @@ ${html}
         }
       }
 
-      // Delete from database (cascade will handle training samples)
+      // Delete samples from local database first
+      await db.delete(trainingSamples).where(eq(trainingSamples.labelId, labelId));
+      
+      // Delete label from database
       await db.delete(brandLabels).where(eq(brandLabels.id, labelId));
 
-      res.json({ message: 'Label deleted successfully' });
+      res.json({ message: 'Label and all samples deleted successfully' });
     } catch (error) {
       console.error('Error deleting brand label:', error);
       res.status(500).json({ message: 'Failed to delete label' });
