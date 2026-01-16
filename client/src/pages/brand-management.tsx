@@ -25,6 +25,8 @@ import {
   Scissors,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  ArrowDown,
   BookOpen,
   Building2,
   Check,
@@ -80,11 +82,12 @@ export default function BrandManagement() {
   const [imageUrl, setImageUrl] = useState("");
   
   const [splitImagePreview, setSplitImagePreview] = useState<string | null>(null);
-  const [splitLeftPreview, setSplitLeftPreview] = useState<string | null>(null);
-  const [splitRightPreview, setSplitRightPreview] = useState<string | null>(null);
+  const [splitFirstPreview, setSplitFirstPreview] = useState<string | null>(null);
+  const [splitSecondPreview, setSplitSecondPreview] = useState<string | null>(null);
   const [splitRealLabelId, setSplitRealLabelId] = useState<string>("");
   const [splitFakeLabelId, setSplitFakeLabelId] = useState<string>("");
   const [isUploadingSplit, setIsUploadingSplit] = useState(false);
+  const [splitMode, setSplitMode] = useState<"left-real" | "left-fake" | "top-real" | "top-fake">("left-real");
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const splitFileInputRef = useRef<HTMLInputElement>(null);
@@ -263,23 +266,43 @@ export default function BrandManagement() {
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const halfWidth = img.width / 2;
+        const isVertical = splitMode === "top-real" || splitMode === "top-fake";
         
-        const leftCanvas = document.createElement('canvas');
-        leftCanvas.width = halfWidth;
-        leftCanvas.height = img.height;
-        const leftCtx = leftCanvas.getContext('2d');
-        leftCtx?.drawImage(img, 0, 0, halfWidth, img.height, 0, 0, halfWidth, img.height);
+        let firstCanvas: HTMLCanvasElement, secondCanvas: HTMLCanvasElement;
         
-        const rightCanvas = document.createElement('canvas');
-        rightCanvas.width = halfWidth;
-        rightCanvas.height = img.height;
-        const rightCtx = rightCanvas.getContext('2d');
-        rightCtx?.drawImage(img, halfWidth, 0, halfWidth, img.height, 0, 0, halfWidth, img.height);
+        if (isVertical) {
+          const halfHeight = img.height / 2;
+          
+          firstCanvas = document.createElement('canvas');
+          firstCanvas.width = img.width;
+          firstCanvas.height = halfHeight;
+          const firstCtx = firstCanvas.getContext('2d');
+          firstCtx?.drawImage(img, 0, 0, img.width, halfHeight, 0, 0, img.width, halfHeight);
+          
+          secondCanvas = document.createElement('canvas');
+          secondCanvas.width = img.width;
+          secondCanvas.height = halfHeight;
+          const secondCtx = secondCanvas.getContext('2d');
+          secondCtx?.drawImage(img, 0, halfHeight, img.width, halfHeight, 0, 0, img.width, halfHeight);
+        } else {
+          const halfWidth = img.width / 2;
+          
+          firstCanvas = document.createElement('canvas');
+          firstCanvas.width = halfWidth;
+          firstCanvas.height = img.height;
+          const firstCtx = firstCanvas.getContext('2d');
+          firstCtx?.drawImage(img, 0, 0, halfWidth, img.height, 0, 0, halfWidth, img.height);
+          
+          secondCanvas = document.createElement('canvas');
+          secondCanvas.width = halfWidth;
+          secondCanvas.height = img.height;
+          const secondCtx = secondCanvas.getContext('2d');
+          secondCtx?.drawImage(img, halfWidth, 0, halfWidth, img.height, 0, 0, halfWidth, img.height);
+        }
         
         setSplitImagePreview(reader.result as string);
-        setSplitLeftPreview(leftCanvas.toDataURL('image/jpeg', 0.9));
-        setSplitRightPreview(rightCanvas.toDataURL('image/jpeg', 0.9));
+        setSplitFirstPreview(firstCanvas.toDataURL('image/jpeg', 0.9));
+        setSplitSecondPreview(secondCanvas.toDataURL('image/jpeg', 0.9));
       };
       img.src = reader.result as string;
     };
@@ -287,19 +310,23 @@ export default function BrandManagement() {
   };
 
   const handleUploadSplitImages = async () => {
-    if (!splitLeftPreview || !splitRightPreview || !splitRealLabelId || !splitFakeLabelId) {
+    if (!splitFirstPreview || !splitSecondPreview || !splitRealLabelId || !splitFakeLabelId) {
       toast({ title: "Error", description: "Please select labels for both real and fake images", variant: "destructive" });
       return;
     }
 
     setIsUploadingSplit(true);
     try {
-      await addSampleMutation.mutateAsync({ labelId: parseInt(splitRealLabelId), imageUrl: splitLeftPreview });
-      await addSampleMutation.mutateAsync({ labelId: parseInt(splitFakeLabelId), imageUrl: splitRightPreview });
+      const firstIsReal = splitMode === "left-real" || splitMode === "top-real";
+      const realImage = firstIsReal ? splitFirstPreview : splitSecondPreview;
+      const fakeImage = firstIsReal ? splitSecondPreview : splitFirstPreview;
+      
+      await addSampleMutation.mutateAsync({ labelId: parseInt(splitRealLabelId), imageUrl: realImage });
+      await addSampleMutation.mutateAsync({ labelId: parseInt(splitFakeLabelId), imageUrl: fakeImage });
       
       setSplitImagePreview(null);
-      setSplitLeftPreview(null);
-      setSplitRightPreview(null);
+      setSplitFirstPreview(null);
+      setSplitSecondPreview(null);
       setSplitRealLabelId("");
       setSplitFakeLabelId("");
       if (splitFileInputRef.current) splitFileInputRef.current.value = "";
@@ -693,7 +720,27 @@ export default function BrandManagement() {
                       <div className="flex items-center gap-2 mb-3">
                         <Scissors className="h-5 w-5 text-primary" />
                         <span className="font-medium">Split Image Tool</span>
-                        <Badge variant="outline" className="text-xs">Real Left | Fake Right</Badge>
+                      </div>
+                      
+                      <div className="mb-3">
+                        <Label className="text-xs text-muted-foreground mb-2 block">Split Mode</Label>
+                        <Select value={splitMode} onValueChange={(v: "left-real" | "left-fake" | "top-real" | "top-fake") => {
+                          setSplitMode(v);
+                          setSplitImagePreview(null);
+                          setSplitFirstPreview(null);
+                          setSplitSecondPreview(null);
+                          if (splitFileInputRef.current) splitFileInputRef.current.value = "";
+                        }}>
+                          <SelectTrigger data-testid="select-split-mode">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="left-real">Left = Real | Right = Fake</SelectItem>
+                            <SelectItem value="left-fake">Left = Fake | Right = Real</SelectItem>
+                            <SelectItem value="top-real">Top = Real | Bottom = Fake</SelectItem>
+                            <SelectItem value="top-fake">Top = Fake | Bottom = Real</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                       
                       <Input
@@ -707,12 +754,57 @@ export default function BrandManagement() {
                       
                       {splitImagePreview && (
                         <div className="space-y-3">
+                          {(splitMode === "left-real" || splitMode === "left-fake") ? (
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <p className={`text-xs font-medium flex items-center gap-1 ${splitMode === "left-real" ? "text-green-600" : "text-red-600"}`}>
+                                  <ArrowLeft className="h-3 w-3" /> Left = {splitMode === "left-real" ? "REAL" : "FAKE"}
+                                </p>
+                                <img 
+                                  src={splitFirstPreview!} 
+                                  alt={splitMode === "left-real" ? "Real" : "Fake"} 
+                                  className={`w-full rounded border-2 ${splitMode === "left-real" ? "border-green-500" : "border-red-500"}`} 
+                                />
+                              </div>
+                              <div className="space-y-2">
+                                <p className={`text-xs font-medium flex items-center gap-1 ${splitMode === "left-real" ? "text-red-600" : "text-green-600"}`}>
+                                  Right = {splitMode === "left-real" ? "FAKE" : "REAL"} <ArrowRight className="h-3 w-3" />
+                                </p>
+                                <img 
+                                  src={splitSecondPreview!} 
+                                  alt={splitMode === "left-real" ? "Fake" : "Real"} 
+                                  className={`w-full rounded border-2 ${splitMode === "left-real" ? "border-red-500" : "border-green-500"}`} 
+                                />
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <p className={`text-xs font-medium flex items-center gap-1 ${splitMode === "top-real" ? "text-green-600" : "text-red-600"}`}>
+                                  <ArrowUp className="h-3 w-3" /> Top = {splitMode === "top-real" ? "REAL" : "FAKE"}
+                                </p>
+                                <img 
+                                  src={splitFirstPreview!} 
+                                  alt={splitMode === "top-real" ? "Real" : "Fake"} 
+                                  className={`w-full rounded border-2 ${splitMode === "top-real" ? "border-green-500" : "border-red-500"}`} 
+                                />
+                              </div>
+                              <div className="space-y-2">
+                                <p className={`text-xs font-medium flex items-center gap-1 ${splitMode === "top-real" ? "text-red-600" : "text-green-600"}`}>
+                                  Bottom = {splitMode === "top-real" ? "FAKE" : "REAL"} <ArrowDown className="h-3 w-3" />
+                                </p>
+                                <img 
+                                  src={splitSecondPreview!} 
+                                  alt={splitMode === "top-real" ? "Fake" : "Real"} 
+                                  className={`w-full rounded border-2 ${splitMode === "top-real" ? "border-red-500" : "border-green-500"}`} 
+                                />
+                              </div>
+                            </div>
+                          )}
+                          
                           <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <p className="text-xs font-medium text-green-600 flex items-center gap-1">
-                                <ArrowLeft className="h-3 w-3" /> Left = REAL
-                              </p>
-                              <img src={splitLeftPreview!} alt="Real" className="w-full rounded border-2 border-green-500" />
+                              <p className="text-xs font-medium text-green-600">Real Label:</p>
                               <Select value={splitRealLabelId} onValueChange={setSplitRealLabelId}>
                                 <SelectTrigger data-testid="select-split-real-label">
                                   <SelectValue placeholder="Select real label..." />
@@ -727,10 +819,7 @@ export default function BrandManagement() {
                               </Select>
                             </div>
                             <div className="space-y-2">
-                              <p className="text-xs font-medium text-red-600 flex items-center gap-1">
-                                Right = FAKE <ArrowRight className="h-3 w-3" />
-                              </p>
-                              <img src={splitRightPreview!} alt="Fake" className="w-full rounded border-2 border-red-500" />
+                              <p className="text-xs font-medium text-red-600">Fake Label:</p>
                               <Select value={splitFakeLabelId} onValueChange={setSplitFakeLabelId}>
                                 <SelectTrigger data-testid="select-split-fake-label">
                                   <SelectValue placeholder="Select fake label..." />
@@ -745,6 +834,7 @@ export default function BrandManagement() {
                               </Select>
                             </div>
                           </div>
+                          
                           <Button 
                             onClick={handleUploadSplitImages} 
                             disabled={isUploadingSplit || !splitRealLabelId || !splitFakeLabelId}
