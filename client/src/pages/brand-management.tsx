@@ -619,7 +619,52 @@ export default function BrandManagement() {
               <CardContent>
                 {selectedBrand ? (
                   <div className="space-y-4">
-                    {/* Split Image Tool */}
+                    {/* Add Single Image Section */}
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Plus className="h-5 w-5 text-primary" />
+                        <span className="font-medium">Add Item</span>
+                      </div>
+                      {selectedLabel ? (
+                        <>
+                          <Label>Adding to: {selectedLabel.name}</Label>
+                          <div className="flex gap-2">
+                            <Input
+                              ref={fileInputRef}
+                              type="file"
+                              accept="image/*"
+                              onChange={handleFileUpload}
+                              disabled={addSampleMutation.isPending}
+                              data-testid="input-single-image"
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <Input
+                              placeholder="Or paste image URL..."
+                              value={imageUrl}
+                              onChange={(e) => setImageUrl(e.target.value)}
+                              data-testid="input-image-url"
+                            />
+                            <Button
+                              onClick={() => imageUrl.trim() && addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim() })}
+                              disabled={addSampleMutation.isPending || !imageUrl.trim()}
+                              size="icon"
+                              data-testid="button-add-item"
+                            >
+                              <Upload className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="text-center py-4 text-muted-foreground border-2 border-dashed rounded-lg">
+                          <p className="text-sm">Select a label from the left panel to add single images</p>
+                        </div>
+                      )}
+                    </div>
+
+                    <Separator />
+
+                    {/* Split Image Tool - Below Add Item */}
                     <div className="border-2 border-dashed border-primary/30 rounded-lg p-4 bg-primary/5">
                       <div className="flex items-center gap-2 mb-3">
                         <Scissors className="h-5 w-5 text-primary" />
@@ -688,40 +733,6 @@ export default function BrandManagement() {
                         </div>
                       )}
                     </div>
-
-                    <Separator />
-
-                    {/* Single Image Upload */}
-                    {selectedLabel && (
-                      <div className="space-y-2">
-                        <Label>Add Single Image to: {selectedLabel.name}</Label>
-                        <div className="flex gap-2">
-                          <Input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="image/*"
-                            onChange={handleFileUpload}
-                            disabled={addSampleMutation.isPending}
-                            data-testid="input-single-image"
-                          />
-                        </div>
-                        <div className="flex gap-2">
-                          <Input
-                            placeholder="Or paste image URL..."
-                            value={imageUrl}
-                            onChange={(e) => setImageUrl(e.target.value)}
-                            data-testid="input-image-url"
-                          />
-                          <Button
-                            onClick={() => imageUrl.trim() && addSampleMutation.mutate({ labelId: selectedLabel.id, imageUrl: imageUrl.trim() })}
-                            disabled={addSampleMutation.isPending || !imageUrl.trim()}
-                            size="icon"
-                          >
-                            <Upload className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    )}
 
                     <Separator />
 
