@@ -795,7 +795,6 @@ export default function BrandManagement() {
                                   <SelectValue placeholder="Assign label..." />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="" disabled>-- Select Label --</SelectItem>
                                   {realLabels.length > 0 && (
                                     <>
                                       {realLabels.map(label => (
