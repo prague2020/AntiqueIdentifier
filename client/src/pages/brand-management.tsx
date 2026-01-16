@@ -157,22 +157,34 @@ export default function BrandManagement() {
   });
 
   const createLabelMutation = useMutation({
-    mutationFn: async ({ name, brandId, isAuthentic }: { name: string; brandId: number; isAuthentic: boolean }) => {
-      const nyckelName = `${selectedBrand?.name} - ${isAuthentic ? 'Real' : 'Fake'} ${name}`;
-      return await apiRequest('POST', '/api/brand-labels', { 
-        name: nyckelName, 
+    mutationFn: async ({ name, brandId }: { name: string; brandId: number }) => {
+      // Create BOTH Real and Fake labels automatically
+      const realName = `${selectedBrand?.name} - Real ${name}`;
+      const fakeName = `${selectedBrand?.name} - Fake ${name}`;
+      
+      // Create Real label
+      await apiRequest('POST', '/api/brand-labels', { 
+        name: realName, 
         brandId, 
-        isAuthentic,
+        isAuthentic: true,
+        category: name 
+      });
+      
+      // Create Fake label
+      await apiRequest('POST', '/api/brand-labels', { 
+        name: fakeName, 
+        brandId, 
+        isAuthentic: false,
         category: name 
       });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/brand-labels'] });
       setNewLabelName("");
-      toast({ title: "Label Created", description: "New product label has been created." });
+      toast({ title: "Labels Created", description: "Both Real and Fake labels have been created." });
     },
     onError: (error: any) => {
-      toast({ title: "Error", description: error.message || "Failed to create label", variant: "destructive" });
+      toast({ title: "Error", description: error.message || "Failed to create labels", variant: "destructive" });
     },
   });
 
@@ -470,39 +482,22 @@ export default function BrandManagement() {
                 {selectedBrand ? (
                   <>
                     <div className="space-y-2">
-                      <Input
-                        placeholder="e.g., Speedy 25, Neverfull MM"
-                        value={newLabelName}
-                        onChange={(e) => setNewLabelName(e.target.value)}
-                        data-testid="input-new-label"
-                      />
+                      <Label className="text-xs text-muted-foreground">
+                        Add product type (creates both Real & Fake labels automatically)
+                      </Label>
                       <div className="flex gap-2">
-                        <Select value={newLabelIsAuthentic ? "real" : "fake"} onValueChange={(v) => setNewLabelIsAuthentic(v === "real")}>
-                          <SelectTrigger data-testid="select-authentic">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="real">
-                              <span className="flex items-center gap-2">
-                                <Check className="h-4 w-4 text-green-500" />
-                                Real (Authentic)
-                              </span>
-                            </SelectItem>
-                            <SelectItem value="fake">
-                              <span className="flex items-center gap-2">
-                                <XCircle className="h-4 w-4 text-red-500" />
-                                Fake (Counterfeit)
-                              </span>
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <Input
+                          placeholder="e.g., Speedy 25, Neverfull MM"
+                          value={newLabelName}
+                          onChange={(e) => setNewLabelName(e.target.value)}
+                          data-testid="input-new-label"
+                        />
                         <Button 
                           onClick={() => {
                             if (newLabelName.trim() && selectedBrand) {
                               createLabelMutation.mutate({ 
                                 name: newLabelName.trim(), 
-                                brandId: selectedBrand.id, 
-                                isAuthentic: newLabelIsAuthentic 
+                                brandId: selectedBrand.id
                               });
                             }
                           }}
