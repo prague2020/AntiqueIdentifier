@@ -66,42 +66,62 @@ export default function WhitePaper() {
           <h2 className="text-xl font-bold uppercase tracking-wide mb-4 text-foreground border-b pb-2">
             Table of Contents
           </h2>
-          <nav className="text-base space-y-3 font-serif">
+          <nav className="text-base space-y-2 font-serif">
             <div className="flex justify-between">
-              <a href="#section-1" className="hover:text-primary">1. Introduction and Market Context</a>
+              <a href="#section-1" className="hover:text-primary font-semibold">1. Introduction and Market Context</a>
               <span className="text-muted-foreground">3</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-2" className="hover:text-primary">2. Market Analysis and Opportunity Assessment</a>
+              <a href="#section-2" className="hover:text-primary font-semibold">2. Market Analysis and Opportunity Assessment</a>
               <span className="text-muted-foreground">4</span>
             </div>
-            <div className="flex justify-between">
-              <a href="#section-3" className="hover:text-primary">3. Technology Architecture and AI Systems</a>
-              <span className="text-muted-foreground">7</span>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">2.4 Market Segment Deep Dive (Fine Art, Antiques, Collectibles, Luxury, Jewelry)</span>
+              <span className="text-muted-foreground">5</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-4" className="hover:text-primary">4. Token Economics and Financial Projections</a>
+              <a href="#section-3" className="hover:text-primary font-semibold">3. Technology Architecture and AI Systems</a>
+              <span className="text-muted-foreground">8</span>
+            </div>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">3.2 Three-Tier AI Identification System</span>
+              <span className="text-muted-foreground">9</span>
+            </div>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">3.4 Luxury Brand Authentication Module (15 Brands, 89.7% Accuracy)</span>
               <span className="text-muted-foreground">10</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-5" className="hover:text-primary">5. Revenue Model and Profit Distribution</a>
+              <a href="#section-4" className="hover:text-primary font-semibold">4. Token Economics and Financial Projections</a>
+              <span className="text-muted-foreground">13</span>
+            </div>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">4.3 Detailed Use of Proceeds ($1M Allocation)</span>
               <span className="text-muted-foreground">14</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-6" className="hover:text-primary">6. Risk Analysis and Mitigation</a>
+              <a href="#section-5" className="hover:text-primary font-semibold">5. Revenue Model and Profit Distribution</a>
               <span className="text-muted-foreground">17</span>
             </div>
-            <div className="flex justify-between">
-              <a href="#section-7" className="hover:text-primary">7. Development Roadmap</a>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">5.3 Profit Distribution Mechanics and Worked Examples</span>
               <span className="text-muted-foreground">19</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-8" className="hover:text-primary">8. Legal Framework and Compliance</a>
+              <a href="#section-6" className="hover:text-primary font-semibold">6. Risk Analysis and Mitigation</a>
               <span className="text-muted-foreground">21</span>
             </div>
             <div className="flex justify-between">
-              <a href="#references" className="hover:text-primary">References</a>
+              <a href="#section-7" className="hover:text-primary font-semibold">7. Development Roadmap</a>
               <span className="text-muted-foreground">23</span>
+            </div>
+            <div className="flex justify-between">
+              <a href="#section-8" className="hover:text-primary font-semibold">8. Legal Framework and Compliance</a>
+              <span className="text-muted-foreground">25</span>
+            </div>
+            <div className="flex justify-between">
+              <a href="#references" className="hover:text-primary font-semibold">References</a>
+              <span className="text-muted-foreground">27</span>
             </div>
           </nav>
         </section>
