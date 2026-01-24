@@ -31,7 +31,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useState } from "react";
-import logoImage from "@assets/newlogo.png";
+import logoImage from "@assets/mettilog_1761963265949.png";
 import { LanguageSelector } from "@/components/language-selector";
 
 export function AppHeader() {
@@ -77,13 +77,14 @@ export function AppHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         {/* Logo - Always Visible */}
         <Link href="/">
-          <div className="cursor-pointer hover-elevate rounded-md px-2 py-1">
+          <div className="cursor-pointer hover-elevate rounded-md px-2 py-1 flex items-center gap-3">
             <img 
               src={logoImage}
               alt="Metti Art" 
-              className="h-16 md:h-20 w-auto"
+              className="h-12 md:h-16 w-auto"
               data-testid="logo-image"
             />
+            <span className="text-xl md:text-2xl font-bold text-black dark:text-foreground">Metti Art</span>
           </div>
         </Link>
 
