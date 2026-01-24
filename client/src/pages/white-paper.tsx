@@ -79,6 +79,14 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">2.4 Market Segment Deep Dive (Fine Art, Antiques, Collectibles, Luxury, Jewelry)</span>
               <span className="text-muted-foreground">5</span>
             </div>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">2.6 First-Mover Advantage: AI Authentication as Market Catalyst</span>
+              <span className="text-muted-foreground">6</span>
+            </div>
+            <div className="flex justify-between pl-6">
+              <span className="text-muted-foreground">2.7 The Seamless Journey: From Photo to Sale (Inventory, POS, Private Collections)</span>
+              <span className="text-muted-foreground">7</span>
+            </div>
             <div className="flex justify-between">
               <a href="#section-3" className="hover:text-primary font-semibold">3. Technology Architecture and AI Systems</a>
               <span className="text-muted-foreground">8</span>
@@ -644,7 +652,163 @@ export default function WhitePaper() {
               <p className="text-xs text-muted-foreground mt-2 italic">Legend: ● Full feature | ◐ Partial feature | ○ Not available</p>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.5 Market Entry Strategy</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.6 First-Mover Advantage: AI Authentication as Market Catalyst</h3>
+            <p>
+              Metti Art represents the <strong>first-of-its-kind AI-native authentication platform</strong> for the antiques and collectibles market. This first-mover advantage creates a powerful gravitational pull that will draw users away from legacy platforms:
+            </p>
+
+            <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
+              <p className="font-semibold text-foreground mb-3">Why Users Will Choose Metti Art Over Competitors</p>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <p className="font-semibold text-foreground mb-2">The Problem with Existing Platforms</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    <li>Manual listing creation requires expertise users don't have</li>
+                    <li>No identification assistance—users must already know what they own</li>
+                    <li>Authentication is separate, expensive, and slow</li>
+                    <li>Pricing requires market research or guesswork</li>
+                    <li>Inventory management is non-existent or fragmented</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground mb-2">The Metti Art Difference</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    <li><strong>Snap and Know:</strong> Take a photo, receive instant identification</li>
+                    <li><strong>Expert in Your Pocket:</strong> AI replaces decades of specialized knowledge</li>
+                    <li><strong>Built-In Authentication:</strong> Every item gets verified as part of the flow</li>
+                    <li><strong>Data-Driven Pricing:</strong> AI suggests prices based on 15M+ sales records</li>
+                    <li><strong>Unified System:</strong> Inventory, sales, and POS in one platform</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4">
+              The network effect compounds this advantage: as more users upload items for identification, our AI models improve. As the AI improves, identification accuracy increases. Higher accuracy attracts more users. This creates a <strong>virtuous cycle</strong> that competitors cannot easily replicate—they would need to build both the AI infrastructure and the user base simultaneously.
+            </p>
+
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.7 The Seamless Journey: From Photo to Sale in Under 60 Seconds</h3>
+            <p>
+              The fundamental principle underlying Metti Art's design is that <strong>AI integration should remove every friction point</strong> between discovering what you have and monetizing it. Traditional platforms treat identification, inventory management, and sales as separate workflows. Metti Art unifies them into a single seamless journey.
+            </p>
+
+            <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
+              <p className="text-base font-semibold text-foreground mb-4">Figure 3: User Journey Flow</p>
+              <pre className="text-xs overflow-x-auto text-muted-foreground">
+{`┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 1: CAPTURE                                                             │
+│  ───────────────                                                             │
+│  User takes photo of item with smartphone or uploads existing image          │
+│  • Mobile app (iOS/Android via Capacitor)                                    │
+│  • Web upload                                                                │
+│  • Bulk import for dealers (up to 100 items at once)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 2: AI IDENTIFICATION (Automatic)                                       │
+│  ─────────────────────────────────────                                       │
+│  Three-tier AI processes the image within seconds                           │
+│  • Category, era, origin, materials identified                              │
+│  • Description auto-generated                                               │
+│  • Price range suggested with confidence score                              │
+│  • Authentication status assigned                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 3: ADD TO PERSONAL INVENTORY                                           │
+│  ─────────────────────────────────                                           │
+│  Item automatically saved to user's private inventory                       │
+│  • Cataloged with all AI-generated data                                     │
+│  • Viewable only by owner (default status: NOT FOR SALE)                    │
+│  • Searchable within personal collection                                    │
+│  • Insurance-ready documentation generated                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                        ┌───────────┴───────────┐
+                        ▼                       ▼
+┌───────────────────────────────┐   ┌───────────────────────────────┐
+│  OPTION A: KEEP PRIVATE        │   │  OPTION B: LIST FOR SALE       │
+│  ──────────────────────        │   │  ────────────────────────      │
+│  • Manage personal collection  │   │  • One-click: "Make Available" │
+│  • Track value over time       │   │  • Choose: Fixed / Auction     │
+│  • Share portfolio (optional)  │   │  • Set price or reserve        │
+│  • Mark as "Possibly Available"│   │  • Goes live immediately       │
+│    for inquiries               │   │                                │
+└───────────────────────────────┘   └───────────────────────────────┘`}
+              </pre>
+            </div>
+
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.7.1 Inventory Management for Every User Type</h4>
+            <p className="mb-4">
+              Metti Art provides differentiated inventory management experiences based on user needs:
+            </p>
+
+            <div className="my-6 overflow-x-auto">
+              <table className="w-full text-base border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">User Type</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Inventory Features</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Key Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Private Collector</td>
+                    <td className="border border-foreground/20 px-4 py-3">Personal catalog, value tracking, insurance documentation, shareable portfolio, "Available on Request" status</td>
+                    <td className="border border-foreground/20 px-4 py-3">Showcase collection to other collectors, receive offers without listing publicly</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Casual Seller</td>
+                    <td className="border border-foreground/20 px-4 py-3">Simple inventory, one-click listing, AI-suggested pricing, transaction history</td>
+                    <td className="border border-foreground/20 px-4 py-3">Sell occasional items without learning complex systems</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Antique Dealer</td>
+                    <td className="border border-foreground/20 px-4 py-3">Shop inventory management, bulk import, POS integration, cost tracking, profit margins</td>
+                    <td className="border border-foreground/20 px-4 py-3">Bridge online and in-person sales with unified inventory</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Estate Professional</td>
+                    <td className="border border-foreground/20 px-4 py-3">Batch processing, rapid cataloging, valuation reports, multi-client management</td>
+                    <td className="border border-foreground/20 px-4 py-3">Process entire estates in hours instead of weeks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.7.2 Private Collections: The Hidden Market</h4>
+            <p className="mb-4">
+              A significant untapped opportunity exists in private collections that are invisible to the market. Serious collectors accumulate portfolios worth hundreds of thousands to millions of dollars, but these items remain undiscoverable because owners have no easy way to catalog, value, or selectively expose them. Metti Art unlocks this hidden inventory:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Portfolio Visibility (Optional):</strong> Collectors can choose to make their cataloged collections visible to other verified collectors without formally listing items for sale</li>
+              <li><strong>"Available on Request" Status:</strong> Items marked as potentially available generate inquiry buttons, allowing interested buyers to reach out without the collector committing to a public listing</li>
+              <li><strong>Wishlist Matching:</strong> Buyers can create wishlists of items they're seeking. The platform automatically notifies them when matching items appear—not just in public listings, but in private collections marked as "Available on Request"</li>
+              <li><strong>Expanded Discoverability:</strong> Users searching for specific items see results from public auction listings AND private collections, dramatically increasing the likelihood of finding rare pieces</li>
+            </ul>
+
+            <div className="my-6 p-4 bg-primary/5 border-l-4 border-primary rounded-r-lg">
+              <p className="text-sm">
+                <strong>Market Impact:</strong> Industry estimates suggest private collections represent 3-5x the value of items actively listed on public marketplaces. By providing tools for collectors to catalog and selectively expose their holdings, Metti Art gains access to inventory that no competitor can reach—because it was never listed anywhere before.
+              </p>
+            </div>
+
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.7.3 Point of Sale (POS) Integration</h4>
+            <p className="mb-4">
+              For dealers with physical locations, the integrated POS system bridges online and offline sales:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Unified Inventory:</strong> Items cataloged for online sale appear in POS; items sold in-person automatically delist online</li>
+              <li><strong>In-Store Identification:</strong> Use the mobile app to identify items brought in by walk-in customers, provide instant valuations, and make purchase offers</li>
+              <li><strong>Multi-Payment Support:</strong> Cash, card, and digital payments processed through the platform</li>
+              <li><strong>Receipt Generation:</strong> Professional receipts with authentication certificates and item documentation</li>
+              <li><strong>Sales Analytics:</strong> Track in-store vs. online performance, identify best-selling categories, optimize pricing</li>
+            </ul>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.8 Market Entry Strategy</h3>
             <p>
               Our go-to-market strategy prioritizes high-value, underserved segments where AI authentication delivers maximum differentiation:
             </p>
