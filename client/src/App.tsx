@@ -45,6 +45,7 @@ import LabelManagementPage from "@/pages/label-management";
 import MettiAIPage from "@/pages/metti-ai";
 import RoadmapPage from "@/pages/roadmap";
 import WhitePaperPage from "@/pages/white-paper";
+import ONFAApiDocsPage from "@/pages/onfa-api-docs";
 
 function Router() {
   return (
@@ -53,6 +54,7 @@ function Router() {
       <Route path="/holdings" component={MettitechHoldingsPage} />
       <Route path="/mettitech" component={MettitechHoldingsPage} />
       <Route path="/onfa" component={ONFAMarketplacePage} />
+      <Route path="/onfa-api-docs" component={ONFAApiDocsPage} />
       <Route path="/onfa/:id" component={NFTDetailPage} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/identify" component={Home} />
