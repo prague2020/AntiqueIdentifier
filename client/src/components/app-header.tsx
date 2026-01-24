@@ -84,7 +84,7 @@ export function AppHeader() {
               className="h-12 md:h-16 w-auto"
               data-testid="logo-image"
             />
-            <span className="text-xl md:text-2xl font-bold text-black dark:text-foreground">Metti Art</span>
+            <span className="text-2xl md:text-3xl font-bold text-black dark:text-foreground">Metti Art</span>
           </div>
         </Link>
 
