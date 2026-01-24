@@ -34,7 +34,15 @@ The core system design revolves around the three-tier AI identification system f
 - **Fixed-Price Listings**: Buy Now functionality with configurable platform commissions.
 - **Auction Listings**: Real-time bidding, countdown timers, configurable commissions, and optional reserve fees. Features a classical auction catalog view with detailed descriptions and filtering options.
 - **Fractional Asset Marketplace**: Investment platform for shared ownership of high-value items, supporting both cash-based (e.g., museum-quality antiques) and NFT-based assets (e.g., real estate, art using OFT standard). Includes configurable package sizes, holder perks, and a dedicated secondary market for peer-to-peer share trading via a portfolio management system.
-- **ONFA Exchange (Secondary Market)**: Pure secondary marketplace where users can list their owned NFTs for sale at custom prices. No primary market - only user-listed NFTs appear in the exchange. Users set their own prices and can cancel listings at any time.
+- **ONFA Exchange (Blockchain NFT Marketplace)**: NFT marketplace integrated with the ONFA blockchain. Users connect via ONFA Pass to manage their assets. Features include:
+  - Browse NFT listings from the ONFA blockchain "For Sale" list
+  - View NFTs by unique serial numbers (format: ONFA-YYYY-NNN-XXXX)
+  - Connect with ONFA Pass authentication to access owned assets
+  - List owned NFTs for sale (fixed price or auction)
+  - Buy NFTs directly or place bids on auctions
+  - Cancel/end listings at any time
+  - API service layer (server/onfa-api.ts) with mock data ready for real ONFA API integration
+  - API documentation page (/onfa-api-docs) for ONFA team to implement their endpoints
 - **Payment Flow**: Integrated Stripe for checkout sessions, webhook processing, and commission calculation.
 - **Search & Browse**: Advanced search with text, category, price, and listing type filters, multiple sort options, and pagination.
 - **Watchlist/Favorites**: Users can save and view listings, with watch counts displayed.
