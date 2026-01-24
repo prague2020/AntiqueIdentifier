@@ -17,6 +17,7 @@ function isAuthenticated(req: any, res: any, next: any) {
 import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
+import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -3892,6 +3893,167 @@ ${html}
     } catch (error) {
       console.error("Error purchasing NFT:", error);
       res.status(500).json({ message: "Failed to purchase NFT" });
+    }
+  });
+
+  // ============================================
+  // ONFA Blockchain Integration API Endpoints
+  // ============================================
+
+  // Get ONFA marketplace listings (For Sale list from ONFA blockchain)
+  app.get('/api/onfa/listings', async (req, res) => {
+    try {
+      const { collectionId, sortBy, limit, offset } = req.query;
+      const listings = await onfaApi.getForSaleList({
+        collectionId: collectionId as string,
+        sortBy: sortBy as string,
+        limit: limit ? parseInt(limit as string) : undefined,
+        offset: offset ? parseInt(offset as string) : undefined,
+      });
+      res.json(listings);
+    } catch (error) {
+      console.error("Error fetching ONFA listings:", error);
+      res.status(500).json({ message: "Failed to fetch ONFA listings" });
+    }
+  });
+
+  // Get single ONFA listing
+  app.get('/api/onfa/listings/:id', async (req, res) => {
+    try {
+      const listing = await onfaApi.getListing(req.params.id);
+      if (!listing) {
+        return res.status(404).json({ message: "Listing not found" });
+      }
+      res.json(listing);
+    } catch (error) {
+      console.error("Error fetching ONFA listing:", error);
+      res.status(500).json({ message: "Failed to fetch listing" });
+    }
+  });
+
+  // Get ONFA collections
+  app.get('/api/onfa/collections', async (req, res) => {
+    try {
+      const collections = await onfaApi.getCollections();
+      res.json(collections);
+    } catch (error) {
+      console.error("Error fetching ONFA collections:", error);
+      res.status(500).json({ message: "Failed to fetch collections" });
+    }
+  });
+
+  // Get NFT by serial number
+  app.get('/api/onfa/nft/:serialNumber', async (req, res) => {
+    try {
+      const nft = await onfaApi.getNFTBySerial(req.params.serialNumber);
+      if (!nft) {
+        return res.status(404).json({ message: "NFT not found" });
+      }
+      res.json(nft);
+    } catch (error) {
+      console.error("Error fetching NFT:", error);
+      res.status(500).json({ message: "Failed to fetch NFT" });
+    }
+  });
+
+  // Authenticate with ONFA Pass
+  app.post('/api/onfa/auth', async (req, res) => {
+    try {
+      const { passId, signature } = req.body;
+      const user = await onfaApi.authenticateWithONFAPass({ passId, signature });
+      if (!user) {
+        return res.status(401).json({ message: "Authentication failed" });
+      }
+      res.json(user);
+    } catch (error) {
+      console.error("Error authenticating with ONFA Pass:", error);
+      res.status(500).json({ message: "Authentication failed" });
+    }
+  });
+
+  // Get user's ONFA assets (requires ONFA Pass ID)
+  app.get('/api/onfa/assets/:passId', async (req, res) => {
+    try {
+      const assets = await onfaApi.getUserAssets(req.params.passId);
+      res.json(assets);
+    } catch (error) {
+      console.error("Error fetching user assets:", error);
+      res.status(500).json({ message: "Failed to fetch assets" });
+    }
+  });
+
+  // Create a new listing on ONFA
+  app.post('/api/onfa/listings', async (req, res) => {
+    try {
+      const { passId, serialNumber, priceOFT, listingType, auctionDurationHours } = req.body;
+      if (!passId || !serialNumber || !priceOFT) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+      const listing = await onfaApi.createListing(passId, {
+        serialNumber,
+        priceOFT,
+        listingType: listingType || 'fixed',
+        auctionDurationHours,
+      });
+      res.json(listing);
+    } catch (error: any) {
+      console.error("Error creating listing:", error);
+      res.status(500).json({ message: error.message || "Failed to create listing" });
+    }
+  });
+
+  // Cancel/end a listing
+  app.delete('/api/onfa/listings/:listingId', async (req, res) => {
+    try {
+      const { passId } = req.body;
+      if (!passId) {
+        return res.status(400).json({ message: "ONFA Pass ID required" });
+      }
+      const success = await onfaApi.cancelListing(passId, req.params.listingId);
+      if (!success) {
+        return res.status(403).json({ message: "Cannot cancel this listing" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error canceling listing:", error);
+      res.status(500).json({ message: "Failed to cancel listing" });
+    }
+  });
+
+  // Buy an NFT
+  app.post('/api/onfa/listings/:listingId/buy', async (req, res) => {
+    try {
+      const { buyerAddress } = req.body;
+      const result = await onfaApi.buyNFT({
+        listingId: req.params.listingId,
+        buyerAddress,
+      });
+      if (!result.success) {
+        return res.status(400).json({ message: "Purchase failed" });
+      }
+      res.json(result);
+    } catch (error) {
+      console.error("Error buying NFT:", error);
+      res.status(500).json({ message: "Failed to purchase NFT" });
+    }
+  });
+
+  // Place a bid on an auction
+  app.post('/api/onfa/listings/:listingId/bid', async (req, res) => {
+    try {
+      const { bidderAddress, bidAmountOFT } = req.body;
+      const result = await onfaApi.placeBid({
+        listingId: req.params.listingId,
+        bidderAddress,
+        bidAmountOFT,
+      });
+      if (!result.success) {
+        return res.status(400).json({ message: "Bid failed - must be higher than current bid" });
+      }
+      res.json(result);
+    } catch (error) {
+      console.error("Error placing bid:", error);
+      res.status(500).json({ message: "Failed to place bid" });
     }
   });
 
