@@ -7,8 +7,100 @@ import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 
 type Language = 'en' | 'vi';
 
+const translations = {
+  en: {
+    backToOffering: "Back to Token Offering",
+    downloadPdf: "Download PDF",
+    whitePaperVersion: "Technical White Paper v1.0",
+    title: "Metti Art: An AI-Driven Platform for Authentication, Valuation, and Fractional Ownership in the Global Antiques Market",
+    subtitle: "A Comprehensive Analysis of Market Opportunity, Technology Architecture, and Token Economics",
+    company: "Metti Group Holdings Pty Ltd",
+    date: "January 2026",
+    abstract: "Abstract",
+    abstractP1: "This paper presents Metti Art, a technology platform designed to address systemic inefficiencies in the $422 billion global art and antiques market through the application of multi-tier artificial intelligence systems, blockchain-based fractional ownership mechanisms, and integrated marketplace infrastructure. The platform employs a three-stage identification pipeline achieving 92.3% accuracy in object classification, combined with GPT-4 Vision for contextual analysis and valuation estimation.",
+    abstractP2: "We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions of 0.05-0.15% of the total addressable market, indicate potential annual revenues of $2.4-8.7 million by Year 3, with corresponding token holder distributions of $360,000-$1.3 million annually.",
+    keywords: "Keywords:",
+    keywordsList: "Artificial Intelligence, Computer Vision, Antiques Authentication, Fractional Ownership, Token Economics, Digital Marketplace",
+    tableOfContents: "Table of Contents",
+    section1Title: "1. Introduction and Market Context",
+    section1_1: "1.1 Problem Statement",
+    section1_1_p1: "The global art, antiques and collectibles market, valued at approximately $422 billion annually, operates with significant structural inefficiencies that impede market liquidity, buyer confidence, and fair price discovery. Principal among these challenges is the authentication problem: an estimated 30-40% of items sold in secondary markets carry questionable provenance or authenticity, resulting in annual fraud losses exceeding $6 billion globally.",
+    section1_1_p2: "Traditional authentication methods rely heavily on expert appraisal—a process that is expensive ($150-500 per item), time-consuming (2-4 weeks average), geographically constrained, and subject to human error and bias. This creates a multi-billion dollar inefficiency in the market, particularly affecting:",
+    dealers: "Dealers and retailers",
+    dealersDesc: "who must maintain large inventories without reliable authentication",
+    collectors: "Collectors",
+    collectorsDesc: "who face information asymmetry when purchasing items",
+    estate: "Estate and auction houses",
+    estateDesc: "managing diverse collections requiring rapid cataloging",
+    insurance: "Insurance providers",
+    insuranceDesc: "lacking standardized valuation data",
+    section1_2: "1.2 Proposed Solution",
+    section1_2_p1: "Metti Art addresses these market failures through the deployment of a vertically integrated platform combining: (a) AI-powered authentication and valuation systems achieving sub-second identification with 92.3% accuracy; (b) a multi-modal marketplace supporting fixed-price, auction, and fractional ownership transactions; and (c) a token-based economic model aligning platform success with investor returns through quarterly profit distributions.",
+    section1_3: "1.3 Research Methodology",
+    section2Title: "2. Market Analysis and Opportunity Assessment",
+    section3Title: "3. Technology Architecture and AI Systems",
+    section4Title: "4. Token Economics and Financial Projections",
+    section5Title: "5. Revenue Model and Profit Distribution",
+    section6Title: "6. Risk Analysis and Mitigation",
+    section7Title: "7. Development Roadmap",
+    section8Title: "8. Legal Framework and Compliance",
+    references: "References",
+    legalDisclaimer: "Legal Disclaimer",
+    disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
+    disclaimerP2: "Prospective investors should conduct their own due diligence and consult with qualified legal, financial, and tax advisors before making any investment decision. Past performance is not indicative of future results.",
+    footer: "A Metti Group Holdings Initiative",
+    copyright: "© 2026 Metti Group Holdings Pty Ltd. All rights reserved.",
+    confidential: "Confidential — For Authorized Distribution Only"
+  },
+  vi: {
+    backToOffering: "Quay lại Đợt Phát Hành Token",
+    downloadPdf: "Tải PDF",
+    whitePaperVersion: "Sách Trắng Kỹ Thuật v1.0",
+    title: "Metti Art: Nền Tảng Ứng Dụng AI cho Xác Thực, Định Giá và Sở Hữu Phân Đoạn trên Thị Trường Đồ Cổ Toàn Cầu",
+    subtitle: "Phân Tích Toàn Diện về Cơ Hội Thị Trường, Kiến Trúc Công Nghệ và Kinh Tế Token",
+    company: "Metti Group Holdings Pty Ltd",
+    date: "Tháng 1 năm 2026",
+    abstract: "Tóm Tắt",
+    abstractP1: "Bài viết này giới thiệu Metti Art, một nền tảng công nghệ được thiết kế để giải quyết những bất cập có hệ thống trong thị trường nghệ thuật và đồ cổ trị giá 422 tỷ đô la toàn cầu thông qua việc ứng dụng hệ thống trí tuệ nhân tạo đa tầng, cơ chế sở hữu phân đoạn dựa trên blockchain và cơ sở hạ tầng thị trường tích hợp. Nền tảng sử dụng quy trình nhận dạng ba giai đoạn đạt độ chính xác 92,3% trong phân loại đối tượng, kết hợp với GPT-4 Vision để phân tích ngữ cảnh và ước tính định giá.",
+    abstractP2: "Chúng tôi đề xuất mô hình phân phối lợi nhuận dựa trên token, trong đó 15% doanh thu thuần của nền tảng được phân bổ hàng quý cho các chủ sở hữu token, tạo sự liên kết giữa thành công của nền tảng và lợi nhuận của nhà đầu tư. Dự báo tài chính của chúng tôi, dựa trên giả định thâm nhập thị trường thận trọng từ 0,05-0,15% tổng thị trường có thể tiếp cận, cho thấy doanh thu hàng năm tiềm năng từ 2,4-8,7 triệu đô la vào Năm thứ 3, với phân phối tương ứng cho chủ sở hữu token từ 360.000-1,3 triệu đô la hàng năm.",
+    keywords: "Từ khóa:",
+    keywordsList: "Trí Tuệ Nhân Tạo, Thị Giác Máy Tính, Xác Thực Đồ Cổ, Sở Hữu Phân Đoạn, Kinh Tế Token, Thị Trường Kỹ Thuật Số",
+    tableOfContents: "Mục Lục",
+    section1Title: "1. Giới Thiệu và Bối Cảnh Thị Trường",
+    section1_1: "1.1 Phát Biểu Vấn Đề",
+    section1_1_p1: "Thị trường nghệ thuật, đồ cổ và sưu tầm toàn cầu, có giá trị khoảng 422 tỷ đô la hàng năm, hoạt động với những bất cập cấu trúc đáng kể cản trở tính thanh khoản của thị trường, niềm tin của người mua và khám phá giá công bằng. Chủ yếu trong những thách thức này là vấn đề xác thực: ước tính 30-40% các mặt hàng được bán trên thị trường thứ cấp có nguồn gốc hoặc tính xác thực đáng ngờ, dẫn đến tổn thất do gian lận hàng năm vượt quá 6 tỷ đô la trên toàn cầu.",
+    section1_1_p2: "Các phương pháp xác thực truyền thống phụ thuộc rất nhiều vào đánh giá của chuyên gia—một quy trình tốn kém ($150-500 mỗi mặt hàng), mất thời gian (trung bình 2-4 tuần), bị giới hạn về địa lý và có thể mắc lỗi và thiên vị của con người. Điều này tạo ra sự thiếu hiệu quả trị giá hàng tỷ đô la trên thị trường, đặc biệt ảnh hưởng đến:",
+    dealers: "Đại lý và nhà bán lẻ",
+    dealersDesc: "phải duy trì hàng tồn kho lớn mà không có xác thực đáng tin cậy",
+    collectors: "Nhà sưu tầm",
+    collectorsDesc: "đối mặt với bất đối xứng thông tin khi mua hàng",
+    estate: "Nhà đấu giá và di sản",
+    estateDesc: "quản lý các bộ sưu tập đa dạng cần phân loại nhanh",
+    insurance: "Nhà cung cấp bảo hiểm",
+    insuranceDesc: "thiếu dữ liệu định giá tiêu chuẩn",
+    section1_2: "1.2 Giải Pháp Đề Xuất",
+    section1_2_p1: "Metti Art giải quyết những thất bại thị trường này thông qua việc triển khai một nền tảng tích hợp theo chiều dọc kết hợp: (a) hệ thống xác thực và định giá được hỗ trợ bởi AI đạt được nhận dạng dưới một giây với độ chính xác 92,3%; (b) một thị trường đa phương thức hỗ trợ các giao dịch giá cố định, đấu giá và sở hữu phân đoạn; và (c) một mô hình kinh tế dựa trên token liên kết thành công của nền tảng với lợi nhuận của nhà đầu tư thông qua phân phối lợi nhuận hàng quý.",
+    section1_3: "1.3 Phương Pháp Nghiên Cứu",
+    section2Title: "2. Phân Tích Thị Trường và Đánh Giá Cơ Hội",
+    section3Title: "3. Kiến Trúc Công Nghệ và Hệ Thống AI",
+    section4Title: "4. Kinh Tế Token và Dự Báo Tài Chính",
+    section5Title: "5. Mô Hình Doanh Thu và Phân Phối Lợi Nhuận",
+    section6Title: "6. Phân Tích Rủi Ro và Giảm Thiểu",
+    section7Title: "7. Lộ Trình Phát Triển",
+    section8Title: "8. Khung Pháp Lý và Tuân Thủ",
+    references: "Tài Liệu Tham Khảo",
+    legalDisclaimer: "Tuyên Bố Pháp Lý",
+    disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
+    disclaimerP2: "Các nhà đầu tư tiềm năng nên tự tiến hành thẩm định và tham khảo ý kiến của các cố vấn pháp lý, tài chính và thuế có trình độ trước khi đưa ra bất kỳ quyết định đầu tư nào. Hiệu suất trong quá khứ không phải là chỉ báo cho kết quả trong tương lai.",
+    footer: "Một Sáng Kiến của Metti Group Holdings",
+    copyright: "© 2026 Metti Group Holdings Pty Ltd. Bảo lưu mọi quyền.",
+    confidential: "Bảo Mật — Chỉ Phân Phối Cho Người Được Ủy Quyền"
+  }
+};
+
 export default function WhitePaper() {
   const [language, setLanguage] = useState<Language>('en');
+  const t = translations[language];
   
   return (
     <div className="min-h-screen bg-background">
@@ -20,7 +112,7 @@ export default function WhitePaper() {
           <Link href="/nft-offering">
             <Button variant="ghost" size="sm" data-testid="button-back-to-offering">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Token Offering
+              {t.backToOffering}
             </Button>
           </Link>
           <div className="flex items-center gap-3">
@@ -54,7 +146,7 @@ export default function WhitePaper() {
             </div>
             <Button variant="outline" size="sm" data-testid="button-download-pdf">
               <Download className="w-4 h-4 mr-2" />
-              Download PDF
+              {t.downloadPdf}
             </Button>
           </div>
         </div>
@@ -62,34 +154,34 @@ export default function WhitePaper() {
         {/* Title Page */}
         <header className="text-center mb-16 py-16 border-b-2 border-foreground/20">
           <p className="text-base uppercase tracking-widest text-muted-foreground mb-6">
-            Technical White Paper v1.0
+            {t.whitePaperVersion}
           </p>
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-foreground leading-tight">
-            Metti Art: An AI-Driven Platform for Authentication, Valuation, and Fractional Ownership in the Global Antiques Market
+            {t.title}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 font-serif italic">
-            A Comprehensive Analysis of Market Opportunity, Technology Architecture, and Token Economics
+            {t.subtitle}
           </p>
           <div className="text-base text-muted-foreground space-y-1">
-            <p>Metti Group Holdings Pty Ltd</p>
-            <p>January 2026</p>
+            <p>{t.company}</p>
+            <p>{t.date}</p>
           </div>
         </header>
 
         {/* Abstract */}
         <section className="mb-12">
           <h2 className="text-xl font-bold uppercase tracking-wide mb-4 text-foreground border-b pb-2">
-            Abstract
+            {t.abstract}
           </h2>
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif text-base md:text-lg">
             <p>
-              This paper presents Metti Art, a technology platform designed to address systemic inefficiencies in the $422 billion global art and antiques market through the application of multi-tier artificial intelligence systems, blockchain-based fractional ownership mechanisms, and integrated marketplace infrastructure. The platform employs a three-stage identification pipeline achieving 92.3% accuracy in object classification, combined with GPT-4 Vision for contextual analysis and valuation estimation.
+              {t.abstractP1}
             </p>
             <p>
-              We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions of 0.05-0.15% of the total addressable market, indicate potential annual revenues of $2.4-8.7 million by Year 3, with corresponding token holder distributions of $360,000-$1.3 million annually.
+              {t.abstractP2}
             </p>
             <p>
-              <strong>Keywords:</strong> Artificial Intelligence, Computer Vision, Antiques Authentication, Fractional Ownership, Token Economics, Digital Marketplace
+              <strong>{t.keywords}</strong> {t.keywordsList}
             </p>
           </div>
         </section>
@@ -99,15 +191,15 @@ export default function WhitePaper() {
         {/* Table of Contents */}
         <section className="mb-12">
           <h2 className="text-xl font-bold uppercase tracking-wide mb-4 text-foreground border-b pb-2">
-            Table of Contents
+            {t.tableOfContents}
           </h2>
           <nav className="text-base space-y-2 font-serif">
             <div className="flex justify-between">
-              <a href="#section-1" className="hover:text-primary font-semibold">1. Introduction and Market Context</a>
+              <a href="#section-1" className="hover:text-primary font-semibold">{t.section1Title}</a>
               <span className="text-muted-foreground">3</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-2" className="hover:text-primary font-semibold">2. Market Analysis and Opportunity Assessment</a>
+              <a href="#section-2" className="hover:text-primary font-semibold">{t.section2Title}</a>
               <span className="text-muted-foreground">4</span>
             </div>
             <div className="flex justify-between pl-6">
@@ -123,7 +215,7 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">7</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-3" className="hover:text-primary font-semibold">3. Technology Architecture and AI Systems</a>
+              <a href="#section-3" className="hover:text-primary font-semibold">{t.section3Title}</a>
               <span className="text-muted-foreground">8</span>
             </div>
             <div className="flex justify-between pl-6">
@@ -135,7 +227,7 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">10</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-4" className="hover:text-primary font-semibold">4. Token Economics and Financial Projections</a>
+              <a href="#section-4" className="hover:text-primary font-semibold">{t.section4Title}</a>
               <span className="text-muted-foreground">13</span>
             </div>
             <div className="flex justify-between pl-6">
@@ -143,7 +235,7 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">14</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-5" className="hover:text-primary font-semibold">5. Revenue Model and Profit Distribution</a>
+              <a href="#section-5" className="hover:text-primary font-semibold">{t.section5Title}</a>
               <span className="text-muted-foreground">17</span>
             </div>
             <div className="flex justify-between pl-6">
@@ -151,19 +243,19 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">19</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-6" className="hover:text-primary font-semibold">6. Risk Analysis and Mitigation</a>
+              <a href="#section-6" className="hover:text-primary font-semibold">{t.section6Title}</a>
               <span className="text-muted-foreground">21</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-7" className="hover:text-primary font-semibold">7. Development Roadmap</a>
+              <a href="#section-7" className="hover:text-primary font-semibold">{t.section7Title}</a>
               <span className="text-muted-foreground">23</span>
             </div>
             <div className="flex justify-between">
-              <a href="#section-8" className="hover:text-primary font-semibold">8. Legal Framework and Compliance</a>
+              <a href="#section-8" className="hover:text-primary font-semibold">{t.section8Title}</a>
               <span className="text-muted-foreground">25</span>
             </div>
             <div className="flex justify-between">
-              <a href="#references" className="hover:text-primary font-semibold">References</a>
+              <a href="#references" className="hover:text-primary font-semibold">{t.references}</a>
               <span className="text-muted-foreground">27</span>
             </div>
           </nav>
@@ -174,30 +266,30 @@ export default function WhitePaper() {
         {/* Section 1: Introduction */}
         <section id="section-1" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            1. Introduction and Market Context
+            {t.section1Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">1.1 Problem Statement</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section1_1}</h3>
             <p>
-              The global art, antiques and collectibles market, valued at approximately $422 billion annually<sup>[1]</sup>, operates with significant structural inefficiencies that impede market liquidity, buyer confidence, and fair price discovery. Principal among these challenges is the authentication problem: an estimated 30-40% of items sold in secondary markets carry questionable provenance or authenticity<sup>[2]</sup>, resulting in annual fraud losses exceeding $6 billion globally.
+              {t.section1_1_p1}<sup>[1][2]</sup>
             </p>
             <p>
-              Traditional authentication methods rely heavily on expert appraisal—a process that is expensive ($150-500 per item), time-consuming (2-4 weeks average), geographically constrained, and subject to human error and bias. This creates a multi-billion dollar inefficiency in the market, particularly affecting:
+              {t.section1_1_p2}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Dealers and retailers</strong> who must maintain large inventories without reliable authentication</li>
-              <li><strong>Collectors</strong> who face information asymmetry when purchasing items</li>
-              <li><strong>Estate and auction houses</strong> managing diverse collections requiring rapid cataloging</li>
-              <li><strong>Insurance providers</strong> lacking standardized valuation data</li>
+              <li><strong>{t.dealers}</strong> {t.dealersDesc}</li>
+              <li><strong>{t.collectors}</strong> {t.collectorsDesc}</li>
+              <li><strong>{t.estate}</strong> {t.estateDesc}</li>
+              <li><strong>{t.insurance}</strong> {t.insuranceDesc}</li>
             </ul>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">1.2 Proposed Solution</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section1_2}</h3>
             <p>
-              Metti Art addresses these market failures through the deployment of a vertically integrated platform combining: (a) AI-powered authentication and valuation systems achieving sub-second identification with 92.3% accuracy; (b) a multi-modal marketplace supporting fixed-price, auction, and fractional ownership transactions; and (c) a token-based economic model aligning platform success with investor returns through quarterly profit distributions.
+              {t.section1_2_p1}
             </p>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">1.3 Research Methodology</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section1_3}</h3>
             <p>
               The market analysis and financial projections presented in this paper derive from:
             </p>
@@ -2639,7 +2731,7 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
         {/* References */}
         <section id="references" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            References
+            {t.references}
           </h2>
           <div className="text-base text-muted-foreground space-y-2 font-serif">
             <p>[1] Art Basel & UBS. (2025). <em>The Art Market 2025</em>. Art Basel.</p>
@@ -2652,16 +2744,13 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
 
         {/* Legal Disclaimer */}
         <section className="mb-12 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-          <h3 className="text-base font-bold uppercase tracking-wide mb-4 text-foreground">Legal Disclaimer</h3>
+          <h3 className="text-base font-bold uppercase tracking-wide mb-4 text-foreground">{t.legalDisclaimer}</h3>
           <div className="text-sm text-muted-foreground space-y-2 font-serif">
             <p>
-              This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.
+              {t.disclaimerP1}
             </p>
             <p>
-              Forward-looking statements in this document are based on assumptions and current expectations that may not prove accurate. Actual results may differ materially from those projected. Metti Art Tokens involve significant risks including potential loss of investment. Past performance is not indicative of future results.
-            </p>
-            <p>
-              Prospective investors should conduct their own due diligence and consult with financial, legal, and tax advisors before making any investment decision. This document does not constitute investment, legal, or tax advice.
+              {t.disclaimerP2}
             </p>
           </div>
         </section>
@@ -2669,15 +2758,15 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
         {/* Footer */}
         <footer className="text-center text-base text-muted-foreground pt-8 border-t">
           <p className="mb-4">
-            <strong>Metti Art</strong> — A Metti Group Holdings Initiative
+            <strong>Metti Art</strong> — {t.footer}
           </p>
           <p className="mb-6">
-            © 2026 Metti Group Holdings Pty Ltd. All Rights Reserved.
+            {t.copyright}
           </p>
           <Link href="/nft-offering">
             <Button variant="outline" data-testid="button-view-token-offering">
               <ExternalLink className="w-4 h-4 mr-2" />
-              View Token Offering
+              {t.backToOffering}
             </Button>
           </Link>
         </footer>
