@@ -838,13 +838,305 @@ export default function WhitePaper() {
 
         <Separator className="my-10" />
 
-        {/* Placeholder for remaining sections - will be developed */}
+        {/* Section 5: Revenue Model and Profit Distribution */}
         <section id="section-5" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
             5. Revenue Model and Profit Distribution
           </h2>
+          
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <p className="italic">Section under development. Full analysis forthcoming.</p>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.1 Revenue Stream Analysis</h3>
+            <p>
+              The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey while maintaining competitive pricing relative to traditional alternatives.
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 11: Revenue Stream Breakdown</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Revenue Stream</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Rate</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Y3 Contribution</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Fixed-Price Commissions</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">8-10%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">42%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Split buyer/seller (5% each at 10%)</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Auction Commissions</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">12-15%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">28%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Higher rate reflects premium service</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Fractional Asset Fees</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2.5%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">15%</td>
+                    <td className="border border-foreground/20 px-3 py-2">On primary issuance + 1% secondary</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">AI Identification (Premium)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.99-9.99</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">8%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Per-item detailed reports</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Subscription (Dealer Pro)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$49-199/mo</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">5%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Unlimited IDs, reduced commissions</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Featured Listings</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$9.99-49.99</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Premium placement, promotion</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.2 Unit Economics Analysis</h3>
+            <p>
+              Understanding per-transaction profitability is critical to assessing platform scalability. The following analysis examines contribution margins across transaction types:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 12: Unit Economics by Transaction Type</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Metric</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Fixed-Price</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Auction</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Fractional</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Average Transaction Value</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$850</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,400</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$15,000</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Platform Take Rate</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">12%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2.5%</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Gross Revenue per Transaction</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$85</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$288</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$375</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Payment Processing (2.9% + $0.30)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($25)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($70)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($435)</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">AI Processing Cost</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($0.05)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($0.05)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($0.15)</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Customer Support Allocation</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($8)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($15)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($45)</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-3 py-2">Contribution Margin</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$51.95</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$202.95</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">($105.15)</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-3 py-2">Contribution Margin %</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">61.1%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">70.5%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">-28.0%*</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">*Fractional assets generate ongoing 1% secondary trading fees, achieving positive LTV within 6 months of issuance</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.3 Profit Distribution Mechanism</h3>
+            <p>
+              The core value proposition for token holders is quarterly profit distributions representing 15% of net platform revenue. This section details the calculation methodology, distribution mechanics, and governance framework.
+            </p>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">5.3.1 Distribution Calculation Formula</h4>
+            <div className="my-6 p-4 bg-muted/20 rounded-lg border border-foreground/10 font-mono text-sm">
+              <p className="mb-2"><strong>Quarterly Distribution Pool (QDP):</strong></p>
+              <p className="pl-4">QDP = (Gross Revenue - Operating Costs - Reserves) × 15%</p>
+              <p className="mt-4 mb-2"><strong>Per-Token Distribution (PTD):</strong></p>
+              <p className="pl-4">PTD = QDP ÷ Circulating Token Supply</p>
+              <p className="mt-4 mb-2"><strong>Holder Distribution (HD):</strong></p>
+              <p className="pl-4">HD = PTD × Tokens Held at Snapshot Date</p>
+            </div>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">5.3.2 Distribution Timeline</h4>
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 13: Quarterly Distribution Schedule</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Quarter</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Snapshot Date</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Calculation Period</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Distribution Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Q1</td>
+                    <td className="border border-foreground/20 px-3 py-2">March 31</td>
+                    <td className="border border-foreground/20 px-3 py-2">Jan 1 - Mar 31</td>
+                    <td className="border border-foreground/20 px-3 py-2">April 15</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Q2</td>
+                    <td className="border border-foreground/20 px-3 py-2">June 30</td>
+                    <td className="border border-foreground/20 px-3 py-2">Apr 1 - Jun 30</td>
+                    <td className="border border-foreground/20 px-3 py-2">July 15</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Q3</td>
+                    <td className="border border-foreground/20 px-3 py-2">September 30</td>
+                    <td className="border border-foreground/20 px-3 py-2">Jul 1 - Sep 30</td>
+                    <td className="border border-foreground/20 px-3 py-2">October 15</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Q4</td>
+                    <td className="border border-foreground/20 px-3 py-2">December 31</td>
+                    <td className="border border-foreground/20 px-3 py-2">Oct 1 - Dec 31</td>
+                    <td className="border border-foreground/20 px-3 py-2">January 15</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">5.3.3 Scenario Analysis: Token Holder Returns</h4>
+            <p>
+              The following analysis models potential returns across conservative, base, and optimistic scenarios, incorporating sensitivity to market conditions and platform growth:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Year</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Conservative</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Base Case</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Optimistic</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Year 1</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.05</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.10</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4.20</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Year 2</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$15.75</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$31.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$63.00</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Year 3</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$43.88</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$87.75</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$175.50</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Year 4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$78.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$156.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$312.00</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Year 5</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$119.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$238.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$477.00</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-3 py-2">5-Year Cumulative</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$257.93</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$515.85</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,031.70</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.4 Comparison to Traditional Investments</h3>
+            <p>
+              To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 15: Investment Comparison Matrix</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Investment Type</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Typical Yield</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Liquidity</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Risk Level</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Metti Art Tokens (Base Case Y5)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">23.9%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2">High</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">S&P 500 Index</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">10-12%</td>
+                    <td className="border border-foreground/20 px-3 py-2">High</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Real Estate REITs</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">8-12%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Private Equity (Art Funds)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">15-20%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Low</td>
+                    <td className="border border-foreground/20 px-3 py-2">High</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">High-Yield Bonds</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">6-8%</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2">Medium-High</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($238.50 ÷ $1,000) = 23.9%</p>
+            </div>
           </div>
         </section>
 
@@ -852,8 +1144,183 @@ export default function WhitePaper() {
           <h2 className="text-xl font-bold mb-6 text-foreground">
             6. Risk Analysis and Mitigation
           </h2>
+          
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <p className="italic">Section under development. Full analysis forthcoming.</p>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.1 Risk Assessment Framework</h3>
+            <p>
+              This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 16: Risk Assessment Matrix</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Risk Category</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Specific Risk</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-center font-semibold">Probability</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-center font-semibold">Impact</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-center font-semibold">Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2" rowSpan={2}>Market</td>
+                    <td className="border border-foreground/20 px-3 py-2">Economic downturn reducing discretionary spending</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Slower-than-projected market adoption</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2" rowSpan={2}>Technology</td>
+                    <td className="border border-foreground/20 px-3 py-2">AI accuracy degradation on new item types</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Low</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">8</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Third-party API dependency failure</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Low</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">6</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2" rowSpan={2}>Regulatory</td>
+                    <td className="border border-foreground/20 px-3 py-2">Token classification as security</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Cross-border compliance requirements</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2" rowSpan={2}>Operational</td>
+                    <td className="border border-foreground/20 px-3 py-2">Key personnel departure</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Low</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">8</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Fraud/counterfeit items on platform</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Financial</td>
+                    <td className="border border-foreground/20 px-3 py-2">Token sale undersubscription</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Medium</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">12</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Competitive</td>
+                    <td className="border border-foreground/20 px-3 py-2">Major platform enters market</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">Low</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">High</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">8</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">Score = Probability (1-4) × Impact (1-4). Scores 12+ require active mitigation strategies.</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.2 Mitigation Strategies</h3>
+            
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.1 Market Risks</h4>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Diversified revenue streams:</strong> Six distinct revenue sources reduce dependency on any single market segment</li>
+              <li><strong>Geographic diversification:</strong> Phased expansion across APAC, Europe, and North America spreads regional economic risk</li>
+              <li><strong>Counter-cyclical positioning:</strong> Antiques often serve as store-of-value during economic uncertainty, potentially benefiting from market turbulence</li>
+              <li><strong>Flexible pricing model:</strong> Commission rates can be adjusted to maintain competitiveness during market contractions</li>
+            </ul>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.2 Technology Risks</h4>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Multi-tier architecture:</strong> Three-stage AI pipeline provides redundancy; failure of any single tier does not disable identification</li>
+              <li><strong>Continuous model retraining:</strong> Weekly model updates incorporate new item types and user corrections</li>
+              <li><strong>API provider diversification:</strong> Alternative providers identified for each third-party service</li>
+              <li><strong>Human-in-the-loop fallback:</strong> Expert review pathway for edge cases and low-confidence identifications</li>
+            </ul>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.3 Regulatory Risks</h4>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Legal structure design:</strong> Token structured as profit participation right, not equity, under Australian law</li>
+              <li><strong>Jurisdictional analysis:</strong> Legal opinions obtained for key markets (AU, US, UK, SG, VN)</li>
+              <li><strong>Compliance-first approach:</strong> KYC/AML procedures implemented from launch; geographic restrictions where required</li>
+              <li><strong>Regulatory monitoring:</strong> External counsel engaged for ongoing regulatory developments</li>
+            </ul>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.4 Operational Risks</h4>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Escrow protection:</strong> All marketplace transactions held in escrow until buyer confirmation</li>
+              <li><strong>Dispute resolution:</strong> Three-tier dispute process: automated, mediated, arbitrated</li>
+              <li><strong>Fraud detection:</strong> AI-powered fraud scoring on all listings; human review for high-risk items</li>
+              <li><strong>Insurance coverage:</strong> E&O and cyber liability insurance protecting platform operations</li>
+            </ul>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.3 Sensitivity Analysis</h3>
+            <p>
+              The following analysis examines how key variables impact token holder returns, enabling investors to assess downside scenarios:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 17: Sensitivity Analysis - Year 5 Token Holder Returns</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Variable</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">-30%</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">-15%</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Base</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">+15%</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">+30%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">GMV Growth Rate</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$166.95</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$202.73</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$238.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$274.28</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$310.05</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$166.95</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$202.73</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$238.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$274.28</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$310.05</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Operating Margin</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$143.10</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$190.80</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$238.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$286.20</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$333.90</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">Values represent annual distribution per 1,000 tokens in Year 5</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
+            <p>
+              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $71.55 per 1,000 tokens—representing a 7.2% annual yield on Round 2 purchase price. While significantly below projections, this scenario still provides positive returns to token holders.
+            </p>
           </div>
         </section>
 
@@ -861,17 +1328,357 @@ export default function WhitePaper() {
           <h2 className="text-xl font-bold mb-6 text-foreground">
             7. Development Roadmap
           </h2>
+          
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <p className="italic">Section under development. Full analysis forthcoming.</p>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.1 Development Phases</h3>
+            <p>
+              The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 18: Development Roadmap and Milestones</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Phase</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Timeline</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Key Deliverables</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Success Metrics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Phase 1: Foundation</td>
+                    <td className="border border-foreground/20 px-3 py-2">Q1-Q2 2026</td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>Token sale completion</li>
+                        <li>Core platform launch</li>
+                        <li>AI system deployment</li>
+                        <li>Fixed-price marketplace</li>
+                      </ul>
+                    </td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>$1M raised</li>
+                        <li>5,000 registered users</li>
+                        <li>10,000 AI identifications</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Phase 2: Expansion</td>
+                    <td className="border border-foreground/20 px-3 py-2">Q3-Q4 2026</td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>Live auction system</li>
+                        <li>Mobile apps (iOS/Android)</li>
+                        <li>Dealer Pro subscriptions</li>
+                        <li>First quarterly distribution</li>
+                      </ul>
+                    </td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>$2M GMV</li>
+                        <li>15,000 users</li>
+                        <li>100 dealer subscriptions</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Phase 3: Fractional</td>
+                    <td className="border border-foreground/20 px-3 py-2">Q1-Q2 2027</td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>Fractional ownership launch</li>
+                        <li>Secondary trading market</li>
+                        <li>European market entry</li>
+                        <li>Advanced analytics dashboard</li>
+                      </ul>
+                    </td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>$15M GMV</li>
+                        <li>50,000 users</li>
+                        <li>$5M fractional assets</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Phase 4: Scale</td>
+                    <td className="border border-foreground/20 px-3 py-2">Q3-Q4 2027</td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>North American launch</li>
+                        <li>API partner program</li>
+                        <li>White-label solutions</li>
+                        <li>Insurance integrations</li>
+                      </ul>
+                    </td>
+                    <td className="border border-foreground/20 px-3 py-2">
+                      <ul className="list-disc pl-4 space-y-1">
+                        <li>$35M GMV</li>
+                        <li>100,000 users</li>
+                        <li>Profitability achieved</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.2 Technical Development Timeline</h3>
+            
+            <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
+              <p className="text-sm font-semibold text-foreground mb-4">Figure 2: Technical Milestone Gantt Chart</p>
+              <pre className="text-xs overflow-x-auto text-muted-foreground">
+{`2026                                    2027
+Q1      Q2      Q3      Q4      Q1      Q2      Q3      Q4
+├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+
+Token Sale & Distribution
+████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+Core Platform (Web)
+████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+AI System v1.0
+████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+Fixed-Price Marketplace
+        ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+Mobile Apps (Capacitor)
+                ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+Live Auction System
+                ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+AI System v2.0 (Enhanced)
+                        ████████████████░░░░░░░░░░░░░░░░░░░░░░
+
+Fractional Ownership
+                                ████████████████░░░░░░░░░░░░░░
+
+Secondary Trading Market
+                                        ████████████████░░░░░░
+
+API Partner Program
+                                                ████████████████
+
+Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancement`}
+              </pre>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.3 Resource Allocation</h3>
+            <p>
+              Development resources will be allocated according to phase priorities, with flexibility to adjust based on market feedback and strategic opportunities:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 19: Team Scaling Plan</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Function</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Phase 1</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Phase 2</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Phase 3</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Phase 4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Engineering</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">6</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">10</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">15</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">AI/ML</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">3</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">5</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Product/Design</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">3</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">5</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Marketing/Growth</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">6</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">8</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Operations/Support</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">4</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">8</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">12</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-3 py-2">Total Headcount</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">12</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">20</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">32</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">45</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
+
+        <Separator className="my-10" />
 
         <section id="section-8" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
             8. Legal Framework and Compliance
           </h2>
+          
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <p className="italic">Section under development. Full analysis forthcoming.</p>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.1 Corporate Structure</h3>
+            <p>
+              Metti Art operates through Metti Group Holdings Pty Ltd, an Australian proprietary limited company. This structure was selected for its favorable regulatory environment, established legal frameworks for digital assets, and bilateral tax treaties with key markets.
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Jurisdiction:</strong> Australia (ASIC-registered)</li>
+              <li><strong>Token Issuer:</strong> Metti Group Holdings Pty Ltd</li>
+              <li><strong>Platform Operator:</strong> Metti Art (trading name)</li>
+              <li><strong>Legal Counsel:</strong> Engaged in AU, US, UK, SG, VN jurisdictions</li>
+            </ul>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.2 Token Legal Classification</h3>
+            <p>
+              Metti Art Tokens are structured as profit participation rights, not equity instruments or securities. This classification is based on the following characteristics:
+            </p>
+            <ol className="list-decimal pl-6 space-y-2 my-4">
+              <li><strong>No ownership rights:</strong> Tokens do not confer ownership of the company, voting rights, or governance participation</li>
+              <li><strong>No redemption rights:</strong> Tokens are not redeemable against company assets</li>
+              <li><strong>Contractual profit share:</strong> Token holders receive distributions based on platform performance, not company profits</li>
+              <li><strong>No management expectation:</strong> Token holders do not rely on the efforts of management for token value appreciation</li>
+            </ol>
+            <p>
+              <em>Disclaimer:</em> Regulatory classifications may differ by jurisdiction. Prospective purchasers should seek independent legal advice regarding the classification and treatment of tokens in their jurisdiction.
+            </p>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.3 Regulatory Compliance</h3>
+            
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.1 Anti-Money Laundering (AML)</h4>
+            <p>
+              The platform implements comprehensive AML procedures in accordance with FATF guidelines and Australian AML/CTF requirements:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li>KYC verification for all users with transaction capabilities</li>
+              <li>Transaction monitoring with automated suspicious activity detection</li>
+              <li>Sanctions screening against OFAC, UN, EU, and Australian consolidated lists</li>
+              <li>Record retention for minimum 7 years</li>
+              <li>Designated AML Compliance Officer</li>
+            </ul>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.2 Data Protection</h4>
+            <p>
+              Metti Art complies with applicable data protection regulations including:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li>Australian Privacy Act 1988 and APP Guidelines</li>
+              <li>GDPR compliance for European users</li>
+              <li>CCPA compliance for California residents</li>
+              <li>Vietnam Law on Cybersecurity compliance</li>
+            </ul>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.3 Consumer Protection</h4>
+            <p>
+              Platform operations adhere to consumer protection requirements including:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li>Clear terms of service and user agreements</li>
+              <li>Transparent fee disclosure</li>
+              <li>Dispute resolution procedures</li>
+              <li>Escrow protection for all transactions</li>
+            </ul>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.4 Jurisdictional Restrictions</h3>
+            <p>
+              Token sales and platform access are restricted in certain jurisdictions where regulatory uncertainty or prohibition applies:
+            </p>
+
+            <div className="my-8 overflow-x-auto">
+              <p className="text-sm font-semibold text-foreground mb-2">Table 20: Jurisdictional Availability</p>
+              <table className="w-full text-sm border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Jurisdiction</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-center font-semibold">Token Sale</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-center font-semibold">Platform Access</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Australia</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">Primary jurisdiction</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">Vietnam</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">Local entity planned</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">Singapore</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">MAS notification filed</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">United Kingdom</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">◐</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">Accredited investors only</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">European Union</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">◐</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">MiCA compliance pending</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-3 py-2">United States</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2">Platform only, no token sales</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-3 py-2">China</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
+                    <td className="border border-foreground/20 px-3 py-2">Restricted</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-muted-foreground mt-2 italic">Legend: ● Available | ◐ Restricted | ○ Not Available</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.5 Governance Framework</h3>
+            <p>
+              While token holders do not have voting rights, Metti Art is committed to transparent governance through:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              <li><strong>Quarterly Reports:</strong> Published financial and operational metrics</li>
+              <li><strong>Distribution Transparency:</strong> On-chain verification of all profit distributions</li>
+              <li><strong>Advisory Council:</strong> Industry experts providing strategic guidance</li>
+              <li><strong>Community Feedback:</strong> Regular surveys and feedback mechanisms for token holders</li>
+            </ul>
           </div>
         </section>
 
