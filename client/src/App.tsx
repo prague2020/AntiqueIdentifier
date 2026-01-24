@@ -44,6 +44,7 @@ import BrandInstructionsPage from "@/pages/brand-instructions";
 import LabelManagementPage from "@/pages/label-management";
 import MettiAIPage from "@/pages/metti-ai";
 import RoadmapPage from "@/pages/roadmap";
+import WhitePaperPage from "@/pages/white-paper";
 
 function Router() {
   return (
@@ -90,6 +91,7 @@ function Router() {
       <Route path="/metti-ai" component={MettiAIPage} />
       <Route path="/nft-offering" component={MettiAIPage} />
       <Route path="/roadmap" component={RoadmapPage} />
+      <Route path="/white-paper" component={WhitePaperPage} />
       <Route component={NotFound} />
     </Switch>
   );

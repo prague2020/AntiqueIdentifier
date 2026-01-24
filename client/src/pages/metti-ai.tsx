@@ -416,6 +416,17 @@ export default function MettiAI() {
               <Wallet className="w-6 h-6 mr-3" />
               {t.buyTokens}
             </Button>
+            <Link href="/white-paper">
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="text-xl px-10 py-6 rounded-full" 
+                data-testid="button-white-paper"
+              >
+                <FileText className="w-6 h-6 mr-3" />
+                {language === 'en' ? 'White Paper' : 'Sách Trắng'}
+              </Button>
+            </Link>
           </div>
 
           {/* Key Stats */}
