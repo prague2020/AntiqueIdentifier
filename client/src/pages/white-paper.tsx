@@ -1,10 +1,15 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { AppHeader } from "@/components/app-header";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 
+type Language = 'en' | 'vi';
+
 export default function WhitePaper() {
+  const [language, setLanguage] = useState<Language>('en');
+  
   return (
     <div className="min-h-screen bg-background">
       <AppHeader />
@@ -18,10 +23,40 @@ export default function WhitePaper() {
               Back to Token Offering
             </Button>
           </Link>
-          <Button variant="outline" size="sm" data-testid="button-download-pdf">
-            <Download className="w-4 h-4 mr-2" />
-            Download PDF
-          </Button>
+          <div className="flex items-center gap-3">
+            {/* Language Toggle */}
+            <div 
+              className="inline-flex items-center bg-muted rounded-full p-1" 
+              data-testid="language-toggle"
+            >
+              <button
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  language === 'en' 
+                    ? 'bg-background text-foreground shadow-sm' 
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                onClick={() => setLanguage('en')}
+                data-testid="button-language-en"
+              >
+                English
+              </button>
+              <button
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  language === 'vi' 
+                    ? 'bg-background text-foreground shadow-sm' 
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                onClick={() => setLanguage('vi')}
+                data-testid="button-language-vi"
+              >
+                Tiếng Việt
+              </button>
+            </div>
+            <Button variant="outline" size="sm" data-testid="button-download-pdf">
+              <Download className="w-4 h-4 mr-2" />
+              Download PDF
+            </Button>
+          </div>
         </div>
 
         {/* Title Page */}
@@ -145,7 +180,7 @@ export default function WhitePaper() {
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">1.1 Problem Statement</h3>
             <p>
-              The global antiques and collectibles market, valued at approximately $422 billion annually<sup>[1]</sup>, operates with significant structural inefficiencies that impede market liquidity, buyer confidence, and fair price discovery. Principal among these challenges is the authentication problem: an estimated 30-40% of items sold in secondary markets carry questionable provenance or authenticity<sup>[2]</sup>, resulting in annual fraud losses exceeding $6 billion globally.
+              The global art, antiques and collectibles market, valued at approximately $422 billion annually<sup>[1]</sup>, operates with significant structural inefficiencies that impede market liquidity, buyer confidence, and fair price discovery. Principal among these challenges is the authentication problem: an estimated 30-40% of items sold in secondary markets carry questionable provenance or authenticity<sup>[2]</sup>, resulting in annual fraud losses exceeding $6 billion globally.
             </p>
             <p>
               Traditional authentication methods rely heavily on expert appraisal—a process that is expensive ($150-500 per item), time-consuming (2-4 weeks average), geographically constrained, and subject to human error and bias. This creates a multi-billion dollar inefficiency in the market, particularly affecting:
