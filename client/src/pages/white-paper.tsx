@@ -191,8 +191,8 @@ export default function WhitePaper() {
 
             {/* Market Size Table */}
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 1: Global Art and Antiques Market Segmentation (2025)</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 1: Global Art and Antiques Market Segmentation (2025)</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Segment</th>
@@ -240,7 +240,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Sources: Art Basel/UBS Art Market Report 2025; Deloitte Art & Finance Report 2024; Statista Market Insights</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Sources: Art Basel/UBS Art Market Report 2025; Deloitte Art & Finance Report 2024; Statista Market Insights</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.2 Serviceable Addressable Market (SAM)</h3>
@@ -249,8 +249,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 2: Serviceable Addressable Market Calculation</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 2: Serviceable Addressable Market Calculation</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Factor</th>
@@ -294,8 +294,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 3: Serviceable Obtainable Market by Scenario (5-Year Projection)</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 3: Serviceable Obtainable Market by Scenario (5-Year Projection)</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Scenario</th>
@@ -333,7 +333,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 8-12% of GMV (see Section 5)</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 8-12% of GMV (see Section 5)</p>
             </div>
 
             <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.4 Market Segment Deep Dive: Needs, Pain Points, and Solutions</h3>
@@ -346,7 +346,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>High-value transactions ($5,000-$50M+)</li>
                     <li>Heavy reliance on provenance documentation</li>
                     <li>Dominated by auction houses and galleries</li>
@@ -356,7 +356,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Authentication costs $500-$5,000 per piece</li>
                     <li>Forgeries estimated at 20-40% of secondary market</li>
                     <li>High barriers to entry for new collectors</li>
@@ -367,7 +367,7 @@ export default function WhitePaper() {
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
                 <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
+                <ul className="list-disc pl-5 space-y-1 text-base">
                   <li><strong>AI Authentication:</strong> Instant verification for prints, editions, and works under $100K reduces authentication costs by 95%</li>
                   <li><strong>Fractional Ownership:</strong> Enables investment in museum-quality pieces from $50, democratizing access</li>
                   <li><strong>Transparent Pricing:</strong> Historical sales data and AI valuation provide market context</li>
@@ -381,7 +381,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Highly fragmented with 50,000+ dealers globally</li>
                     <li>Average transaction value $500-$5,000</li>
                     <li>Strong regional variations in style and value</li>
@@ -391,7 +391,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Identification requires decades of expertise</li>
                     <li>Estate sale volumes overwhelm individual dealers</li>
                     <li>No efficient pricing benchmarks exist</li>
@@ -402,7 +402,7 @@ export default function WhitePaper() {
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
                 <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
+                <ul className="list-disc pl-5 space-y-1 text-base">
                   <li><strong>Three-Tier AI Identification:</strong> Instant categorization, era dating, and value estimation replaces 20+ years of expertise</li>
                   <li><strong>Dealer Pro Subscriptions:</strong> Bulk inventory processing at $49-199/month enables estate sale efficiency</li>
                   <li><strong>Comparative Pricing Data:</strong> AI-generated valuations reference 15M+ historical sales records</li>
@@ -417,7 +417,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Includes coins, stamps, sports memorabilia, toys, military</li>
                     <li>Highly grading-dependent (CGC, PSA, PCGS)</li>
                     <li>Strong community and hobbyist engagement</li>
@@ -427,7 +427,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Grading services have 4-12 week backlogs</li>
                     <li>Counterfeits sophisticated and widespread</li>
                     <li>Niche categories lack specialized marketplaces</li>
@@ -438,7 +438,7 @@ export default function WhitePaper() {
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
                 <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
+                <ul className="list-disc pl-5 space-y-1 text-base">
                   <li><strong>Instant Pre-Grading Assessment:</strong> AI provides preliminary grade estimates before expensive formal submission</li>
                   <li><strong>Category-Specific Training:</strong> Separate AI models for coins, military items, toys ensure specialized accuracy</li>
                   <li><strong>Community Features:</strong> Messaging, reviews, and forums consolidate fragmented collector communities</li>
@@ -453,7 +453,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Fastest growing segment at 11.3% CAGR</li>
                     <li>Driven by sustainability and Gen Z/Millennial buyers</li>
                     <li>Designer handbags, vintage fashion, accessories</li>
@@ -463,7 +463,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Counterfeits estimated at $4.5B annually in this segment</li>
                     <li>Authentication services cost $25-75 per item</li>
                     <li>Brand authentication databases not publicly accessible</li>
@@ -474,7 +474,7 @@ export default function WhitePaper() {
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
                 <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
+                <ul className="list-disc pl-5 space-y-1 text-base">
                   <li><strong>Luxury Brand Authentication Module:</strong> Specialized AI covering 15 major brands with 89.7% counterfeit detection (see Section 3.4)</li>
                   <li><strong>$0.50-2.00 Authentication Cost:</strong> 95%+ reduction vs. traditional authentication services</li>
                   <li><strong>Standardized Condition Grades:</strong> AI-consistent A-D grading eliminates subjective assessments</li>
@@ -489,7 +489,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Largest segment by value at $227B</li>
                     <li>Watch resale market alone at $24B (Rolex, Patek, Audemars Piguet)</li>
                     <li>Estate jewelry represents 60% of segment</li>
@@ -499,7 +499,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Gemstone and metal verification requires lab testing</li>
                     <li>Watch authentication complex (movements, dials, parts)</li>
                     <li>High fraud rates in online transactions</li>
@@ -510,7 +510,7 @@ export default function WhitePaper() {
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
                 <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
+                <ul className="list-disc pl-5 space-y-1 text-base">
                   <li><strong>Watch Authentication AI:</strong> Reference number verification, dial authentication, case/band matching for 150+ watch models</li>
                   <li><strong>Jewelry Visual Analysis:</strong> Stone cut, setting style, and hallmark identification from photos</li>
                   <li><strong>Escrow Protection:</strong> Funds held until buyer verification reduces fraud risk</li>
@@ -578,8 +578,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 4: Competitive Feature Comparison Matrix</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 4: Competitive Feature Comparison Matrix</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Feature</th>
@@ -649,7 +649,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Legend: ● Full feature | ◐ Partial feature | ○ Not available</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Legend: ● Full feature | ◐ Partial feature | ○ Not available</p>
             </div>
 
             <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.6 First-Mover Advantage: AI Authentication as Market Catalyst</h3>
@@ -662,7 +662,7 @@ export default function WhitePaper() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <p className="font-semibold text-foreground mb-2">The Problem with Existing Platforms</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li>Manual listing creation requires expertise users don't have</li>
                     <li>No identification assistance—users must already know what they own</li>
                     <li>Authentication is separate, expensive, and slow</li>
@@ -672,7 +672,7 @@ export default function WhitePaper() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground mb-2">The Metti Art Difference</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                  <ul className="list-disc pl-5 space-y-1 text-base">
                     <li><strong>Snap and Know:</strong> Take a photo, receive instant identification</li>
                     <li><strong>Expert in Your Pocket:</strong> AI replaces decades of specialized knowledge</li>
                     <li><strong>Built-In Authentication:</strong> Every item gets verified as part of the flow</li>
@@ -698,27 +698,27 @@ export default function WhitePaper() {
                 <div className="p-4">
                   <div className="text-4xl font-bold text-primary mb-2">1</div>
                   <p className="font-semibold text-lg text-foreground mb-2">IDENTIFY</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-base text-muted-foreground">
                     Point your phone at any antique, collectible, or luxury item—anywhere in the world. At an estate sale, in your attic, at a flea market, in a shop. The AI instantly tells you what you're looking at.
                   </p>
                 </div>
                 <div className="p-4">
                   <div className="text-4xl font-bold text-primary mb-2">2</div>
                   <p className="font-semibold text-lg text-foreground mb-2">AUTHENTICATE & VALUE</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-base text-muted-foreground">
                     In seconds, receive authentication status, detailed description, historical context, and suggested price range based on 15M+ sales records. Know exactly what it's worth before you buy, sell, or insure.
                   </p>
                 </div>
                 <div className="p-4">
                   <div className="text-4xl font-bold text-primary mb-2">3</div>
                   <p className="font-semibold text-lg text-foreground mb-2">ADD ANYWHERE</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-base text-muted-foreground">
                     One tap adds the item to your destination of choice: the public auction house, your private personal inventory, or your dealer shop inventory—where it's instantly available through the integrated POS system.
                   </p>
                 </div>
               </div>
               <div className="mt-6 pt-4 border-t border-primary/20 text-center">
-                <p className="text-sm text-muted-foreground italic">
+                <p className="text-base text-muted-foreground italic">
                   No expertise required. No separate authentication service. No manual data entry. The AI does the work—you make the decisions.
                 </p>
               </div>
@@ -726,7 +726,7 @@ export default function WhitePaper() {
 
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
               <p className="text-base font-semibold text-foreground mb-4">Figure 3: User Journey Flow</p>
-              <pre className="text-xs overflow-x-auto text-muted-foreground">
+              <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`┌─────────────────────────────────────────────────────────────────────────────┐
 │  STEP 1: CAPTURE                                                             │
 │  ───────────────                                                             │
@@ -823,7 +823,7 @@ export default function WhitePaper() {
             </ul>
 
             <div className="my-6 p-4 bg-primary/5 border-l-4 border-primary rounded-r-lg">
-              <p className="text-sm">
+              <p className="text-base">
                 <strong>Market Impact:</strong> Industry estimates suggest private collections represent 3-5x the value of items actively listed on public marketplaces. By providing tools for collectors to catalog and selectively expose their holdings, Metti Art gains access to inventory that no competitor can reach—because it was never listed anywhere before.
               </p>
             </div>
@@ -878,8 +878,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-sm font-semibold text-foreground mb-4">Figure 1: AI Identification Pipeline Flow</p>
-              <pre className="text-xs overflow-x-auto text-muted-foreground">
+              <p className="text-base font-semibold text-foreground mb-4">Figure 1: AI Identification Pipeline Flow</p>
+              <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`┌─────────────────────────────────────────────────────────────────────────────┐
 │                              IMAGE INPUT                                     │
 │                         (User uploads photo)                                 │
@@ -944,8 +944,8 @@ export default function WhitePaper() {
             </ul>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 5: AI System Performance Metrics</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 5: AI System Performance Metrics</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Metric</th>
@@ -993,7 +993,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Note: Combined metrics represent weighted average based on actual pipeline utilization (72% Tier 1 only, 28% full pipeline)</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Note: Combined metrics represent weighted average based on actual pipeline utilization (72% Tier 1 only, 28% full pipeline)</p>
             </div>
 
             <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">3.4 Luxury Brand Authentication Module: The $4.5 Billion Counterfeit Problem</h3>
@@ -1146,8 +1146,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-sm font-semibold text-foreground mb-4">Figure 2: Luxury Brand Authentication Pipeline</p>
-              <pre className="text-xs overflow-x-auto text-muted-foreground">
+              <p className="text-base font-semibold text-foreground mb-4">Figure 2: Luxury Brand Authentication Pipeline</p>
+              <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`┌─────────────────────────────────────────────────────────────────────────────┐
 │  STEP 1: BRAND & MODEL IDENTIFICATION                                        │
 │  ─────────────────────────────────────                                        │
@@ -1258,8 +1258,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 6: Token Distribution and Supply</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 6: Token Distribution and Supply</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Allocation</th>
@@ -1315,8 +1315,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 7: Token Sale Rounds</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 7: Token Sale Rounds</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Round</th>
@@ -1548,8 +1548,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 9: Five-Year Financial Projections (Base Case)</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 9: Five-Year Financial Projections (Base Case)</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Metric</th>
@@ -1611,7 +1611,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">4.5 Token Holder Return Analysis</h3>
@@ -1620,8 +1620,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 10: Projected Token Holder Returns (Per 1,000 Tokens)</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 10: Projected Token Holder Returns (Per 1,000 Tokens)</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Round</th>
@@ -1655,7 +1655,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 6,666,667 tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 6,666,667 tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
             </div>
           </div>
         </section>
@@ -1817,7 +1817,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">*Fractional assets generate ongoing 1% secondary trading fees, achieving positive LTV within 6 months of issuance</p>
+              <p className="text-base text-muted-foreground mt-2 italic">*Fractional assets generate ongoing 1% secondary trading fees, achieving positive LTV within 6 months of issuance</p>
             </div>
 
             <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.2.1 Understanding Our Cost Structure</h4>
@@ -1906,8 +1906,8 @@ export default function WhitePaper() {
 
             <h4 className="text-base font-semibold text-foreground mt-4 mb-2">5.3.2 Distribution Timeline</h4>
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 13: Quarterly Distribution Schedule</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 13: Quarterly Distribution Schedule</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Quarter</th>
@@ -1951,8 +1951,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Year</th>
@@ -2000,7 +2000,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.4 Comparison to Traditional Investments</h3>
@@ -2009,8 +2009,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 15: Investment Comparison Matrix</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 15: Investment Comparison Matrix</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Investment Type</th>
@@ -2052,7 +2052,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($238.50 ÷ $1,000) = 23.9%</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($238.50 ÷ $1,000) = 23.9%</p>
             </div>
           </div>
         </section>
@@ -2069,8 +2069,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 16: Risk Assessment Matrix</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 16: Risk Assessment Matrix</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Risk Category</th>
@@ -2149,7 +2149,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Score = Probability (1-4) × Impact (1-4). Scores 12+ require active mitigation strategies.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Score = Probability (1-4) × Impact (1-4). Scores 12+ require active mitigation strategies.</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.2 Mitigation Strategies</h3>
@@ -2192,8 +2192,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 17: Sensitivity Analysis - Year 5 Token Holder Returns</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 17: Sensitivity Analysis - Year 5 Token Holder Returns</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Variable</th>
@@ -2231,7 +2231,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Values represent annual distribution per 1,000 tokens in Year 5</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Values represent annual distribution per 1,000 tokens in Year 5</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
@@ -2253,8 +2253,8 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 18: Development Roadmap and Milestones</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 18: Development Roadmap and Milestones</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Phase</th>
@@ -2347,8 +2347,8 @@ export default function WhitePaper() {
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.2 Technical Development Timeline</h3>
             
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-sm font-semibold text-foreground mb-4">Figure 2: Technical Milestone Gantt Chart</p>
-              <pre className="text-xs overflow-x-auto text-muted-foreground">
+              <p className="text-base font-semibold text-foreground mb-4">Figure 4: Technical Milestone Gantt Chart</p>
+              <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`2026                                    2027
 Q1      Q2      Q3      Q4      Q1      Q2      Q3      Q4
 ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
@@ -2393,8 +2393,8 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 19: Team Scaling Plan</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 19: Team Scaling Plan</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Function</th>
@@ -2528,8 +2528,8 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-sm font-semibold text-foreground mb-2">Table 20: Jurisdictional Availability</p>
-              <table className="w-full text-sm border-collapse border border-foreground/20">
+              <p className="text-base font-semibold text-foreground mb-2">Table 20: Jurisdictional Availability</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Jurisdiction</th>
@@ -2583,7 +2583,7 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
                   </tr>
                 </tbody>
               </table>
-              <p className="text-xs text-muted-foreground mt-2 italic">Legend: ● Available | ◐ Restricted | ○ Not Available</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Legend: ● Available | ◐ Restricted | ○ Not Available</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.5 Governance Framework</h3>
@@ -2606,7 +2606,7 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
           <h2 className="text-xl font-bold mb-6 text-foreground">
             References
           </h2>
-          <div className="text-sm text-muted-foreground space-y-2 font-serif">
+          <div className="text-base text-muted-foreground space-y-2 font-serif">
             <p>[1] Art Basel & UBS. (2025). <em>The Art Market 2025</em>. Art Basel.</p>
             <p>[2] International Foundation for Art Research. (2024). <em>Art Fraud and Forgery: A Global Perspective</em>. IFAR Journal.</p>
             <p>[3] Deloitte. (2024). <em>Art & Finance Report 2024</em>. Deloitte Luxembourg & ArtTactic.</p>
@@ -2617,8 +2617,8 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
 
         {/* Legal Disclaimer */}
         <section className="mb-12 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-          <h3 className="text-sm font-bold uppercase tracking-wide mb-4 text-foreground">Legal Disclaimer</h3>
-          <div className="text-xs text-muted-foreground space-y-2 font-serif">
+          <h3 className="text-base font-bold uppercase tracking-wide mb-4 text-foreground">Legal Disclaimer</h3>
+          <div className="text-sm text-muted-foreground space-y-2 font-serif">
             <p>
               This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.
             </p>
@@ -2632,7 +2632,7 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
         </section>
 
         {/* Footer */}
-        <footer className="text-center text-sm text-muted-foreground pt-8 border-t">
+        <footer className="text-center text-base text-muted-foreground pt-8 border-t">
           <p className="mb-4">
             <strong>Metti Art</strong> — A Metti Group Holdings Initiative
           </p>
