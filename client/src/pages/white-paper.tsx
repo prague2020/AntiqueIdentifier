@@ -692,6 +692,38 @@ export default function WhitePaper() {
               The fundamental principle underlying Metti Art's design is that <strong>AI integration should remove every friction point</strong> between discovering what you have and monetizing it. Traditional platforms treat identification, inventory management, and sales as separate workflows. Metti Art unifies them into a single seamless journey.
             </p>
 
+            <div className="my-8 p-6 bg-primary/5 border border-primary/20 rounded-lg">
+              <p className="text-xl font-bold text-foreground mb-4 text-center">The Metti Art Promise: Three Steps, Anywhere</p>
+              <div className="grid md:grid-cols-3 gap-6 text-center">
+                <div className="p-4">
+                  <div className="text-4xl font-bold text-primary mb-2">1</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">IDENTIFY</p>
+                  <p className="text-sm text-muted-foreground">
+                    Point your phone at any antique, collectible, or luxury item—anywhere in the world. At an estate sale, in your attic, at a flea market, in a shop. The AI instantly tells you what you're looking at.
+                  </p>
+                </div>
+                <div className="p-4">
+                  <div className="text-4xl font-bold text-primary mb-2">2</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">AUTHENTICATE & VALUE</p>
+                  <p className="text-sm text-muted-foreground">
+                    In seconds, receive authentication status, detailed description, historical context, and suggested price range based on 15M+ sales records. Know exactly what it's worth before you buy, sell, or insure.
+                  </p>
+                </div>
+                <div className="p-4">
+                  <div className="text-4xl font-bold text-primary mb-2">3</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">ADD ANYWHERE</p>
+                  <p className="text-sm text-muted-foreground">
+                    One tap adds the item to your destination of choice: the public auction house, your private personal inventory, or your dealer shop inventory—where it's instantly available through the integrated POS system.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-6 pt-4 border-t border-primary/20 text-center">
+                <p className="text-sm text-muted-foreground italic">
+                  No expertise required. No separate authentication service. No manual data entry. The AI does the work—you make the decisions.
+                </p>
+              </div>
+            </div>
+
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
               <p className="text-base font-semibold text-foreground mb-4">Figure 3: User Journey Flow</p>
               <pre className="text-xs overflow-x-auto text-muted-foreground">
