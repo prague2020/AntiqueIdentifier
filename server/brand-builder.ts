@@ -2,6 +2,7 @@ import { db } from "./db";
 import { brandCategories, brandLabels, trainingSamples } from "@shared/schema";
 import { eq, and, isNull, sql } from "drizzle-orm";
 import { serpApiClient } from "./serpApiClient";
+import { nyckelClient } from "./nyckelClient";
 
 export interface LuxuryBrand {
   name: string;
@@ -424,14 +425,24 @@ export async function buildBrandDatabase(
           ));
         
         if (existingRealLabel.length === 0) {
+          // Create label in Nyckel first
+          let nyckelLabelId: string | null = null;
+          try {
+            const nyckelLabel = await nyckelClient.createLabel(realLabelName);
+            nyckelLabelId = nyckelLabel.id;
+            progress.log.push(`    + ${product} (Real) - Nyckel ID: ${nyckelLabelId}`);
+          } catch (err) {
+            progress.log.push(`    ! ${product} (Real) - Nyckel create failed: ${(err as Error).message}`);
+          }
+          
           await db.insert(brandLabels).values({
             name: realLabelName,
             brandId: brandId,
             isAuthentic: true,
-            category: product
+            category: product,
+            nyckelLabelId: nyckelLabelId
           });
           labelsCreated++;
-          progress.log.push(`    + ${product} (Real)`);
         } else {
           skipped++;
           progress.log.push(`    ✓ ${product} (Real) exists`);
@@ -446,14 +457,24 @@ export async function buildBrandDatabase(
           ));
         
         if (existingFakeLabel.length === 0) {
+          // Create label in Nyckel first
+          let nyckelLabelId: string | null = null;
+          try {
+            const nyckelLabel = await nyckelClient.createLabel(fakeLabelName);
+            nyckelLabelId = nyckelLabel.id;
+            progress.log.push(`    + ${product} (Fake) - Nyckel ID: ${nyckelLabelId}`);
+          } catch (err) {
+            progress.log.push(`    ! ${product} (Fake) - Nyckel create failed: ${(err as Error).message}`);
+          }
+          
           await db.insert(brandLabels).values({
             name: fakeLabelName,
             brandId: brandId,
             isAuthentic: false,
-            category: product
+            category: product,
+            nyckelLabelId: nyckelLabelId
           });
           labelsCreated++;
-          progress.log.push(`    + ${product} (Fake)`);
         } else {
           skipped++;
           progress.log.push(`    ✓ ${product} (Fake) exists`);
