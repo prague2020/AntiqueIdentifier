@@ -20,6 +20,7 @@ workflows:
       - name: Install npm dependencies
         script: |
           npm install
+          npm install -D typescript
       - name: Add iOS platform
         script: |
           npx cap add ios || true
