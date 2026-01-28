@@ -27,6 +27,16 @@ workflows:
       - name: Sync Capacitor
         script: |
           npx cap sync ios
+      - name: Add required Info.plist keys
+        script: |
+          # Add export compliance (required by Apple for TestFlight)
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
+          # Set proper bundle display name
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Antique Identifier Store'" ios/App/App/Info.plist || true
+          # Add camera usage description (for identifying antiques)
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'This app uses the camera to identify antiques and collectibles'" ios/App/App/Info.plist || true
+          # Add photo library usage description
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'This app accesses your photos to identify antiques and collectibles'" ios/App/App/Info.plist || true
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
