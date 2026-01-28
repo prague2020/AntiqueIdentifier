@@ -737,13 +737,14 @@ export async function runFullAutomatedImagePopulation(): Promise<void> {
   console.log(`Delay between requests: ${DELAY_MS}ms`);
 
   try {
-    // Get all real labels
+    // Get all real labels (include nyckelLabelId for Nyckel sync)
     const allRealLabels = await db
       .select({
         id: brandLabels.id,
         name: brandLabels.name,
         brandId: brandLabels.brandId,
         category: brandLabels.category,
+        nyckelLabelId: brandLabels.nyckelLabelId,
       })
       .from(brandLabels)
       .where(eq(brandLabels.isAuthentic, true));
@@ -809,18 +810,38 @@ export async function runFullAutomatedImagePopulation(): Promise<void> {
         if (imageResults.length === 0) {
           backgroundJobProgress.log.push(`  ⚠ No images found`);
         } else {
+          let labelImagesAdded = 0;
           for (const img of imageResults) {
+            const imageUrl = img.original || img.thumbnail;
             try {
+              // Upload to Nyckel with proper label annotation
+              let nyckelSampleId: string | null = null;
+              if (label.nyckelLabelId) {
+                try {
+                  nyckelSampleId = await nyckelClient.addSampleWithAnnotation(
+                    imageUrl,
+                    label.nyckelLabelId,
+                    `local_${label.id}_${Date.now()}`
+                  );
+                } catch (nyckelErr) {
+                  // Log but continue - still save locally
+                  console.error(`Nyckel upload failed: ${(nyckelErr as Error).message}`);
+                }
+              }
+              
+              // Save locally with nyckelSampleId if available
               await db.insert(trainingSamples).values({
                 labelId: label.id,
-                imageUrl: img.original || img.thumbnail,
+                imageUrl: imageUrl,
+                nyckelSampleId: nyckelSampleId
               });
               imagesAdded++;
+              labelImagesAdded++;
             } catch (insertError) {
               // Likely duplicate, skip
             }
           }
-          backgroundJobProgress.log.push(`  ✓ Added ${imageResults.length} images (total: ${imagesAdded})`);
+          backgroundJobProgress.log.push(`  ✓ Added ${labelImagesAdded} images (total: ${imagesAdded})${label.nyckelLabelId ? ' + Nyckel' : ' (no Nyckel ID)'}`);
           backgroundJobProgress.imagesAdded = imagesAdded;
         }
       } catch (error) {
