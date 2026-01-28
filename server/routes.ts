@@ -18,6 +18,7 @@ import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
+import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST } from "./brand-builder";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -4552,6 +4553,70 @@ ${html}
     } catch (error) {
       console.error('Error syncing with Nyckel:', error);
       res.status(500).json({ message: 'Failed to sync with Nyckel' });
+    }
+  });
+
+  // ========== AUTOMATED BRAND DATABASE BUILDER ==========
+  
+  // Get the master plan for brand database building
+  app.get('/api/admin/brand-builder/plan', async (req: any, res) => {
+    try {
+      const plan = getMasterListPlan();
+      res.json({
+        plan,
+        stats: {
+          totalCategories: LUXURY_BRAND_MASTER_LIST.length,
+          totalBrands: getTotalBrandsCount(),
+          totalProducts: getTotalProductsCount(),
+          totalLabels: getTotalLabelsCount(),
+        },
+        categories: LUXURY_BRAND_MASTER_LIST.map(cat => ({
+          name: cat.name,
+          brandCount: cat.brands.length,
+          brands: cat.brands.map(b => ({
+            name: b.name,
+            productCount: b.products.length,
+            products: b.products
+          }))
+        }))
+      });
+    } catch (error) {
+      console.error('Error getting brand builder plan:', error);
+      res.status(500).json({ message: 'Failed to get brand builder plan' });
+    }
+  });
+
+  // Execute the automated brand database build
+  app.post('/api/admin/brand-builder/execute', async (req: any, res) => {
+    try {
+      const { password } = req.body;
+      
+      // Simple password protection
+      if (password !== 'pass') {
+        return res.status(401).json({ message: 'Invalid admin password' });
+      }
+      
+      const logs: string[] = [];
+      
+      const result = await buildBrandDatabase((progress) => {
+        // Collect logs as we go
+        if (progress.log.length > logs.length) {
+          logs.push(...progress.log.slice(logs.length));
+        }
+      });
+      
+      res.json({
+        success: true,
+        ...result,
+        logs
+      });
+    } catch (error) {
+      console.error('Error executing brand builder:', error);
+      res.status(500).json({ 
+        success: false,
+        message: 'Failed to execute brand builder',
+        error: error instanceof Error ? error.message : String(error)
+      });
     }
   });
 

@@ -1,0 +1,497 @@
+import { db } from "./db";
+import { brandCategories, brandLabels } from "@shared/schema";
+import { eq, and } from "drizzle-orm";
+
+export interface LuxuryBrand {
+  name: string;
+  category: string;
+  products: string[];
+}
+
+export interface BrandCategory {
+  name: string;
+  brands: LuxuryBrand[];
+}
+
+export const LUXURY_BRAND_MASTER_LIST: BrandCategory[] = [
+  {
+    name: "Handbags",
+    brands: [
+      {
+        name: "Louis Vuitton",
+        category: "Handbags",
+        products: [
+          "Neverfull MM", "Neverfull GM", "Speedy 25", "Speedy 30", "Speedy 35",
+          "Alma BB", "Alma PM", "Pochette Métis", "Favorite MM", "Artsy MM",
+          "Graceful MM", "Totally MM", "Delightful MM", "Montaigne MM", "Capucines MM",
+          "Twist MM", "Dauphine MM", "Petite Malle", "Trunk Clutch", "Multi Pochette"
+        ]
+      },
+      {
+        name: "Gucci",
+        category: "Handbags",
+        products: [
+          "GG Marmont", "Dionysus", "Jackie 1961", "Ophidia GG", "Horsebit 1955",
+          "Bamboo 1947", "GG Supreme", "Soho Disco", "Padlock", "Sylvie",
+          "Zumi", "Rajah", "Arli", "GG Running", "Queen Margaret"
+        ]
+      },
+      {
+        name: "Chanel",
+        category: "Handbags",
+        products: [
+          "Classic Flap Small", "Classic Flap Medium", "Classic Flap Jumbo", "2.55 Reissue",
+          "Boy Bag", "Gabrielle", "19 Bag", "Coco Handle", "Deauville Tote",
+          "GST (Grand Shopping Tote)", "Wallet on Chain", "Mini Flap", "Trendy CC", "Business Affinity"
+        ]
+      },
+      {
+        name: "Hermès",
+        category: "Handbags",
+        products: [
+          "Birkin 25", "Birkin 30", "Birkin 35", "Birkin 40", "Kelly 25", "Kelly 28",
+          "Kelly 32", "Kelly 35", "Constance 18", "Constance 24", "Evelyne PM", "Evelyne GM",
+          "Picotin Lock PM", "Picotin Lock MM", "Garden Party 36", "Lindy 26", "Lindy 30", "Bolide 31"
+        ]
+      },
+      {
+        name: "Prada",
+        category: "Handbags",
+        products: [
+          "Galleria Saffiano", "Re-Edition 2005", "Re-Edition 2000", "Cleo", "System",
+          "Symbole", "Monochrome", "Odette", "Sidonie", "Cahier", "Panier", "Matinée"
+        ]
+      },
+      {
+        name: "Dior",
+        category: "Handbags",
+        products: [
+          "Lady Dior Mini", "Lady Dior Small", "Lady Dior Medium", "Lady Dior Large",
+          "Saddle Bag", "30 Montaigne", "Book Tote Small", "Book Tote Medium", "Book Tote Large",
+          "Bobby", "Caro", "Diorama", "Diorissimo", "Miss Dior"
+        ]
+      },
+      {
+        name: "Fendi",
+        category: "Handbags",
+        products: [
+          "Baguette", "Peekaboo ISeeU", "Peekaboo Mini", "First", "Fendigraphy",
+          "Sunshine Shopper", "Mon Trésor", "By The Way", "Kan I", "Dotcom"
+        ]
+      },
+      {
+        name: "Balenciaga",
+        category: "Handbags",
+        products: [
+          "City Bag", "Le Cagole", "Hourglass", "Neo Classic", "Papier A4",
+          "BB Phone Holder", "Cash", "Everyday", "Triangle", "Cloud"
+        ]
+      },
+      {
+        name: "Bottega Veneta",
+        category: "Handbags",
+        products: [
+          "Cassette", "Jodie", "Arco", "Pouch", "Padded Cassette",
+          "Point", "Mount", "Andiamo", "Loop", "Sardine"
+        ]
+      },
+      {
+        name: "Celine",
+        category: "Handbags",
+        products: [
+          "Luggage Mini", "Luggage Micro", "Luggage Nano", "Triomphe", "Classic Box",
+          "Belt Bag", "Cabas Phantom", "Ava", "16", "Soft 16", "Romy"
+        ]
+      },
+      {
+        name: "Saint Laurent",
+        category: "Handbags",
+        products: [
+          "Sac de Jour", "Loulou", "Kate", "Envelope", "Sunset",
+          "College", "Niki", "Manhattan", "Le 5 à 7", "Cassandra"
+        ]
+      },
+      {
+        name: "Loewe",
+        category: "Handbags",
+        products: [
+          "Puzzle", "Hammock", "Gate", "Flamenco", "Basket",
+          "Balloon", "Amazona", "Goya", "Paseo", "Luna"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Watches",
+    brands: [
+      {
+        name: "Rolex",
+        category: "Watches",
+        products: [
+          "Submariner Date", "Submariner No Date", "GMT-Master II", "Daytona", "Datejust 41",
+          "Datejust 36", "Day-Date 40", "Explorer I", "Explorer II", "Yacht-Master 40",
+          "Yacht-Master II", "Sky-Dweller", "Sea-Dweller", "Deepsea", "Air-King",
+          "Oyster Perpetual 41", "Oyster Perpetual 36", "Milgauss", "Cellini"
+        ]
+      },
+      {
+        name: "Patek Philippe",
+        category: "Watches",
+        products: [
+          "Nautilus 5711", "Nautilus 5712", "Aquanaut 5167", "Calatrava 5227",
+          "Grand Complications 5270", "Annual Calendar 5396", "World Time 5231",
+          "Perpetual Calendar 5327", "Twenty~4", "Gondolo"
+        ]
+      },
+      {
+        name: "Audemars Piguet",
+        category: "Watches",
+        products: [
+          "Royal Oak 15500", "Royal Oak 15510", "Royal Oak Chronograph",
+          "Royal Oak Offshore Diver", "Royal Oak Offshore Chronograph",
+          "Code 11.59", "Millenary", "Royal Oak Concept"
+        ]
+      },
+      {
+        name: "Omega",
+        category: "Watches",
+        products: [
+          "Speedmaster Professional Moonwatch", "Speedmaster Racing", "Seamaster 300M",
+          "Seamaster Planet Ocean", "Seamaster Aqua Terra", "Seamaster Diver 300M",
+          "Constellation", "De Ville Prestige", "De Ville Trésor"
+        ]
+      },
+      {
+        name: "Cartier",
+        category: "Watches",
+        products: [
+          "Tank Française", "Tank Louis", "Tank Must", "Tank Américaine",
+          "Santos de Cartier", "Santos-Dumont", "Ballon Bleu", "Panthère de Cartier",
+          "Pasha de Cartier", "Drive de Cartier", "Clé de Cartier"
+        ]
+      },
+      {
+        name: "IWC",
+        category: "Watches",
+        products: [
+          "Portugieser Chronograph", "Portugieser Automatic", "Pilot Mark XX",
+          "Big Pilot", "Pilot Chronograph", "Portofino Automatic"
+        ]
+      },
+      {
+        name: "Breitling",
+        category: "Watches",
+        products: [
+          "Navitimer B01", "Superocean Heritage", "Chronomat B01",
+          "Avenger", "Premier", "Professional"
+        ]
+      },
+      {
+        name: "TAG Heuer",
+        category: "Watches",
+        products: [
+          "Carrera Chronograph", "Monaco", "Aquaracer", "Formula 1", "Autavia"
+        ]
+      },
+      {
+        name: "Tudor",
+        category: "Watches",
+        products: [
+          "Black Bay 58", "Black Bay GMT", "Black Bay Chrono", "Pelagos", "Royal"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Jewelry",
+    brands: [
+      {
+        name: "Cartier Jewelry",
+        category: "Jewelry",
+        products: [
+          "Love Bracelet", "Love Ring", "Juste un Clou Bracelet", "Juste un Clou Ring",
+          "Trinity Ring", "Panthère Ring", "Clash de Cartier", "Ecrou de Cartier"
+        ]
+      },
+      {
+        name: "Tiffany & Co",
+        category: "Jewelry",
+        products: [
+          "Tiffany T", "Tiffany HardWear", "Tiffany Knot", "Return to Tiffany",
+          "Tiffany Victoria", "Elsa Peretti Bean", "Elsa Peretti Open Heart", "Tiffany Lock"
+        ]
+      },
+      {
+        name: "Van Cleef & Arpels",
+        category: "Jewelry",
+        products: [
+          "Alhambra Necklace", "Vintage Alhambra", "Sweet Alhambra", "Magic Alhambra",
+          "Perlée Bracelet", "Frivole", "Cosmos", "Socrate"
+        ]
+      },
+      {
+        name: "Bulgari",
+        category: "Jewelry",
+        products: [
+          "Serpenti Viper", "B.zero1", "Diva's Dream", "Serpenti Seduttori",
+          "Parentesi", "Fiorever", "Allegra"
+        ]
+      },
+      {
+        name: "Chopard",
+        category: "Jewelry",
+        products: [
+          "Happy Diamonds", "Ice Cube", "Happy Hearts", "L'Heure du Diamant"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Shoes",
+    brands: [
+      {
+        name: "Christian Louboutin",
+        category: "Shoes",
+        products: [
+          "So Kate 120mm", "Pigalle 100mm", "Kate 85mm", "Iriza", "Follies Strass",
+          "Lou Spikes", "Louis Junior", "Rantulow", "Fun Louis", "Simple Pump"
+        ]
+      },
+      {
+        name: "Jimmy Choo",
+        category: "Shoes",
+        products: [
+          "Anouk", "Romy", "Love", "Bing", "Diamond Maxi", "Bon Bon"
+        ]
+      },
+      {
+        name: "Manolo Blahnik",
+        category: "Shoes",
+        products: [
+          "BB Pump", "Hangisi", "Carolyne", "Maysale", "Lurum"
+        ]
+      },
+      {
+        name: "Gucci Shoes",
+        category: "Shoes",
+        products: [
+          "Jordaan Loafer", "Princetown Mule", "Ace Sneaker", "Rhyton", "Screener"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Eyewear",
+    brands: [
+      {
+        name: "Ray-Ban",
+        category: "Eyewear",
+        products: [
+          "Aviator Classic", "Wayfarer Original", "Wayfarer Folding", "Clubmaster",
+          "Round Metal", "New Wayfarer", "Justin", "Erika"
+        ]
+      },
+      {
+        name: "Prada Eyewear",
+        category: "Eyewear",
+        products: [
+          "PR 17WS", "PR 14ZS", "PR 01OS", "PR 25XS", "PR Linea Rossa"
+        ]
+      },
+      {
+        name: "Gucci Eyewear",
+        category: "Eyewear",
+        products: [
+          "GG0036S", "GG0083S", "GG0062S", "GG0416SK", "GG1134S"
+        ]
+      },
+      {
+        name: "Tom Ford Eyewear",
+        category: "Eyewear",
+        products: [
+          "Jennifer", "Whitney", "Anoushka", "Leo", "Selby"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Accessories",
+    brands: [
+      {
+        name: "Louis Vuitton Accessories",
+        category: "Accessories",
+        products: [
+          "Zippy Wallet", "Victorine Wallet", "Sarah Wallet", "Capucines Wallet",
+          "Initiales Belt", "LV Circle Belt", "Bandeau Scarf", "Monogram Shawl",
+          "Keepall 45", "Keepall 50", "Keepall 55", "Horizon 55 Luggage"
+        ]
+      },
+      {
+        name: "Hermès Accessories",
+        category: "Accessories",
+        products: [
+          "H Belt", "Collier de Chien Belt", "Béarn Wallet", "Dogon Wallet",
+          "Carré Silk Scarf", "Twilly", "Maxi Twilly", "Silk Tie"
+        ]
+      },
+      {
+        name: "Gucci Accessories",
+        category: "Accessories",
+        products: [
+          "GG Marmont Belt", "Interlocking G Belt", "GG Supreme Wallet",
+          "Ophidia Card Case", "GG Wool Scarf"
+        ]
+      }
+    ]
+  }
+];
+
+export function getTotalBrandsCount(): number {
+  return LUXURY_BRAND_MASTER_LIST.reduce((acc, cat) => acc + cat.brands.length, 0);
+}
+
+export function getTotalProductsCount(): number {
+  return LUXURY_BRAND_MASTER_LIST.reduce((acc, cat) => 
+    acc + cat.brands.reduce((pAcc, brand) => pAcc + brand.products.length, 0), 0);
+}
+
+export function getTotalLabelsCount(): number {
+  return getTotalProductsCount() * 2;
+}
+
+export interface BuildProgress {
+  phase: string;
+  currentItem: string;
+  completed: number;
+  total: number;
+  log: string[];
+}
+
+export async function buildBrandDatabase(
+  onProgress: (progress: BuildProgress) => void
+): Promise<{ brandsCreated: number; labelsCreated: number; skipped: number }> {
+  const progress: BuildProgress = {
+    phase: "Initializing",
+    currentItem: "",
+    completed: 0,
+    total: getTotalProductsCount() * 2,
+    log: []
+  };
+  
+  let brandsCreated = 0;
+  let labelsCreated = 0;
+  let skipped = 0;
+  
+  for (const category of LUXURY_BRAND_MASTER_LIST) {
+    progress.phase = `Processing ${category.name}`;
+    progress.log.push(`\n=== ${category.name.toUpperCase()} ===`);
+    onProgress({ ...progress });
+    
+    for (const brand of category.brands) {
+      progress.currentItem = brand.name;
+      progress.log.push(`\nBrand: ${brand.name}`);
+      onProgress({ ...progress });
+      
+      const existingBrand = await db.select().from(brandCategories)
+        .where(eq(brandCategories.name, brand.name));
+      
+      let brandId: number;
+      
+      if (existingBrand.length > 0) {
+        brandId = existingBrand[0].id;
+        progress.log.push(`  ✓ Brand exists (ID: ${brandId})`);
+      } else {
+        const [newBrand] = await db.insert(brandCategories).values({
+          name: brand.name,
+          description: `${brand.category} - Luxury brand for authentication training`,
+          sampleCount: 0
+        }).returning();
+        brandId = newBrand.id;
+        brandsCreated++;
+        progress.log.push(`  + Created brand (ID: ${brandId})`);
+      }
+      onProgress({ ...progress });
+      
+      for (const product of brand.products) {
+        const realLabelName = `${brand.name} ${product} - Real`;
+        const fakeLabelName = `${brand.name} ${product} - Fake`;
+        
+        const existingRealLabel = await db.select().from(brandLabels)
+          .where(and(
+            eq(brandLabels.name, realLabelName),
+            eq(brandLabels.brandId, brandId)
+          ));
+        
+        if (existingRealLabel.length === 0) {
+          await db.insert(brandLabels).values({
+            name: realLabelName,
+            brandId: brandId,
+            isAuthentic: true,
+            category: product
+          });
+          labelsCreated++;
+          progress.log.push(`    + ${product} (Real)`);
+        } else {
+          skipped++;
+          progress.log.push(`    ✓ ${product} (Real) exists`);
+        }
+        progress.completed++;
+        onProgress({ ...progress });
+        
+        const existingFakeLabel = await db.select().from(brandLabels)
+          .where(and(
+            eq(brandLabels.name, fakeLabelName),
+            eq(brandLabels.brandId, brandId)
+          ));
+        
+        if (existingFakeLabel.length === 0) {
+          await db.insert(brandLabels).values({
+            name: fakeLabelName,
+            brandId: brandId,
+            isAuthentic: false,
+            category: product
+          });
+          labelsCreated++;
+          progress.log.push(`    + ${product} (Fake)`);
+        } else {
+          skipped++;
+          progress.log.push(`    ✓ ${product} (Fake) exists`);
+        }
+        progress.completed++;
+        onProgress({ ...progress });
+      }
+    }
+  }
+  
+  progress.phase = "Complete";
+  progress.log.push(`\n=== SUMMARY ===`);
+  progress.log.push(`Brands created: ${brandsCreated}`);
+  progress.log.push(`Labels created: ${labelsCreated}`);
+  progress.log.push(`Skipped (already exist): ${skipped}`);
+  onProgress({ ...progress });
+  
+  return { brandsCreated, labelsCreated, skipped };
+}
+
+export function getMasterListPlan(): string[] {
+  const plan: string[] = [];
+  plan.push("=== LUXURY BRAND DATABASE BUILD PLAN ===");
+  plan.push(`Total Categories: ${LUXURY_BRAND_MASTER_LIST.length}`);
+  plan.push(`Total Brands: ${getTotalBrandsCount()}`);
+  plan.push(`Total Products: ${getTotalProductsCount()}`);
+  plan.push(`Total Labels to Create: ${getTotalLabelsCount()} (Real + Fake for each product)`);
+  plan.push("");
+  
+  for (const category of LUXURY_BRAND_MASTER_LIST) {
+    plan.push(`\n${category.name.toUpperCase()}`);
+    plan.push("-".repeat(40));
+    for (const brand of category.brands) {
+      plan.push(`  ${brand.name} (${brand.products.length} products)`);
+      for (const product of brand.products) {
+        plan.push(`    • ${product} → Real + Fake labels`);
+      }
+    }
+  }
+  
+  return plan;
+}
