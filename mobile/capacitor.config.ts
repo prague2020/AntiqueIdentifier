@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mettigroup.mettiart',
-  appName: 'Metti Art',
+  appName: 'Antique Identifier Store',
   webDir: 'www',
   server: {
     url: 'https://mettiart.live/identify',
