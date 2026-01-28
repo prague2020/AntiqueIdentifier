@@ -31,7 +31,8 @@ import {
   Building2,
   Check,
   XCircle,
-  Download
+  Download,
+  Zap
 } from "lucide-react";
 import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -933,7 +934,10 @@ export default function BrandManagement() {
         {/* Automated Brand Database Builder */}
         <BrandDatabaseBuilder />
         
-        {/* SERP API Image Population */}
+        {/* Full Automation - One Click Solution */}
+        <FullAutomationPanel />
+        
+        {/* Manual SERP API Image Population (for smaller batches) */}
         <ImagePopulationPanel />
       </div>
     </>
@@ -1131,6 +1135,174 @@ function BrandDatabaseBuilder() {
             <Label>Build Progress</Label>
             <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
               {logs.map((log, i) => (
+                <div key={i} className="whitespace-pre-wrap">{log}</div>
+              ))}
+            </ScrollArea>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Full Automation Panel - one-click to process all labels
+function FullAutomationPanel() {
+  const { toast } = useToast();
+  const [password, setPassword] = useState("");
+  
+  const { data: automationStatus, refetch: refetchStatus } = useQuery<{
+    isRunning: boolean;
+    progress: {
+      phase: string;
+      total: number;
+      completed: number;
+      currentItem: string;
+      log: string[];
+      imagesAdded: number;
+      errors: number;
+    } | null;
+  }>({
+    queryKey: ["/api/admin/brand-builder/automation-status"],
+    refetchInterval: 3000, // Poll every 3 seconds
+  });
+
+  const startMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/admin/brand-builder/start-automation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to start automation");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: data.success ? "Automation Started" : "Already Running",
+        description: data.message,
+      });
+      refetchStatus();
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Failed to Start",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleStart = () => {
+    if (password !== "pass") {
+      toast({
+        title: "Invalid Password",
+        description: "Please enter the correct admin password.",
+        variant: "destructive",
+      });
+      return;
+    }
+    startMutation.mutate();
+  };
+
+  const progress = automationStatus?.progress;
+  const isRunning = automationStatus?.isRunning || false;
+  const percentComplete = progress && progress.total > 0 
+    ? Math.round((progress.completed / progress.total) * 100) 
+    : 0;
+
+  return (
+    <Card className="mt-4 border-2 border-primary/20" data-testid="card-full-automation">
+      <CardHeader className="bg-primary/5">
+        <CardTitle className="flex items-center gap-2">
+          <Zap className="h-5 w-5 text-primary" />
+          Full Automation - 25 Images Per Label
+        </CardTitle>
+        <CardDescription>
+          One-click to process ALL labels automatically. Fetches 25 images per label with 2.5s delay between requests.
+          Just start it and let it run - no buttons to click!
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4 pt-4">
+        {/* Status */}
+        {isRunning && progress && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">Progress</span>
+              <span className="text-sm text-muted-foreground">
+                {progress.completed} / {progress.total} labels ({percentComplete}%)
+              </span>
+            </div>
+            <div className="h-3 bg-muted rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-primary transition-all duration-300"
+                style={{ width: `${percentComplete}%` }}
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center text-sm">
+              <div className="bg-muted/50 rounded p-2">
+                <div className="font-bold text-green-600">{progress.imagesAdded}</div>
+                <div className="text-xs text-muted-foreground">Images Added</div>
+              </div>
+              <div className="bg-muted/50 rounded p-2">
+                <div className="font-bold text-red-600">{progress.errors}</div>
+                <div className="text-xs text-muted-foreground">Errors</div>
+              </div>
+              <div className="bg-muted/50 rounded p-2">
+                <div className="font-bold">{progress.phase}</div>
+                <div className="text-xs text-muted-foreground">Phase</div>
+              </div>
+            </div>
+            {progress.currentItem && (
+              <div className="text-sm text-muted-foreground">
+                Currently processing: <span className="font-medium">{progress.currentItem}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!isRunning && (
+          <div className="flex gap-2">
+            <Input
+              type="password"
+              placeholder="Enter password 'pass' to start..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              data-testid="input-automation-password"
+            />
+            <Button
+              onClick={handleStart}
+              disabled={!password || startMutation.isPending}
+              className="whitespace-nowrap"
+              data-testid="button-start-automation"
+            >
+              {startMutation.isPending ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <Zap className="h-4 w-4 mr-2" />
+              )}
+              Start Full Automation
+            </Button>
+          </div>
+        )}
+
+        {isRunning && (
+          <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 flex items-center gap-2">
+            <Loader2 className="h-4 w-4 animate-spin text-green-600" />
+            <span className="text-sm text-green-700">
+              Automation is running in the background. You can close this page - it will continue.
+            </span>
+          </div>
+        )}
+
+        {/* Logs */}
+        {progress && progress.log.length > 0 && (
+          <div className="space-y-2">
+            <Label>Live Progress Log</Label>
+            <ScrollArea className="h-[200px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
+              {progress.log.slice(-50).map((log, i) => (
                 <div key={i} className="whitespace-pre-wrap">{log}</div>
               ))}
             </ScrollArea>

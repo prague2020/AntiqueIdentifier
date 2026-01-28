@@ -678,3 +678,170 @@ export async function getLabelsNeedingImagesCount(): Promise<{ total: number; ne
 
   return { total, needImages, haveImages };
 }
+
+// Background job state
+let isRunningBackgroundJob = false;
+let backgroundJobProgress: ImagePopulationProgress | null = null;
+
+export function getBackgroundJobStatus() {
+  return {
+    isRunning: isRunningBackgroundJob,
+    progress: backgroundJobProgress
+  };
+}
+
+// Fully automated image population - runs through ALL labels with 25 images each
+export async function runFullAutomatedImagePopulation(): Promise<void> {
+  if (isRunningBackgroundJob) {
+    console.log("Background job already running, skipping...");
+    return;
+  }
+
+  isRunningBackgroundJob = true;
+  const IMAGES_PER_LABEL = 25; // 20-30 range, using 25
+  const DELAY_MS = 2500; // 2.5 seconds between requests to be safe
+
+  backgroundJobProgress = {
+    phase: "Starting automated image population...",
+    total: 0,
+    completed: 0,
+    currentItem: "",
+    log: [],
+    imagesAdded: 0,
+    errors: 0
+  };
+
+  console.log("=== STARTING FULLY AUTOMATED IMAGE POPULATION ===");
+  console.log(`Images per label: ${IMAGES_PER_LABEL}`);
+  console.log(`Delay between requests: ${DELAY_MS}ms`);
+
+  try {
+    // Get all real labels
+    const allRealLabels = await db
+      .select({
+        id: brandLabels.id,
+        name: brandLabels.name,
+        brandId: brandLabels.brandId,
+        category: brandLabels.category,
+      })
+      .from(brandLabels)
+      .where(eq(brandLabels.isAuthentic, true));
+
+    // Get labels that already have sufficient images (25+)
+    const labelsWithSufficientImages = await db
+      .select({ 
+        labelId: trainingSamples.labelId,
+        count: sql<number>`count(*)::int`
+      })
+      .from(trainingSamples)
+      .groupBy(trainingSamples.labelId);
+
+    const sufficientImagesSet = new Set(
+      labelsWithSufficientImages
+        .filter(l => l.count >= IMAGES_PER_LABEL)
+        .map(l => l.labelId)
+    );
+
+    const labelsNeedingImages = allRealLabels.filter(l => !sufficientImagesSet.has(l.id));
+
+    backgroundJobProgress.total = labelsNeedingImages.length;
+    backgroundJobProgress.log.push(`Total real labels: ${allRealLabels.length}`);
+    backgroundJobProgress.log.push(`Labels already complete (${IMAGES_PER_LABEL}+ images): ${sufficientImagesSet.size}`);
+    backgroundJobProgress.log.push(`Labels to process: ${labelsNeedingImages.length}`);
+    backgroundJobProgress.log.push(`Estimated time: ~${Math.round((labelsNeedingImages.length * (DELAY_MS + 1500)) / 60000)} minutes`);
+    backgroundJobProgress.log.push("");
+
+    console.log(`Processing ${labelsNeedingImages.length} labels...`);
+
+    let imagesAdded = 0;
+    let errors = 0;
+
+    for (let i = 0; i < labelsNeedingImages.length; i++) {
+      const label = labelsNeedingImages[i];
+      backgroundJobProgress.currentItem = label.name;
+      backgroundJobProgress.completed = i;
+
+      // Check how many images this label already has
+      const existingImages = await db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(trainingSamples)
+        .where(eq(trainingSamples.labelId, label.id));
+      
+      const currentCount = existingImages[0]?.count || 0;
+      const imagesToFetch = Math.max(0, IMAGES_PER_LABEL - currentCount);
+
+      if (imagesToFetch <= 0) {
+        backgroundJobProgress.log.push(`[${i + 1}/${labelsNeedingImages.length}] ${label.name} - Already has ${currentCount} images, skipping`);
+        continue;
+      }
+
+      // Build search query
+      const labelParts = label.name.replace(" - Real", "").trim();
+      const searchQuery = `${labelParts} authentic original`;
+
+      backgroundJobProgress.log.push(`[${i + 1}/${labelsNeedingImages.length}] ${label.name}`);
+      backgroundJobProgress.log.push(`  Searching for ${imagesToFetch} images...`);
+
+      try {
+        const imageResults = await serpApiClient.searchGoogleImages(searchQuery, imagesToFetch);
+
+        if (imageResults.length === 0) {
+          backgroundJobProgress.log.push(`  ⚠ No images found`);
+        } else {
+          for (const img of imageResults) {
+            try {
+              await db.insert(trainingSamples).values({
+                labelId: label.id,
+                imageUrl: img.original || img.thumbnail,
+              });
+              imagesAdded++;
+            } catch (insertError) {
+              // Likely duplicate, skip
+            }
+          }
+          backgroundJobProgress.log.push(`  ✓ Added ${imageResults.length} images (total: ${imagesAdded})`);
+          backgroundJobProgress.imagesAdded = imagesAdded;
+        }
+      } catch (error) {
+        const errorMsg = (error as Error).message;
+        backgroundJobProgress.log.push(`  ✗ Error: ${errorMsg}`);
+        errors++;
+        backgroundJobProgress.errors = errors;
+
+        // If rate limited, wait longer
+        if (errorMsg.includes('429') || errorMsg.toLowerCase().includes('rate')) {
+          backgroundJobProgress.log.push(`  ⏳ Rate limit - waiting 10 seconds...`);
+          await delay(10000);
+        }
+      }
+
+      // Rate limiting delay
+      await delay(DELAY_MS);
+
+      // Log progress periodically
+      if ((i + 1) % 10 === 0) {
+        console.log(`Progress: ${i + 1}/${labelsNeedingImages.length} labels, ${imagesAdded} images added, ${errors} errors`);
+      }
+    }
+
+    backgroundJobProgress.phase = "Complete";
+    backgroundJobProgress.completed = labelsNeedingImages.length;
+    backgroundJobProgress.log.push("");
+    backgroundJobProgress.log.push("=== AUTOMATION COMPLETE ===");
+    backgroundJobProgress.log.push(`Labels processed: ${labelsNeedingImages.length}`);
+    backgroundJobProgress.log.push(`Images added: ${imagesAdded}`);
+    backgroundJobProgress.log.push(`Errors: ${errors}`);
+
+    console.log("=== AUTOMATED IMAGE POPULATION COMPLETE ===");
+    console.log(`Labels processed: ${labelsNeedingImages.length}`);
+    console.log(`Images added: ${imagesAdded}`);
+    console.log(`Errors: ${errors}`);
+
+  } catch (error) {
+    console.error("Background job error:", error);
+    backgroundJobProgress!.log.push(`FATAL ERROR: ${(error as Error).message}`);
+    backgroundJobProgress!.phase = "Error";
+  } finally {
+    isRunningBackgroundJob = false;
+  }
+}

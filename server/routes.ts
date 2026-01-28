@@ -18,7 +18,7 @@ import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
-import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount } from "./brand-builder";
+import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount, runFullAutomatedImagePopulation, getBackgroundJobStatus } from "./brand-builder";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -4664,6 +4664,54 @@ ${html}
         message: 'Failed to populate images',
         error: error instanceof Error ? error.message : String(error)
       });
+    }
+  });
+
+  // Start fully automated image population (runs in background)
+  app.post('/api/admin/brand-builder/start-automation', async (req: any, res) => {
+    try {
+      const { password } = req.body;
+      
+      if (password !== 'pass') {
+        return res.status(401).json({ message: 'Invalid admin password' });
+      }
+
+      const status = getBackgroundJobStatus();
+      if (status.isRunning) {
+        return res.json({ 
+          success: false, 
+          message: 'Automation already running',
+          status 
+        });
+      }
+      
+      // Start the background job (don't await - it runs in background)
+      runFullAutomatedImagePopulation().catch(err => {
+        console.error('Background job error:', err);
+      });
+      
+      res.json({
+        success: true,
+        message: 'Automated image population started. Check /api/admin/brand-builder/automation-status for progress.'
+      });
+    } catch (error) {
+      console.error('Error starting automation:', error);
+      res.status(500).json({ 
+        success: false,
+        message: 'Failed to start automation',
+        error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
+  // Get automation status
+  app.get('/api/admin/brand-builder/automation-status', async (req: any, res) => {
+    try {
+      const status = getBackgroundJobStatus();
+      res.json(status);
+    } catch (error) {
+      console.error('Error getting automation status:', error);
+      res.status(500).json({ message: 'Failed to get automation status' });
     }
   });
 
