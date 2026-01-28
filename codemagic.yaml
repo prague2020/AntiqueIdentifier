@@ -27,6 +27,10 @@ workflows:
       - name: Sync Capacitor
         script: |
           npx cap sync ios
+      - name: Increment build number
+        script: |
+          # Auto-increment build number using Codemagic build number
+          cd ios/App && agvtool new-version -all $BUILD_NUMBER
       - name: Add required Info.plist keys
         script: |
           # Add export compliance (required by Apple for TestFlight)
