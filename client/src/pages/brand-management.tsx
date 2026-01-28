@@ -928,7 +928,211 @@ export default function BrandManagement() {
             </Card>
           </div>
         </div>
+        
+        {/* Automated Brand Database Builder */}
+        <BrandDatabaseBuilder />
       </div>
     </>
+  );
+}
+
+// Automated Brand Database Builder Component
+function BrandDatabaseBuilder() {
+  const { toast } = useToast();
+  const [password, setPassword] = useState("");
+  const [isBuilding, setIsBuilding] = useState(false);
+  const [logs, setLogs] = useState<string[]>([]);
+  const [showPlan, setShowPlan] = useState(false);
+  
+  const { data: planData, isLoading: planLoading } = useQuery<{
+    plan: string[];
+    stats: {
+      totalCategories: number;
+      totalBrands: number;
+      totalProducts: number;
+      totalLabels: number;
+    };
+    categories: {
+      name: string;
+      brandCount: number;
+      brands: {
+        name: string;
+        productCount: number;
+        products: string[];
+      }[];
+    }[];
+  }>({
+    queryKey: ["/api/admin/brand-builder/plan"],
+  });
+
+  const buildMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/admin/brand-builder/execute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to build brand database");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      setLogs(data.logs || []);
+      toast({
+        title: "Brand Database Built",
+        description: `Created ${data.brandsCreated} brands, ${data.labelsCreated} labels. Skipped ${data.skipped} existing.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/nyckel/labels"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/brand-labels"] });
+      setIsBuilding(false);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Build Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+      setIsBuilding(false);
+    },
+  });
+
+  const handleBuild = () => {
+    if (password !== "pass") {
+      toast({
+        title: "Invalid Password",
+        description: "Please enter the correct admin password.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setIsBuilding(true);
+    setLogs([]);
+    buildMutation.mutate();
+  };
+
+  return (
+    <Card className="mt-8" data-testid="card-brand-builder">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Building2 className="h-5 w-5" />
+          Automated Brand Database Builder
+        </CardTitle>
+        <CardDescription>
+          Automatically populate the brand database with luxury brands and their products. 
+          Creates Real + Fake labels for each product.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Stats Overview */}
+        {planData && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-muted/50 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{planData.stats.totalCategories}</div>
+              <div className="text-sm text-muted-foreground">Categories</div>
+            </div>
+            <div className="bg-muted/50 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{planData.stats.totalBrands}</div>
+              <div className="text-sm text-muted-foreground">Brands</div>
+            </div>
+            <div className="bg-muted/50 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{planData.stats.totalProducts}</div>
+              <div className="text-sm text-muted-foreground">Products</div>
+            </div>
+            <div className="bg-muted/50 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{planData.stats.totalLabels}</div>
+              <div className="text-sm text-muted-foreground">Labels (Real+Fake)</div>
+            </div>
+          </div>
+        )}
+
+        {/* Show/Hide Plan */}
+        <Button 
+          variant="outline" 
+          onClick={() => setShowPlan(!showPlan)}
+          className="w-full"
+          data-testid="button-toggle-plan"
+        >
+          <BookOpen className="h-4 w-4 mr-2" />
+          {showPlan ? "Hide" : "Show"} Reference Plan
+        </Button>
+
+        {/* Reference Plan */}
+        {showPlan && planData && (
+          <ScrollArea className="h-[400px] border rounded-lg p-4 bg-muted/30">
+            {planData.categories.map((category) => (
+              <div key={category.name} className="mb-6">
+                <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
+                  <Tag className="h-4 w-4" />
+                  {category.name} ({category.brandCount} brands)
+                </h3>
+                {category.brands.map((brand) => (
+                  <div key={brand.name} className="ml-4 mb-3">
+                    <h4 className="font-medium text-sm text-foreground/80">
+                      {brand.name} ({brand.productCount} products)
+                    </h4>
+                    <div className="ml-4 text-xs text-muted-foreground flex flex-wrap gap-1 mt-1">
+                      {brand.products.map((product) => (
+                        <Badge key={product} variant="outline" className="text-xs">
+                          {product}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </ScrollArea>
+        )}
+
+        <Separator />
+
+        {/* Execute Section */}
+        <div className="space-y-3">
+          <Label htmlFor="builder-password">Admin Password</Label>
+          <div className="flex gap-2">
+            <Input
+              id="builder-password"
+              type="password"
+              placeholder="Enter admin password..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isBuilding}
+              data-testid="input-builder-password"
+            />
+            <Button
+              onClick={handleBuild}
+              disabled={isBuilding || !password}
+              data-testid="button-start-build"
+            >
+              {isBuilding ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Building...
+                </>
+              ) : (
+                <>
+                  <Shield className="h-4 w-4 mr-2" />
+                  Start Build
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Build Logs */}
+        {logs.length > 0 && (
+          <div className="space-y-2">
+            <Label>Build Progress</Label>
+            <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
+              {logs.map((log, i) => (
+                <div key={i} className="whitespace-pre-wrap">{log}</div>
+              ))}
+            </ScrollArea>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
