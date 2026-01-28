@@ -46,6 +46,7 @@ import MettiAIPage from "@/pages/metti-ai";
 import RoadmapPage from "@/pages/roadmap";
 import WhitePaperPage from "@/pages/white-paper";
 import ONFAApiDocsPage from "@/pages/onfa-api-docs";
+import PrivacyPolicyPage from "@/pages/privacy-policy";
 
 function Router() {
   return (
@@ -94,6 +95,8 @@ function Router() {
       <Route path="/nft-offering" component={MettiAIPage} />
       <Route path="/roadmap" component={RoadmapPage} />
       <Route path="/white-paper" component={WhitePaperPage} />
+      <Route path="/privacy" component={PrivacyPolicyPage} />
+      <Route path="/privacy-policy" component={PrivacyPolicyPage} />
       <Route component={NotFound} />
     </Switch>
   );
