@@ -18,7 +18,7 @@ import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
-import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST } from "./brand-builder";
+import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount } from "./brand-builder";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -4615,6 +4615,53 @@ ${html}
       res.status(500).json({ 
         success: false,
         message: 'Failed to execute brand builder',
+        error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
+  // Get image population status
+  app.get('/api/admin/brand-builder/image-status', async (req: any, res) => {
+    try {
+      const stats = await getLabelsNeedingImagesCount();
+      res.json(stats);
+    } catch (error) {
+      console.error('Error getting image status:', error);
+      res.status(500).json({ message: 'Failed to get image status' });
+    }
+  });
+
+  // Populate real labels with images from SERP API
+  app.post('/api/admin/brand-builder/populate-images', async (req: any, res) => {
+    try {
+      const { password, delayMs, imagesPerLabel, maxLabels } = req.body;
+      
+      if (password !== 'pass') {
+        return res.status(401).json({ message: 'Invalid admin password' });
+      }
+      
+      const logs: string[] = [];
+      
+      const result = await populateLabelImages((progress) => {
+        if (progress.log.length > logs.length) {
+          logs.push(...progress.log.slice(logs.length));
+        }
+      }, {
+        delayMs: delayMs || 2000,
+        imagesPerLabel: imagesPerLabel || 3,
+        maxLabels: maxLabels || 0
+      });
+      
+      res.json({
+        success: true,
+        ...result,
+        logs
+      });
+    } catch (error) {
+      console.error('Error populating images:', error);
+      res.status(500).json({ 
+        success: false,
+        message: 'Failed to populate images',
         error: error instanceof Error ? error.message : String(error)
       });
     }

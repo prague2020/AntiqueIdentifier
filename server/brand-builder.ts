@@ -1,6 +1,7 @@
 import { db } from "./db";
-import { brandCategories, brandLabels } from "@shared/schema";
-import { eq, and } from "drizzle-orm";
+import { brandCategories, brandLabels, trainingSamples } from "@shared/schema";
+import { eq, and, isNull, sql } from "drizzle-orm";
+import { serpApiClient } from "./serpApiClient";
 
 export interface LuxuryBrand {
   name: string;
@@ -494,4 +495,186 @@ export function getMasterListPlan(): string[] {
   }
   
   return plan;
+}
+
+// Helper function to delay execution (rate limiting)
+function delay(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+export interface ImagePopulationProgress {
+  phase: string;
+  total: number;
+  completed: number;
+  currentItem: string;
+  log: string[];
+  imagesAdded: number;
+  errors: number;
+}
+
+export interface ImagePopulationResult {
+  labelsProcessed: number;
+  imagesAdded: number;
+  errors: number;
+  skipped: number;
+}
+
+// Populate real labels with images from SERP API
+export async function populateLabelImages(
+  onProgress: (progress: ImagePopulationProgress) => void,
+  options: {
+    delayMs?: number;       // Delay between SERP API calls (default 2000ms)
+    imagesPerLabel?: number; // Number of images to fetch per label (default 3)
+    maxLabels?: number;      // Maximum labels to process (0 = all, for testing)
+  } = {}
+): Promise<ImagePopulationResult> {
+  const delayMs = options.delayMs || 2000;
+  const imagesPerLabel = options.imagesPerLabel || 3;
+  const maxLabels = options.maxLabels || 0;
+
+  const progress: ImagePopulationProgress = {
+    phase: "Initializing",
+    total: 0,
+    completed: 0,
+    currentItem: "",
+    log: [],
+    imagesAdded: 0,
+    errors: 0
+  };
+
+  progress.log.push("=== SERP API IMAGE POPULATION ===");
+  progress.log.push(`Delay between requests: ${delayMs}ms`);
+  progress.log.push(`Images per label: ${imagesPerLabel}`);
+  onProgress({ ...progress });
+
+  // Get all real labels that don't have any training samples yet
+  const realLabelsQuery = db
+    .select({
+      id: brandLabels.id,
+      name: brandLabels.name,
+      brandId: brandLabels.brandId,
+      category: brandLabels.category,
+    })
+    .from(brandLabels)
+    .where(eq(brandLabels.isAuthentic, true));
+
+  const allRealLabels = await realLabelsQuery;
+  
+  // Filter out labels that already have images
+  const labelsWithImages = await db
+    .select({ labelId: trainingSamples.labelId })
+    .from(trainingSamples)
+    .groupBy(trainingSamples.labelId);
+  
+  const labelsWithImagesSet = new Set(labelsWithImages.map(l => l.labelId));
+  const labelsNeedingImages = allRealLabels.filter(l => !labelsWithImagesSet.has(l.id));
+
+  // Apply maxLabels limit if set
+  const labelsToProcess = maxLabels > 0 
+    ? labelsNeedingImages.slice(0, maxLabels) 
+    : labelsNeedingImages;
+
+  progress.total = labelsToProcess.length;
+  progress.log.push(`\nFound ${allRealLabels.length} real labels total`);
+  progress.log.push(`Labels already have images: ${labelsWithImagesSet.size}`);
+  progress.log.push(`Labels needing images: ${labelsNeedingImages.length}`);
+  progress.log.push(`Will process: ${labelsToProcess.length} labels`);
+  progress.log.push("");
+  onProgress({ ...progress });
+
+  let imagesAdded = 0;
+  let errors = 0;
+  let skipped = 0;
+
+  for (let i = 0; i < labelsToProcess.length; i++) {
+    const label = labelsToProcess[i];
+    progress.currentItem = label.name;
+    progress.completed = i;
+    
+    // Extract brand name and product from label name (format: "Brand Name Product - Real")
+    const labelParts = label.name.replace(" - Real", "").trim();
+    const searchQuery = `${labelParts} authentic original`;
+
+    progress.log.push(`\n[${i + 1}/${labelsToProcess.length}] ${label.name}`);
+    progress.log.push(`  Search: "${searchQuery}"`);
+    onProgress({ ...progress });
+
+    try {
+      // Query SERP API for images
+      const imageResults = await serpApiClient.searchGoogleImages(searchQuery, imagesPerLabel);
+      
+      if (imageResults.length === 0) {
+        progress.log.push(`  ⚠ No images found`);
+        skipped++;
+      } else {
+        // Store each image as a training sample
+        for (const img of imageResults) {
+          try {
+            await db.insert(trainingSamples).values({
+              labelId: label.id,
+              imageUrl: img.original || img.thumbnail,
+            });
+            imagesAdded++;
+          } catch (insertError) {
+            progress.log.push(`  ⚠ Failed to save image: ${(insertError as Error).message}`);
+          }
+        }
+        progress.log.push(`  ✓ Added ${imageResults.length} images`);
+        progress.imagesAdded = imagesAdded;
+      }
+    } catch (error) {
+      const errorMsg = (error as Error).message;
+      progress.log.push(`  ✗ SERP API error: ${errorMsg}`);
+      errors++;
+      progress.errors = errors;
+      
+      // If we hit rate limits, increase delay and continue
+      if (errorMsg.includes('429') || errorMsg.toLowerCase().includes('rate')) {
+        progress.log.push(`  ⏳ Rate limit hit, waiting extra 5 seconds...`);
+        await delay(5000);
+      }
+    }
+
+    onProgress({ ...progress });
+
+    // Add delay between requests to avoid rate limits
+    if (i < labelsToProcess.length - 1) {
+      await delay(delayMs);
+    }
+  }
+
+  progress.phase = "Complete";
+  progress.completed = labelsToProcess.length;
+  progress.log.push(`\n=== IMAGE POPULATION SUMMARY ===`);
+  progress.log.push(`Labels processed: ${labelsToProcess.length}`);
+  progress.log.push(`Images added: ${imagesAdded}`);
+  progress.log.push(`Errors: ${errors}`);
+  progress.log.push(`Skipped (no images found): ${skipped}`);
+  onProgress({ ...progress });
+
+  return {
+    labelsProcessed: labelsToProcess.length,
+    imagesAdded,
+    errors,
+    skipped
+  };
+}
+
+// Get count of labels needing images
+export async function getLabelsNeedingImagesCount(): Promise<{ total: number; needImages: number; haveImages: number }> {
+  const allRealLabels = await db
+    .select({ id: brandLabels.id })
+    .from(brandLabels)
+    .where(eq(brandLabels.isAuthentic, true));
+
+  const labelsWithImages = await db
+    .select({ labelId: trainingSamples.labelId })
+    .from(trainingSamples)
+    .groupBy(trainingSamples.labelId);
+
+  const haveImages = labelsWithImages.length;
+  const total = allRealLabels.length;
+  const needImages = total - haveImages;
+
+  return { total, needImages, haveImages };
 }

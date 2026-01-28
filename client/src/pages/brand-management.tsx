@@ -30,7 +30,8 @@ import {
   BookOpen,
   Building2,
   Check,
-  XCircle
+  XCircle,
+  Download
 } from "lucide-react";
 import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -931,6 +932,9 @@ export default function BrandManagement() {
         
         {/* Automated Brand Database Builder */}
         <BrandDatabaseBuilder />
+        
+        {/* SERP API Image Population */}
+        <ImagePopulationPanel />
       </div>
     </>
   );
@@ -1125,6 +1129,214 @@ function BrandDatabaseBuilder() {
         {logs.length > 0 && (
           <div className="space-y-2">
             <Label>Build Progress</Label>
+            <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
+              {logs.map((log, i) => (
+                <div key={i} className="whitespace-pre-wrap">{log}</div>
+              ))}
+            </ScrollArea>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Image Population Component (uses SERP API to fetch images)
+function ImagePopulationPanel() {
+  const { toast } = useToast();
+  const [password, setPassword] = useState("");
+  const [isPopulating, setIsPopulating] = useState(false);
+  const [logs, setLogs] = useState<string[]>([]);
+  const [delayMs, setDelayMs] = useState(2000);
+  const [imagesPerLabel, setImagesPerLabel] = useState(3);
+  const [maxLabels, setMaxLabels] = useState(0);
+  
+  const { data: imageStatus, refetch: refetchStatus } = useQuery<{
+    total: number;
+    needImages: number;
+    haveImages: number;
+  }>({
+    queryKey: ["/api/admin/brand-builder/image-status"],
+  });
+
+  const populateMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/admin/brand-builder/populate-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, delayMs, imagesPerLabel, maxLabels }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to populate images");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      setLogs(data.logs || []);
+      toast({
+        title: "Images Populated",
+        description: `Processed ${data.labelsProcessed} labels, added ${data.imagesAdded} images. Errors: ${data.errors}`,
+      });
+      refetchStatus();
+      setIsPopulating(false);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Population Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+      setIsPopulating(false);
+    },
+  });
+
+  const handlePopulate = () => {
+    if (password !== "pass") {
+      toast({
+        title: "Invalid Password",
+        description: "Please enter the correct admin password.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setIsPopulating(true);
+    setLogs([]);
+    populateMutation.mutate();
+  };
+
+  const estimatedTime = imageStatus 
+    ? Math.round((imageStatus.needImages * (delayMs + 1000)) / 60000) 
+    : 0;
+
+  return (
+    <Card className="mt-4" data-testid="card-image-population">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ImageIcon className="h-5 w-5" />
+          SERP API Image Population
+        </CardTitle>
+        <CardDescription>
+          Fetch authentic product images from Google Images via SERP API and add them to real labels.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Image Stats */}
+        {imageStatus && (
+          <div className="grid grid-cols-3 gap-4">
+            <div className="bg-muted/50 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{imageStatus.total}</div>
+              <div className="text-sm text-muted-foreground">Total Real Labels</div>
+            </div>
+            <div className="bg-green-500/10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold text-green-600">{imageStatus.haveImages}</div>
+              <div className="text-sm text-muted-foreground">Have Images</div>
+            </div>
+            <div className="bg-orange-500/10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold text-orange-600">{imageStatus.needImages}</div>
+              <div className="text-sm text-muted-foreground">Need Images</div>
+            </div>
+          </div>
+        )}
+
+        {/* Configuration */}
+        <div className="grid grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="delay-ms">Delay (ms)</Label>
+            <Input
+              id="delay-ms"
+              type="number"
+              value={delayMs}
+              onChange={(e) => setDelayMs(Number(e.target.value))}
+              min={1000}
+              step={500}
+              disabled={isPopulating}
+              data-testid="input-delay-ms"
+            />
+            <p className="text-xs text-muted-foreground">Between API calls</p>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="images-per-label">Images/Label</Label>
+            <Input
+              id="images-per-label"
+              type="number"
+              value={imagesPerLabel}
+              onChange={(e) => setImagesPerLabel(Number(e.target.value))}
+              min={1}
+              max={10}
+              disabled={isPopulating}
+              data-testid="input-images-per-label"
+            />
+            <p className="text-xs text-muted-foreground">1-10 images each</p>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="max-labels">Max Labels</Label>
+            <Input
+              id="max-labels"
+              type="number"
+              value={maxLabels}
+              onChange={(e) => setMaxLabels(Number(e.target.value))}
+              min={0}
+              disabled={isPopulating}
+              data-testid="input-max-labels"
+            />
+            <p className="text-xs text-muted-foreground">0 = all labels</p>
+          </div>
+        </div>
+
+        {imageStatus && imageStatus.needImages > 0 && (
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3">
+            <p className="text-sm">
+              <strong>Estimated time:</strong> ~{estimatedTime} minutes for {maxLabels || imageStatus.needImages} labels
+              {maxLabels > 0 && maxLabels < imageStatus.needImages && (
+                <span className="text-muted-foreground"> (limited from {imageStatus.needImages})</span>
+              )}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Each request: {delayMs}ms delay + ~1s API call. SERP API credits will be used.
+            </p>
+          </div>
+        )}
+
+        <Separator />
+
+        {/* Execute Section */}
+        <div className="space-y-3">
+          <Label htmlFor="image-password">Admin Password</Label>
+          <div className="flex gap-2">
+            <Input
+              id="image-password"
+              type="password"
+              placeholder="Enter admin password..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isPopulating}
+              data-testid="input-image-password"
+            />
+            <Button
+              onClick={handlePopulate}
+              disabled={isPopulating || !password || (imageStatus?.needImages === 0)}
+              data-testid="button-start-images"
+            >
+              {isPopulating ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Fetching...
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4 mr-2" />
+                  Fetch Images
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Logs */}
+        {logs.length > 0 && (
+          <div className="space-y-2">
+            <Label>Image Fetch Progress</Label>
             <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
               {logs.map((log, i) => (
                 <div key={i} className="whitespace-pre-wrap">{log}</div>

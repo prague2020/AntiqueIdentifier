@@ -25,6 +25,25 @@ interface GoogleLensResult {
 
 export type { GoogleLensVisualMatch, GoogleLensResult };
 
+export interface GoogleImageResult {
+  position: number;
+  thumbnail: string;
+  source: string;
+  title: string;
+  link: string;
+  original: string;
+  original_width: number;
+  original_height: number;
+}
+
+export interface GoogleImagesSearchResult {
+  images_results?: GoogleImageResult[];
+  search_metadata?: {
+    status: string;
+    total_time_taken: number;
+  };
+}
+
 export class SerpApiClient {
   private apiKey: string;
   private baseUrl = 'https://serpapi.com/search';
@@ -37,6 +56,37 @@ export class SerpApiClient {
     }
     
     console.log('SerpApi client initialized');
+  }
+
+  async searchGoogleImages(query: string, numResults: number = 5): Promise<GoogleImageResult[]> {
+    try {
+      console.log(`Searching Google Images for: "${query}"`);
+      
+      const params = new URLSearchParams({
+        engine: 'google_images',
+        q: query,
+        api_key: this.apiKey,
+        num: Math.min(numResults, 20).toString(),
+        safe: 'active',
+      });
+
+      const response = await fetch(`${this.baseUrl}?${params.toString()}`);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`SerpApi Google Images error: ${errorText}`);
+        throw new Error(`SerpApi request failed: ${response.status}`);
+      }
+
+      const data = await response.json() as GoogleImagesSearchResult;
+      const results = data.images_results || [];
+      console.log(`Google Images found ${results.length} results for "${query}"`);
+      
+      return results.slice(0, numResults);
+    } catch (error) {
+      console.error('Error searching Google Images:', error);
+      throw error;
+    }
   }
 
   async searchImage(imageUrl: string): Promise<GoogleLensResult> {
