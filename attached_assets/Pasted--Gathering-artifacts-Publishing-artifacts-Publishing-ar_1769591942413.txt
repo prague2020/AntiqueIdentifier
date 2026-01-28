@@ -1,0 +1,47 @@
+= Gathering artifacts ==
+
+== Publishing artifacts ==
+
+Publishing artifact App.ipa
+Publishing App.ipa to App Store Connect
+> app-store-connect publish --path /Users/builder/clone/mobile/ios/App/build/ipa/App.ipa
+
+Publish "/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa" to App Store Connect
+App name: Metti Art
+Bundle identifier: com.mettigroup.mettiart
+Certificate expires: 2027-01-27T19:07:08.000+0000
+Distribution type: App Store
+Min OS version: 13.0
+Provisioned devices: N/A
+Provisions all devices: No
+Supported platforms: iPhoneOS
+Version code: 1
+Version: 1.0
+
+Upload "/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa" to App Store Connect
+Running altool at path '/Applications/Xcode-26.2.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+26.10.1 (171001)
+Running altool at path '/Applications/Xcode-26.2.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-01-28 06:02:41.910  INFO: [ContentDelivery.Uploader.102FCEF00] 
+==========================================
+UPLOAD SUCCEEDED with no errors
+Delivery UUID: 7d70728e-0439-4544-9c8c-74a4ff03d860
+Transferred 1239997 bytes in 0.017 seconds (74.1MB/s, 593.160Mbps)
+==========================================
+{
+  "details" : {
+    "delivery-uuid" : "7d70728e-0439-4544-9c8c-74a4ff03d860",
+    "transferred" : "1239997 bytes in 0.017 seconds (74.1MB/s, 593.160Mbps)"
+  },
+  "os-version" : "Version 26.2 (Build 25C56)",
+  "success-message" : "No errors uploading archive at '/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa'.",
+  "tool-path" : "/Applications/Xcode-26.2.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "26.10.1 (171001)"
+}
+
+No errors uploading archive at '/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa'.
+Build completed successfully.
+Following submissions will start shortly after App Store Connect completes processing of uploaded artifacts: TestFlight, Beta groups.
+Further logs are available in Post processing section.
