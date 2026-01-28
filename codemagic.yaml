@@ -35,22 +35,7 @@ workflows:
           xcode-project use-profiles --project ios/App/*.xcodeproj
       - name: Create export options
         script: |
-          cat > ~/export_options.plist << EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-              <key>destination</key>
-              <string>export</string>
-              <key>method</key>
-              <string>app-store</string>
-              <key>signingStyle</key>
-              <string>automatic</string>
-              <key>uploadSymbols</key>
-              <true/>
-          </dict>
-          </plist>
-          EOF
+          xcode-project use-profiles --export-options-plist ~/export_options.plist --project ios/App/*.xcodeproj
       - name: Build iOS
         script: |
           cd ios/App && xcodebuild \
