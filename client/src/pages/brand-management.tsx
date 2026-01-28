@@ -32,7 +32,8 @@ import {
   Check,
   XCircle,
   Download,
-  Zap
+  Zap,
+  RefreshCw
 } from "lucide-react";
 import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -937,6 +938,9 @@ export default function BrandManagement() {
         {/* Full Automation - One Click Solution */}
         <FullAutomationPanel />
         
+        {/* Nyckel Backfill - Sync to AI */}
+        <NyckelBackfillPanel />
+        
         {/* Manual SERP API Image Population (for smaller batches) */}
         <ImagePopulationPanel />
       </div>
@@ -1135,6 +1139,163 @@ function BrandDatabaseBuilder() {
             <Label>Build Progress</Label>
             <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
               {logs.map((log, i) => (
+                <div key={i} className="whitespace-pre-wrap">{log}</div>
+              ))}
+            </ScrollArea>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Nyckel Backfill Panel - sync existing data to Nyckel
+function NyckelBackfillPanel() {
+  const { toast } = useToast();
+  const [password, setPassword] = useState("");
+  
+  const { data: backfillStatus, refetch: refetchStatus } = useQuery<{
+    isRunning: boolean;
+    progress: {
+      phase: string;
+      total: number;
+      completed: number;
+      currentItem: string;
+      log: string[];
+      imagesAdded: number;
+      errors: number;
+    } | null;
+  }>({
+    queryKey: ["/api/admin/brand-builder/backfill-status"],
+    refetchInterval: 3000,
+  });
+
+  const startMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/admin/brand-builder/start-backfill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to start backfill");
+      }
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: data.success ? "Backfill Started" : "Already Running",
+        description: data.message,
+      });
+      refetchStatus();
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Failed to Start",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleStart = () => {
+    if (password !== "pass") {
+      toast({
+        title: "Invalid Password",
+        description: "Please enter the correct admin password.",
+        variant: "destructive",
+      });
+      return;
+    }
+    startMutation.mutate();
+  };
+
+  const progress = backfillStatus?.progress;
+  const isRunning = backfillStatus?.isRunning || false;
+  const percentComplete = progress && progress.total > 0 
+    ? Math.round((progress.completed / progress.total) * 100) 
+    : 0;
+
+  return (
+    <Card className="mt-4 border-2 border-orange-500/20" data-testid="card-nyckel-backfill">
+      <CardHeader className="bg-orange-500/5">
+        <CardTitle className="flex items-center gap-2">
+          <RefreshCw className="h-5 w-5 text-orange-500" />
+          Nyckel Backfill - Sync to AI
+        </CardTitle>
+        <CardDescription>
+          Syncs existing labels and images to Nyckel AI. Creates labels in Nyckel and uploads all training images.
+          Run this after collecting images to train the AI model.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4 pt-4">
+        {isRunning && progress && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">{progress.phase}</span>
+              <span className="text-sm text-muted-foreground">
+                {progress.completed} / {progress.total} ({percentComplete}%)
+              </span>
+            </div>
+            <div className="h-3 bg-muted rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-orange-500 transition-all duration-300"
+                style={{ width: `${percentComplete}%` }}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-center text-sm">
+              <div className="bg-muted/50 rounded p-2">
+                <div className="font-bold text-green-600">{progress.imagesAdded}</div>
+                <div className="text-xs text-muted-foreground">Images Synced</div>
+              </div>
+              <div className="bg-muted/50 rounded p-2">
+                <div className="font-bold text-red-600">{progress.errors}</div>
+                <div className="text-xs text-muted-foreground">Errors</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!isRunning && (
+          <div className="flex gap-2">
+            <Input
+              type="password"
+              placeholder="Enter password 'pass' to sync..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              data-testid="input-backfill-password"
+            />
+            <Button
+              onClick={handleStart}
+              disabled={!password || startMutation.isPending}
+              className="whitespace-nowrap bg-orange-500 hover:bg-orange-600"
+              data-testid="button-start-backfill"
+            >
+              {startMutation.isPending ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <RefreshCw className="h-4 w-4 mr-2" />
+              )}
+              Sync to Nyckel
+            </Button>
+          </div>
+        )}
+
+        {isRunning && (
+          <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-3 flex items-center gap-2">
+            <Loader2 className="h-4 w-4 animate-spin text-orange-600" />
+            <span className="text-sm text-orange-700">
+              Syncing to Nyckel in background...
+            </span>
+          </div>
+        )}
+
+        {progress && progress.log.length > 0 && (
+          <div className="space-y-2">
+            <Label>Sync Progress Log</Label>
+            <ScrollArea className="h-[200px] border rounded-lg p-3 bg-black text-orange-400 font-mono text-xs">
+              {progress.log.slice(-50).map((log, i) => (
                 <div key={i} className="whitespace-pre-wrap">{log}</div>
               ))}
             </ScrollArea>

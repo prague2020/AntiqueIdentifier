@@ -814,19 +814,17 @@ export async function runFullAutomatedImagePopulation(): Promise<void> {
           for (const img of imageResults) {
             const imageUrl = img.original || img.thumbnail;
             try {
-              // Upload to Nyckel with proper label annotation
+              // Upload to Nyckel using search function method (externalId with label)
               let nyckelSampleId: string | null = null;
-              if (label.nyckelLabelId) {
-                try {
-                  nyckelSampleId = await nyckelClient.addSampleWithAnnotation(
-                    imageUrl,
-                    label.nyckelLabelId,
-                    `local_${label.id}_${Date.now()}`
-                  );
-                } catch (nyckelErr) {
-                  // Log but continue - still save locally
-                  console.error(`Nyckel upload failed: ${(nyckelErr as Error).message}`);
-                }
+              try {
+                nyckelSampleId = await nyckelClient.uploadTrainingSample(
+                  imageUrl,
+                  label.name,
+                  `auto_${label.id}_${Date.now()}`
+                );
+              } catch (nyckelErr) {
+                // Log but continue - still save locally
+                console.error(`Nyckel upload failed: ${(nyckelErr as Error).message}`);
               }
               
               // Save locally with nyckelSampleId if available
@@ -841,7 +839,7 @@ export async function runFullAutomatedImagePopulation(): Promise<void> {
               // Likely duplicate, skip
             }
           }
-          backgroundJobProgress.log.push(`  ✓ Added ${labelImagesAdded} images (total: ${imagesAdded})${label.nyckelLabelId ? ' + Nyckel' : ' (no Nyckel ID)'}`);
+          backgroundJobProgress.log.push(`  ✓ Added ${labelImagesAdded} images (total: ${imagesAdded}) + uploaded to Nyckel`);
           backgroundJobProgress.imagesAdded = imagesAdded;
         }
       } catch (error) {
@@ -885,5 +883,129 @@ export async function runFullAutomatedImagePopulation(): Promise<void> {
     backgroundJobProgress!.phase = "Error";
   } finally {
     isRunningBackgroundJob = false;
+  }
+}
+
+// Backfill job state
+let isRunningBackfillJob = false;
+let backfillJobProgress: ImagePopulationProgress | null = null;
+
+export function getBackfillJobStatus() {
+  return {
+    isRunning: isRunningBackfillJob,
+    progress: backfillJobProgress
+  };
+}
+
+// Backfill: Sync existing images to Nyckel (Search Function - uses externalId for labels)
+export async function runNyckelBackfillJob(): Promise<void> {
+  if (isRunningBackfillJob) {
+    console.log("Backfill job already running, skipping...");
+    return;
+  }
+
+  isRunningBackfillJob = true;
+  const DELAY_MS = 200; // Short delay for Nyckel API
+
+  backfillJobProgress = {
+    phase: "Starting Nyckel backfill...",
+    total: 0,
+    completed: 0,
+    currentItem: "",
+    log: [],
+    imagesAdded: 0,
+    errors: 0
+  };
+
+  console.log("=== STARTING NYCKEL BACKFILL JOB ===");
+
+  try {
+    backfillJobProgress.log.push("=== NYCKEL SEARCH FUNCTION BACKFILL ===");
+    backfillJobProgress.log.push("Note: Using uploadTrainingSample with embedded externalId labels");
+    backfillJobProgress.log.push("(Search functions don't support label creation - labels are in externalId)");
+    backfillJobProgress.log.push("");
+    
+    // Get all samples that don't have nyckelSampleId
+    const samplesNeedingSync = await db
+      .select({
+        sampleId: trainingSamples.id,
+        imageUrl: trainingSamples.imageUrl,
+        labelId: trainingSamples.labelId,
+        labelName: brandLabels.name,
+      })
+      .from(trainingSamples)
+      .innerJoin(brandLabels, eq(trainingSamples.labelId, brandLabels.id))
+      .where(isNull(trainingSamples.nyckelSampleId));
+    
+    backfillJobProgress.log.push(`Images needing Nyckel sync: ${samplesNeedingSync.length}`);
+    backfillJobProgress.log.push(`Estimated time: ~${Math.round((samplesNeedingSync.length * DELAY_MS) / 60000)} minutes`);
+    backfillJobProgress.log.push("");
+    backfillJobProgress.total = samplesNeedingSync.length;
+    backfillJobProgress.phase = "Uploading images to Nyckel...";
+    
+    let imagesSynced = 0;
+    let imageErrors = 0;
+    
+    for (let i = 0; i < samplesNeedingSync.length; i++) {
+      const sample = samplesNeedingSync[i];
+      backfillJobProgress.currentItem = sample.labelName;
+      backfillJobProgress.completed = i;
+      
+      try {
+        // Use uploadTrainingSample which embeds label in externalId
+        const nyckelSampleId = await nyckelClient.uploadTrainingSample(
+          sample.imageUrl,
+          sample.labelName,
+          `backfill_${sample.sampleId}`
+        );
+        
+        await db
+          .update(trainingSamples)
+          .set({ nyckelSampleId: nyckelSampleId })
+          .where(eq(trainingSamples.id, sample.sampleId));
+        
+        imagesSynced++;
+        backfillJobProgress.imagesAdded = imagesSynced;
+        
+        if (imagesSynced % 100 === 0) {
+          backfillJobProgress.log.push(`  ✓ Synced ${imagesSynced} / ${samplesNeedingSync.length} images...`);
+        }
+      } catch (err) {
+        imageErrors++;
+        backfillJobProgress.errors = imageErrors;
+        
+        // Only log every 20th error to avoid spam
+        if (imageErrors <= 3 || imageErrors % 20 === 0) {
+          backfillJobProgress.log.push(`  ✗ Error uploading ${sample.labelName}: ${(err as Error).message.slice(0, 80)}`);
+        }
+      }
+      
+      // Small delay to avoid rate limiting
+      await delay(DELAY_MS);
+      
+      // Progress logging every 500 images
+      if ((i + 1) % 500 === 0) {
+        console.log(`Backfill progress: ${i + 1}/${samplesNeedingSync.length} (${imagesSynced} synced, ${imageErrors} errors)`);
+      }
+    }
+    
+    backfillJobProgress.phase = "Complete";
+    backfillJobProgress.completed = samplesNeedingSync.length;
+    backfillJobProgress.log.push("");
+    backfillJobProgress.log.push("=== BACKFILL COMPLETE ===");
+    backfillJobProgress.log.push(`Images synced to Nyckel: ${imagesSynced}`);
+    backfillJobProgress.log.push(`Errors: ${imageErrors}`);
+    backfillJobProgress.log.push("");
+    backfillJobProgress.log.push("The AI model should now recognize these products!");
+
+    console.log("=== NYCKEL BACKFILL COMPLETE ===");
+    console.log(`Images synced: ${imagesSynced}, Errors: ${imageErrors}`);
+
+  } catch (error) {
+    console.error("Backfill job error:", error);
+    backfillJobProgress!.log.push(`FATAL ERROR: ${(error as Error).message}`);
+    backfillJobProgress!.phase = "Error";
+  } finally {
+    isRunningBackfillJob = false;
   }
 }

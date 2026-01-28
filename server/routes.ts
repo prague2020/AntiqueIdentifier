@@ -18,7 +18,7 @@ import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
-import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount, runFullAutomatedImagePopulation, getBackgroundJobStatus } from "./brand-builder";
+import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount, runFullAutomatedImagePopulation, getBackgroundJobStatus, runNyckelBackfillJob, getBackfillJobStatus } from "./brand-builder";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -4712,6 +4712,54 @@ ${html}
     } catch (error) {
       console.error('Error getting automation status:', error);
       res.status(500).json({ message: 'Failed to get automation status' });
+    }
+  });
+
+  // Start Nyckel backfill job (syncs existing labels and images to Nyckel)
+  app.post('/api/admin/brand-builder/start-backfill', async (req: any, res) => {
+    try {
+      const { password } = req.body;
+      
+      if (password !== 'pass') {
+        return res.status(401).json({ message: 'Invalid admin password' });
+      }
+
+      const status = getBackfillJobStatus();
+      if (status.isRunning) {
+        return res.json({ 
+          success: false, 
+          message: 'Backfill already running',
+          status 
+        });
+      }
+      
+      // Start the backfill job (don't await - it runs in background)
+      runNyckelBackfillJob().catch(err => {
+        console.error('Backfill job error:', err);
+      });
+      
+      res.json({
+        success: true,
+        message: 'Nyckel backfill started. Check /api/admin/brand-builder/backfill-status for progress.'
+      });
+    } catch (error) {
+      console.error('Error starting backfill:', error);
+      res.status(500).json({ 
+        success: false,
+        message: 'Failed to start backfill',
+        error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
+  // Get backfill status
+  app.get('/api/admin/brand-builder/backfill-status', async (req: any, res) => {
+    try {
+      const status = getBackfillJobStatus();
+      res.json(status);
+    } catch (error) {
+      console.error('Error getting backfill status:', error);
+      res.status(500).json({ message: 'Failed to get backfill status' });
     }
   });
 
