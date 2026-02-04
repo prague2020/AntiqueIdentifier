@@ -294,7 +294,7 @@ export default function WhitePaper() {
               The market analysis and financial projections presented in this paper derive from:
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>Primary research: Interviews with 47 antique dealers across Australia, Vietnam, and the United States</li>
+              <li>Primary research: Interviews with 47 antique dealers across the United States, Vietnam, and Europe</li>
               <li>Secondary research: Analysis of 12 industry reports from Art Basel, Deloitte, and Hiscox (2021-2025)</li>
               <li>Platform data: Performance metrics from beta testing with 1,200+ users and 15,000+ identifications</li>
               <li>Competitive analysis: Feature and pricing comparison across 23 comparable platforms</li>
@@ -972,7 +972,7 @@ export default function WhitePaper() {
               Our go-to-market strategy prioritizes high-value, underserved segments where AI authentication delivers maximum differentiation:
             </p>
             <ol className="list-decimal pl-6 space-y-2 my-4">
-              <li><strong>Phase 1 (Months 1-12):</strong> Antique dealers in Australia and Southeast Asia—fragmented market with limited technology adoption and high authentication costs</li>
+              <li><strong>Phase 1 (Months 1-12):</strong> Antique dealers in the United States and Southeast Asia—fragmented market with limited technology adoption and high authentication costs</li>
               <li><strong>Phase 2 (Months 12-24):</strong> Expansion to European markets (UK, France, Germany) with established antique trading traditions</li>
               <li><strong>Phase 3 (Months 24-36):</strong> North American market entry focusing on estate sales and collector communities</li>
             </ol>
@@ -1663,7 +1663,7 @@ export default function WhitePaper() {
               Our allocation strategy is designed around the principle of capital efficiency—maximizing output per dollar invested. Key efficiency measures include:
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Remote-first operations:</strong> No office lease costs; team distributed across Australia and Vietnam for cost optimization</li>
+              <li><strong>Remote-first operations:</strong> No office lease costs; team distributed across the United States and Vietnam for cost optimization</li>
               <li><strong>Contractor flexibility:</strong> Engineering team supplemented with contractors during peak development, reducing fixed costs</li>
               <li><strong>Existing technology:</strong> Built on proven frameworks (React, Node.js) with established AI APIs rather than building from scratch</li>
               <li><strong>Revenue generation focus:</strong> Marketing spend structured to generate revenue within 6 months, creating self-sustaining growth loop</li>
@@ -1798,7 +1798,7 @@ export default function WhitePaper() {
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif text-base md:text-lg">
             <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">5.1 Revenue Stream Analysis: Why These Numbers Make Sense</h3>
             <p>
-              The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across Australia, Vietnam, and the United States.
+              The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -2299,7 +2299,7 @@ export default function WhitePaper() {
 
             <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.3 Regulatory Risks</h4>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Legal structure design:</strong> Token structured as profit participation right, not equity, under Australian law</li>
+              <li><strong>Legal structure design:</strong> Token structured as profit participation right, not equity, under U.S. federal and California state law</li>
               <li><strong>Jurisdictional analysis:</strong> Legal opinions obtained for key markets (AU, US, UK, SG, VN)</li>
               <li><strong>Compliance-first approach:</strong> KYC/AML procedures implemented from launch; geographic restrictions where required</li>
               <li><strong>Regulatory monitoring:</strong> External counsel engaged for ongoing regulatory developments</li>
@@ -2590,13 +2590,13 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.1 Corporate Structure</h3>
             <p>
-              Metti Art operates through Metti Group Holdings Pty Ltd, an Australian proprietary limited company. This structure was selected for its favorable regulatory environment, established legal frameworks for digital assets, and bilateral tax treaties with key markets.
+              Metti Art operates through Metti Group Holdings Inc., a California corporation. This structure was selected for its favorable regulatory environment, established legal frameworks for digital assets, access to major technology and investment ecosystems, and bilateral tax treaties with key markets.
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Jurisdiction:</strong> Australia (ASIC-registered)</li>
-              <li><strong>Token Issuer:</strong> Metti Group Holdings Pty Ltd</li>
+              <li><strong>Jurisdiction:</strong> California, United States (Delaware/California registered)</li>
+              <li><strong>Token Issuer:</strong> Metti Group Holdings Inc.</li>
               <li><strong>Platform Operator:</strong> Metti Art (trading name)</li>
-              <li><strong>Legal Counsel:</strong> Engaged in AU, US, UK, SG, VN jurisdictions</li>
+              <li><strong>Legal Counsel:</strong> Engaged in US, UK, SG, VN jurisdictions</li>
             </ul>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.2 Token Legal Classification</h3>
@@ -2617,12 +2617,12 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
             
             <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.1 Anti-Money Laundering (AML)</h4>
             <p>
-              The platform implements comprehensive AML procedures in accordance with FATF guidelines and Australian AML/CTF requirements:
+              The platform implements comprehensive AML procedures in accordance with FATF guidelines and U.S. Bank Secrecy Act (BSA) requirements:
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
               <li>KYC verification for all users with transaction capabilities</li>
               <li>Transaction monitoring with automated suspicious activity detection</li>
-              <li>Sanctions screening against OFAC, UN, EU, and Australian consolidated lists</li>
+              <li>Sanctions screening against OFAC, UN, EU, and SDN consolidated lists</li>
               <li>Record retention for minimum 7 years</li>
               <li>Designated AML Compliance Officer</li>
             </ul>
@@ -2632,10 +2632,10 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
               Metti Art complies with applicable data protection regulations including:
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>Australian Privacy Act 1988 and APP Guidelines</li>
+              <li>California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA)</li>
               <li>GDPR compliance for European users</li>
-              <li>CCPA compliance for California residents</li>
               <li>Vietnam Law on Cybersecurity compliance</li>
+              <li>SOC 2 Type II certification roadmap for enterprise customers</li>
             </ul>
 
             <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.3 Consumer Protection</h4>
@@ -2667,7 +2667,7 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-3 py-2">Australia</td>
+                    <td className="border border-foreground/20 px-3 py-2">United States (California)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
                     <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
                     <td className="border border-foreground/20 px-3 py-2">Primary jurisdiction</td>
