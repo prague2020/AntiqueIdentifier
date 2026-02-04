@@ -44,6 +44,28 @@ const translations = {
     section6Title: "6. Risk Analysis and Mitigation",
     section7Title: "7. Development Roadmap",
     section8Title: "8. Legal Framework and Compliance",
+    section9Title: "9. Competitive Strategy: Disrupting eBay and Christie's",
+    section9_intro: "Metti Art's AI-powered platform represents a paradigm shift in how collectors, dealers, and auction houses catalog, authenticate, and sell antiques and collectibles. Our technology stack directly addresses the inefficiencies that have allowed legacy platforms to dominate—and creates a path to capturing significant market share from both online marketplaces like eBay and traditional auction houses like Christie's and Sotheby's.",
+    section9_1: "9.1 The Cataloging Revolution",
+    section9_1_p1: "Traditional cataloging is the single largest barrier to entry in the antiques market. A typical dealer spends 15-30 minutes per item researching, photographing, describing, and pricing inventory. For estate sales with 500+ items, this translates to 125-250 hours of manual labor before a single sale occurs.",
+    section9_1_p2: "Metti Art's three-tier AI identification system reduces this to under 60 seconds per item:",
+    section9_1_list: ["Instant Recognition: Point, photograph, and receive immediate identification with 92.3% accuracy", "Auto-Generated Descriptions: GPT-4 Vision creates professional, SEO-optimized listings with historical context, condition notes, and provenance suggestions", "Dynamic Pricing: Real-time market analysis provides price estimates based on comparable sales, condition, and current demand", "Batch Processing: Dealers can catalog entire collections via our mobile app, processing hundreds of items per hour"],
+    section9_2: "9.2 Capturing eBay's Antiques Market Share",
+    section9_2_p1: "eBay's Collectibles & Art category generates approximately $12 billion in annual GMV, yet the platform suffers from fundamental problems that Metti Art is positioned to solve:",
+    section9_2_table: [["Challenge", "eBay Approach", "Metti Art Solution"], ["Authentication", "Buyer beware; no verification", "AI-powered authentication with confidence scores"], ["Cataloging", "Manual seller input; inconsistent quality", "AI-generated professional descriptions in seconds"], ["Pricing", "Guesswork; no market data", "Real-time comparable sales analysis"], ["Trust", "Generic feedback system", "Verified expert dealers; authentication certificates"], ["Discovery", "Keyword-dependent search", "Visual search; \"find similar items\" AI matching"]],
+    section9_2_p2: "Our target: Capture 2-5% of eBay's antiques GMV within 36 months by offering a superior seller experience (faster listing, better prices) and buyer confidence (authentication, expert curation).",
+    section9_3: "9.3 Competing with Christie's and Traditional Auction Houses",
+    section9_3_p1: "The traditional auction house model—Christie's, Sotheby's, Heritage Auctions—is built on exclusivity, high commissions (25-50% buyer's premium), and slow processes. While these houses excel with museum-quality pieces, they ignore the $380+ billion market of mid-tier antiques and collectibles.",
+    section9_3_p2: "Metti Art democratizes the auction experience:",
+    section9_3_list: ["Lower Fees: 8-12% total commission vs. 25-50% at traditional houses", "Faster Turnaround: List to sale in days, not months of consignment delays", "AI Expertise: Instant authentication rivaling expert appraisals at a fraction of the cost", "Fractional Ownership: High-value items accessible to everyday collectors through tokenized shares", "Global Reach: 24/7 bidding from collectors worldwide, not limited to scheduled sales events"],
+    section9_3_p3: "We're not replacing Christie's for a $50 million Picasso. We're capturing the vast middle market they've ignored—the $500 to $50,000 items that represent 95% of the antiques trade.",
+    section9_4: "9.4 The AI Moat: Why Competitors Can't Easily Follow",
+    section9_4_p1: "Our competitive advantage compounds over time:",
+    section9_4_list: ["Training Data Flywheel: Every identification improves our models; with 15,000+ identifications in beta, we're building an unmatched dataset of antiques imagery and valuations", "Multi-Modal AI Stack: Our three-tier system (Nyckel + Google Lens + GPT-4 Vision) provides redundancy and accuracy that single-model approaches cannot match", "Domain Expertise Encoded: Our AI encodes decades of expert knowledge, making professional-grade authentication accessible to anyone", "Network Effects: More sellers → more inventory → more buyers → more sales data → better AI → more sellers"],
+    section9_4_p2: "By the time competitors attempt to replicate our technology, we will have established brand trust, dealer relationships, and an AI training advantage measured in millions of authenticated items.",
+    section9_5: "9.5 Path to Market Leadership",
+    section9_5_p1: "Our three-phase strategy positions Metti Art as the definitive platform for antiques commerce:",
+    section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$5-10M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$25-50M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$100M+"]],
     references: "References",
     legalDisclaimer: "Legal Disclaimer",
     disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
@@ -88,6 +110,28 @@ const translations = {
     section6Title: "6. Phân Tích Rủi Ro và Giảm Thiểu",
     section7Title: "7. Lộ Trình Phát Triển",
     section8Title: "8. Khung Pháp Lý và Tuân Thủ",
+    section9Title: "9. Chiến Lược Cạnh Tranh: Thách Thức eBay và Christie's",
+    section9_intro: "Nền tảng được hỗ trợ bởi AI của Metti Art đại diện cho một sự thay đổi mô hình trong cách các nhà sưu tầm, đại lý và nhà đấu giá phân loại, xác thực và bán đồ cổ và sưu tầm. Công nghệ của chúng tôi giải quyết trực tiếp những thiếu hiệu quả đã cho phép các nền tảng truyền thống thống trị—và tạo ra con đường để giành thị phần đáng kể từ cả các sàn thương mại điện tử như eBay và các nhà đấu giá truyền thống như Christie's và Sotheby's.",
+    section9_1: "9.1 Cuộc Cách Mạng Phân Loại",
+    section9_1_p1: "Phân loại truyền thống là rào cản lớn nhất để tham gia vào thị trường đồ cổ. Một đại lý điển hình dành 15-30 phút cho mỗi món hàng để nghiên cứu, chụp ảnh, mô tả và định giá hàng tồn kho. Đối với các cuộc bán di sản với hơn 500 món, điều này chuyển thành 125-250 giờ lao động thủ công trước khi một giao dịch xảy ra.",
+    section9_1_p2: "Hệ thống nhận dạng AI ba tầng của Metti Art giảm xuống dưới 60 giây cho mỗi món hàng:",
+    section9_1_list: ["Nhận Dạng Tức Thì: Chỉ, chụp ảnh và nhận nhận dạng ngay lập tức với độ chính xác 92,3%", "Mô Tả Tự Động: GPT-4 Vision tạo danh sách chuyên nghiệp, tối ưu SEO với bối cảnh lịch sử, ghi chú tình trạng và đề xuất nguồn gốc", "Định Giá Động: Phân tích thị trường thời gian thực cung cấp ước tính giá dựa trên các giao dịch tương đương, tình trạng và nhu cầu hiện tại", "Xử Lý Hàng Loạt: Đại lý có thể phân loại toàn bộ bộ sưu tập qua ứng dụng di động của chúng tôi, xử lý hàng trăm món mỗi giờ"],
+    section9_2: "9.2 Chiếm Lĩnh Thị Phần Đồ Cổ của eBay",
+    section9_2_p1: "Danh mục Đồ Sưu Tầm & Nghệ Thuật của eBay tạo ra khoảng 12 tỷ đô la GMV hàng năm, nhưng nền tảng này gặp phải những vấn đề cơ bản mà Metti Art được định vị để giải quyết:",
+    section9_2_table: [["Thách Thức", "Cách Tiếp Cận eBay", "Giải Pháp Metti Art"], ["Xác Thực", "Người mua tự chịu rủi ro; không xác minh", "Xác thực bằng AI với điểm tin cậy"], ["Phân Loại", "Người bán nhập thủ công; chất lượng không đồng nhất", "Mô tả chuyên nghiệp do AI tạo trong vài giây"], ["Định Giá", "Đoán; không có dữ liệu thị trường", "Phân tích giao dịch tương đương thời gian thực"], ["Niềm Tin", "Hệ thống phản hồi chung", "Đại lý chuyên gia được xác minh; chứng chỉ xác thực"], ["Khám Phá", "Tìm kiếm phụ thuộc từ khóa", "Tìm kiếm hình ảnh; AI khớp \"tìm món tương tự\""]],
+    section9_2_p2: "Mục tiêu của chúng tôi: Chiếm 2-5% GMV đồ cổ của eBay trong vòng 36 tháng bằng cách cung cấp trải nghiệm người bán vượt trội (đăng tin nhanh hơn, giá tốt hơn) và niềm tin người mua (xác thực, chọn lọc chuyên gia).",
+    section9_3: "9.3 Cạnh Tranh với Christie's và Các Nhà Đấu Giá Truyền Thống",
+    section9_3_p1: "Mô hình nhà đấu giá truyền thống—Christie's, Sotheby's, Heritage Auctions—được xây dựng trên sự độc quyền, hoa hồng cao (phí người mua 25-50%) và quy trình chậm. Trong khi các nhà này xuất sắc với các tác phẩm chất lượng bảo tàng, họ bỏ qua thị trường đồ cổ và sưu tầm tầm trung trị giá hơn 380 tỷ đô la.",
+    section9_3_p2: "Metti Art dân chủ hóa trải nghiệm đấu giá:",
+    section9_3_list: ["Phí Thấp Hơn: Tổng hoa hồng 8-12% so với 25-50% tại các nhà truyền thống", "Quay Vòng Nhanh Hơn: Từ đăng đến bán trong vài ngày, không phải hàng tháng chờ ký gửi", "Chuyên Môn AI: Xác thực tức thì sánh ngang đánh giá chuyên gia với chi phí thấp hơn nhiều", "Sở Hữu Phân Đoạn: Các món giá trị cao có thể tiếp cận được với nhà sưu tầm thường qua cổ phần được token hóa", "Phạm Vi Toàn Cầu: Đấu giá 24/7 từ nhà sưu tầm trên toàn thế giới, không giới hạn trong các sự kiện bán hàng theo lịch trình"],
+    section9_3_p3: "Chúng tôi không thay thế Christie's cho một bức Picasso 50 triệu đô la. Chúng tôi đang chiếm lĩnh thị trường tầm trung rộng lớn mà họ đã bỏ qua—các món từ 500 đến 50.000 đô la đại diện cho 95% thương mại đồ cổ.",
+    section9_4: "9.4 Lợi Thế AI: Tại Sao Đối Thủ Không Thể Dễ Dàng Theo Đuổi",
+    section9_4_p1: "Lợi thế cạnh tranh của chúng tôi tích lũy theo thời gian:",
+    section9_4_list: ["Bánh Đà Dữ Liệu Huấn Luyện: Mỗi lần nhận dạng cải thiện mô hình của chúng tôi; với hơn 15.000 lần nhận dạng trong giai đoạn beta, chúng tôi đang xây dựng bộ dữ liệu hình ảnh đồ cổ và định giá không có đối thủ", "Ngăn Xếp AI Đa Phương Thức: Hệ thống ba tầng (Nyckel + Google Lens + GPT-4 Vision) cung cấp dự phòng và độ chính xác mà các phương pháp đơn mô hình không thể sánh được", "Chuyên Môn Lĩnh Vực Được Mã Hóa: AI của chúng tôi mã hóa hàng thập kỷ kiến thức chuyên gia, làm cho xác thực cấp chuyên nghiệp có thể tiếp cận được với bất kỳ ai", "Hiệu Ứng Mạng: Nhiều người bán hơn → nhiều hàng tồn kho hơn → nhiều người mua hơn → nhiều dữ liệu bán hàng hơn → AI tốt hơn → nhiều người bán hơn"],
+    section9_4_p2: "Khi đối thủ cố gắng sao chép công nghệ của chúng tôi, chúng tôi sẽ đã thiết lập niềm tin thương hiệu, mối quan hệ đại lý và lợi thế huấn luyện AI được đo bằng hàng triệu món đã được xác thực.",
+    section9_5: "9.5 Con Đường Dẫn Đến Vị Trí Lãnh Đạo Thị Trường",
+    section9_5_p1: "Chiến lược ba giai đoạn của chúng tôi định vị Metti Art như nền tảng dứt khoát cho thương mại đồ cổ:",
+    section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$5-10M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$25-50M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$100M+"]],
     references: "Tài Liệu Tham Khảo",
     legalDisclaimer: "Tuyên Bố Pháp Lý",
     disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
@@ -144,7 +188,12 @@ export default function WhitePaper() {
                 Tiếng Việt
               </button>
             </div>
-            <Button variant="outline" size="sm" data-testid="button-download-pdf">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              data-testid="button-download-pdf"
+              onClick={() => window.print()}
+            >
               <Download className="w-4 h-4 mr-2" />
               {t.downloadPdf}
             </Button>
@@ -255,8 +304,12 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">25</span>
             </div>
             <div className="flex justify-between">
+              <a href="#section-9" className="hover:text-primary font-semibold">{t.section9Title}</a>
+              <span className="text-muted-foreground">28</span>
+            </div>
+            <div className="flex justify-between">
               <a href="#references" className="hover:text-primary font-semibold">{t.references}</a>
-              <span className="text-muted-foreground">27</span>
+              <span className="text-muted-foreground">32</span>
             </div>
           </nav>
         </section>
@@ -2723,6 +2776,94 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
               <li><strong>Advisory Council:</strong> Industry experts providing strategic guidance</li>
               <li><strong>Community Feedback:</strong> Regular surveys and feedback mechanisms for token holders</li>
             </ul>
+          </div>
+        </section>
+
+        <Separator className="my-10" />
+
+        {/* Section 9: Competitive Strategy */}
+        <section id="section-9" className="mb-12">
+          <h2 className="text-xl font-bold mb-6 text-foreground">
+            {t.section9Title}
+          </h2>
+          
+          <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
+            <p>{t.section9_intro}</p>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section9_1}</h3>
+            <p>{t.section9_1_p1}</p>
+            <p>{t.section9_1_p2}</p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              {t.section9_1_list.map((item: string, i: number) => (
+                <li key={i}><strong>{item.split(':')[0]}:</strong>{item.split(':').slice(1).join(':')}</li>
+              ))}
+            </ul>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section9_2}</h3>
+            <p>{t.section9_2_p1}</p>
+            <div className="my-6 overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="bg-muted/30">
+                    {t.section9_2_table[0].map((header: string, i: number) => (
+                      <th key={i} className="border border-foreground/20 px-3 py-2 text-left font-semibold">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.section9_2_table.slice(1).map((row: string[], i: number) => (
+                    <tr key={i} className={i % 2 === 1 ? "bg-muted/10" : ""}>
+                      {row.map((cell: string, j: number) => (
+                        <td key={j} className="border border-foreground/20 px-3 py-2">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>{t.section9_2_p2}</p>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section9_3}</h3>
+            <p>{t.section9_3_p1}</p>
+            <p>{t.section9_3_p2}</p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              {t.section9_3_list.map((item: string, i: number) => (
+                <li key={i}><strong>{item.split(':')[0]}:</strong>{item.split(':').slice(1).join(':')}</li>
+              ))}
+            </ul>
+            <p>{t.section9_3_p3}</p>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section9_4}</h3>
+            <p>{t.section9_4_p1}</p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              {t.section9_4_list.map((item: string, i: number) => (
+                <li key={i}><strong>{item.split(':')[0]}:</strong>{item.split(':').slice(1).join(':')}</li>
+              ))}
+            </ul>
+            <p>{t.section9_4_p2}</p>
+
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section9_5}</h3>
+            <p>{t.section9_5_p1}</p>
+            <div className="my-6 overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="bg-muted/30">
+                    {t.section9_5_phases[0].map((header: string, i: number) => (
+                      <th key={i} className="border border-foreground/20 px-3 py-2 text-left font-semibold">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.section9_5_phases.slice(1).map((row: string[], i: number) => (
+                    <tr key={i} className={i % 2 === 1 ? "bg-muted/10" : ""}>
+                      {row.map((cell: string, j: number) => (
+                        <td key={j} className="border border-foreground/20 px-3 py-2">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
