@@ -14,7 +14,7 @@ const translations = {
     whitePaperVersion: "Technical White Paper v1.0",
     title: "Metti Art: An AI-Driven Platform for Authentication, Valuation, and Fractional Ownership in the Global Antiques Market",
     subtitle: "A Comprehensive Analysis of Market Opportunity, Technology Architecture, and Token Economics",
-    company: "Metti Group Holdings Pty Ltd",
+    company: "Metti Group Holdings Inc.",
     date: "January 2026",
     abstract: "Abstract",
     abstractP1: "This paper presents Metti Art, a technology platform designed to address systemic inefficiencies in the $422 billion global art and antiques market through the application of multi-tier artificial intelligence systems, blockchain-based fractional ownership mechanisms, and integrated marketplace infrastructure. The platform employs a three-stage identification pipeline achieving 92.3% accuracy in object classification, combined with GPT-4 Vision for contextual analysis and valuation estimation.",
@@ -49,7 +49,7 @@ const translations = {
     disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
     disclaimerP2: "Prospective investors should conduct their own due diligence and consult with qualified legal, financial, and tax advisors before making any investment decision. Past performance is not indicative of future results.",
     footer: "A Metti Group Holdings Initiative",
-    copyright: "© 2026 Metti Group Holdings Pty Ltd. All rights reserved.",
+    copyright: "© 2026 Metti Group Holdings Inc. All rights reserved.",
     confidential: "Confidential — For Authorized Distribution Only"
   },
   vi: {
@@ -58,7 +58,7 @@ const translations = {
     whitePaperVersion: "Sách Trắng Kỹ Thuật v1.0",
     title: "Metti Art: Nền Tảng Ứng Dụng AI cho Xác Thực, Định Giá và Sở Hữu Phân Đoạn trên Thị Trường Đồ Cổ Toàn Cầu",
     subtitle: "Phân Tích Toàn Diện về Cơ Hội Thị Trường, Kiến Trúc Công Nghệ và Kinh Tế Token",
-    company: "Metti Group Holdings Pty Ltd",
+    company: "Metti Group Holdings Inc.",
     date: "Tháng 1 năm 2026",
     abstract: "Tóm Tắt",
     abstractP1: "Bài viết này giới thiệu Metti Art, một nền tảng công nghệ được thiết kế để giải quyết những bất cập có hệ thống trong thị trường nghệ thuật và đồ cổ trị giá 422 tỷ đô la toàn cầu thông qua việc ứng dụng hệ thống trí tuệ nhân tạo đa tầng, cơ chế sở hữu phân đoạn dựa trên blockchain và cơ sở hạ tầng thị trường tích hợp. Nền tảng sử dụng quy trình nhận dạng ba giai đoạn đạt độ chính xác 92,3% trong phân loại đối tượng, kết hợp với GPT-4 Vision để phân tích ngữ cảnh và ước tính định giá.",
@@ -93,7 +93,7 @@ const translations = {
     disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
     disclaimerP2: "Các nhà đầu tư tiềm năng nên tự tiến hành thẩm định và tham khảo ý kiến của các cố vấn pháp lý, tài chính và thuế có trình độ trước khi đưa ra bất kỳ quyết định đầu tư nào. Hiệu suất trong quá khứ không phải là chỉ báo cho kết quả trong tương lai.",
     footer: "Một Sáng Kiến của Metti Group Holdings",
-    copyright: "© 2026 Metti Group Holdings Pty Ltd. Bảo lưu mọi quyền.",
+    copyright: "© 2026 Metti Group Holdings Inc. Bảo lưu mọi quyền.",
     confidential: "Bảo Mật — Chỉ Phân Phối Cho Người Được Ủy Quyền"
   }
 };
