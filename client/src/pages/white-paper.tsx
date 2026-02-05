@@ -57,7 +57,7 @@ const translations = {
     section9_3: "9.3 Competing with Christie's and Traditional Auction Houses",
     section9_3_p1: "The traditional auction house model—Christie's, Sotheby's, Heritage Auctions—is built on exclusivity, high commissions (25-50% buyer's premium), and slow processes. While these houses excel with museum-quality pieces, they ignore the $380+ billion market of mid-tier antiques and collectibles.",
     section9_3_p2: "Metti Art democratizes the auction experience:",
-    section9_3_list: ["Lower Fees: 8-12% total commission vs. 25-50% at traditional houses", "Faster Turnaround: List to sale in days, not months of consignment delays", "AI Expertise: Instant authentication rivaling expert appraisals at a fraction of the cost", "Fractional Ownership: High-value items accessible to everyday collectors through tokenized shares", "Global Reach: 24/7 bidding from collectors worldwide, not limited to scheduled sales events"],
+    section9_3_list: ["Lower Fees: 8-12% total commission vs. 25-50% at traditional houses", "Faster Turnaround: List to sale in days, not months of consignment delays", "AI-Powered Valuation: Instant authentication vs. weeks waiting for human expert appraisals", "Fractional Ownership: High-value items accessible to everyday collectors through tokenized shares", "Global Reach: 24/7 bidding from collectors worldwide, not limited to scheduled sales events"],
     section9_3_p3: "We're not replacing Christie's for a $50 million Picasso. We're capturing the vast middle market they've ignored—the $500 to $50,000 items that represent 95% of the antiques trade.",
     section9_4: "9.4 The AI Moat: Why Competitors Can't Easily Follow",
     section9_4_p1: "Our competitive advantage compounds over time:",
