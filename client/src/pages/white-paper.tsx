@@ -92,11 +92,11 @@ const translations = {
     // Section 4 translations
     section4_1: "4.1 Token Structure",
     section4_1_p1: "Metti Art Tokens (MAT) represent profit-sharing rights in platform revenue, structured to comply with applicable securities regulations while providing meaningful investor participation.",
-    section4_table6_title: "Table 6: Token Distribution Structure",
+    section4_table6_title: "Table 6: Token Distribution and Supply",
     section4_2: "4.2 Token Sale Rounds",
-    section4_table7_title: "Table 7: Token Sale Schedule",
+    section4_table7_title: "Table 7: Token Sale Rounds",
     section4_3: "4.3 Use of Proceeds",
-    section4_table8_title: "Table 8: Allocation of Token Sale Proceeds",
+    section4_table8_title: "Table 8: Capital Allocation Summary",
     section4_4: "4.4 Financial Projections",
     section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
     section4_table9_note: "Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).",
@@ -107,7 +107,7 @@ const translations = {
     // Section 5 translations
     section5_1: "5.1 Revenue Stream Analysis: Why These Numbers Make Sense",
     section5_1_p1: "The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.",
-    section5_table11_title: "Table 11: Revenue Stream Breakdown",
+    section5_table11_title: "Table 11: Revenue Stream Summary",
     section5_2: "5.2 Commission Structure",
     section5_table12_title: "Table 12: Platform Commission Rates",
     section5_3: "5.3 Profit Distribution Mechanics",
@@ -233,11 +233,11 @@ const translations = {
     // Section 4 translations
     section4_1: "4.1 Cấu Trúc Token",
     section4_1_p1: "Token Metti Art (MAT) đại diện cho quyền chia sẻ lợi nhuận trong doanh thu nền tảng, được cấu trúc để tuân thủ các quy định chứng khoán hiện hành trong khi cung cấp sự tham gia có ý nghĩa cho nhà đầu tư.",
-    section4_table6_title: "Bảng 6: Cấu Trúc Phân Phối Token",
+    section4_table6_title: "Bảng 6: Phân Phối và Cung Token",
     section4_2: "4.2 Các Vòng Bán Token",
-    section4_table7_title: "Bảng 7: Lịch Trình Bán Token",
+    section4_table7_title: "Bảng 7: Các Vòng Bán Token",
     section4_3: "4.3 Sử Dụng Quỹ Huy Động",
-    section4_table8_title: "Bảng 8: Phân Bổ Quỹ Bán Token",
+    section4_table8_title: "Bảng 8: Tóm Tắt Phân Bổ Vốn",
     section4_4: "4.4 Dự Báo Tài Chính",
     section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
     section4_table9_note: "Lưu ý: Dự báo là ước tính và kết quả thực tế có thể khác biệt đáng kể. Xem Yếu Tố Rủi Ro (Phần 6).",
@@ -248,7 +248,7 @@ const translations = {
     // Section 5 translations
     section5_1: "5.1 Phân Tích Nguồn Doanh Thu: Tại Sao Những Con Số Này Hợp Lý",
     section5_1_p1: "Nền tảng Metti Art tạo doanh thu thông qua sáu cơ chế riêng biệt, mỗi cơ chế được thiết kế để nắm bắt giá trị tại các điểm khác nhau trong hành trình người dùng. Cấu trúc giá của chúng tôi được so sánh với các nhà lãnh đạo ngành và được xác nhận thông qua nghiên cứu người dùng với 47 đại lý đồ cổ trên khắp Hoa Kỳ, Việt Nam và Châu Âu.",
-    section5_table11_title: "Bảng 11: Phân Tích Nguồn Doanh Thu",
+    section5_table11_title: "Bảng 11: Tóm Tắt Nguồn Doanh Thu",
     section5_2: "5.2 Cấu Trúc Hoa Hồng",
     section5_table12_title: "Bảng 12: Tỷ Lệ Hoa Hồng Nền Tảng",
     section5_3: "5.3 Cơ Chế Phân Phối Lợi Nhuận",
@@ -1193,7 +1193,7 @@ export default function WhitePaper() {
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section3_1}</h3>
             <p>
-              The Metti Art platform employs a microservices architecture designed for horizontal scalability, fault tolerance, and rapid feature deployment. The system comprises four primary subsystems:
+              {t.section3_1_p1}
             </p>
             <ol className="list-decimal pl-6 space-y-2 my-4">
               <li><strong>Authentication Pipeline:</strong> Multi-tier AI processing with automatic fallback mechanisms</li>
@@ -1584,11 +1584,11 @@ export default function WhitePaper() {
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_1}</h3>
             <p>
-              Metti Art Tokens represent proportional ownership in the platform's profit distribution pool. Unlike utility tokens or speculative assets, these tokens derive value from actual platform revenue, creating alignment between token holders and platform success.
+              {t.section4_1_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 6: Token Distribution and Supply</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table6_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1645,7 +1645,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 7: Token Sale Rounds</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table7_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1695,7 +1695,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 8: Capital Allocation Summary</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1878,7 +1878,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 9: Five-Year Financial Projections (Base Case)</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table9_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1950,7 +1950,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 10: Projected Token Holder Returns (Per 1,000 Tokens)</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table10_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2001,11 +2001,11 @@ export default function WhitePaper() {
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif text-base md:text-lg">
             <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">{t.section5_1}</h3>
             <p>
-              The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.
+              {t.section5_1_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 11: Revenue Stream Summary</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section5_table11_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2399,7 +2399,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 16: Risk Assessment Matrix</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section6_table16_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2522,7 +2522,7 @@ export default function WhitePaper() {
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 17: Sensitivity Analysis - Year 5 Token Holder Returns</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section6_table17_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
