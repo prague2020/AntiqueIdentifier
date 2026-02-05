@@ -66,6 +66,81 @@ const translations = {
     section9_5: "9.5 Path to Market Leadership",
     section9_5_p1: "Our three-phase strategy positions Metti Art as the definitive platform for antiques commerce:",
     section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$2M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$20M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$100M+"]],
+    // Section 2 translations
+    section2_1: "2.1 Total Addressable Market (TAM)",
+    section2_1_p1: "The global art and antiques market represents a substantial economic sector with demonstrated resilience across economic cycles. Our market sizing methodology employs a bottom-up approach, segmenting by transaction type and geography.",
+    section2_table1_title: "Table 1: Global Art and Antiques Market Segmentation (2025)",
+    section2_table1_headers: ["Segment", "Market Size", "CAGR", "Online %"],
+    section2_table1_sources: "Sources: Art Basel/UBS Art Market Report 2025; Deloitte Art & Finance Report 2024; Statista Market Insights",
+    section2_2: "2.2 Serviceable Addressable Market (SAM)",
+    section2_2_p1: "Our platform focuses on segments where AI authentication provides the highest value proposition—specifically, items priced between $100 and $100,000 where traditional expert authentication is cost-prohibitive relative to item value. This defines our SAM as follows:",
+    section2_table2_title: "Table 2: Serviceable Addressable Market Calculation",
+    section2_3: "2.3 Serviceable Obtainable Market (SOM)",
+    section2_3_p1: "Our market penetration projections are modeled across three scenarios, reflecting varying levels of competitive success and market adoption:",
+    section2_table3_title: "Table 3: Serviceable Obtainable Market by Scenario (5-Year Projection)",
+    section2_table3_note: "Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 10% of GMV (see Section 5)",
+    section2_4: "2.4 Market Segment Deep Dive: Needs, Pain Points, and Solutions",
+    section2_4_intro: "Each market segment presents unique characteristics, buyer behaviors, and unmet needs. This section analyzes each segment individually to demonstrate how Metti Art's capabilities address specific market gaps.",
+    // Section 3 translations
+    section3_1: "3.1 System Architecture Overview",
+    section3_1_p1: "The Metti Art platform employs a microservices architecture designed for horizontal scalability, fault tolerance, and rapid feature deployment. The system comprises four primary subsystems:",
+    section3_table4_title: "Table 4: AI Pipeline Architecture",
+    section3_2: "3.2 System Performance Metrics",
+    section3_table5_title: "Table 5: AI System Performance Benchmarks",
+    section3_3: "3.3 Data Architecture",
+    section3_3_p1: "The platform employs a hybrid data architecture combining relational databases for transactional data with vector databases for AI-related operations:",
+    // Section 4 translations
+    section4_1: "4.1 Token Structure",
+    section4_1_p1: "Metti Art Tokens (MAT) represent profit-sharing rights in platform revenue, structured to comply with applicable securities regulations while providing meaningful investor participation.",
+    section4_table6_title: "Table 6: Token Distribution Structure",
+    section4_2: "4.2 Token Sale Rounds",
+    section4_table7_title: "Table 7: Token Sale Schedule",
+    section4_3: "4.3 Use of Proceeds",
+    section4_table8_title: "Table 8: Allocation of Token Sale Proceeds",
+    section4_4: "4.4 Financial Projections",
+    section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
+    section4_table9_note: "Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).",
+    section4_5: "4.5 Token Holder Return Analysis",
+    section4_5_p1: "Based on the projections above, we can model expected returns for token holders across the three sale rounds:",
+    section4_table10_title: "Table 10: Projected Token Holder Returns (Per 1,000 Tokens)",
+    section4_table10_note: "Calculation: (Annual Pool / 6,666,667 tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
+    // Section 5 translations
+    section5_1: "5.1 Revenue Stream Analysis: Why These Numbers Make Sense",
+    section5_1_p1: "The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.",
+    section5_table11_title: "Table 11: Revenue Stream Breakdown",
+    section5_2: "5.2 Commission Structure",
+    section5_table12_title: "Table 12: Platform Commission Rates",
+    section5_3: "5.3 Profit Distribution Mechanics",
+    section5_3_1: "5.3.1 Calculation Methodology",
+    section5_3_2: "5.3.2 Distribution Timeline",
+    section5_table13_title: "Table 13: Quarterly Distribution Schedule",
+    section5_3_3: "5.3.3 Worked Example: Year 3 Q4 Distribution",
+    section5_3_3_scenario: "5.3.3 Scenario Analysis: Token Holder Returns",
+    section5_3_3_p1: "The following analysis models potential returns across conservative, base, and optimistic scenarios, incorporating sensitivity to market conditions and platform growth:",
+    section5_table14_title: "Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)",
+    section5_table14_note: "Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.",
+    section5_4: "5.4 Comparison to Traditional Investments",
+    section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
+    section5_table15_title: "Table 15: Investment Comparison Matrix",
+    // Section 6 translations
+    section6_1: "6.1 Risk Assessment Framework",
+    section6_table16_title: "Table 16: Risk Assessment Matrix",
+    section6_2: "6.2 Technology Risks",
+    section6_3: "6.3 Financial Sensitivity Analysis",
+    section6_table17_title: "Table 17: Sensitivity Analysis - Year 5 Token Holder Returns",
+    section6_table17_note: "Values represent annual distribution per 1,000 tokens in Year 5",
+    section6_4: "6.4 Worst-Case Scenario Analysis",
+    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $675 per 1,000 tokens—representing a 67.5% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
+    // Section 7 translations
+    section7_1: "7.1 Development Phases",
+    section7_1_p1: "The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.",
+    section7_table18_title: "Table 18: Development Roadmap and Milestones",
+    // Section 8 translations
+    section8_1: "8.1 Corporate Structure",
+    section8_1_p1: "Metti Group Holdings Inc. is incorporated in California, USA, operating under applicable state and federal regulations. The corporate structure is designed to support international operations while maintaining regulatory compliance.",
+    section8_2: "8.2 Token Classification",
+    section8_2_p1: "Metti Art Tokens are structured as profit-sharing instruments rather than equity securities. Legal counsel has reviewed the token structure for compliance with applicable regulations.",
+    section8_3: "8.3 Compliance Framework",
     references: "References",
     legalDisclaimer: "Legal Disclaimer",
     disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
@@ -132,6 +207,81 @@ const translations = {
     section9_5: "9.5 Con Đường Dẫn Đến Vị Trí Lãnh Đạo Thị Trường",
     section9_5_p1: "Chiến lược ba giai đoạn của chúng tôi định vị Metti Art như nền tảng dứt khoát cho thương mại đồ cổ:",
     section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$2M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$20M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$100M+"]],
+    // Section 2 translations
+    section2_1: "2.1 Tổng Thị Trường Có Thể Tiếp Cận (TAM)",
+    section2_1_p1: "Thị trường nghệ thuật và đồ cổ toàn cầu đại diện cho một lĩnh vực kinh tế đáng kể với khả năng phục hồi được chứng minh qua các chu kỳ kinh tế. Phương pháp định cỡ thị trường của chúng tôi sử dụng cách tiếp cận từ dưới lên, phân đoạn theo loại giao dịch và địa lý.",
+    section2_table1_title: "Bảng 1: Phân Đoạn Thị Trường Nghệ Thuật và Đồ Cổ Toàn Cầu (2025)",
+    section2_table1_headers: ["Phân Khúc", "Quy Mô Thị Trường", "CAGR", "% Trực Tuyến"],
+    section2_table1_sources: "Nguồn: Báo cáo Thị trường Nghệ thuật Art Basel/UBS 2025; Báo cáo Nghệ thuật & Tài chính Deloitte 2024; Statista Market Insights",
+    section2_2: "2.2 Thị Trường Có Thể Phục Vụ (SAM)",
+    section2_2_p1: "Nền tảng của chúng tôi tập trung vào các phân khúc nơi xác thực AI mang lại giá trị cao nhất—cụ thể, các mặt hàng có giá từ $100 đến $100.000 nơi xác thực chuyên gia truyền thống có chi phí không tương xứng với giá trị mặt hàng. Điều này định nghĩa SAM của chúng tôi như sau:",
+    section2_table2_title: "Bảng 2: Tính Toán Thị Trường Có Thể Phục Vụ",
+    section2_3: "2.3 Thị Trường Có Thể Đạt Được (SOM)",
+    section2_3_p1: "Dự báo thâm nhập thị trường của chúng tôi được mô hình hóa theo ba kịch bản, phản ánh các mức độ thành công cạnh tranh và áp dụng thị trường khác nhau:",
+    section2_table3_title: "Bảng 3: Thị Trường Có Thể Đạt Được theo Kịch Bản (Dự Báo 5 Năm)",
+    section2_table3_note: "Lưu ý: SOM đại diện cho Tổng Giá Trị Giao Dịch (GMV); doanh thu nền tảng được tính ở mức 10% GMV (xem Phần 5)",
+    section2_4: "2.4 Phân Tích Sâu Phân Khúc Thị Trường: Nhu Cầu, Điểm Đau và Giải Pháp",
+    section2_4_intro: "Mỗi phân khúc thị trường có đặc điểm, hành vi người mua và nhu cầu chưa được đáp ứng riêng. Phần này phân tích từng phân khúc riêng lẻ để chứng minh cách khả năng của Metti Art giải quyết các khoảng trống thị trường cụ thể.",
+    // Section 3 translations
+    section3_1: "3.1 Tổng Quan Kiến Trúc Hệ Thống",
+    section3_1_p1: "Nền tảng Metti Art sử dụng kiến trúc microservices được thiết kế cho khả năng mở rộng ngang, chịu lỗi và triển khai tính năng nhanh chóng. Hệ thống bao gồm bốn hệ thống con chính:",
+    section3_table4_title: "Bảng 4: Kiến Trúc Quy Trình AI",
+    section3_2: "3.2 Chỉ Số Hiệu Suất Hệ Thống",
+    section3_table5_title: "Bảng 5: Tiêu Chuẩn Hiệu Suất Hệ Thống AI",
+    section3_3: "3.3 Kiến Trúc Dữ Liệu",
+    section3_3_p1: "Nền tảng sử dụng kiến trúc dữ liệu lai kết hợp cơ sở dữ liệu quan hệ cho dữ liệu giao dịch với cơ sở dữ liệu vector cho các hoạt động liên quan đến AI:",
+    // Section 4 translations
+    section4_1: "4.1 Cấu Trúc Token",
+    section4_1_p1: "Token Metti Art (MAT) đại diện cho quyền chia sẻ lợi nhuận trong doanh thu nền tảng, được cấu trúc để tuân thủ các quy định chứng khoán hiện hành trong khi cung cấp sự tham gia có ý nghĩa cho nhà đầu tư.",
+    section4_table6_title: "Bảng 6: Cấu Trúc Phân Phối Token",
+    section4_2: "4.2 Các Vòng Bán Token",
+    section4_table7_title: "Bảng 7: Lịch Trình Bán Token",
+    section4_3: "4.3 Sử Dụng Quỹ Huy Động",
+    section4_table8_title: "Bảng 8: Phân Bổ Quỹ Bán Token",
+    section4_4: "4.4 Dự Báo Tài Chính",
+    section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
+    section4_table9_note: "Lưu ý: Dự báo là ước tính và kết quả thực tế có thể khác biệt đáng kể. Xem Yếu Tố Rủi Ro (Phần 6).",
+    section4_5: "4.5 Phân Tích Lợi Nhuận Chủ Sở Hữu Token",
+    section4_5_p1: "Dựa trên các dự báo trên, chúng tôi có thể mô hình hóa lợi nhuận dự kiến cho chủ sở hữu token qua ba vòng bán:",
+    section4_table10_title: "Bảng 10: Lợi Nhuận Dự Kiến Chủ Sở Hữu Token (Mỗi 1.000 Token)",
+    section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 6.666.667 token) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
+    // Section 5 translations
+    section5_1: "5.1 Phân Tích Nguồn Doanh Thu: Tại Sao Những Con Số Này Hợp Lý",
+    section5_1_p1: "Nền tảng Metti Art tạo doanh thu thông qua sáu cơ chế riêng biệt, mỗi cơ chế được thiết kế để nắm bắt giá trị tại các điểm khác nhau trong hành trình người dùng. Cấu trúc giá của chúng tôi được so sánh với các nhà lãnh đạo ngành và được xác nhận thông qua nghiên cứu người dùng với 47 đại lý đồ cổ trên khắp Hoa Kỳ, Việt Nam và Châu Âu.",
+    section5_table11_title: "Bảng 11: Phân Tích Nguồn Doanh Thu",
+    section5_2: "5.2 Cấu Trúc Hoa Hồng",
+    section5_table12_title: "Bảng 12: Tỷ Lệ Hoa Hồng Nền Tảng",
+    section5_3: "5.3 Cơ Chế Phân Phối Lợi Nhuận",
+    section5_3_1: "5.3.1 Phương Pháp Tính Toán",
+    section5_3_2: "5.3.2 Lịch Trình Phân Phối",
+    section5_table13_title: "Bảng 13: Lịch Phân Phối Hàng Quý",
+    section5_3_3: "5.3.3 Ví Dụ Thực Tế: Phân Phối Quý 4 Năm 3",
+    section5_3_3_scenario: "5.3.3 Phân Tích Kịch Bản: Lợi Nhuận Chủ Sở Hữu Token",
+    section5_3_3_p1: "Phân tích sau đây mô hình hóa lợi nhuận tiềm năng qua các kịch bản thận trọng, cơ sở và lạc quan, kết hợp độ nhạy với điều kiện thị trường và tăng trưởng nền tảng:",
+    section5_table14_title: "Bảng 14: Kịch Bản Phân Phối Hàng Năm (Mỗi 1.000 Token Sở Hữu)",
+    section5_table14_note: "Dựa trên tổng cung 6.666.667 token. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
+    section5_4: "5.4 So Sánh với Đầu Tư Truyền Thống",
+    section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
+    section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
+    // Section 6 translations
+    section6_1: "6.1 Khung Đánh Giá Rủi Ro",
+    section6_table16_title: "Bảng 16: Ma Trận Đánh Giá Rủi Ro",
+    section6_2: "6.2 Rủi Ro Công Nghệ",
+    section6_3: "6.3 Phân Tích Độ Nhạy Tài Chính",
+    section6_table17_title: "Bảng 17: Phân Tích Độ Nhạy - Lợi Nhuận Chủ Sở Hữu Token Năm 5",
+    section6_table17_note: "Giá trị đại diện cho phân phối hàng năm mỗi 1.000 token trong Năm 5",
+    section6_4: "6.4 Phân Tích Kịch Bản Xấu Nhất",
+    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $675 mỗi 1.000 token—đại diện cho lợi nhuận 67,5% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
+    // Section 7 translations
+    section7_1: "7.1 Các Giai Đoạn Phát Triển",
+    section7_1_p1: "Phát triển nền tảng Metti Art tuân theo phương pháp agile với các mốc hàng quý. Lộ trình được cấu trúc qua bốn giai đoạn kéo dài 24 tháng từ khi hoàn thành bán token.",
+    section7_table18_title: "Bảng 18: Lộ Trình Phát Triển và Mốc Quan Trọng",
+    // Section 8 translations
+    section8_1: "8.1 Cấu Trúc Công Ty",
+    section8_1_p1: "Metti Group Holdings Inc. được thành lập tại California, Hoa Kỳ, hoạt động theo các quy định liên bang và tiểu bang hiện hành. Cấu trúc công ty được thiết kế để hỗ trợ hoạt động quốc tế trong khi duy trì tuân thủ quy định.",
+    section8_2: "8.2 Phân Loại Token",
+    section8_2_p1: "Token Metti Art được cấu trúc như công cụ chia sẻ lợi nhuận thay vì chứng khoán vốn. Cố vấn pháp lý đã xem xét cấu trúc token để tuân thủ các quy định hiện hành.",
+    section8_3: "8.3 Khung Tuân Thủ",
     references: "Tài Liệu Tham Khảo",
     legalDisclaimer: "Tuyên Bố Pháp Lý",
     disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
@@ -360,25 +510,25 @@ export default function WhitePaper() {
         {/* Section 2: Market Analysis */}
         <section id="section-2" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            2. Market Analysis and Opportunity Assessment
+            {t.section2Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.1 Total Addressable Market (TAM)</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section2_1}</h3>
             <p>
-              The global art and antiques market represents a substantial economic sector with demonstrated resilience across economic cycles. Our market sizing methodology employs a bottom-up approach, segmenting by transaction type and geography.
+              {t.section2_1_p1}
             </p>
 
             {/* Market Size Table */}
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 1: Global Art and Antiques Market Segmentation (2025)</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section2_table1_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Segment</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Market Size</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">CAGR</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Online %</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">{t.section2_table1_headers[0]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section2_table1_headers[1]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section2_table1_headers[2]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section2_table1_headers[3]}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -420,16 +570,16 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Sources: Art Basel/UBS Art Market Report 2025; Deloitte Art & Finance Report 2024; Statista Market Insights</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">{t.section2_table1_sources}</p>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.2 Serviceable Addressable Market (SAM)</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section2_2}</h3>
             <p>
-              Our platform focuses on segments where AI authentication provides the highest value proposition—specifically, items priced between $100 and $100,000 where traditional expert authentication is cost-prohibitive relative to item value. This defines our SAM as follows:
+              {t.section2_2_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 2: Serviceable Addressable Market Calculation</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section2_table2_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -468,13 +618,13 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">2.3 Serviceable Obtainable Market (SOM)</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section2_3}</h3>
             <p>
-              Our SOM projections employ conservative market penetration assumptions based on comparable platform growth trajectories in adjacent markets (StockX, 1stDibs, Chrono24). We model three scenarios:
+              {t.section2_3_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 3: Serviceable Obtainable Market by Scenario (5-Year Projection)</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section2_table3_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -513,12 +663,12 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 10% of GMV (see Section 5)</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">{t.section2_table3_note}</p>
             </div>
 
-            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.4 Market Segment Deep Dive: Needs, Pain Points, and Solutions</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">{t.section2_4}</h3>
             <p>
-              Each market segment presents unique characteristics, buyer behaviors, and unmet needs. This section analyzes each segment individually to demonstrate how Metti Art's capabilities address specific market gaps.
+              {t.section2_4_intro}
             </p>
 
             <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.1 Fine Art Market ($65.1B)</h4>
@@ -1037,11 +1187,11 @@ export default function WhitePaper() {
         {/* Section 3: Technology */}
         <section id="section-3" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            3. Technology Architecture and AI Systems
+            {t.section3Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">3.1 System Architecture Overview</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section3_1}</h3>
             <p>
               The Metti Art platform employs a microservices architecture designed for horizontal scalability, fault tolerance, and rapid feature deployment. The system comprises four primary subsystems:
             </p>
@@ -1428,11 +1578,11 @@ export default function WhitePaper() {
         {/* Section 4: Token Economics */}
         <section id="section-4" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            4. Token Economics and Financial Projections
+            {t.section4Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">4.1 Token Structure</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_1}</h3>
             <p>
               Metti Art Tokens represent proportional ownership in the platform's profit distribution pool. Unlike utility tokens or speculative assets, these tokens derive value from actual platform revenue, creating alignment between token holders and platform success.
             </p>
@@ -1845,11 +1995,11 @@ export default function WhitePaper() {
         {/* Section 5: Revenue Model and Profit Distribution */}
         <section id="section-5" className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-foreground">
-            5. Revenue Model and Profit Distribution
+            {t.section5Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif text-base md:text-lg">
-            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">5.1 Revenue Stream Analysis: Why These Numbers Make Sense</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">{t.section5_1}</h3>
             <p>
               The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.
             </p>
@@ -2239,11 +2389,11 @@ export default function WhitePaper() {
 
         <section id="section-6" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            6. Risk Analysis and Mitigation
+            {t.section6Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.1 Risk Assessment Framework</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section6_1}</h3>
             <p>
               This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.
             </p>
@@ -2423,17 +2573,17 @@ export default function WhitePaper() {
 
         <section id="section-7" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            7. Development Roadmap
+            {t.section7Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.1 Development Phases</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section7_1}</h3>
             <p>
-              The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.
+              {t.section7_1_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 18: Development Roadmap and Milestones</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section7_table18_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2637,13 +2787,13 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
 
         <section id="section-8" className="mb-12">
           <h2 className="text-xl font-bold mb-6 text-foreground">
-            8. Legal Framework and Compliance
+            {t.section8Title}
           </h2>
           
           <div className="text-muted-foreground leading-relaxed space-y-4 text-justify font-serif">
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.1 Corporate Structure</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section8_1}</h3>
             <p>
-              Metti Art operates through Metti Group Holdings Inc., a California corporation. This structure was selected for its favorable regulatory environment, established legal frameworks for digital assets, access to major technology and investment ecosystems, and bilateral tax treaties with key markets.
+              {t.section8_1_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
               <li><strong>Jurisdiction:</strong> California, United States (Delaware/California registered)</li>
