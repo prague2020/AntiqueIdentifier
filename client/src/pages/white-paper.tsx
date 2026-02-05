@@ -935,7 +935,7 @@ export default function WhitePaper() {
                     <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
                     <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
                     <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-center">●</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-center">○</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Fractional Ownership</td>
