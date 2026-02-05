@@ -81,51 +81,395 @@ const translations = {
     section2_table3_note: "Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 10% of GMV (see Section 5)",
     section2_4: "2.4 Market Segment Deep Dive: Needs, Pain Points, and Solutions",
     section2_4_intro: "Each market segment presents unique characteristics, buyer behaviors, and unmet needs. This section analyzes each segment individually to demonstrate how Metti Art's capabilities address specific market gaps.",
+    // Section 2.4.1 Fine Art
+    section2_4_1_title: "2.4.1 Fine Art Market ($65.1B)",
+    section2_4_1_market_chars: "Market Characteristics",
+    section2_4_1_market_chars_list: ["High-value transactions ($5,000-$50M+)", "Heavy reliance on provenance documentation", "Dominated by auction houses and galleries", "Growing secondary market for prints and editions", "28% online penetration and accelerating"],
+    section2_4_1_pain_points: "Key Pain Points",
+    section2_4_1_pain_points_list: ["Authentication costs $500-$5,000 per piece", "Forgeries estimated at 20-40% of secondary market", "High barriers to entry for new collectors", "Illiquid investments with limited exit options", "Opaque pricing with information asymmetry"],
+    section2_4_1_solutions: "How Metti Art Addresses This Segment",
+    section2_4_1_solutions_list: [
+      { bold: "AI Authentication:", text: " Instant verification for prints, editions, and works under $100K reduces authentication costs by 95%" },
+      { bold: "Fractional Ownership:", text: " Enables investment in museum-quality pieces from $50, democratizing access" },
+      { bold: "Transparent Pricing:", text: " Historical sales data and AI valuation provide market context" },
+      { bold: "Secondary Market Liquidity:", text: " Platform marketplace creates exit opportunities unavailable through galleries" }
+    ],
+    // Section 2.4.2 Antiques
+    section2_4_2_title: "2.4.2 Antiques & Decorative Arts ($48.3B)",
+    section2_4_2_market_chars_list: ["Highly fragmented with 50,000+ dealers globally", "Average transaction value $500-$5,000", "Strong regional variations in style and value", "Aging dealer demographic (median age 58)", "Only 22% online penetration (lowest of all segments)"],
+    section2_4_2_pain_points_list: ["Identification requires decades of expertise", "Estate sale volumes overwhelm individual dealers", "No efficient pricing benchmarks exist", "Physical inventory management is labor-intensive", "Younger buyers lack knowledge to participate confidently"],
+    section2_4_2_solutions_list: [
+      { bold: "Three-Tier AI Identification:", text: " Instant categorization, era dating, and value estimation replaces 20+ years of expertise" },
+      { bold: "Dealer Pro Subscriptions:", text: " Bulk inventory processing at $49-199/month enables estate sale efficiency" },
+      { bold: "Comparative Pricing Data:", text: " AI-generated valuations reference 15M+ historical sales records" },
+      { bold: "Mobile-First Experience:", text: " Point-and-shoot identification brings younger buyers into the market" },
+      { bold: "POS System:", text: " Integrated inventory management bridges online and physical sales" }
+    ],
+    // Section 2.4.3 Collectibles
+    section2_4_3_title: "2.4.3 Collectibles Market ($42.7B)",
+    section2_4_3_market_chars_list: ["Includes coins, stamps, sports memorabilia, toys, military", "Highly grading-dependent (CGC, PSA, PCGS)", "Strong community and hobbyist engagement", "Highest online adoption at 45%", "Price volatility tied to pop culture trends"],
+    section2_4_3_pain_points_list: ["Grading services have 4-12 week backlogs", "Counterfeits sophisticated and widespread", "Niche categories lack specialized marketplaces", "Community fragmented across forums, Facebook groups", "Storage and insurance costs for physical items"],
+    section2_4_3_solutions_list: [
+      { bold: "Instant Pre-Grading Assessment:", text: " AI provides preliminary grade estimates before expensive formal submission" },
+      { bold: "Category-Specific Training:", text: " Separate AI models for coins, military items, toys ensure specialized accuracy" },
+      { bold: "Community Features:", text: " Messaging, reviews, and forums consolidate fragmented collector communities" },
+      { bold: "Fractional Ownership:", text: " High-value graded items ($10K+) accessible through fractional shares" },
+      { bold: "Insurance Valuations:", text: " AI-generated documentation accepted by major insurers" }
+    ],
+    // Section 2.4.4 Vintage Luxury
+    section2_4_4_title: "2.4.4 Vintage Luxury Goods ($38.9B)",
+    section2_4_4_market_chars_list: ["Fastest growing segment at 11.3% CAGR", "Driven by sustainability and Gen Z/Millennial buyers", "Designer handbags, vintage fashion, accessories", "Strong brand premium (Hermès, Chanel, Louis Vuitton)", "Highest online penetration at 52%"],
+    section2_4_4_pain_points_list: ["Counterfeits estimated at $4.5B annually in this segment", "Authentication services cost $25-75 per item", "Brand authentication databases not publicly accessible", "Condition grading highly subjective", "Price volatility based on celebrity endorsements"],
+    section2_4_4_solutions_list: [
+      { bold: "Luxury Brand Authentication Module:", text: " Specialized AI covering 15 major brands with 89.7% counterfeit detection (see Section 3.4)" },
+      { bold: "$0.50-2.00 Authentication Cost:", text: " 95%+ reduction vs. traditional authentication services" },
+      { bold: "Standardized Condition Grades:", text: " AI-consistent A-D grading eliminates subjective assessments" },
+      { bold: "Real-Time Pricing:", text: " Integration with resale market data provides current valuations" },
+      { bold: "Seller Trust Scores:", text: " Transaction history and authentication rates build buyer confidence" }
+    ],
+    // Section 2.4.5 Jewelry & Watches
+    section2_4_5_title: "2.4.5 Pre-Owned Jewelry & Watches ($227.0B)",
+    section2_4_5_market_chars_list: ["Largest segment by value at $227B", "Watch resale market alone at $24B (Rolex, Patek, Audemars Piguet)", "Estate jewelry represents 60% of segment", "Strong investment demand for rare pieces", "Only 18% online due to high-touch nature"],
+    section2_4_5_pain_points_list: ["Gemstone and metal verification requires lab testing", "Watch authentication complex (movements, dials, parts)", "High fraud rates in online transactions", "Valuation requires gemologist/horologist expertise", "Shipping and insurance costs prohibitive for trial"],
+    section2_4_5_solutions_list: [
+      { bold: "Watch Authentication AI:", text: " Reference number verification, dial authentication, case/band matching for 150+ watch models" },
+      { bold: "Jewelry Visual Analysis:", text: " Stone cut, setting style, and hallmark identification from photos" },
+      { bold: "Escrow Protection:", text: " Funds held until buyer verification reduces fraud risk" },
+      { bold: "Fractional Luxury Watches:", text: " Rare Rolex, Patek pieces available for fractional investment" },
+      { bold: "Seller Certification Program:", text: " Verified dealers with track records reduce buyer anxiety" }
+    ],
+    // Section 2 Table 4 and additional content
+    section2_table4_title: "Table 4: Segment Opportunity Summary",
+    section2_table4_headers: ["Segment", "Size", "CAGR", "Primary Metti Art Solution", "Key Differentiator"],
+    section2_table4_fine_art: ["Fine Art", "$65.1B", "7.2%", "Fractional ownership, AI authentication", "95% cost reduction vs. traditional authentication"],
+    section2_table4_antiques: ["Antiques", "$48.3B", "4.8%", "Three-tier AI identification", "Replaces 20+ years dealer expertise"],
+    section2_table4_collectibles: ["Collectibles", "$42.7B", "8.1%", "Category-specific grading AI", "Instant pre-grading vs. 4-12 week wait"],
+    section2_table4_luxury: ["Vintage Luxury", "$38.9B", "11.3%", "Luxury authentication module", "89.7% counterfeit detection accuracy"],
+    section2_table4_jewelry: ["Jewelry/Watches", "$227.0B", "5.4%", "Visual analysis + escrow", "Fraud protection for high-value items"],
+    // Section 2.5
+    section2_5_title: "2.5 Why Existing Platforms Fail These Markets",
+    section2_5_intro: "Current market participants—from eBay to specialized auction houses—fail to address the fundamental challenges of the antiques market because their business models were not designed around authentication and expertise delivery:",
+    section2_5_table_title: "Table 5: Competitive Landscape Analysis",
+    section2_5_table_headers: ["Platform", "Core Problem", "Why It Persists", "Metti Art Advantage"],
+    section2_5_ebay: ["eBay", "No authentication; buyer beware", "General marketplace; no expertise", "AI authenticates every listing"],
+    section2_5_etsy: ["Etsy", "Vintage mixed with reproductions", "Seller self-classification", "AI distinguishes authentic from reproduction"],
+    section2_5_1stdibs: ["1stDibs", "High fees (25%+); seller curation only", "Premium positioning requires margins", "10% fee with AI-verified quality"],
+    section2_5_ruby_lane: ["Ruby Lane", "Dated UX; no authentication", "Legacy platform resistance to change", "Modern UX with embedded AI"],
+    section2_5_christies: ["Christie's", "Minimum value thresholds ($5K+)", "Cost structure requires high margins", "No minimums; AI scales to any value"],
+    section2_5_local: ["Local Shops", "No online presence; limited reach", "Lack of technology expertise", "Turnkey POS + online marketplace"],
+    section2_5_insight: "Strategic Insight:",
+    section2_5_insight_text: "The antiques market remains fragmented precisely because no platform has solved the authentication and expertise problem at scale. Traditional players either charge premium fees that exclude most items, or they've abandoned authentication entirely and shifted risk to buyers. Metti Art is the first platform to make expert-level authentication accessible at commodity prices.",
+    // Section 2.6
+    section2_6_title: "2.6 The User Problem: Why People Don't Sell (And How We Fix It)",
+    section2_6_intro: "Based on our research with 47 antique dealers and 200+ individual sellers, the #1 barrier to market participation is not lack of demand—it's the friction in identifying, valuing, and listing items for sale.",
+    section2_6_barrier_title: "The Status Quo Problem",
+    section2_6_barrier_list: ["Most people don't know what they have", "Traditional identification requires expensive experts", "Listing an item takes 15-30 minutes of research", "Pricing requires market research or guesswork", "Inventory management is non-existent or fragmented"],
+    section2_6_solution_title: "The Metti Art Difference",
+    section2_6_solution_list: [
+      { bold: "Snap and Know:", text: " Take a photo, receive instant identification" },
+      { bold: "Expert in Your Pocket:", text: " AI replaces decades of specialized knowledge" },
+      { bold: "Built-In Authentication:", text: " Every item gets verified as part of the flow" },
+      { bold: "Data-Driven Pricing:", text: " AI suggests prices based on 15M+ sales records" },
+      { bold: "Unified System:", text: " Inventory, sales, and POS in one platform" }
+    ],
+    section2_6_network_effect: "The network effect compounds this advantage: as more users upload items for identification, our AI models improve. As the AI improves, identification accuracy increases. Higher accuracy attracts more users. This creates a virtuous cycle that competitors cannot easily replicate—they would need to build both the AI infrastructure and the user base simultaneously.",
+    section2_6_virtuous_cycle: "virtuous cycle",
+    // Section 2.7
+    section2_7_title: "2.7 The Seamless Journey: From Photo to Sale in Under 60 Seconds",
+    section2_7_intro: "The fundamental principle underlying Metti Art's design is that AI integration should remove every friction point between discovering what you have and monetizing it. Traditional platforms treat identification, inventory management, and sales as separate workflows. Metti Art unifies them into a single seamless journey.",
+    section2_7_ai_principle: "AI integration should remove every friction point",
+    section2_7_promise_title: "The Metti Art Promise: Three Steps, Anywhere",
+    section2_7_step1_number: "1",
+    section2_7_step1_title: "IDENTIFY",
+    section2_7_step1_desc: "Point your phone at any antique, collectible, or luxury item—anywhere in the world. At an estate sale, in your attic, at a flea market, in a shop. The AI instantly tells you what you're looking at.",
+    section2_7_step2_number: "2",
+    section2_7_step2_title: "AUTHENTICATE & VALUE",
+    section2_7_step2_desc: "In seconds, receive authentication status, detailed description, historical context, and suggested price range based on 15M+ sales records. Know exactly what it's worth before you buy, sell, or insure.",
+    section2_7_step3_number: "3",
+    section2_7_step3_title: "ADD ANYWHERE",
+    section2_7_step3_desc: "One tap adds the item to your destination of choice: the public auction house, your private personal inventory, or your dealer shop inventory—where it's instantly available through the integrated POS system.",
+    section2_7_promise_footer: "No expertise required. No separate authentication service. No manual data entry. The AI does the work—you make the decisions.",
+    section2_7_figure3_title: "Figure 3: User Journey Flow",
+    // Section 2.7.1
+    section2_7_1_title: "2.7.1 Inventory Management for Every User Type",
+    section2_7_1_intro: "Metti Art provides differentiated inventory management experiences based on user needs:",
+    section2_7_1_table_headers: ["User Type", "Inventory Features", "Key Benefit"],
+    section2_7_1_collector: ["Private Collector", "Personal catalog, value tracking, insurance documentation, shareable portfolio, \"Available on Request\" status", "Showcase collection to other collectors, receive offers without listing publicly"],
+    section2_7_1_casual: ["Casual Seller", "Simple inventory, one-click listing, AI-suggested pricing, transaction history", "Sell occasional items without learning complex systems"],
+    section2_7_1_dealer: ["Antique Dealer", "Shop inventory management, bulk import, POS integration, cost tracking, profit margins", "Bridge online and in-person sales with unified inventory"],
+    section2_7_1_estate: ["Estate Professional", "Batch processing, rapid cataloging, valuation reports, multi-client management", "Process entire estates in hours instead of weeks"],
+    // Section 2.7.2
+    section2_7_2_title: "2.7.2 Private Collections: The Hidden Market",
+    section2_7_2_intro: "A significant untapped opportunity exists in private collections that are invisible to the market. Serious collectors accumulate portfolios worth hundreds of thousands to millions of dollars, but these items remain undiscoverable because owners have no easy way to catalog, value, or selectively expose them. Metti Art unlocks this hidden inventory:",
+    section2_7_2_features: [
+      { bold: "Portfolio Visibility (Optional):", text: " Collectors can choose to make their cataloged collections visible to other verified collectors without formally listing items for sale" },
+      { bold: "\"Available on Request\" Status:", text: " Items marked as potentially available generate inquiry buttons, allowing interested buyers to reach out without the collector committing to a public listing" },
+      { bold: "Wishlist Matching:", text: " Buyers can create wishlists of items they're seeking. The platform automatically notifies them when matching items appear—not just in public listings, but in private collections marked as \"Available on Request\"" },
+      { bold: "Expanded Discoverability:", text: " Users searching for specific items see results from public auction listings AND private collections, dramatically increasing the likelihood of finding rare pieces" }
+    ],
+    section2_7_2_market_impact: "Market Impact:",
+    section2_7_2_market_impact_text: " Industry estimates suggest private collections represent 3-5x the value of items actively listed on public marketplaces. By providing tools for collectors to catalog and selectively expose their holdings, Metti Art gains access to inventory that no competitor can reach—because it was never listed anywhere before.",
+    // Section 2.7.3
+    section2_7_3_title: "2.7.3 Point of Sale (POS) Integration",
+    section2_7_3_intro: "For dealers with physical locations, the integrated POS system bridges online and offline sales:",
+    section2_7_3_features: [
+      { bold: "Unified Inventory:", text: " Items cataloged for online sale appear in POS; items sold in-person automatically delist online" },
+      { bold: "In-Store Identification:", text: " Use the mobile app to identify items brought in by walk-in customers, provide instant valuations, and make purchase offers" },
+      { bold: "Multi-Payment Support:", text: " Cash, card, and digital payments processed through the platform" },
+      { bold: "Receipt Generation:", text: " Professional receipts with authentication certificates and item documentation" },
+      { bold: "Sales Analytics:", text: " Track in-store vs. online performance, identify best-selling categories, optimize pricing" }
+    ],
+    // Section 2.8
+    section2_8_title: "2.8 Market Entry Strategy",
+    section2_8_intro: "Our go-to-market strategy prioritizes high-value, underserved segments where AI authentication delivers maximum differentiation:",
+    section2_8_phases: [
+      { bold: "Phase 1 (Months 1-12):", text: " Antique dealers in the United States and Southeast Asia—fragmented market with limited technology adoption and high authentication costs" },
+      { bold: "Phase 2 (Months 12-24):", text: " Expansion to European markets (UK, France, Germany) with established antique trading traditions" },
+      { bold: "Phase 3 (Months 24-36):", text: " North American market entry focusing on estate sales and collector communities" }
+    ],
     // Section 3 translations
     section3_1: "3.1 System Architecture Overview",
     section3_1_p1: "The Metti Art platform employs a microservices architecture designed for horizontal scalability, fault tolerance, and rapid feature deployment. The system comprises four primary subsystems:",
     section3_table4_title: "Table 4: AI Pipeline Architecture",
     section3_2: "3.2 System Performance Metrics",
-    section3_table5_title: "Table 5: AI System Performance Benchmarks",
     section3_3: "3.3 Data Architecture",
     section3_3_p1: "The platform employs a hybrid data architecture combining relational databases for transactional data with vector databases for AI-related operations:",
+    // Section 3 detailed translations
+    section3_subsystem1: "Authentication Pipeline:",
+    section3_subsystem1_desc: "Multi-tier AI processing with automatic fallback mechanisms",
+    section3_subsystem2: "Marketplace Engine:",
+    section3_subsystem2_desc: "Transaction processing, escrow management, and payment integration",
+    section3_subsystem3: "Fractional Ownership Module:",
+    section3_subsystem3_desc: "Token minting, ownership tracking, and dividend distribution",
+    section3_subsystem4: "User Interface Layer:",
+    section3_subsystem4_desc: "Web and mobile applications via React/Capacitor",
+    section3_2_title: "3.2 Three-Tier AI Identification System",
+    section3_2_p1: "The core innovation of Metti Art is its cascading AI identification pipeline, designed to maximize accuracy while minimizing latency and computational cost. Each tier serves a specific function with automatic escalation when confidence thresholds are not met.",
+    section3_figure1_title: "Figure 1: AI Identification Pipeline Flow",
+    section3_3_title: "3.3 Model Training and Accuracy Metrics",
+    section3_3_training_p1: "The Tier 1 classification model is trained on a proprietary dataset comprising 847,000+ labeled images across 156 primary categories and 2,340 subcategories. Training data is sourced from:",
+    section3_3_training_list: ["Smithsonian Open Access collection (127,000 images)", "Partner auction house archives (340,000 images)", "User-contributed items with expert validation (380,000 images)"],
+    section3_table5_title: "Table 5: AI System Performance Metrics",
+    section3_table5_headers: ["Metric", "Tier 1", "Tier 2", "Tier 3", "Combined"],
+    section3_table5_metric1: "Category Accuracy",
+    section3_table5_metric2: "Era/Period Accuracy",
+    section3_table5_metric3: "Valuation Accuracy (±20%)",
+    section3_table5_metric4: "Average Latency",
+    section3_table5_metric5: "Cost per Query",
+    section3_table5_note: "Note: Combined metrics represent weighted average based on actual pipeline utilization (72% Tier 1 only, 28% full pipeline)",
+    section3_4_title: "3.4 Luxury Brand Authentication Module: The $4.5 Billion Counterfeit Problem",
+    section3_4_p1: "Counterfeit luxury goods represent one of the most significant threats to the secondary market, with the OECD estimating $4.5 billion in fake designer goods entering the resale ecosystem annually. Metti Art's Luxury Brand Authentication Module provides specialized AI-powered counterfeit detection across 15 major luxury brands, achieving 89.7% detection accuracy—comparable to expert human authenticators.",
+    section3_4_1_title: "3.4.1 The Counterfeit Challenge",
+    section3_4_1_intro: "Traditional authentication services face three critical limitations that our AI-powered approach addresses:",
+    section3_4_1_list: [
+      { bold: "Cost:", text: " Human authentication costs $25-75 per item, prohibitive for items under $500" },
+      { bold: "Speed:", text: " 3-7 day turnaround for mail-in services, incompatible with instant marketplace transactions" },
+      { bold: "Scalability:", text: " Global shortage of qualified authenticators limits market throughput" }
+    ],
+    section3_table5a_title: "Table 5a: Luxury Brand Coverage and Accuracy",
+    section3_table5a_headers: ["Brand", "Category", "Detection Accuracy", "Training Images", "Key Authentication Points"],
+    section3_table5a_weighted: "WEIGHTED AVERAGE",
+    section3_table5a_all_categories: "All Categories",
+    section3_table5a_combined: "Combined detection accuracy",
+    section3_4_2_title: "3.4.2 How the Authentication AI Works",
+    section3_4_2_p1: "Unlike general-purpose image classification, luxury brand authentication requires analysis of micro-level details that differentiate authentic items from counterfeits. Our system employs a specialized approach:",
+    section3_figure2_title: "Figure 2: Luxury Brand Authentication Pipeline",
+    section3_4_3_title: "3.4.3 Training Data and Model Development",
+    section3_4_3_p1: "Our authentication models are trained on carefully curated datasets combining authentic and counterfeit examples:",
+    section3_table5b_headers: ["Data Source", "Images", "Verification Method"],
+    section3_table5b_source1: "Partner Authentication Services",
+    section3_table5b_method1: "Expert-verified authentic items",
+    section3_table5b_source2: "Brand Boutique Purchases",
+    section3_table5b_method2: "Direct purchase receipts",
+    section3_table5b_source3: "Auction House Archives",
+    section3_table5b_method3: "Consignment authentication records",
+    section3_table5b_source4: "Confirmed Counterfeits (Customs Seizures)",
+    section3_table5b_method4: "Government seizure records",
+    section3_table5b_source5: "Known Fake Purchases (Research)",
+    section3_table5b_method5: "Purchased from known counterfeit sources",
+    section3_4_4_title: "3.4.4 Economic Impact and Value Proposition",
+    section3_4_4_p1: "The Luxury Brand Authentication Module creates significant value for both buyers and sellers in the secondary luxury market:",
+    section3_4_4_list: [
+      { bold: "Cost Reduction:", text: " $0.50-2.00 per authentication vs. $25-75 for human services (95%+ savings)" },
+      { bold: "Speed:", text: " 3-8 second results vs. 3-7 day turnaround" },
+      { bold: "Scalability:", text: " Unlimited concurrent authentications vs. human capacity constraints" },
+      { bold: "Fraud Prevention:", text: " Estimated $450,000 in counterfeit goods blocked in Year 1 (1% of $4.5B market at 1% penetration)" },
+      { bold: "Buyer Confidence:", text: " Authentication certificates increase transaction completion rates by 34% (based on industry research)" }
+    ],
     // Section 4 translations
     section4_1: "4.1 Token Structure",
     section4_1_p1: "Metti Art Tokens (MAT) represent profit-sharing rights in platform revenue, structured to comply with applicable securities regulations while providing meaningful investor participation.",
     section4_table6_title: "Table 6: Token Distribution and Supply",
+    section4_table6_headers: ["Allocation", "Tokens", "%", "Notes"],
+    section4_table6_row1: ["Public Sale", "1,000,000", "15.0%", "Three rounds at increasing prices"],
+    section4_table6_row2: ["Platform Reserve", "2,666,667", "40.0%", "Future development, partnerships"],
+    section4_table6_row3: ["Team & Advisors", "1,500,000", "22.5%", "4-year vesting, 1-year cliff"],
+    section4_table6_row4: ["Community Rewards", "1,000,000", "15.0%", "User incentives, referrals"],
+    section4_table6_row5: ["Liquidity Pool", "500,000", "7.5%", "Market making, exchanges"],
+    section4_table6_row6: ["Total Supply", "6,666,667", "100.0%", "Fixed supply (no minting)"],
     section4_2: "4.2 Token Sale Rounds",
+    section4_2_p1: "The public token sale is structured across three rounds with increasing prices, rewarding early participants while ensuring broad distribution:",
     section4_table7_title: "Table 7: Token Sale Rounds",
+    section4_table7_headers: ["Round", "Price/Token", "Tokens", "Raise Amount", "Cumulative"],
+    section4_table7_row1: ["Round 1 (Seed)", "$0.60", "333,333", "$200,000", "$200,000"],
+    section4_table7_row2: ["Round 2 (Private)", "$1.00", "333,333", "$333,333", "$533,333"],
+    section4_table7_row3: ["Round 3 (Public)", "$1.40", "333,334", "$466,667", "$1,000,000"],
+    section4_table7_total: ["Total", "$1.00 avg", "1,000,000", "$1,000,000", "$1,000,000"],
     section4_3: "4.3 Use of Proceeds",
+    section4_3_intro: "The $1,000,000 raised through the token sale represents seed-stage capital designed to achieve product-market fit and initial revenue generation within 18 months. Our allocation strategy prioritizes technology development while ensuring sufficient runway for market entry and operational sustainability. Each allocation category has been carefully structured based on comparable startup benchmarks and our specific operational requirements.",
     section4_table8_title: "Table 8: Capital Allocation Summary",
+    section4_table8_headers: ["Category", "Allocation", "Amount", "Strategic Rationale"],
+    section4_table8_row1: ["Product Development", "40%", "$400,000", "Core platform, AI systems, mobile apps"],
+    section4_table8_row2: ["Marketing & Growth", "25%", "$250,000", "User acquisition, brand building, partnerships"],
+    section4_table8_row3: ["Operations", "20%", "$200,000", "Team salaries, legal, compliance"],
+    section4_table8_row4: ["Reserve Fund", "15%", "$150,000", "Working capital, contingencies, opportunities"],
+    section4_3_1: "4.3.1 Product Development: $400,000 (40%)",
+    section4_3_1_why: "Why 40%:",
+    section4_3_1_p1: "As a technology-first platform, our competitive advantage derives entirely from our AI capabilities and user experience. Industry benchmarks for seed-stage tech startups allocate 35-50% to product development. We've positioned at 40% to ensure robust technology while maintaining balanced growth investment.",
+    section4_table8a_title: "Table 8a: Product Development Breakdown",
+    section4_table8a_headers: ["Line Item", "Amount", "Specific Uses"],
+    section4_table8a_row1: ["Engineering Team (18 months)", "$220,000", "2-3 full-stack developers, 1 mobile developer, contractor support for peak periods"],
+    section4_table8a_row2: ["AI/ML Development", "$85,000", "Model training compute (Nyckel credits), GPT-4 API costs, dataset acquisition and labeling, ML engineer contractor"],
+    section4_table8a_row3: ["Infrastructure & Hosting", "$55,000", "Cloud hosting (AWS/Replit), CDN, database, image storage, security certificates, monitoring tools"],
+    section4_table8a_row4: ["Third-Party Services", "$40,000", "Payment processing setup (Stripe), email services, analytics, security audits, Apple/Google developer accounts"],
+    section4_3_2: "4.3.2 Marketing & Growth: $250,000 (25%)",
+    section4_3_2_why: "Why 25%:",
+    section4_3_2_p1: "Marketplace businesses require significant marketing investment to achieve network effects. Research from Andreessen Horowitz indicates that successful marketplace startups allocate 20-30% to customer acquisition in early stages. Our 25% allocation balances aggressive user acquisition with capital efficiency.",
+    section4_table8b_title: "Table 8b: Marketing & Growth Breakdown",
+    section4_table8b_row1: ["Digital Marketing", "$100,000", "Google Ads, Facebook/Instagram campaigns, SEO, content marketing, influencer partnerships in antique community"],
+    section4_table8b_row2: ["Partnership Development", "$60,000", "Trade show attendance (Antique Roadshow, Vegas Antique Arms), dealer network building, auction house partnerships"],
+    section4_table8b_row3: ["Brand Development", "$45,000", "Professional branding, video production, photography, website copywriting, press release distribution"],
+    section4_table8b_row4: ["User Incentives", "$45,000", "Referral bonuses, reduced commission promotions for early sellers, dealer onboarding incentives"],
+    section4_3_3: "4.3.3 Operations: $200,000 (20%)",
+    section4_3_3_why: "Why 20%:",
+    section4_3_3_p1: "Operational costs are kept lean through remote-first operations and strategic use of contractors. This allocation covers essential business functions including legal compliance (critical for token offerings), financial management, and customer support infrastructure.",
+    section4_table8c_title: "Table 8c: Operations Breakdown",
+    section4_table8c_row1: ["Legal & Compliance", "$75,000", "Token legal opinions (multi-jurisdiction), terms of service, privacy policies, AML/KYC compliance setup, ongoing legal counsel"],
+    section4_table8c_row2: ["Team Overhead", "$65,000", "CEO/founder salary supplement (18 months), operations manager, accounting/bookkeeping services"],
+    section4_table8c_row3: ["Customer Support", "$35,000", "Help desk software, part-time support staff, knowledge base development, dispute resolution training"],
+    section4_table8c_row4: ["Administrative", "$25,000", "Business insurance, accounting software, corporate registrations, office supplies, travel for key meetings"],
+    section4_3_4: "4.3.4 Reserve Fund: $150,000 (15%)",
+    section4_3_4_why: "Why 15%:",
+    section4_3_4_p1: "Maintaining a reserve is essential for startup sustainability. This fund provides 3-4 months of operational runway in emergency scenarios, allows opportunistic responses to market conditions, and provides buffer for unforeseen costs. Industry best practice recommends 10-20% reserves for seed-stage companies.",
+    section4_3_4_list: [
+      { bold: "Emergency Runway:", text: " $80,000 — Covers 3+ months of core operations if revenue targets are delayed" },
+      { bold: "Opportunity Fund:", text: " $40,000 — Strategic partnerships, acquisition of competitor assets, or market expansion opportunities" },
+      { bold: "Contingency Buffer:", text: " $30,000 — Unforeseen legal issues, security incidents, or regulatory compliance requirements" }
+    ],
+    section4_3_5: "4.3.5 Capital Efficiency Rationale",
+    section4_3_5_p1: "Our allocation strategy is designed around the principle of capital efficiency—maximizing output per dollar invested. Key efficiency measures include:",
+    section4_3_5_list: [
+      { bold: "Remote-first operations:", text: " No office lease costs; team distributed across the United States and Vietnam for cost optimization" },
+      { bold: "Contractor flexibility:", text: " Engineering team supplemented with contractors during peak development, reducing fixed costs" },
+      { bold: "Existing technology:", text: " Built on proven frameworks (React, Node.js) with established AI APIs rather than building from scratch" },
+      { bold: "Revenue generation focus:", text: " Marketing spend structured to generate revenue within 6 months, creating self-sustaining growth loop" }
+    ],
     section4_4: "4.4 Financial Projections",
+    section4_4_p1: "The following projections are based on our base case market penetration scenario (0.10% of SAM) and assume conservative revenue take rates aligned with industry benchmarks:",
     section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
+    section4_table9_headers: ["Metric", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5"],
     section4_table9_note: "Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).",
     section4_5: "4.5 Token Holder Return Analysis",
     section4_5_p1: "Based on the projections above, we can model expected returns for token holders across the three sale rounds:",
     section4_table10_title: "Table 10: Projected Token Holder Returns (Per 1,000 Tokens)",
+    section4_table10_headers: ["Round", "Investment", "Year 3 Return", "Year 5 Return", "5-Year Cumulative"],
     section4_table10_note: "Calculation: (Annual Pool / 6,666,667 tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
     // Section 5 translations
     section5_1: "5.1 Revenue Stream Analysis: Why These Numbers Make Sense",
     section5_1_p1: "The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.",
     section5_table11_title: "Table 11: Revenue Stream Summary",
-    section5_2: "5.2 Commission Structure",
+    section5_1_1: "5.1.1 Why Our Commission Rates Are Achievable",
+    section5_1_1_fixed: "Fixed-Price (8-10%):",
+    section5_1_1_fixed_text: "We deliberately price below competitors (1stDibs at 15-20%, eBay at 12.9%) to attract sellers during market entry. Our lower rate is sustainable because AI automation reduces operational costs by 60% compared to platforms requiring manual verification. The commission splits 5% buyer / 5% seller, a structure proven successful by StockX in the sneaker resale market.",
+    section5_1_1_auction: "Auction (12-15%):",
+    section5_1_1_auction_text: "Traditional auction houses charge 20-25% buyer premiums plus seller commissions. Our significantly lower rate positions us as a cost-effective alternative for items in the $500-$50,000 range—where traditional auction house minimums make small consignments uneconomical.",
+    section5_1_1_fractional: "Fractional Assets (2.5% issuance + 1% secondary):",
+    section5_1_1_fractional_text: "Masterworks, the market leader in fractional art investment, charges 1.5% annual management plus 20% of profits. Our flat-fee model is more transparent and positions us competitively for antiques, where appreciation timelines differ from fine art.",
+    section5_1_2: "5.1.2 Why AI Identification Pricing Works",
+    section5_1_2_p1: "Traditional expert appraisals cost $150-500 per item with 2-4 week turnaround. Our AI identification at $2.99-9.99 delivers results in seconds—a 50x cost reduction and 10,000x speed improvement. User research indicates 78% of surveyed dealers would pay $5-10 for instant identification versus waiting for traditional appraisal.",
+    section5_1_2_p2: "The pricing tiers reflect value delivered:",
+    section5_1_2_list: [
+      { bold: "Basic ($2.99):", text: " Category identification, era estimate, condition assessment" },
+      { bold: "Standard ($4.99):", text: " Basic + detailed description, historical context, comparable sales" },
+      { bold: "Premium ($9.99):", text: " Standard + certificate-ready documentation, provenance research, insurance valuation" }
+    ],
+    section5_2: "5.2 Unit Economics: How We Make Money on Each Transaction",
+    section5_2_intro: "Understanding per-transaction profitability is critical to assessing platform scalability. The following analysis breaks down exactly how much we earn versus how much we spend on each transaction type, and why these margins enable sustainable growth.",
     section5_table12_title: "Table 12: Platform Commission Rates",
+    section5_table12_headers: ["Transaction Type", "Commission", "Split", "Volume Estimate Y3"],
+    section5_2_1: "5.2.1 Understanding Our Cost Structure",
+    section5_2_1_payment: "Why Payment Processing Is Our Largest Cost:",
+    section5_2_1_payment_text: "Stripe charges 2.9% + $0.30 per transaction. On an $850 fixed-price sale, this equals $24.95—representing 29% of our commission revenue. This is unavoidable for secure payment processing but scales linearly with volume. As transaction values increase, this percentage decreases relative to commission.",
+    section5_2_1_ai: "Why AI Costs Are Negligible:",
+    section5_2_1_ai_text: "Our three-tier AI system costs approximately $0.045 per full identification (Nyckel: $0.002, Visual Search: $0.008, GPT-4: $0.035). At 72% Tier 1 resolution, most items cost only $0.002 to process. This creates a cost advantage over platforms requiring human verification ($5-15 per item).",
+    section5_2_1_fractional: "Why Fractional Shows Negative Contribution:",
+    section5_2_1_fractional_text: "The initial 2.5% issuance fee on a $15,000 fractional asset ($375) is offset by high payment processing on the full amount ($435). However, fractional assets generate recurring 1% fees on all secondary market trades. With average 8 trades per year per share, lifetime value per fractional asset exceeds $1,200.",
     section5_3: "5.3 Profit Distribution Mechanics",
-    section5_3_1: "5.3.1 Calculation Methodology",
-    section5_3_2: "5.3.2 Distribution Timeline",
-    section5_table13_title: "Table 13: Quarterly Distribution Schedule",
+    section5_3_intro: "The core value proposition for token holders is quarterly profit distributions representing 15% of net platform revenue. This section details exactly how we calculate, when we pay, and why we chose this structure over alternatives.",
+    section5_3_1: "5.3.1 Why 15% Profit Share?",
+    section5_3_1_p1: "We evaluated multiple profit distribution models before settling on 15% of net revenue:",
+    section5_3_1_list: [
+      { bold: "Higher percentages (20-25%):", text: " Would constrain reinvestment capacity and slow platform growth, reducing long-term token value" },
+      { bold: "Lower percentages (5-10%):", text: " Insufficient alignment with token holders; reduces attractiveness of investment proposition" },
+      { bold: "Profit-based (% of net income):", text: " Too variable; accounting decisions could manipulate distribution amounts" },
+      { bold: "Revenue-based (% of gross):", text: " Selected because it's transparent, predictable, and directly tied to platform activity" }
+    ],
+    section5_3_1_conclusion: "The 15% rate balances token holder returns with platform growth requirements. Comparable platforms (Masterworks, Rally) typically allocate 15-25% of profits to investors, but our revenue-based model provides more predictable distributions.",
+    section5_3_2: "5.3.2 Distribution Calculation: Step by Step",
+    section5_3_2_title: "Quarterly Distribution Pool (QDP) Calculation:",
+    section5_3_2_steps: [
+      { step: "Step 1:", title: "Calculate Gross Platform Revenue", desc: "All commissions + subscriptions + AI fees + featured listings" },
+      { step: "Step 2:", title: "Subtract Operating Costs", desc: "Payment processing + AI costs + hosting + support + overhead" },
+      { step: "Step 3:", title: "Subtract Quarterly Reserve (5%)", desc: "Maintained for operational stability and unexpected costs" },
+      { step: "Step 4:", title: "Calculate Token Holder Pool", desc: "QDP = (Gross Revenue - Operating Costs - Reserves) × 15%" },
+      { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 6,666,667 total tokens" }
+    ],
     section5_3_3: "5.3.3 Worked Example: Year 3 Q4 Distribution",
+    section5_3_3_title: "Assuming Base Case Year 3 Q4 Performance:",
     section5_3_3_scenario: "5.3.3 Scenario Analysis: Token Holder Returns",
     section5_3_3_p1: "The following analysis models potential returns across conservative, base, and optimistic scenarios, incorporating sensitivity to market conditions and platform growth:",
+    section5_table13_title: "Table 13: Quarterly Distribution Schedule",
+    section5_table13_headers: ["Quarter", "Snapshot Date", "Calculation Period", "Distribution Date"],
     section5_table14_title: "Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)",
+    section5_table14_headers: ["Year", "Conservative", "Base Case", "Optimistic"],
+    section5_table14_cumulative: "5-Year Cumulative",
     section5_table14_note: "Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.",
     section5_4: "5.4 Comparison to Traditional Investments",
     section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
     section5_table15_title: "Table 15: Investment Comparison Matrix",
+    section5_table15_headers: ["Investment Type", "Typical Yield", "Liquidity", "Risk Level"],
+    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($238.50 ÷ $1,000) = 23.9%",
     // Section 6 translations
     section6_1: "6.1 Risk Assessment Framework",
+    section6_1_p1: "This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.",
     section6_table16_title: "Table 16: Risk Assessment Matrix",
+    section6_table16_headers: ["Risk Category", "Specific Risk", "Probability", "Impact", "Score"],
+    section6_table16_note: "Score = Probability (1-4) × Impact (1-4). Scores 12+ require active mitigation strategies.",
     section6_2: "6.2 Technology Risks",
+    section6_2_1: "6.2.1 AI Accuracy Degradation",
+    section6_2_1_list: [
+      {bold: "Risk:", text: " Model accuracy decreases due to data drift or adversarial inputs"},
+      {bold: "Mitigation:", text: " Continuous monitoring, A/B testing, human expert feedback loops"},
+      {bold: "Contingency:", text: " Fallback to Tier 2/3 AI systems; manual review queue for low-confidence items"}
+    ],
+    section6_2_2: "6.2.2 Scalability Challenges",
+    section6_2_2_list: [
+      {bold: "Risk:", text: " Infrastructure unable to handle peak demand during major events"},
+      {bold: "Mitigation:", text: " Auto-scaling cloud infrastructure, CDN deployment, load testing"},
+      {bold: "Contingency:", text: " Queue-based processing with priority for premium users"}
+    ],
+    section6_2_3: "6.2.3 Data Security Breach",
+    section6_2_3_list: [
+      {bold: "Risk:", text: " User data or financial information compromised"},
+      {bold: "Mitigation:", text: " End-to-end encryption, SOC 2 compliance, regular penetration testing"},
+      {bold: "Contingency:", text: " Incident response plan, cyber insurance, user notification protocols"}
+    ],
+    section6_2_4: "6.2.4 Third-Party API Dependencies",
+    section6_2_4_list: [
+      {bold: "Risk:", text: " Critical APIs (GPT-4, Stripe, Google Lens) become unavailable or change pricing"},
+      {bold: "Mitigation:", text: " Multi-provider strategy, cached responses, negotiated SLAs"},
+      {bold: "Contingency:", text: " Alternative provider integration ready for deployment within 48 hours"}
+    ],
     section6_3: "6.3 Financial Sensitivity Analysis",
     section6_table17_title: "Table 17: Sensitivity Analysis - Year 5 Token Holder Returns",
     section6_table17_note: "Values represent annual distribution per 1,000 tokens in Year 5",
@@ -135,12 +479,67 @@ const translations = {
     section7_1: "7.1 Development Phases",
     section7_1_p1: "The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.",
     section7_table18_title: "Table 18: Development Roadmap and Milestones",
+    section7_table18_headers: ["Phase", "Timeline", "Key Deliverables", "Success Metrics"],
+    section7_phase1: "Phase 1: Foundation",
+    section7_phase1_deliverables: ["Token sale completion", "Platform MVP launch", "AI system deployment", "Initial dealer partnerships"],
+    section7_phase1_metrics: ["$1M raised", "5,000 users", "$500K GMV"],
+    section7_phase2: "Phase 2: Growth",
+    section7_phase2_deliverables: ["Mobile app launch (iOS/Android)", "Live auction system", "POS integration", "Southeast Asia expansion"],
+    section7_phase2_metrics: ["$5M GMV", "20,000 users", "500 active sellers"],
+    section7_phase3: "Phase 3: Fractional",
+    section7_phase3_deliverables: ["Fractional ownership launch", "Secondary trading market", "European market entry", "Advanced analytics dashboard"],
+    section7_phase3_metrics: ["$15M GMV", "50,000 users", "$5M fractional assets"],
+    section7_phase4: "Phase 4: Scale",
+    section7_phase4_deliverables: ["North American launch", "API partner program", "White-label solutions", "Insurance integrations"],
+    section7_phase4_metrics: ["$35M GMV", "100,000 users", "Profitability achieved"],
+    section7_2: "7.2 Technical Development Timeline",
+    section7_figure4_title: "Figure 4: Technical Milestone Gantt Chart",
+    section7_3: "7.3 Resource Allocation",
+    section7_3_p1: "Development resources will be allocated according to phase priorities, with flexibility to adjust based on market feedback and strategic opportunities:",
+    section7_table19_title: "Table 19: Team Scaling Plan",
+    section7_table19_headers: ["Function", "Phase 1", "Phase 2", "Phase 3", "Phase 4"],
+    section7_table19_total: "Total Headcount",
     // Section 8 translations
     section8_1: "8.1 Corporate Structure",
     section8_1_p1: "Metti Group Holdings Inc. is incorporated in California, USA, operating under applicable state and federal regulations. The corporate structure is designed to support international operations while maintaining regulatory compliance.",
-    section8_2: "8.2 Token Classification",
-    section8_2_p1: "Metti Art Tokens are structured as profit-sharing instruments rather than equity securities. Legal counsel has reviewed the token structure for compliance with applicable regulations.",
-    section8_3: "8.3 Compliance Framework",
+    section8_1_list: [
+      { bold: "Jurisdiction:", text: " California, United States (Delaware/California registered)" },
+      { bold: "Token Issuer:", text: " Metti Group Holdings Inc." },
+      { bold: "Platform Operator:", text: " Metti Art (trading name)" },
+      { bold: "Legal Counsel:", text: " Engaged in US, UK, SG, VN jurisdictions" }
+    ],
+    section8_2: "8.2 Token Legal Classification",
+    section8_2_p1: "Metti Art Tokens are structured as profit participation rights, not equity instruments or securities. This classification is based on the following characteristics:",
+    section8_2_list: [
+      { bold: "No ownership rights:", text: " Tokens do not confer ownership of the company, voting rights, or governance participation" },
+      { bold: "No redemption rights:", text: " Tokens are not redeemable against company assets" },
+      { bold: "Contractual profit share:", text: " Token holders receive distributions based on platform performance, not company profits" },
+      { bold: "No management expectation:", text: " Token holders do not rely on the efforts of management for token value appreciation" }
+    ],
+    section8_2_disclaimer: "Regulatory classifications may differ by jurisdiction. Prospective purchasers should seek independent legal advice regarding the classification and treatment of tokens in their jurisdiction.",
+    section8_3: "8.3 Regulatory Compliance",
+    section8_3_1: "8.3.1 Anti-Money Laundering (AML)",
+    section8_3_1_p1: "The platform implements comprehensive AML procedures in accordance with FATF guidelines and U.S. Bank Secrecy Act (BSA) requirements:",
+    section8_3_1_list: ["KYC verification for all users with transaction capabilities", "Transaction monitoring with automated suspicious activity detection", "Sanctions screening against OFAC, UN, EU, and SDN consolidated lists", "Record retention for minimum 7 years", "Designated AML Compliance Officer"],
+    section8_3_2: "8.3.2 Data Protection",
+    section8_3_2_p1: "Metti Art complies with applicable data protection regulations including:",
+    section8_3_2_list: ["California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA)", "GDPR compliance for European users", "Vietnam Law on Cybersecurity compliance", "SOC 2 Type II certification roadmap for enterprise customers"],
+    section8_3_3: "8.3.3 Consumer Protection",
+    section8_3_3_p1: "Platform operations adhere to consumer protection requirements including:",
+    section8_3_3_list: ["Clear terms of service and user agreements", "Transparent fee disclosure", "Dispute resolution procedures", "Escrow protection for all transactions"],
+    section8_4: "8.4 Jurisdictional Restrictions",
+    section8_4_p1: "Token sales and platform access are restricted in certain jurisdictions where regulatory uncertainty or prohibition applies:",
+    section8_table20_title: "Table 20: Jurisdictional Availability",
+    section8_table20_headers: ["Jurisdiction", "Token Sale", "Platform Access", "Notes"],
+    section8_table20_legend: "Legend: ● Available | ◐ Restricted | ○ Not Available",
+    section8_5: "8.5 Governance Framework",
+    section8_5_p1: "While token holders do not have voting rights, Metti Art is committed to transparent governance through:",
+    section8_5_list: [
+      { bold: "Quarterly Reports:", text: " Published financial and operational metrics" },
+      { bold: "Distribution Transparency:", text: " On-chain verification of all profit distributions" },
+      { bold: "Advisory Council:", text: " Industry experts providing strategic guidance" },
+      { bold: "Community Feedback:", text: " Regular surveys and feedback mechanisms for token holders" }
+    ],
     references: "References",
     legalDisclaimer: "Legal Disclaimer",
     disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
@@ -222,51 +621,395 @@ const translations = {
     section2_table3_note: "Lưu ý: SOM đại diện cho Tổng Giá Trị Giao Dịch (GMV); doanh thu nền tảng được tính ở mức 10% GMV (xem Phần 5)",
     section2_4: "2.4 Phân Tích Sâu Phân Khúc Thị Trường: Nhu Cầu, Điểm Đau và Giải Pháp",
     section2_4_intro: "Mỗi phân khúc thị trường có đặc điểm, hành vi người mua và nhu cầu chưa được đáp ứng riêng. Phần này phân tích từng phân khúc riêng lẻ để chứng minh cách khả năng của Metti Art giải quyết các khoảng trống thị trường cụ thể.",
+    // Section 2.4.1 Fine Art
+    section2_4_1_title: "2.4.1 Thị Trường Mỹ Thuật ($65,1 tỷ)",
+    section2_4_1_market_chars: "Đặc Điểm Thị Trường",
+    section2_4_1_market_chars_list: ["Giao dịch giá trị cao ($5.000-$50M+)", "Phụ thuộc nhiều vào tài liệu nguồn gốc", "Bị thống trị bởi các nhà đấu giá và gallery", "Thị trường thứ cấp đang phát triển cho bản in và phiên bản", "28% thâm nhập trực tuyến và đang tăng tốc"],
+    section2_4_1_pain_points: "Điểm Đau Chính",
+    section2_4_1_pain_points_list: ["Chi phí xác thực $500-$5.000 mỗi tác phẩm", "Hàng giả ước tính 20-40% thị trường thứ cấp", "Rào cản gia nhập cao cho nhà sưu tầm mới", "Đầu tư kém thanh khoản với ít lựa chọn thoát", "Định giá không minh bạch với bất đối xứng thông tin"],
+    section2_4_1_solutions: "Cách Metti Art Giải Quyết Phân Khúc Này",
+    section2_4_1_solutions_list: [
+      { bold: "Xác Thực AI:", text: " Xác minh tức thì cho bản in, phiên bản và tác phẩm dưới $100K giảm chi phí xác thực 95%" },
+      { bold: "Sở Hữu Phân Đoạn:", text: " Cho phép đầu tư vào các tác phẩm chất lượng bảo tàng từ $50, dân chủ hóa tiếp cận" },
+      { bold: "Định Giá Minh Bạch:", text: " Dữ liệu bán hàng lịch sử và định giá AI cung cấp bối cảnh thị trường" },
+      { bold: "Thanh Khoản Thị Trường Thứ Cấp:", text: " Sàn giao dịch nền tảng tạo cơ hội thoát không có sẵn qua gallery" }
+    ],
+    // Section 2.4.2 Antiques
+    section2_4_2_title: "2.4.2 Đồ Cổ & Nghệ Thuật Trang Trí ($48,3 tỷ)",
+    section2_4_2_market_chars_list: ["Rất phân mảnh với hơn 50.000 đại lý toàn cầu", "Giá trị giao dịch trung bình $500-$5.000", "Biến thể khu vực mạnh về phong cách và giá trị", "Nhân khẩu học đại lý già (tuổi trung bình 58)", "Chỉ 22% thâm nhập trực tuyến (thấp nhất trong tất cả phân khúc)"],
+    section2_4_2_pain_points_list: ["Nhận dạng đòi hỏi hàng thập kỷ chuyên môn", "Khối lượng bán di sản vượt quá khả năng đại lý cá nhân", "Không có tiêu chuẩn định giá hiệu quả", "Quản lý hàng tồn kho vật lý tốn nhiều công sức", "Người mua trẻ thiếu kiến thức để tham gia tự tin"],
+    section2_4_2_solutions_list: [
+      { bold: "Nhận Dạng AI Ba Tầng:", text: " Phân loại tức thì, xác định niên đại và ước tính giá trị thay thế hơn 20 năm chuyên môn" },
+      { bold: "Đăng Ký Dealer Pro:", text: " Xử lý hàng tồn kho hàng loạt với $49-199/tháng cho phép hiệu quả bán di sản" },
+      { bold: "Dữ Liệu Định Giá So Sánh:", text: " Định giá do AI tạo tham chiếu hơn 15 triệu hồ sơ bán hàng lịch sử" },
+      { bold: "Trải Nghiệm Mobile-First:", text: " Nhận dạng chỉ-và-chụp đưa người mua trẻ vào thị trường" },
+      { bold: "Hệ Thống POS:", text: " Quản lý hàng tồn kho tích hợp kết nối bán hàng trực tuyến và vật lý" }
+    ],
+    // Section 2.4.3 Collectibles
+    section2_4_3_title: "2.4.3 Thị Trường Đồ Sưu Tầm ($42,7 tỷ)",
+    section2_4_3_market_chars_list: ["Bao gồm tiền xu, tem, kỷ vật thể thao, đồ chơi, quân sự", "Phụ thuộc nhiều vào phân loại (CGC, PSA, PCGS)", "Cộng đồng và sở thích mạnh mẽ", "Áp dụng trực tuyến cao nhất ở 45%", "Biến động giá gắn với xu hướng văn hóa đại chúng"],
+    section2_4_3_pain_points_list: ["Dịch vụ phân loại có thời gian chờ 4-12 tuần", "Hàng giả tinh vi và phổ biến", "Danh mục ngách thiếu sàn giao dịch chuyên biệt", "Cộng đồng phân mảnh trên các diễn đàn, nhóm Facebook", "Chi phí lưu trữ và bảo hiểm cho vật phẩm vật lý"],
+    section2_4_3_solutions_list: [
+      { bold: "Đánh Giá Tiền Phân Loại Tức Thì:", text: " AI cung cấp ước tính cấp độ sơ bộ trước khi nộp chính thức tốn kém" },
+      { bold: "Huấn Luyện Theo Danh Mục:", text: " Các mô hình AI riêng cho tiền xu, vật phẩm quân sự, đồ chơi đảm bảo độ chính xác chuyên biệt" },
+      { bold: "Tính Năng Cộng Đồng:", text: " Nhắn tin, đánh giá và diễn đàn hợp nhất cộng đồng nhà sưu tầm phân mảnh" },
+      { bold: "Sở Hữu Phân Đoạn:", text: " Vật phẩm đã phân loại giá trị cao ($10K+) có thể tiếp cận thông qua cổ phần phân đoạn" },
+      { bold: "Định Giá Bảo Hiểm:", text: " Tài liệu do AI tạo được các công ty bảo hiểm lớn chấp nhận" }
+    ],
+    // Section 2.4.4 Vintage Luxury
+    section2_4_4_title: "2.4.4 Hàng Xa Xỉ Vintage ($38,9 tỷ)",
+    section2_4_4_market_chars_list: ["Phân khúc tăng trưởng nhanh nhất với CAGR 11,3%", "Được thúc đẩy bởi bền vững và người mua Gen Z/Millennial", "Túi xách thiết kế, thời trang vintage, phụ kiện", "Phí thương hiệu mạnh (Hermès, Chanel, Louis Vuitton)", "Thâm nhập trực tuyến cao nhất ở 52%"],
+    section2_4_4_pain_points_list: ["Hàng giả ước tính $4,5 tỷ hàng năm trong phân khúc này", "Dịch vụ xác thực tốn $25-75 mỗi món", "Cơ sở dữ liệu xác thực thương hiệu không công khai", "Phân loại tình trạng rất chủ quan", "Biến động giá dựa trên người nổi tiếng quảng bá"],
+    section2_4_4_solutions_list: [
+      { bold: "Module Xác Thực Thương Hiệu Xa Xỉ:", text: " AI chuyên biệt bao phủ 15 thương hiệu lớn với độ chính xác phát hiện hàng giả 89,7% (xem Phần 3.4)" },
+      { bold: "Chi Phí Xác Thực $0,50-2,00:", text: " Giảm hơn 95% so với dịch vụ xác thực truyền thống" },
+      { bold: "Cấp Độ Tình Trạng Tiêu Chuẩn:", text: " Phân loại A-D nhất quán bằng AI loại bỏ đánh giá chủ quan" },
+      { bold: "Định Giá Thời Gian Thực:", text: " Tích hợp với dữ liệu thị trường bán lại cung cấp định giá hiện tại" },
+      { bold: "Điểm Tin Cậy Người Bán:", text: " Lịch sử giao dịch và tỷ lệ xác thực xây dựng niềm tin người mua" }
+    ],
+    // Section 2.4.5 Jewelry & Watches
+    section2_4_5_title: "2.4.5 Trang Sức & Đồng Hồ Đã Qua Sử Dụng ($227 tỷ)",
+    section2_4_5_market_chars_list: ["Phân khúc lớn nhất theo giá trị ở $227 tỷ", "Riêng thị trường bán lại đồng hồ ở $24 tỷ (Rolex, Patek, Audemars Piguet)", "Trang sức di sản chiếm 60% phân khúc", "Nhu cầu đầu tư mạnh cho các món hiếm", "Chỉ 18% trực tuyến do tính chất cần tiếp xúc cao"],
+    section2_4_5_pain_points_list: ["Xác minh đá quý và kim loại đòi hỏi kiểm tra phòng thí nghiệm", "Xác thực đồng hồ phức tạp (bộ máy, mặt số, bộ phận)", "Tỷ lệ gian lận cao trong giao dịch trực tuyến", "Định giá đòi hỏi chuyên môn của chuyên gia đá quý/đồng hồ", "Chi phí vận chuyển và bảo hiểm quá cao cho việc dùng thử"],
+    section2_4_5_solutions_list: [
+      { bold: "AI Xác Thực Đồng Hồ:", text: " Xác minh số tham chiếu, xác thực mặt số, khớp vỏ/dây cho hơn 150 mẫu đồng hồ" },
+      { bold: "Phân Tích Hình Ảnh Trang Sức:", text: " Nhận dạng kiểu cắt đá, phong cách khung và dấu hiệu từ ảnh" },
+      { bold: "Bảo Vệ Ký Quỹ:", text: " Tiền được giữ cho đến khi người mua xác minh giảm rủi ro gian lận" },
+      { bold: "Đồng Hồ Xa Xỉ Phân Đoạn:", text: " Các món Rolex, Patek hiếm có sẵn cho đầu tư phân đoạn" },
+      { bold: "Chương Trình Chứng Nhận Người Bán:", text: " Đại lý đã xác minh với hồ sơ theo dõi giảm lo lắng người mua" }
+    ],
+    // Section 2 Table 4 and additional content
+    section2_table4_title: "Bảng 4: Tóm Tắt Cơ Hội Phân Khúc",
+    section2_table4_headers: ["Phân Khúc", "Quy Mô", "CAGR", "Giải Pháp Metti Art Chính", "Điểm Khác Biệt Chính"],
+    section2_table4_fine_art: ["Mỹ Thuật", "$65,1 tỷ", "7,2%", "Sở hữu phân đoạn, xác thực AI", "Giảm chi phí 95% so với xác thực truyền thống"],
+    section2_table4_antiques: ["Đồ Cổ", "$48,3 tỷ", "4,8%", "Nhận dạng AI ba tầng", "Thay thế hơn 20 năm chuyên môn đại lý"],
+    section2_table4_collectibles: ["Đồ Sưu Tầm", "$42,7 tỷ", "8,1%", "AI phân loại theo danh mục", "Tiền phân loại tức thì so với chờ 4-12 tuần"],
+    section2_table4_luxury: ["Xa Xỉ Vintage", "$38,9 tỷ", "11,3%", "Module xác thực xa xỉ", "Độ chính xác phát hiện hàng giả 89,7%"],
+    section2_table4_jewelry: ["Trang Sức/Đồng Hồ", "$227 tỷ", "5,4%", "Phân tích hình ảnh + ký quỹ", "Bảo vệ gian lận cho vật phẩm giá trị cao"],
+    // Section 2.5
+    section2_5_title: "2.5 Tại Sao Các Nền Tảng Hiện Tại Thất Bại Với Những Thị Trường Này",
+    section2_5_intro: "Các bên tham gia thị trường hiện tại—từ eBay đến các nhà đấu giá chuyên biệt—không giải quyết được các thách thức cơ bản của thị trường đồ cổ vì mô hình kinh doanh của họ không được thiết kế xung quanh xác thực và cung cấp chuyên môn:",
+    section2_5_table_title: "Bảng 5: Phân Tích Bối Cảnh Cạnh Tranh",
+    section2_5_table_headers: ["Nền Tảng", "Vấn Đề Cốt Lõi", "Tại Sao Tồn Tại", "Lợi Thế Metti Art"],
+    section2_5_ebay: ["eBay", "Không xác thực; người mua tự chịu rủi ro", "Sàn giao dịch tổng hợp; không có chuyên môn", "AI xác thực mọi danh sách"],
+    section2_5_etsy: ["Etsy", "Vintage lẫn với hàng tái sản xuất", "Người bán tự phân loại", "AI phân biệt hàng thật với hàng tái sản xuất"],
+    section2_5_1stdibs: ["1stDibs", "Phí cao (25%+); chỉ người bán chọn lọc", "Định vị cao cấp đòi hỏi lợi nhuận", "Phí 10% với chất lượng được AI xác minh"],
+    section2_5_ruby_lane: ["Ruby Lane", "UX lỗi thời; không xác thực", "Nền tảng cũ kháng cự thay đổi", "UX hiện đại với AI tích hợp"],
+    section2_5_christies: ["Christie's", "Ngưỡng giá trị tối thiểu ($5K+)", "Cấu trúc chi phí đòi hỏi lợi nhuận cao", "Không có tối thiểu; AI mở rộng đến mọi giá trị"],
+    section2_5_local: ["Cửa Hàng Địa Phương", "Không có hiện diện trực tuyến; phạm vi hạn chế", "Thiếu chuyên môn công nghệ", "POS chìa khóa trao tay + sàn giao dịch trực tuyến"],
+    section2_5_insight: "Nhận Định Chiến Lược:",
+    section2_5_insight_text: "Thị trường đồ cổ vẫn phân mảnh chính xác vì không có nền tảng nào giải quyết được vấn đề xác thực và chuyên môn ở quy mô lớn. Các bên truyền thống hoặc tính phí cao cấp loại trừ hầu hết các món hàng, hoặc họ đã bỏ hoàn toàn xác thực và chuyển rủi ro cho người mua. Metti Art là nền tảng đầu tiên làm cho xác thực cấp chuyên gia có thể tiếp cận với giá hàng hóa.",
+    // Section 2.6
+    section2_6_title: "2.6 Vấn Đề Người Dùng: Tại Sao Người Ta Không Bán (Và Cách Chúng Tôi Khắc Phục)",
+    section2_6_intro: "Dựa trên nghiên cứu của chúng tôi với 47 đại lý đồ cổ và hơn 200 người bán cá nhân, rào cản #1 để tham gia thị trường không phải là thiếu nhu cầu—mà là ma sát trong việc nhận dạng, định giá và đăng tin các món hàng để bán.",
+    section2_6_barrier_title: "Vấn Đề Hiện Trạng",
+    section2_6_barrier_list: ["Hầu hết mọi người không biết họ có gì", "Nhận dạng truyền thống đòi hỏi chuyên gia tốn kém", "Đăng tin một món mất 15-30 phút nghiên cứu", "Định giá đòi hỏi nghiên cứu thị trường hoặc đoán", "Quản lý hàng tồn kho không tồn tại hoặc phân mảnh"],
+    section2_6_solution_title: "Sự Khác Biệt Metti Art",
+    section2_6_solution_list: [
+      { bold: "Chụp và Biết:", text: " Chụp ảnh, nhận nhận dạng tức thì" },
+      { bold: "Chuyên Gia Trong Túi:", text: " AI thay thế hàng thập kỷ kiến thức chuyên môn" },
+      { bold: "Xác Thực Tích Hợp:", text: " Mọi món đều được xác minh như một phần của quy trình" },
+      { bold: "Định Giá Dựa Trên Dữ Liệu:", text: " AI đề xuất giá dựa trên hơn 15 triệu hồ sơ bán hàng" },
+      { bold: "Hệ Thống Thống Nhất:", text: " Hàng tồn kho, bán hàng và POS trong một nền tảng" }
+    ],
+    section2_6_network_effect: "Hiệu ứng mạng khuếch đại lợi thế này: khi nhiều người dùng tải lên các món để nhận dạng, mô hình AI của chúng tôi cải thiện. Khi AI cải thiện, độ chính xác nhận dạng tăng. Độ chính xác cao hơn thu hút nhiều người dùng hơn. Điều này tạo ra một vòng xoay tích cực mà đối thủ không thể dễ dàng sao chép—họ sẽ cần xây dựng cả cơ sở hạ tầng AI và cơ sở người dùng đồng thời.",
+    section2_6_virtuous_cycle: "vòng xoay tích cực",
+    // Section 2.7
+    section2_7_title: "2.7 Hành Trình Liền Mạch: Từ Ảnh Đến Bán Trong Dưới 60 Giây",
+    section2_7_intro: "Nguyên tắc cơ bản của thiết kế Metti Art là tích hợp AI phải loại bỏ mọi điểm ma sát giữa việc khám phá những gì bạn có và kiếm tiền từ nó. Các nền tảng truyền thống coi nhận dạng, quản lý hàng tồn kho và bán hàng là các quy trình riêng biệt. Metti Art thống nhất chúng thành một hành trình liền mạch.",
+    section2_7_ai_principle: "tích hợp AI phải loại bỏ mọi điểm ma sát",
+    section2_7_promise_title: "Lời Hứa Metti Art: Ba Bước, Mọi Nơi",
+    section2_7_step1_number: "1",
+    section2_7_step1_title: "NHẬN DẠNG",
+    section2_7_step1_desc: "Hướng điện thoại vào bất kỳ đồ cổ, sưu tầm hoặc vật phẩm xa xỉ nào—ở bất cứ đâu trên thế giới. Tại buổi bán di sản, trong tầng gác, tại chợ trời, trong cửa hàng. AI ngay lập tức cho bạn biết bạn đang nhìn gì.",
+    section2_7_step2_number: "2",
+    section2_7_step2_title: "XÁC THỰC & ĐỊNH GIÁ",
+    section2_7_step2_desc: "Trong vài giây, nhận trạng thái xác thực, mô tả chi tiết, bối cảnh lịch sử và phạm vi giá đề xuất dựa trên hơn 15 triệu hồ sơ bán hàng. Biết chính xác giá trị trước khi mua, bán hoặc bảo hiểm.",
+    section2_7_step3_number: "3",
+    section2_7_step3_title: "THÊM VÀO BẤT CỨ ĐÂU",
+    section2_7_step3_desc: "Một chạm thêm món vào điểm đến bạn chọn: nhà đấu giá công khai, kho cá nhân riêng tư, hoặc kho hàng cửa hàng đại lý—nơi nó ngay lập tức có sẵn thông qua hệ thống POS tích hợp.",
+    section2_7_promise_footer: "Không cần chuyên môn. Không có dịch vụ xác thực riêng. Không nhập dữ liệu thủ công. AI làm việc—bạn đưa ra quyết định.",
+    section2_7_figure3_title: "Hình 3: Quy Trình Hành Trình Người Dùng",
+    // Section 2.7.1
+    section2_7_1_title: "2.7.1 Quản Lý Hàng Tồn Kho Cho Mọi Loại Người Dùng",
+    section2_7_1_intro: "Metti Art cung cấp trải nghiệm quản lý hàng tồn kho khác biệt dựa trên nhu cầu người dùng:",
+    section2_7_1_table_headers: ["Loại Người Dùng", "Tính Năng Hàng Tồn Kho", "Lợi Ích Chính"],
+    section2_7_1_collector: ["Nhà Sưu Tầm Cá Nhân", "Danh mục cá nhân, theo dõi giá trị, tài liệu bảo hiểm, danh mục chia sẻ được, trạng thái \"Có Sẵn Theo Yêu Cầu\"", "Trưng bày bộ sưu tập cho nhà sưu tầm khác, nhận đề nghị mà không đăng công khai"],
+    section2_7_1_casual: ["Người Bán Thường", "Hàng tồn kho đơn giản, đăng tin một chạm, định giá AI đề xuất, lịch sử giao dịch", "Bán các món thỉnh thoảng mà không học hệ thống phức tạp"],
+    section2_7_1_dealer: ["Đại Lý Đồ Cổ", "Quản lý hàng tồn kho cửa hàng, nhập hàng loạt, tích hợp POS, theo dõi chi phí, lợi nhuận", "Kết nối bán hàng trực tuyến và trực tiếp với hàng tồn kho thống nhất"],
+    section2_7_1_estate: ["Chuyên Gia Di Sản", "Xử lý hàng loạt, phân loại nhanh, báo cáo định giá, quản lý đa khách hàng", "Xử lý toàn bộ di sản trong vài giờ thay vì vài tuần"],
+    // Section 2.7.2
+    section2_7_2_title: "2.7.2 Bộ Sưu Tập Cá Nhân: Thị Trường Ẩn",
+    section2_7_2_intro: "Một cơ hội chưa được khai thác đáng kể tồn tại trong các bộ sưu tập cá nhân vô hình với thị trường. Các nhà sưu tầm nghiêm túc tích lũy danh mục đầu tư trị giá hàng trăm nghìn đến hàng triệu đô la, nhưng những món này không thể khám phá vì chủ sở hữu không có cách dễ dàng để lập danh mục, định giá hoặc tiết lộ có chọn lọc. Metti Art mở khóa hàng tồn kho ẩn này:",
+    section2_7_2_features: [
+      { bold: "Khả Năng Hiển Thị Danh Mục (Tùy Chọn):", text: " Nhà sưu tầm có thể chọn làm cho bộ sưu tập đã lập danh mục hiển thị với nhà sưu tầm đã xác minh khác mà không đăng bán chính thức" },
+      { bold: "Trạng Thái \"Có Sẵn Theo Yêu Cầu\":", text: " Các món được đánh dấu có thể có sẵn tạo nút yêu cầu, cho phép người mua quan tâm liên hệ mà không cam kết đăng công khai" },
+      { bold: "Khớp Danh Sách Mong Muốn:", text: " Người mua có thể tạo danh sách mong muốn các món họ tìm kiếm. Nền tảng tự động thông báo khi các món phù hợp xuất hiện—không chỉ trong danh sách công khai, mà còn trong bộ sưu tập cá nhân đánh dấu \"Có Sẵn Theo Yêu Cầu\"" },
+      { bold: "Khả Năng Khám Phá Mở Rộng:", text: " Người dùng tìm kiếm các món cụ thể thấy kết quả từ danh sách đấu giá công khai VÀ bộ sưu tập cá nhân, tăng đáng kể khả năng tìm thấy các món hiếm" }
+    ],
+    section2_7_2_market_impact: "Tác Động Thị Trường:",
+    section2_7_2_market_impact_text: " Ước tính ngành cho thấy bộ sưu tập cá nhân đại diện cho 3-5 lần giá trị của các món được đăng tích cực trên sàn giao dịch công khai. Bằng cách cung cấp công cụ cho nhà sưu tầm lập danh mục và tiết lộ có chọn lọc tài sản của họ, Metti Art tiếp cận hàng tồn kho mà không đối thủ nào có thể đạt được—vì nó chưa bao giờ được đăng ở bất cứ đâu trước đây.",
+    // Section 2.7.3
+    section2_7_3_title: "2.7.3 Tích Hợp Điểm Bán Hàng (POS)",
+    section2_7_3_intro: "Đối với đại lý có địa điểm vật lý, hệ thống POS tích hợp kết nối bán hàng trực tuyến và ngoại tuyến:",
+    section2_7_3_features: [
+      { bold: "Hàng Tồn Kho Thống Nhất:", text: " Các món được lập danh mục để bán trực tuyến xuất hiện trong POS; các món bán trực tiếp tự động gỡ khỏi trực tuyến" },
+      { bold: "Nhận Dạng Tại Cửa Hàng:", text: " Sử dụng ứng dụng di động để nhận dạng các món do khách hàng mang đến, cung cấp định giá tức thì và đưa ra đề nghị mua" },
+      { bold: "Hỗ Trợ Đa Thanh Toán:", text: " Thanh toán tiền mặt, thẻ và kỹ thuật số được xử lý qua nền tảng" },
+      { bold: "Tạo Hóa Đơn:", text: " Hóa đơn chuyên nghiệp với chứng chỉ xác thực và tài liệu món hàng" },
+      { bold: "Phân Tích Bán Hàng:", text: " Theo dõi hiệu suất tại cửa hàng so với trực tuyến, xác định danh mục bán chạy, tối ưu hóa giá" }
+    ],
+    // Section 2.8
+    section2_8_title: "2.8 Chiến Lược Gia Nhập Thị Trường",
+    section2_8_intro: "Chiến lược tiếp cận thị trường của chúng tôi ưu tiên các phân khúc giá trị cao, ít được phục vụ nơi xác thực AI mang lại sự khác biệt tối đa:",
+    section2_8_phases: [
+      { bold: "Giai Đoạn 1 (Tháng 1-12):", text: " Đại lý đồ cổ tại Hoa Kỳ và Đông Nam Á—thị trường phân mảnh với áp dụng công nghệ hạn chế và chi phí xác thực cao" },
+      { bold: "Giai Đoạn 2 (Tháng 12-24):", text: " Mở rộng sang thị trường Châu Âu (Anh, Pháp, Đức) với truyền thống giao dịch đồ cổ lâu đời" },
+      { bold: "Giai Đoạn 3 (Tháng 24-36):", text: " Gia nhập thị trường Bắc Mỹ tập trung vào bán di sản và cộng đồng nhà sưu tầm" }
+    ],
     // Section 3 translations
     section3_1: "3.1 Tổng Quan Kiến Trúc Hệ Thống",
     section3_1_p1: "Nền tảng Metti Art sử dụng kiến trúc microservices được thiết kế cho khả năng mở rộng ngang, chịu lỗi và triển khai tính năng nhanh chóng. Hệ thống bao gồm bốn hệ thống con chính:",
     section3_table4_title: "Bảng 4: Kiến Trúc Quy Trình AI",
     section3_2: "3.2 Chỉ Số Hiệu Suất Hệ Thống",
-    section3_table5_title: "Bảng 5: Tiêu Chuẩn Hiệu Suất Hệ Thống AI",
     section3_3: "3.3 Kiến Trúc Dữ Liệu",
     section3_3_p1: "Nền tảng sử dụng kiến trúc dữ liệu lai kết hợp cơ sở dữ liệu quan hệ cho dữ liệu giao dịch với cơ sở dữ liệu vector cho các hoạt động liên quan đến AI:",
+    // Section 3 detailed translations
+    section3_subsystem1: "Quy Trình Xác Thực:",
+    section3_subsystem1_desc: "Xử lý AI đa tầng với cơ chế dự phòng tự động",
+    section3_subsystem2: "Động Cơ Thị Trường:",
+    section3_subsystem2_desc: "Xử lý giao dịch, quản lý ký quỹ và tích hợp thanh toán",
+    section3_subsystem3: "Module Sở Hữu Phân Đoạn:",
+    section3_subsystem3_desc: "Đúc token, theo dõi quyền sở hữu và phân phối cổ tức",
+    section3_subsystem4: "Lớp Giao Diện Người Dùng:",
+    section3_subsystem4_desc: "Ứng dụng web và di động qua React/Capacitor",
+    section3_2_title: "3.2 Hệ Thống Nhận Dạng AI Ba Tầng",
+    section3_2_p1: "Đổi mới cốt lõi của Metti Art là quy trình nhận dạng AI xếp tầng, được thiết kế để tối đa hóa độ chính xác trong khi giảm thiểu độ trễ và chi phí tính toán. Mỗi tầng phục vụ một chức năng cụ thể với leo thang tự động khi ngưỡng tin cậy không được đáp ứng.",
+    section3_figure1_title: "Hình 1: Luồng Quy Trình Nhận Dạng AI",
+    section3_3_title: "3.3 Huấn Luyện Mô Hình và Chỉ Số Độ Chính Xác",
+    section3_3_training_p1: "Mô hình phân loại Tầng 1 được huấn luyện trên bộ dữ liệu độc quyền bao gồm hơn 847.000 hình ảnh được gắn nhãn trên 156 danh mục chính và 2.340 danh mục phụ. Dữ liệu huấn luyện được lấy từ:",
+    section3_3_training_list: ["Bộ sưu tập Smithsonian Open Access (127.000 hình ảnh)", "Kho lưu trữ nhà đấu giá đối tác (340.000 hình ảnh)", "Các món do người dùng đóng góp với xác thực chuyên gia (380.000 hình ảnh)"],
+    section3_table5_title: "Bảng 5: Chỉ Số Hiệu Suất Hệ Thống AI",
+    section3_table5_headers: ["Chỉ Số", "Tầng 1", "Tầng 2", "Tầng 3", "Kết Hợp"],
+    section3_table5_metric1: "Độ Chính Xác Danh Mục",
+    section3_table5_metric2: "Độ Chính Xác Thời Đại/Giai Đoạn",
+    section3_table5_metric3: "Độ Chính Xác Định Giá (±20%)",
+    section3_table5_metric4: "Độ Trễ Trung Bình",
+    section3_table5_metric5: "Chi Phí Mỗi Truy Vấn",
+    section3_table5_note: "Lưu ý: Các chỉ số kết hợp đại diện cho trung bình có trọng số dựa trên việc sử dụng quy trình thực tế (72% chỉ Tầng 1, 28% toàn bộ quy trình)",
+    section3_4_title: "3.4 Module Xác Thực Thương Hiệu Xa Xỉ: Vấn Đề Hàng Giả 4,5 Tỷ Đô La",
+    section3_4_p1: "Hàng xa xỉ giả đại diện cho một trong những mối đe dọa đáng kể nhất đối với thị trường thứ cấp, với OECD ước tính 4,5 tỷ đô la hàng thiết kế giả gia nhập hệ sinh thái bán lại hàng năm. Module Xác Thực Thương Hiệu Xa Xỉ của Metti Art cung cấp phát hiện hàng giả được hỗ trợ bởi AI chuyên biệt trên 15 thương hiệu xa xỉ lớn, đạt độ chính xác phát hiện 89,7%—tương đương với các chuyên gia xác thực con người.",
+    section3_4_1_title: "3.4.1 Thách Thức Hàng Giả",
+    section3_4_1_intro: "Các dịch vụ xác thực truyền thống đối mặt với ba hạn chế quan trọng mà phương pháp AI của chúng tôi giải quyết:",
+    section3_4_1_list: [
+      { bold: "Chi Phí:", text: " Xác thực bởi con người tốn $25-75 mỗi món, không khả thi cho các món dưới $500" },
+      { bold: "Tốc Độ:", text: " Thời gian xử lý 3-7 ngày cho dịch vụ gửi qua bưu điện, không tương thích với giao dịch thị trường tức thì" },
+      { bold: "Khả Năng Mở Rộng:", text: " Thiếu hụt toàn cầu các chuyên gia xác thực có trình độ giới hạn năng lực thị trường" }
+    ],
+    section3_table5a_title: "Bảng 5a: Phạm Vi và Độ Chính Xác Thương Hiệu Xa Xỉ",
+    section3_table5a_headers: ["Thương Hiệu", "Danh Mục", "Độ Chính Xác Phát Hiện", "Hình Ảnh Huấn Luyện", "Điểm Xác Thực Chính"],
+    section3_table5a_weighted: "TRUNG BÌNH CÓ TRỌNG SỐ",
+    section3_table5a_all_categories: "Tất Cả Danh Mục",
+    section3_table5a_combined: "Độ chính xác phát hiện kết hợp",
+    section3_4_2_title: "3.4.2 Cách AI Xác Thực Hoạt Động",
+    section3_4_2_p1: "Không giống như phân loại hình ảnh mục đích chung, xác thực thương hiệu xa xỉ đòi hỏi phân tích các chi tiết cấp vi mô phân biệt các món chính hãng với hàng giả. Hệ thống của chúng tôi sử dụng phương pháp chuyên biệt:",
+    section3_figure2_title: "Hình 2: Quy Trình Xác Thực Thương Hiệu Xa Xỉ",
+    section3_4_3_title: "3.4.3 Dữ Liệu Huấn Luyện và Phát Triển Mô Hình",
+    section3_4_3_p1: "Các mô hình xác thực của chúng tôi được huấn luyện trên bộ dữ liệu được tuyển chọn cẩn thận kết hợp các ví dụ chính hãng và hàng giả:",
+    section3_table5b_headers: ["Nguồn Dữ Liệu", "Hình Ảnh", "Phương Pháp Xác Minh"],
+    section3_table5b_source1: "Dịch Vụ Xác Thực Đối Tác",
+    section3_table5b_method1: "Các món chính hãng được chuyên gia xác minh",
+    section3_table5b_source2: "Mua Từ Cửa Hàng Thương Hiệu",
+    section3_table5b_method2: "Biên lai mua trực tiếp",
+    section3_table5b_source3: "Kho Lưu Trữ Nhà Đấu Giá",
+    section3_table5b_method3: "Hồ sơ xác thực ký gửi",
+    section3_table5b_source4: "Hàng Giả Được Xác Nhận (Tịch Thu Hải Quan)",
+    section3_table5b_method4: "Hồ sơ tịch thu của chính phủ",
+    section3_table5b_source5: "Mua Hàng Giả Đã Biết (Nghiên Cứu)",
+    section3_table5b_method5: "Mua từ các nguồn hàng giả đã biết",
+    section3_4_4_title: "3.4.4 Tác Động Kinh Tế và Đề Xuất Giá Trị",
+    section3_4_4_p1: "Module Xác Thực Thương Hiệu Xa Xỉ tạo ra giá trị đáng kể cho cả người mua và người bán trên thị trường xa xỉ thứ cấp:",
+    section3_4_4_list: [
+      { bold: "Giảm Chi Phí:", text: " $0,50-2,00 mỗi lần xác thực so với $25-75 cho dịch vụ con người (tiết kiệm hơn 95%)" },
+      { bold: "Tốc Độ:", text: " Kết quả 3-8 giây so với thời gian xử lý 3-7 ngày" },
+      { bold: "Khả Năng Mở Rộng:", text: " Xác thực đồng thời không giới hạn so với hạn chế năng lực con người" },
+      { bold: "Ngăn Chặn Gian Lận:", text: " Ước tính $450.000 hàng giả bị chặn trong Năm 1 (1% thị trường $4,5 tỷ với 1% thâm nhập)" },
+      { bold: "Niềm Tin Người Mua:", text: " Chứng chỉ xác thực tăng tỷ lệ hoàn thành giao dịch 34% (dựa trên nghiên cứu ngành)" }
+    ],
     // Section 4 translations
     section4_1: "4.1 Cấu Trúc Token",
     section4_1_p1: "Token Metti Art (MAT) đại diện cho quyền chia sẻ lợi nhuận trong doanh thu nền tảng, được cấu trúc để tuân thủ các quy định chứng khoán hiện hành trong khi cung cấp sự tham gia có ý nghĩa cho nhà đầu tư.",
     section4_table6_title: "Bảng 6: Phân Phối và Cung Token",
+    section4_table6_headers: ["Phân Bổ", "Token", "%", "Ghi Chú"],
+    section4_table6_row1: ["Bán Công Khai", "1.000.000", "15,0%", "Ba vòng với giá tăng dần"],
+    section4_table6_row2: ["Dự Trữ Nền Tảng", "2.666.667", "40,0%", "Phát triển tương lai, đối tác"],
+    section4_table6_row3: ["Đội Ngũ & Cố Vấn", "1.500.000", "22,5%", "Vesting 4 năm, cliff 1 năm"],
+    section4_table6_row4: ["Phần Thưởng Cộng Đồng", "1.000.000", "15,0%", "Khuyến khích người dùng, giới thiệu"],
+    section4_table6_row5: ["Pool Thanh Khoản", "500.000", "7,5%", "Tạo lập thị trường, sàn giao dịch"],
+    section4_table6_row6: ["Tổng Cung", "6.666.667", "100,0%", "Cung cố định (không đúc thêm)"],
     section4_2: "4.2 Các Vòng Bán Token",
+    section4_2_p1: "Đợt bán token công khai được cấu trúc qua ba vòng với giá tăng dần, thưởng cho những người tham gia sớm trong khi đảm bảo phân phối rộng rãi:",
     section4_table7_title: "Bảng 7: Các Vòng Bán Token",
+    section4_table7_headers: ["Vòng", "Giá/Token", "Token", "Số Tiền Huy Động", "Tích Lũy"],
+    section4_table7_row1: ["Vòng 1 (Seed)", "$0,60", "333.333", "$200.000", "$200.000"],
+    section4_table7_row2: ["Vòng 2 (Private)", "$1,00", "333.333", "$333.333", "$533.333"],
+    section4_table7_row3: ["Vòng 3 (Public)", "$1,40", "333.334", "$466.667", "$1.000.000"],
+    section4_table7_total: ["Tổng", "$1,00 TB", "1.000.000", "$1.000.000", "$1.000.000"],
     section4_3: "4.3 Sử Dụng Quỹ Huy Động",
+    section4_3_intro: "$1.000.000 huy động thông qua đợt bán token đại diện cho vốn giai đoạn seed được thiết kế để đạt product-market fit và tạo doanh thu ban đầu trong vòng 18 tháng. Chiến lược phân bổ của chúng tôi ưu tiên phát triển công nghệ trong khi đảm bảo đủ runway cho việc gia nhập thị trường và bền vững hoạt động. Mỗi hạng mục phân bổ được cấu trúc cẩn thận dựa trên các tiêu chuẩn startup tương đương và yêu cầu hoạt động cụ thể của chúng tôi.",
     section4_table8_title: "Bảng 8: Tóm Tắt Phân Bổ Vốn",
+    section4_table8_headers: ["Hạng Mục", "Phân Bổ", "Số Tiền", "Cơ Sở Chiến Lược"],
+    section4_table8_row1: ["Phát Triển Sản Phẩm", "40%", "$400.000", "Nền tảng cốt lõi, hệ thống AI, ứng dụng di động"],
+    section4_table8_row2: ["Marketing & Tăng Trưởng", "25%", "$250.000", "Thu hút người dùng, xây dựng thương hiệu, đối tác"],
+    section4_table8_row3: ["Vận Hành", "20%", "$200.000", "Lương đội ngũ, pháp lý, tuân thủ"],
+    section4_table8_row4: ["Quỹ Dự Trữ", "15%", "$150.000", "Vốn lưu động, dự phòng, cơ hội"],
+    section4_3_1: "4.3.1 Phát Triển Sản Phẩm: $400.000 (40%)",
+    section4_3_1_why: "Tại Sao 40%:",
+    section4_3_1_p1: "Là nền tảng công nghệ đầu tiên, lợi thế cạnh tranh của chúng tôi hoàn toàn đến từ khả năng AI và trải nghiệm người dùng. Tiêu chuẩn ngành cho các startup công nghệ giai đoạn seed phân bổ 35-50% cho phát triển sản phẩm. Chúng tôi định vị ở 40% để đảm bảo công nghệ vững chắc trong khi duy trì đầu tư tăng trưởng cân bằng.",
+    section4_table8a_title: "Bảng 8a: Chi Tiết Phát Triển Sản Phẩm",
+    section4_table8a_headers: ["Hạng Mục", "Số Tiền", "Mục Đích Cụ Thể"],
+    section4_table8a_row1: ["Đội Ngũ Kỹ Thuật (18 tháng)", "$220.000", "2-3 lập trình viên full-stack, 1 lập trình viên mobile, hỗ trợ contractor cho giai đoạn cao điểm"],
+    section4_table8a_row2: ["Phát Triển AI/ML", "$85.000", "Compute huấn luyện mô hình (Nyckel credits), chi phí API GPT-4, thu thập và gắn nhãn dataset, contractor kỹ sư ML"],
+    section4_table8a_row3: ["Hạ Tầng & Hosting", "$55.000", "Cloud hosting (AWS/Replit), CDN, database, lưu trữ hình ảnh, chứng chỉ bảo mật, công cụ giám sát"],
+    section4_table8a_row4: ["Dịch Vụ Bên Thứ Ba", "$40.000", "Thiết lập xử lý thanh toán (Stripe), dịch vụ email, phân tích, kiểm toán bảo mật, tài khoản nhà phát triển Apple/Google"],
+    section4_3_2: "4.3.2 Marketing & Tăng Trưởng: $250.000 (25%)",
+    section4_3_2_why: "Tại Sao 25%:",
+    section4_3_2_p1: "Các doanh nghiệp marketplace đòi hỏi đầu tư marketing đáng kể để đạt được hiệu ứng mạng. Nghiên cứu từ Andreessen Horowitz cho thấy các startup marketplace thành công phân bổ 20-30% cho thu hút khách hàng trong giai đoạn đầu. Phân bổ 25% của chúng tôi cân bằng thu hút người dùng tích cực với hiệu quả vốn.",
+    section4_table8b_title: "Bảng 8b: Chi Tiết Marketing & Tăng Trưởng",
+    section4_table8b_row1: ["Marketing Số", "$100.000", "Google Ads, chiến dịch Facebook/Instagram, SEO, content marketing, hợp tác influencer trong cộng đồng đồ cổ"],
+    section4_table8b_row2: ["Phát Triển Đối Tác", "$60.000", "Tham gia triển lãm (Antique Roadshow, Vegas Antique Arms), xây dựng mạng lưới đại lý, đối tác nhà đấu giá"],
+    section4_table8b_row3: ["Phát Triển Thương Hiệu", "$45.000", "Xây dựng thương hiệu chuyên nghiệp, sản xuất video, chụp ảnh, viết nội dung web, phân phối thông cáo báo chí"],
+    section4_table8b_row4: ["Khuyến Khích Người Dùng", "$45.000", "Thưởng giới thiệu, khuyến mãi giảm hoa hồng cho người bán sớm, khuyến khích onboard đại lý"],
+    section4_3_3: "4.3.3 Vận Hành: $200.000 (20%)",
+    section4_3_3_why: "Tại Sao 20%:",
+    section4_3_3_p1: "Chi phí vận hành được giữ tinh gọn thông qua hoạt động remote-first và sử dụng chiến lược contractor. Phân bổ này bao gồm các chức năng kinh doanh thiết yếu bao gồm tuân thủ pháp lý (quan trọng cho các đợt phát hành token), quản lý tài chính và cơ sở hạ tầng hỗ trợ khách hàng.",
+    section4_table8c_title: "Bảng 8c: Chi Tiết Vận Hành",
+    section4_table8c_row1: ["Pháp Lý & Tuân Thủ", "$75.000", "Ý kiến pháp lý token (đa khu vực pháp lý), điều khoản dịch vụ, chính sách quyền riêng tư, thiết lập tuân thủ AML/KYC, cố vấn pháp lý liên tục"],
+    section4_table8c_row2: ["Chi Phí Đội Ngũ", "$65.000", "Bổ sung lương CEO/founder (18 tháng), quản lý vận hành, dịch vụ kế toán/sổ sách"],
+    section4_table8c_row3: ["Hỗ Trợ Khách Hàng", "$35.000", "Phần mềm help desk, nhân viên hỗ trợ bán thời gian, phát triển knowledge base, đào tạo giải quyết tranh chấp"],
+    section4_table8c_row4: ["Hành Chính", "$25.000", "Bảo hiểm doanh nghiệp, phần mềm kế toán, đăng ký công ty, văn phòng phẩm, đi lại cho các cuộc họp quan trọng"],
+    section4_3_4: "4.3.4 Quỹ Dự Trữ: $150.000 (15%)",
+    section4_3_4_why: "Tại Sao 15%:",
+    section4_3_4_p1: "Duy trì quỹ dự trữ là thiết yếu cho sự bền vững của startup. Quỹ này cung cấp 3-4 tháng runway hoạt động trong các kịch bản khẩn cấp, cho phép phản ứng cơ hội với điều kiện thị trường, và cung cấp đệm cho các chi phí không lường trước. Thực tiễn tốt nhất trong ngành khuyến nghị dự trữ 10-20% cho các công ty giai đoạn seed.",
+    section4_3_4_list: [
+      { bold: "Runway Khẩn Cấp:", text: " $80.000 — Bao gồm 3+ tháng hoạt động cốt lõi nếu mục tiêu doanh thu bị trì hoãn" },
+      { bold: "Quỹ Cơ Hội:", text: " $40.000 — Đối tác chiến lược, mua lại tài sản đối thủ, hoặc cơ hội mở rộng thị trường" },
+      { bold: "Đệm Dự Phòng:", text: " $30.000 — Vấn đề pháp lý không lường trước, sự cố bảo mật, hoặc yêu cầu tuân thủ quy định" }
+    ],
+    section4_3_5: "4.3.5 Cơ Sở Hiệu Quả Vốn",
+    section4_3_5_p1: "Chiến lược phân bổ của chúng tôi được thiết kế xung quanh nguyên tắc hiệu quả vốn—tối đa hóa sản lượng trên mỗi đồng đầu tư. Các biện pháp hiệu quả chính bao gồm:",
+    section4_3_5_list: [
+      { bold: "Hoạt động remote-first:", text: " Không có chi phí thuê văn phòng; đội ngũ phân tán trên khắp Hoa Kỳ và Việt Nam để tối ưu hóa chi phí" },
+      { bold: "Linh hoạt contractor:", text: " Đội ngũ kỹ thuật được bổ sung với contractor trong giai đoạn phát triển cao điểm, giảm chi phí cố định" },
+      { bold: "Công nghệ hiện có:", text: " Xây dựng trên các framework đã được chứng minh (React, Node.js) với các API AI đã thiết lập thay vì xây dựng từ đầu" },
+      { bold: "Tập trung tạo doanh thu:", text: " Chi tiêu marketing được cấu trúc để tạo doanh thu trong vòng 6 tháng, tạo vòng lặp tăng trưởng tự duy trì" }
+    ],
     section4_4: "4.4 Dự Báo Tài Chính",
+    section4_4_p1: "Các dự báo sau dựa trên kịch bản thâm nhập thị trường cơ sở của chúng tôi (0,10% SAM) và giả định tỷ lệ doanh thu thận trọng phù hợp với tiêu chuẩn ngành:",
     section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
+    section4_table9_headers: ["Chỉ Số", "Năm 1", "Năm 2", "Năm 3", "Năm 4", "Năm 5"],
     section4_table9_note: "Lưu ý: Dự báo là ước tính và kết quả thực tế có thể khác biệt đáng kể. Xem Yếu Tố Rủi Ro (Phần 6).",
     section4_5: "4.5 Phân Tích Lợi Nhuận Chủ Sở Hữu Token",
     section4_5_p1: "Dựa trên các dự báo trên, chúng tôi có thể mô hình hóa lợi nhuận dự kiến cho chủ sở hữu token qua ba vòng bán:",
     section4_table10_title: "Bảng 10: Lợi Nhuận Dự Kiến Chủ Sở Hữu Token (Mỗi 1.000 Token)",
+    section4_table10_headers: ["Vòng", "Đầu Tư", "Lợi Nhuận Năm 3", "Lợi Nhuận Năm 5", "Tích Lũy 5 Năm"],
     section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 6.666.667 token) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
     // Section 5 translations
     section5_1: "5.1 Phân Tích Nguồn Doanh Thu: Tại Sao Những Con Số Này Hợp Lý",
     section5_1_p1: "Nền tảng Metti Art tạo doanh thu thông qua sáu cơ chế riêng biệt, mỗi cơ chế được thiết kế để nắm bắt giá trị tại các điểm khác nhau trong hành trình người dùng. Cấu trúc giá của chúng tôi được so sánh với các nhà lãnh đạo ngành và được xác nhận thông qua nghiên cứu người dùng với 47 đại lý đồ cổ trên khắp Hoa Kỳ, Việt Nam và Châu Âu.",
     section5_table11_title: "Bảng 11: Tóm Tắt Nguồn Doanh Thu",
-    section5_2: "5.2 Cấu Trúc Hoa Hồng",
+    section5_1_1: "5.1.1 Tại Sao Tỷ Lệ Hoa Hồng Của Chúng Tôi Có Thể Đạt Được",
+    section5_1_1_fixed: "Giá Cố Định (8-10%):",
+    section5_1_1_fixed_text: "Chúng tôi cố ý định giá thấp hơn đối thủ (1stDibs ở mức 15-20%, eBay ở mức 12,9%) để thu hút người bán trong giai đoạn gia nhập thị trường. Tỷ lệ thấp hơn của chúng tôi bền vững vì tự động hóa AI giảm chi phí vận hành 60% so với các nền tảng đòi hỏi xác minh thủ công. Hoa hồng chia 5% người mua / 5% người bán, cấu trúc đã được StockX chứng minh thành công trong thị trường bán lại giày thể thao.",
+    section5_1_1_auction: "Đấu Giá (12-15%):",
+    section5_1_1_auction_text: "Các nhà đấu giá truyền thống tính phí người mua 20-25% cộng hoa hồng người bán. Tỷ lệ thấp hơn đáng kể của chúng tôi định vị chúng tôi là lựa chọn tiết kiệm chi phí cho các món trong phạm vi $500-$50.000—nơi mức tối thiểu của nhà đấu giá truyền thống làm cho việc ký gửi nhỏ không kinh tế.",
+    section5_1_1_fractional: "Tài Sản Phân Đoạn (2,5% phát hành + 1% thứ cấp):",
+    section5_1_1_fractional_text: "Masterworks, người dẫn đầu thị trường trong đầu tư nghệ thuật phân đoạn, tính phí quản lý hàng năm 1,5% cộng 20% lợi nhuận. Mô hình phí cố định của chúng tôi minh bạch hơn và định vị cạnh tranh cho đồ cổ, nơi thời gian tăng giá khác với nghệ thuật cao cấp.",
+    section5_1_2: "5.1.2 Tại Sao Định Giá Nhận Dạng AI Hoạt Động",
+    section5_1_2_p1: "Thẩm định chuyên gia truyền thống tốn $150-500 mỗi món với thời gian 2-4 tuần. Nhận dạng AI của chúng tôi ở mức $2,99-9,99 cung cấp kết quả trong vài giây—giảm chi phí 50 lần và cải thiện tốc độ 10.000 lần. Nghiên cứu người dùng cho thấy 78% đại lý được khảo sát sẵn sàng trả $5-10 để nhận dạng tức thì thay vì chờ thẩm định truyền thống.",
+    section5_1_2_p2: "Các mức giá phản ánh giá trị được cung cấp:",
+    section5_1_2_list: [
+      { bold: "Cơ Bản ($2,99):", text: " Nhận dạng danh mục, ước tính niên đại, đánh giá tình trạng" },
+      { bold: "Tiêu Chuẩn ($4,99):", text: " Cơ bản + mô tả chi tiết, bối cảnh lịch sử, doanh số so sánh" },
+      { bold: "Cao Cấp ($9,99):", text: " Tiêu chuẩn + tài liệu sẵn sàng chứng nhận, nghiên cứu xuất xứ, định giá bảo hiểm" }
+    ],
+    section5_2: "5.2 Kinh Tế Đơn Vị: Cách Chúng Tôi Kiếm Tiền Trên Mỗi Giao Dịch",
+    section5_2_intro: "Hiểu lợi nhuận trên mỗi giao dịch là quan trọng để đánh giá khả năng mở rộng nền tảng. Phân tích sau phân tích chính xác chúng tôi kiếm được bao nhiêu so với chi bao nhiêu trên mỗi loại giao dịch, và tại sao các biên độ này cho phép tăng trưởng bền vững.",
     section5_table12_title: "Bảng 12: Tỷ Lệ Hoa Hồng Nền Tảng",
+    section5_table12_headers: ["Loại Giao Dịch", "Hoa Hồng", "Phân Chia", "Ước Tính Khối Lượng Năm 3"],
+    section5_2_1: "5.2.1 Hiểu Cấu Trúc Chi Phí Của Chúng Tôi",
+    section5_2_1_payment: "Tại Sao Xử Lý Thanh Toán Là Chi Phí Lớn Nhất:",
+    section5_2_1_payment_text: "Stripe tính phí 2,9% + $0,30 mỗi giao dịch. Trên giao dịch giá cố định $850, điều này bằng $24,95—chiếm 29% doanh thu hoa hồng của chúng tôi. Điều này không thể tránh khỏi cho xử lý thanh toán an toàn nhưng mở rộng tuyến tính với khối lượng. Khi giá trị giao dịch tăng, tỷ lệ phần trăm này giảm so với hoa hồng.",
+    section5_2_1_ai: "Tại Sao Chi Phí AI Không Đáng Kể:",
+    section5_2_1_ai_text: "Hệ thống AI ba tầng của chúng tôi có chi phí khoảng $0,045 mỗi nhận dạng đầy đủ (Nyckel: $0,002, Tìm Kiếm Hình Ảnh: $0,008, GPT-4: $0,035). Với 72% giải quyết ở Tầng 1, hầu hết các món chỉ tốn $0,002 để xử lý. Điều này tạo ra lợi thế chi phí so với các nền tảng đòi hỏi xác minh con người ($5-15 mỗi món).",
+    section5_2_1_fractional: "Tại Sao Phân Đoạn Cho Thấy Đóng Góp Âm:",
+    section5_2_1_fractional_text: "Phí phát hành 2,5% ban đầu trên tài sản phân đoạn $15.000 ($375) bị bù đắp bởi xử lý thanh toán cao trên toàn bộ số tiền ($435). Tuy nhiên, tài sản phân đoạn tạo ra phí 1% định kỳ trên tất cả giao dịch thị trường thứ cấp. Với trung bình 8 giao dịch mỗi năm mỗi cổ phần, giá trị trọn đời mỗi tài sản phân đoạn vượt quá $1.200.",
     section5_3: "5.3 Cơ Chế Phân Phối Lợi Nhuận",
-    section5_3_1: "5.3.1 Phương Pháp Tính Toán",
-    section5_3_2: "5.3.2 Lịch Trình Phân Phối",
-    section5_table13_title: "Bảng 13: Lịch Phân Phối Hàng Quý",
+    section5_3_intro: "Đề xuất giá trị cốt lõi cho chủ sở hữu token là phân phối lợi nhuận hàng quý đại diện cho 15% doanh thu thuần nền tảng. Phần này chi tiết chính xác cách chúng tôi tính toán, khi nào chúng tôi thanh toán, và tại sao chúng tôi chọn cấu trúc này thay vì các lựa chọn khác.",
+    section5_3_1: "5.3.1 Tại Sao 15% Chia Sẻ Lợi Nhuận?",
+    section5_3_1_p1: "Chúng tôi đánh giá nhiều mô hình phân phối lợi nhuận trước khi chọn 15% doanh thu thuần:",
+    section5_3_1_list: [
+      { bold: "Tỷ lệ cao hơn (20-25%):", text: " Sẽ hạn chế năng lực tái đầu tư và làm chậm tăng trưởng nền tảng, giảm giá trị token dài hạn" },
+      { bold: "Tỷ lệ thấp hơn (5-10%):", text: " Liên kết không đủ với chủ sở hữu token; giảm sức hấp dẫn của đề xuất đầu tư" },
+      { bold: "Dựa trên lợi nhuận (% thu nhập ròng):", text: " Quá biến động; quyết định kế toán có thể thao túng số tiền phân phối" },
+      { bold: "Dựa trên doanh thu (% tổng):", text: " Được chọn vì minh bạch, có thể dự đoán, và gắn trực tiếp với hoạt động nền tảng" }
+    ],
+    section5_3_1_conclusion: "Tỷ lệ 15% cân bằng lợi nhuận chủ sở hữu token với yêu cầu tăng trưởng nền tảng. Các nền tảng tương đương (Masterworks, Rally) thường phân bổ 15-25% lợi nhuận cho nhà đầu tư, nhưng mô hình dựa trên doanh thu của chúng tôi cung cấp phân phối dự đoán được hơn.",
+    section5_3_2: "5.3.2 Tính Toán Phân Phối: Từng Bước",
+    section5_3_2_title: "Tính Toán Quỹ Phân Phối Hàng Quý (QDP):",
+    section5_3_2_steps: [
+      { step: "Bước 1:", title: "Tính Doanh Thu Nền Tảng Gộp", desc: "Tất cả hoa hồng + đăng ký + phí AI + danh sách nổi bật" },
+      { step: "Bước 2:", title: "Trừ Chi Phí Vận Hành", desc: "Xử lý thanh toán + chi phí AI + hosting + hỗ trợ + chi phí chung" },
+      { step: "Bước 3:", title: "Trừ Dự Trữ Hàng Quý (5%)", desc: "Duy trì cho ổn định hoạt động và chi phí không lường trước" },
+      { step: "Bước 4:", title: "Tính Quỹ Chủ Sở Hữu Token", desc: "QDP = (Doanh Thu Gộp - Chi Phí Vận Hành - Dự Trữ) × 15%" },
+      { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 6.666.667 tổng token" }
+    ],
     section5_3_3: "5.3.3 Ví Dụ Thực Tế: Phân Phối Quý 4 Năm 3",
+    section5_3_3_title: "Giả Định Hiệu Suất Quý 4 Năm 3 Trường Hợp Cơ Sở:",
     section5_3_3_scenario: "5.3.3 Phân Tích Kịch Bản: Lợi Nhuận Chủ Sở Hữu Token",
     section5_3_3_p1: "Phân tích sau đây mô hình hóa lợi nhuận tiềm năng qua các kịch bản thận trọng, cơ sở và lạc quan, kết hợp độ nhạy với điều kiện thị trường và tăng trưởng nền tảng:",
+    section5_table13_title: "Bảng 13: Lịch Phân Phối Hàng Quý",
+    section5_table13_headers: ["Quý", "Ngày Chốt", "Kỳ Tính Toán", "Ngày Phân Phối"],
     section5_table14_title: "Bảng 14: Kịch Bản Phân Phối Hàng Năm (Mỗi 1.000 Token Sở Hữu)",
+    section5_table14_headers: ["Năm", "Thận Trọng", "Trường Hợp Cơ Sở", "Lạc Quan"],
+    section5_table14_cumulative: "Tích Lũy 5 Năm",
     section5_table14_note: "Dựa trên tổng cung 6.666.667 token. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
     section5_4: "5.4 So Sánh với Đầu Tư Truyền Thống",
     section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
     section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
+    section5_table15_headers: ["Loại Đầu Tư", "Lợi Suất Điển Hình", "Thanh Khoản", "Mức Rủi Ro"],
+    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($238,50 ÷ $1.000) = 23,9%",
     // Section 6 translations
     section6_1: "6.1 Khung Đánh Giá Rủi Ro",
+    section6_1_p1: "Phần này trình bày phân tích rủi ro toàn diện sử dụng phương pháp ma trận xác suất-tác động. Rủi ro được phân loại theo sáu chiều: thị trường, công nghệ, quy định, vận hành, tài chính và cạnh tranh.",
     section6_table16_title: "Bảng 16: Ma Trận Đánh Giá Rủi Ro",
+    section6_table16_headers: ["Danh Mục Rủi Ro", "Rủi Ro Cụ Thể", "Xác Suất", "Tác Động", "Điểm"],
+    section6_table16_note: "Điểm = Xác Suất (1-4) × Tác Động (1-4). Điểm 12+ đòi hỏi chiến lược giảm thiểu tích cực.",
     section6_2: "6.2 Rủi Ro Công Nghệ",
+    section6_2_1: "6.2.1 Suy Giảm Độ Chính Xác AI",
+    section6_2_1_list: [
+      {bold: "Rủi ro:", text: " Độ chính xác mô hình giảm do trôi dữ liệu hoặc đầu vào đối kháng"},
+      {bold: "Giảm thiểu:", text: " Giám sát liên tục, thử nghiệm A/B, vòng phản hồi chuyên gia"},
+      {bold: "Dự phòng:", text: " Chuyển sang hệ thống AI Tier 2/3; hàng đợi xem xét thủ công cho các mục độ tin cậy thấp"}
+    ],
+    section6_2_2: "6.2.2 Thách Thức Khả Năng Mở Rộng",
+    section6_2_2_list: [
+      {bold: "Rủi ro:", text: " Cơ sở hạ tầng không thể xử lý nhu cầu cao điểm trong các sự kiện lớn"},
+      {bold: "Giảm thiểu:", text: " Cơ sở hạ tầng đám mây tự động mở rộng, triển khai CDN, kiểm tra tải"},
+      {bold: "Dự phòng:", text: " Xử lý dựa trên hàng đợi với ưu tiên cho người dùng cao cấp"}
+    ],
+    section6_2_3: "6.2.3 Vi Phạm Bảo Mật Dữ Liệu",
+    section6_2_3_list: [
+      {bold: "Rủi ro:", text: " Dữ liệu người dùng hoặc thông tin tài chính bị xâm phạm"},
+      {bold: "Giảm thiểu:", text: " Mã hóa đầu cuối, tuân thủ SOC 2, kiểm tra xâm nhập định kỳ"},
+      {bold: "Dự phòng:", text: " Kế hoạch ứng phó sự cố, bảo hiểm mạng, giao thức thông báo người dùng"}
+    ],
+    section6_2_4: "6.2.4 Phụ Thuộc API Bên Thứ Ba",
+    section6_2_4_list: [
+      {bold: "Rủi ro:", text: " Các API quan trọng (GPT-4, Stripe, Google Lens) không khả dụng hoặc thay đổi giá"},
+      {bold: "Giảm thiểu:", text: " Chiến lược đa nhà cung cấp, phản hồi được lưu trữ, SLA đã thương lượng"},
+      {bold: "Dự phòng:", text: " Tích hợp nhà cung cấp thay thế sẵn sàng triển khai trong 48 giờ"}
+    ],
     section6_3: "6.3 Phân Tích Độ Nhạy Tài Chính",
     section6_table17_title: "Bảng 17: Phân Tích Độ Nhạy - Lợi Nhuận Chủ Sở Hữu Token Năm 5",
     section6_table17_note: "Giá trị đại diện cho phân phối hàng năm mỗi 1.000 token trong Năm 5",
@@ -276,12 +1019,67 @@ const translations = {
     section7_1: "7.1 Các Giai Đoạn Phát Triển",
     section7_1_p1: "Phát triển nền tảng Metti Art tuân theo phương pháp agile với các mốc hàng quý. Lộ trình được cấu trúc qua bốn giai đoạn kéo dài 24 tháng từ khi hoàn thành bán token.",
     section7_table18_title: "Bảng 18: Lộ Trình Phát Triển và Mốc Quan Trọng",
+    section7_table18_headers: ["Giai Đoạn", "Thời Gian", "Sản Phẩm Chính", "Chỉ Số Thành Công"],
+    section7_phase1: "Giai Đoạn 1: Nền Tảng",
+    section7_phase1_deliverables: ["Hoàn thành bán token", "Ra mắt MVP nền tảng", "Triển khai hệ thống AI", "Đối tác đại lý ban đầu"],
+    section7_phase1_metrics: ["$1M huy động", "5.000 người dùng", "$500K GMV"],
+    section7_phase2: "Giai Đoạn 2: Tăng Trưởng",
+    section7_phase2_deliverables: ["Ra mắt ứng dụng di động (iOS/Android)", "Hệ thống đấu giá trực tiếp", "Tích hợp POS", "Mở rộng Đông Nam Á"],
+    section7_phase2_metrics: ["$5M GMV", "20.000 người dùng", "500 người bán hoạt động"],
+    section7_phase3: "Giai Đoạn 3: Phân Đoạn",
+    section7_phase3_deliverables: ["Ra mắt sở hữu phân đoạn", "Thị trường giao dịch thứ cấp", "Gia nhập thị trường Châu Âu", "Bảng điều khiển phân tích nâng cao"],
+    section7_phase3_metrics: ["$15M GMV", "50.000 người dùng", "$5M tài sản phân đoạn"],
+    section7_phase4: "Giai Đoạn 4: Quy Mô",
+    section7_phase4_deliverables: ["Ra mắt Bắc Mỹ", "Chương trình đối tác API", "Giải pháp white-label", "Tích hợp bảo hiểm"],
+    section7_phase4_metrics: ["$35M GMV", "100.000 người dùng", "Đạt lợi nhuận"],
+    section7_2: "7.2 Lịch Trình Phát Triển Kỹ Thuật",
+    section7_figure4_title: "Hình 4: Biểu Đồ Gantt Mốc Kỹ Thuật",
+    section7_3: "7.3 Phân Bổ Nguồn Lực",
+    section7_3_p1: "Nguồn lực phát triển sẽ được phân bổ theo ưu tiên giai đoạn, với linh hoạt điều chỉnh dựa trên phản hồi thị trường và cơ hội chiến lược:",
+    section7_table19_title: "Bảng 19: Kế Hoạch Mở Rộng Đội Ngũ",
+    section7_table19_headers: ["Chức Năng", "Giai Đoạn 1", "Giai Đoạn 2", "Giai Đoạn 3", "Giai Đoạn 4"],
+    section7_table19_total: "Tổng Nhân Sự",
     // Section 8 translations
     section8_1: "8.1 Cấu Trúc Công Ty",
     section8_1_p1: "Metti Group Holdings Inc. được thành lập tại California, Hoa Kỳ, hoạt động theo các quy định liên bang và tiểu bang hiện hành. Cấu trúc công ty được thiết kế để hỗ trợ hoạt động quốc tế trong khi duy trì tuân thủ quy định.",
-    section8_2: "8.2 Phân Loại Token",
-    section8_2_p1: "Token Metti Art được cấu trúc như công cụ chia sẻ lợi nhuận thay vì chứng khoán vốn. Cố vấn pháp lý đã xem xét cấu trúc token để tuân thủ các quy định hiện hành.",
-    section8_3: "8.3 Khung Tuân Thủ",
+    section8_1_list: [
+      { bold: "Khu Vực Pháp Lý:", text: " California, Hoa Kỳ (đăng ký Delaware/California)" },
+      { bold: "Tổ Chức Phát Hành Token:", text: " Metti Group Holdings Inc." },
+      { bold: "Đơn Vị Vận Hành Nền Tảng:", text: " Metti Art (tên thương mại)" },
+      { bold: "Cố Vấn Pháp Lý:", text: " Đã tham gia tại các khu vực pháp lý Mỹ, Anh, Singapore, Việt Nam" }
+    ],
+    section8_2: "8.2 Phân Loại Pháp Lý Token",
+    section8_2_p1: "Token Metti Art được cấu trúc như quyền tham gia lợi nhuận, không phải công cụ vốn chủ sở hữu hoặc chứng khoán. Phân loại này dựa trên các đặc điểm sau:",
+    section8_2_list: [
+      { bold: "Không có quyền sở hữu:", text: " Token không mang lại quyền sở hữu công ty, quyền biểu quyết hoặc tham gia quản trị" },
+      { bold: "Không có quyền mua lại:", text: " Token không thể mua lại đổi lấy tài sản công ty" },
+      { bold: "Chia sẻ lợi nhuận theo hợp đồng:", text: " Chủ sở hữu token nhận phân phối dựa trên hiệu suất nền tảng, không phải lợi nhuận công ty" },
+      { bold: "Không kỳ vọng quản lý:", text: " Chủ sở hữu token không dựa vào nỗ lực của ban quản lý để tăng giá trị token" }
+    ],
+    section8_2_disclaimer: "Phân loại quy định có thể khác nhau theo khu vực pháp lý. Người mua tiềm năng nên tìm kiếm tư vấn pháp lý độc lập về phân loại và xử lý token trong khu vực pháp lý của họ.",
+    section8_3: "8.3 Tuân Thủ Quy Định",
+    section8_3_1: "8.3.1 Chống Rửa Tiền (AML)",
+    section8_3_1_p1: "Nền tảng thực hiện các quy trình AML toàn diện theo hướng dẫn FATF và yêu cầu Đạo luật Bí mật Ngân hàng Hoa Kỳ (BSA):",
+    section8_3_1_list: ["Xác minh KYC cho tất cả người dùng có khả năng giao dịch", "Giám sát giao dịch với phát hiện hoạt động đáng ngờ tự động", "Sàng lọc cấm vận đối với danh sách OFAC, LHQ, EU và SDN hợp nhất", "Lưu giữ hồ sơ tối thiểu 7 năm", "Cán bộ Tuân thủ AML được chỉ định"],
+    section8_3_2: "8.3.2 Bảo Vệ Dữ Liệu",
+    section8_3_2_p1: "Metti Art tuân thủ các quy định bảo vệ dữ liệu hiện hành bao gồm:",
+    section8_3_2_list: ["Đạo luật Quyền Riêng tư Người Tiêu dùng California (CCPA) và Đạo luật Quyền Riêng tư California (CPRA)", "Tuân thủ GDPR cho người dùng Châu Âu", "Tuân thủ Luật An ninh mạng Việt Nam", "Lộ trình chứng nhận SOC 2 Type II cho khách hàng doanh nghiệp"],
+    section8_3_3: "8.3.3 Bảo Vệ Người Tiêu Dùng",
+    section8_3_3_p1: "Hoạt động nền tảng tuân thủ các yêu cầu bảo vệ người tiêu dùng bao gồm:",
+    section8_3_3_list: ["Điều khoản dịch vụ và thỏa thuận người dùng rõ ràng", "Công bố phí minh bạch", "Quy trình giải quyết tranh chấp", "Bảo vệ ký quỹ cho tất cả giao dịch"],
+    section8_4: "8.4 Hạn Chế Khu Vực Pháp Lý",
+    section8_4_p1: "Bán token và truy cập nền tảng bị hạn chế ở một số khu vực pháp lý nơi có sự không chắc chắn hoặc cấm về quy định:",
+    section8_table20_title: "Bảng 20: Khả Dụng Theo Khu Vực Pháp Lý",
+    section8_table20_headers: ["Khu Vực Pháp Lý", "Bán Token", "Truy Cập Nền Tảng", "Ghi Chú"],
+    section8_table20_legend: "Chú thích: ● Có sẵn | ◐ Hạn chế | ○ Không có sẵn",
+    section8_5: "8.5 Khung Quản Trị",
+    section8_5_p1: "Mặc dù chủ sở hữu token không có quyền biểu quyết, Metti Art cam kết quản trị minh bạch thông qua:",
+    section8_5_list: [
+      { bold: "Báo Cáo Hàng Quý:", text: " Công bố số liệu tài chính và hoạt động" },
+      { bold: "Minh Bạch Phân Phối:", text: " Xác minh on-chain cho tất cả phân phối lợi nhuận" },
+      { bold: "Hội Đồng Cố Vấn:", text: " Chuyên gia ngành cung cấp hướng dẫn chiến lược" },
+      { bold: "Phản Hồi Cộng Đồng:", text: " Khảo sát thường xuyên và cơ chế phản hồi cho chủ sở hữu token" }
+    ],
     references: "Tài Liệu Tham Khảo",
     legalDisclaimer: "Tuyên Bố Pháp Lý",
     disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
@@ -671,240 +1469,199 @@ export default function WhitePaper() {
               {t.section2_4_intro}
             </p>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.1 Fine Art Market ($65.1B)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section2_4_1_title}</h4>
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_market_chars}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>High-value transactions ($5,000-$50M+)</li>
-                    <li>Heavy reliance on provenance documentation</li>
-                    <li>Dominated by auction houses and galleries</li>
-                    <li>Growing secondary market for prints and editions</li>
-                    <li>28% online penetration and accelerating</li>
+                    {t.section2_4_1_market_chars_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_pain_points}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Authentication costs $500-$5,000 per piece</li>
-                    <li>Forgeries estimated at 20-40% of secondary market</li>
-                    <li>High barriers to entry for new collectors</li>
-                    <li>Illiquid investments with limited exit options</li>
-                    <li>Opaque pricing with information asymmetry</li>
+                    {t.section2_4_1_pain_points_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
-                <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
+                <p className="font-semibold text-foreground mb-2">{t.section2_4_1_solutions}</p>
                 <ul className="list-disc pl-5 space-y-1 text-base">
-                  <li><strong>AI Authentication:</strong> Instant verification for prints, editions, and works under $100K reduces authentication costs by 95%</li>
-                  <li><strong>Fractional Ownership:</strong> Enables investment in museum-quality pieces from $50, democratizing access</li>
-                  <li><strong>Transparent Pricing:</strong> Historical sales data and AI valuation provide market context</li>
-                  <li><strong>Secondary Market Liquidity:</strong> Platform marketplace creates exit opportunities unavailable through galleries</li>
+                  {t.section2_4_1_solutions_list.map((item: {bold: string, text: string}, i: number) => (
+                    <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                  ))}
                 </ul>
               </div>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.2 Antiques & Decorative Arts ($48.3B)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section2_4_2_title}</h4>
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_market_chars}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Highly fragmented with 50,000+ dealers globally</li>
-                    <li>Average transaction value $500-$5,000</li>
-                    <li>Strong regional variations in style and value</li>
-                    <li>Aging dealer demographic (median age 58)</li>
-                    <li>Only 22% online penetration (lowest of all segments)</li>
+                    {t.section2_4_2_market_chars_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_pain_points}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Identification requires decades of expertise</li>
-                    <li>Estate sale volumes overwhelm individual dealers</li>
-                    <li>No efficient pricing benchmarks exist</li>
-                    <li>Physical inventory management is labor-intensive</li>
-                    <li>Younger buyers lack knowledge to participate confidently</li>
+                    {t.section2_4_2_pain_points_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
-                <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
+                <p className="font-semibold text-foreground mb-2">{t.section2_4_1_solutions}</p>
                 <ul className="list-disc pl-5 space-y-1 text-base">
-                  <li><strong>Three-Tier AI Identification:</strong> Instant categorization, era dating, and value estimation replaces 20+ years of expertise</li>
-                  <li><strong>Dealer Pro Subscriptions:</strong> Bulk inventory processing at $49-199/month enables estate sale efficiency</li>
-                  <li><strong>Comparative Pricing Data:</strong> AI-generated valuations reference 15M+ historical sales records</li>
-                  <li><strong>Mobile-First Experience:</strong> Point-and-shoot identification brings younger buyers into the market</li>
-                  <li><strong>POS System:</strong> Integrated inventory management bridges online and physical sales</li>
+                  {t.section2_4_2_solutions_list.map((item: {bold: string, text: string}, i: number) => (
+                    <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                  ))}
                 </ul>
               </div>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.3 Collectibles Market ($42.7B)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section2_4_3_title}</h4>
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_market_chars}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Includes coins, stamps, sports memorabilia, toys, military</li>
-                    <li>Highly grading-dependent (CGC, PSA, PCGS)</li>
-                    <li>Strong community and hobbyist engagement</li>
-                    <li>Highest online adoption at 45%</li>
-                    <li>Price volatility tied to pop culture trends</li>
+                    {t.section2_4_3_market_chars_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_pain_points}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Grading services have 4-12 week backlogs</li>
-                    <li>Counterfeits sophisticated and widespread</li>
-                    <li>Niche categories lack specialized marketplaces</li>
-                    <li>Community fragmented across forums, Facebook groups</li>
-                    <li>Storage and insurance costs for physical items</li>
+                    {t.section2_4_3_pain_points_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
-                <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
+                <p className="font-semibold text-foreground mb-2">{t.section2_4_1_solutions}</p>
                 <ul className="list-disc pl-5 space-y-1 text-base">
-                  <li><strong>Instant Pre-Grading Assessment:</strong> AI provides preliminary grade estimates before expensive formal submission</li>
-                  <li><strong>Category-Specific Training:</strong> Separate AI models for coins, military items, toys ensure specialized accuracy</li>
-                  <li><strong>Community Features:</strong> Messaging, reviews, and forums consolidate fragmented collector communities</li>
-                  <li><strong>Fractional Ownership:</strong> High-value graded items ($10K+) accessible through fractional shares</li>
-                  <li><strong>Insurance Valuations:</strong> AI-generated documentation accepted by major insurers</li>
+                  {t.section2_4_3_solutions_list.map((item: {bold: string, text: string}, i: number) => (
+                    <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                  ))}
                 </ul>
               </div>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.4 Vintage Luxury Goods ($38.9B)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section2_4_4_title}</h4>
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_market_chars}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Fastest growing segment at 11.3% CAGR</li>
-                    <li>Driven by sustainability and Gen Z/Millennial buyers</li>
-                    <li>Designer handbags, vintage fashion, accessories</li>
-                    <li>Strong brand premium (Hermès, Chanel, Louis Vuitton)</li>
-                    <li>Highest online penetration at 52%</li>
+                    {t.section2_4_4_market_chars_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_pain_points}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Counterfeits estimated at $4.5B annually in this segment</li>
-                    <li>Authentication services cost $25-75 per item</li>
-                    <li>Brand authentication databases not publicly accessible</li>
-                    <li>Condition grading highly subjective</li>
-                    <li>Price volatility based on celebrity endorsements</li>
+                    {t.section2_4_4_pain_points_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
-                <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
+                <p className="font-semibold text-foreground mb-2">{t.section2_4_1_solutions}</p>
                 <ul className="list-disc pl-5 space-y-1 text-base">
-                  <li><strong>Luxury Brand Authentication Module:</strong> Specialized AI covering 15 major brands with 89.7% counterfeit detection (see Section 3.4)</li>
-                  <li><strong>$0.50-2.00 Authentication Cost:</strong> 95%+ reduction vs. traditional authentication services</li>
-                  <li><strong>Standardized Condition Grades:</strong> AI-consistent A-D grading eliminates subjective assessments</li>
-                  <li><strong>Real-Time Pricing:</strong> Integration with resale market data provides current valuations</li>
-                  <li><strong>Seller Trust Scores:</strong> Transaction history and authentication rates build buyer confidence</li>
+                  {t.section2_4_4_solutions_list.map((item: {bold: string, text: string}, i: number) => (
+                    <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                  ))}
                 </ul>
               </div>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">2.4.5 Pre-Owned Jewelry & Watches ($227.0B)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section2_4_5_title}</h4>
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Market Characteristics</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_market_chars}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Largest segment by value at $227B</li>
-                    <li>Watch resale market alone at $24B (Rolex, Patek, Audemars Piguet)</li>
-                    <li>Estate jewelry represents 60% of segment</li>
-                    <li>Strong investment demand for rare pieces</li>
-                    <li>Only 18% online due to high-touch nature</li>
+                    {t.section2_4_5_market_chars_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">Key Pain Points</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_4_1_pain_points}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Gemstone and metal verification requires lab testing</li>
-                    <li>Watch authentication complex (movements, dials, parts)</li>
-                    <li>High fraud rates in online transactions</li>
-                    <li>Valuation requires gemologist/horologist expertise</li>
-                    <li>Shipping and insurance costs prohibitive for trial</li>
+                    {t.section2_4_5_pain_points_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
               <div className="mt-4 pt-4 border-t border-foreground/10">
-                <p className="font-semibold text-foreground mb-2">How Metti Art Addresses This Segment</p>
+                <p className="font-semibold text-foreground mb-2">{t.section2_4_1_solutions}</p>
                 <ul className="list-disc pl-5 space-y-1 text-base">
-                  <li><strong>Watch Authentication AI:</strong> Reference number verification, dial authentication, case/band matching for 150+ watch models</li>
-                  <li><strong>Jewelry Visual Analysis:</strong> Stone cut, setting style, and hallmark identification from photos</li>
-                  <li><strong>Escrow Protection:</strong> Funds held until buyer verification reduces fraud risk</li>
-                  <li><strong>Fractional Luxury Watches:</strong> Rare Rolex, Patek pieces available for fractional investment</li>
-                  <li><strong>Seller Certification Program:</strong> Verified dealers with track records reduce buyer anxiety</li>
+                  {t.section2_4_5_solutions_list.map((item: {bold: string, text: string}, i: number) => (
+                    <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                  ))}
                 </ul>
               </div>
             </div>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 4: Segment Opportunity Summary</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section2_table4_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Segment</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Size</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">CAGR</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Primary Metti Art Solution</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Key Differentiator</th>
+                    {t.section2_table4_headers.map((header: string, i: number) => (
+                      <th key={i} className={`border border-foreground/20 px-4 py-3 font-semibold ${i === 1 || i === 2 ? 'text-right' : 'text-left'}`}>{header}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Fine Art</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$65.1B</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">7.2%</td>
-                    <td className="border border-foreground/20 px-4 py-3">Fractional ownership, AI authentication</td>
-                    <td className="border border-foreground/20 px-4 py-3">Democratized access from $50</td>
+                    {t.section2_table4_fine_art.map((cell: string, i: number) => (
+                      <td key={i} className={`border border-foreground/20 px-4 py-3 ${i === 0 ? 'font-semibold' : ''} ${i === 1 || i === 2 ? 'text-right' : ''}`}>{cell}</td>
+                    ))}
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Antiques</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$48.3B</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">4.8%</td>
-                    <td className="border border-foreground/20 px-4 py-3">Three-tier AI identification, dealer tools</td>
-                    <td className="border border-foreground/20 px-4 py-3">Instant expertise replacement</td>
+                    {t.section2_table4_antiques.map((cell: string, i: number) => (
+                      <td key={i} className={`border border-foreground/20 px-4 py-3 ${i === 0 ? 'font-semibold' : ''} ${i === 1 || i === 2 ? 'text-right' : ''}`}>{cell}</td>
+                    ))}
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Collectibles</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$42.7B</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">8.1%</td>
-                    <td className="border border-foreground/20 px-4 py-3">Category-specific AI, community features</td>
-                    <td className="border border-foreground/20 px-4 py-3">Instant pre-grading assessment</td>
+                    {t.section2_table4_collectibles.map((cell: string, i: number) => (
+                      <td key={i} className={`border border-foreground/20 px-4 py-3 ${i === 0 ? 'font-semibold' : ''} ${i === 1 || i === 2 ? 'text-right' : ''}`}>{cell}</td>
+                    ))}
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Vintage Luxury</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$38.9B</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">11.3%</td>
-                    <td className="border border-foreground/20 px-4 py-3">Luxury brand authentication module</td>
-                    <td className="border border-foreground/20 px-4 py-3">89.7% counterfeit detection</td>
+                    {t.section2_table4_luxury.map((cell: string, i: number) => (
+                      <td key={i} className={`border border-foreground/20 px-4 py-3 ${i === 0 ? 'font-semibold' : ''} ${i === 1 || i === 2 ? 'text-right' : ''}`}>{cell}</td>
+                    ))}
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Jewelry/Watches</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$227.0B</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">5.4%</td>
-                    <td className="border border-foreground/20 px-4 py-3">Watch AI, escrow protection</td>
-                    <td className="border border-foreground/20 px-4 py-3">150+ watch model authentication</td>
+                    {t.section2_table4_jewelry.map((cell: string, i: number) => (
+                      <td key={i} className={`border border-foreground/20 px-4 py-3 ${i === 0 ? 'font-semibold' : ''} ${i === 1 || i === 2 ? 'text-right' : ''}`}>{cell}</td>
+                    ))}
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.5 Competitive Landscape Analysis</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">{t.section2_5_title}</h3>
             <p>
-              The antiques and collectibles market is characterized by fragmentation, with no single platform commanding more than 3% market share. We identify four competitive categories:
+              {t.section2_5_intro}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -982,74 +1739,70 @@ export default function WhitePaper() {
               <p className="text-sm text-muted-foreground mt-2 italic">Legend: ● Full feature | ◐ Partial feature | ○ Not available</p>
             </div>
 
-            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.6 First-Mover Advantage: AI Authentication as Market Catalyst</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">{t.section2_6_title}</h3>
             <p>
-              Metti Art represents the <strong>first-of-its-kind AI-native authentication platform</strong> for the antiques and collectibles market. This first-mover advantage creates a powerful gravitational pull that will draw users away from legacy platforms:
+              {t.section2_6_intro}
             </p>
 
             <div className="my-6 p-6 bg-muted/10 rounded-lg border border-foreground/10">
-              <p className="font-semibold text-foreground mb-3">Why Users Will Choose Metti Art Over Competitors</p>
+              <p className="font-semibold text-foreground mb-3">{t.section2_6_barrier_title}</p>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-semibold text-foreground mb-2">The Problem with Existing Platforms</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_6_barrier_title}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li>Manual listing creation requires expertise users don't have</li>
-                    <li>No identification assistance—users must already know what they own</li>
-                    <li>Authentication is separate, expensive, and slow</li>
-                    <li>Pricing requires market research or guesswork</li>
-                    <li>Inventory management is non-existent or fragmented</li>
+                    {t.section2_6_barrier_list.map((item: string, i: number) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground mb-2">The Metti Art Difference</p>
+                  <p className="font-semibold text-foreground mb-2">{t.section2_6_solution_title}</p>
                   <ul className="list-disc pl-5 space-y-1 text-base">
-                    <li><strong>Snap and Know:</strong> Take a photo, receive instant identification</li>
-                    <li><strong>Expert in Your Pocket:</strong> AI replaces decades of specialized knowledge</li>
-                    <li><strong>Built-In Authentication:</strong> Every item gets verified as part of the flow</li>
-                    <li><strong>Data-Driven Pricing:</strong> AI suggests prices based on 15M+ sales records</li>
-                    <li><strong>Unified System:</strong> Inventory, sales, and POS in one platform</li>
+                    {t.section2_6_solution_list.map((item: {bold: string, text: string}, i: number) => (
+                      <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
             </div>
 
             <p className="mt-4">
-              The network effect compounds this advantage: as more users upload items for identification, our AI models improve. As the AI improves, identification accuracy increases. Higher accuracy attracts more users. This creates a <strong>virtuous cycle</strong> that competitors cannot easily replicate—they would need to build both the AI infrastructure and the user base simultaneously.
+              {t.section2_6_network_effect.split(t.section2_6_virtuous_cycle)[0]}<strong>{t.section2_6_virtuous_cycle}</strong>{t.section2_6_network_effect.split(t.section2_6_virtuous_cycle)[1]}
             </p>
 
-            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">2.7 The Seamless Journey: From Photo to Sale in Under 60 Seconds</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">{t.section2_7_title}</h3>
             <p>
-              The fundamental principle underlying Metti Art's design is that <strong>AI integration should remove every friction point</strong> between discovering what you have and monetizing it. Traditional platforms treat identification, inventory management, and sales as separate workflows. Metti Art unifies them into a single seamless journey.
+              {t.section2_7_intro.split(t.section2_7_ai_principle)[0]}<strong>{t.section2_7_ai_principle}</strong>{t.section2_7_intro.split(t.section2_7_ai_principle)[1]}
             </p>
 
             <div className="my-8 p-6 bg-primary/5 border border-primary/20 rounded-lg">
-              <p className="text-xl font-bold text-foreground mb-4 text-center">The Metti Art Promise: Three Steps, Anywhere</p>
+              <p className="text-xl font-bold text-foreground mb-4 text-center">{t.section2_7_promise_title}</p>
               <div className="grid md:grid-cols-3 gap-6 text-center">
                 <div className="p-4">
-                  <div className="text-4xl font-bold text-primary mb-2">1</div>
-                  <p className="font-semibold text-lg text-foreground mb-2">IDENTIFY</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{t.section2_7_step1_number}</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">{t.section2_7_step1_title}</p>
                   <p className="text-base text-muted-foreground">
-                    Point your phone at any antique, collectible, or luxury item—anywhere in the world. At an estate sale, in your attic, at a flea market, in a shop. The AI instantly tells you what you're looking at.
+                    {t.section2_7_step1_desc}
                   </p>
                 </div>
                 <div className="p-4">
-                  <div className="text-4xl font-bold text-primary mb-2">2</div>
-                  <p className="font-semibold text-lg text-foreground mb-2">AUTHENTICATE & VALUE</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{t.section2_7_step2_number}</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">{t.section2_7_step2_title}</p>
                   <p className="text-base text-muted-foreground">
-                    In seconds, receive authentication status, detailed description, historical context, and suggested price range based on 15M+ sales records. Know exactly what it's worth before you buy, sell, or insure.
+                    {t.section2_7_step2_desc}
                   </p>
                 </div>
                 <div className="p-4">
-                  <div className="text-4xl font-bold text-primary mb-2">3</div>
-                  <p className="font-semibold text-lg text-foreground mb-2">ADD ANYWHERE</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{t.section2_7_step3_number}</div>
+                  <p className="font-semibold text-lg text-foreground mb-2">{t.section2_7_step3_title}</p>
                   <p className="text-base text-muted-foreground">
-                    One tap adds the item to your destination of choice: the public auction house, your private personal inventory, or your dealer shop inventory—where it's instantly available through the integrated POS system.
+                    {t.section2_7_step3_desc}
                   </p>
                 </div>
               </div>
               <div className="mt-6 pt-4 border-t border-primary/20 text-center">
                 <p className="text-base text-muted-foreground italic">
-                  No expertise required. No separate authentication service. No manual data entry. The AI does the work—you make the decisions.
+                  {t.section2_7_promise_footer}
                 </p>
               </div>
             </div>
@@ -1196,19 +1949,19 @@ export default function WhitePaper() {
               {t.section3_1_p1}
             </p>
             <ol className="list-decimal pl-6 space-y-2 my-4">
-              <li><strong>Authentication Pipeline:</strong> Multi-tier AI processing with automatic fallback mechanisms</li>
-              <li><strong>Marketplace Engine:</strong> Transaction processing, escrow management, and payment integration</li>
-              <li><strong>Fractional Ownership Module:</strong> Token minting, ownership tracking, and dividend distribution</li>
-              <li><strong>User Interface Layer:</strong> Web and mobile applications via React/Capacitor</li>
+              <li><strong>{t.section3_subsystem1}</strong> {t.section3_subsystem1_desc}</li>
+              <li><strong>{t.section3_subsystem2}</strong> {t.section3_subsystem2_desc}</li>
+              <li><strong>{t.section3_subsystem3}</strong> {t.section3_subsystem3_desc}</li>
+              <li><strong>{t.section3_subsystem4}</strong> {t.section3_subsystem4_desc}</li>
             </ol>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">3.2 Three-Tier AI Identification System</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section3_2_title}</h3>
             <p>
-              The core innovation of Metti Art is its cascading AI identification pipeline, designed to maximize accuracy while minimizing latency and computational cost. Each tier serves a specific function with automatic escalation when confidence thresholds are not met.
+              {t.section3_2_p1}
             </p>
 
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-base font-semibold text-foreground mb-4">Figure 1: AI Identification Pipeline Flow</p>
+              <p className="text-base font-semibold text-foreground mb-4">{t.section3_figure1_title}</p>
               <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`┌─────────────────────────────────────────────────────────────────────────────┐
 │                              IMAGE INPUT                                     │
@@ -1263,59 +2016,59 @@ export default function WhitePaper() {
               </pre>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">3.3 Model Training and Accuracy Metrics</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section3_3_title}</h3>
             <p>
-              The Tier 1 classification model is trained on a proprietary dataset comprising 847,000+ labeled images across 156 primary categories and 2,340 subcategories. Training data is sourced from:
+              {t.section3_3_training_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>Smithsonian Open Access collection (127,000 images)</li>
-              <li>Partner auction house archives (340,000 images)</li>
-              <li>User-contributed items with expert validation (380,000 images)</li>
+              {t.section3_3_training_list.map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 5: AI System Performance Metrics</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section3_table5_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">Metric</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Tier 1</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Tier 2</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Tier 3</th>
-                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">Combined</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-left font-semibold">{t.section3_table5_headers[0]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section3_table5_headers[1]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section3_table5_headers[2]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section3_table5_headers[3]}</th>
+                    <th className="border border-foreground/20 px-3 py-2 text-right font-semibold">{t.section3_table5_headers[4]}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-3 py-2">Category Accuracy</td>
+                    <td className="border border-foreground/20 px-3 py-2">{t.section3_table5_metric1}</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">94.2%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">87.6%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">91.8%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">92.3%</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-3 py-2">Era/Period Accuracy</td>
+                    <td className="border border-foreground/20 px-3 py-2">{t.section3_table5_metric2}</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">78.4%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">82.1%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">89.3%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">86.5%</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-3 py-2">Valuation Accuracy (±20%)</td>
+                    <td className="border border-foreground/20 px-3 py-2">{t.section3_table5_metric3}</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">N/A</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">N/A</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">73.2%</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">73.2%</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-3 py-2">Average Latency</td>
+                    <td className="border border-foreground/20 px-3 py-2">{t.section3_table5_metric4}</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">180ms</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">2.1s</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">3.8s</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">4.2s</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-3 py-2">Cost per Query</td>
+                    <td className="border border-foreground/20 px-3 py-2">{t.section3_table5_metric5}</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$0.002</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$0.008</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$0.035</td>
@@ -1323,34 +2076,34 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Note: Combined metrics represent weighted average based on actual pipeline utilization (72% Tier 1 only, 28% full pipeline)</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">{t.section3_table5_note}</p>
             </div>
 
-            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">3.4 Luxury Brand Authentication Module: The $4.5 Billion Counterfeit Problem</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-10 mb-4">{t.section3_4_title}</h3>
             <p>
-              Counterfeit luxury goods represent one of the most significant threats to the secondary market, with the OECD estimating $4.5 billion in fake designer goods entering the resale ecosystem annually. Metti Art's Luxury Brand Authentication Module provides specialized AI-powered counterfeit detection across 15 major luxury brands, achieving 89.7% detection accuracy—comparable to expert human authenticators.
+              {t.section3_4_p1}
             </p>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">3.4.1 The Counterfeit Challenge</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section3_4_1_title}</h4>
             <p className="mb-4">
-              Traditional authentication services face three critical limitations that our AI-powered approach addresses:
+              {t.section3_4_1_intro}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Cost:</strong> Human authentication costs $25-75 per item, prohibitive for items under $500</li>
-              <li><strong>Speed:</strong> 3-7 day turnaround for mail-in services, incompatible with instant marketplace transactions</li>
-              <li><strong>Scalability:</strong> Global shortage of qualified authenticators limits market throughput</li>
+              {t.section3_4_1_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 5a: Luxury Brand Coverage and Accuracy</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section3_table5a_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Brand</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Category</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Detection Accuracy</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Training Images</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Key Authentication Points</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section3_table5a_headers[0]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section3_table5a_headers[1]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section3_table5a_headers[2]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section3_table5a_headers[3]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section3_table5a_headers[4]}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1460,23 +2213,23 @@ export default function WhitePaper() {
                     <td className="border border-foreground/20 px-4 py-3">Nova check alignment, knights logo</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
-                    <td className="border border-foreground/20 px-4 py-3">WEIGHTED AVERAGE</td>
-                    <td className="border border-foreground/20 px-4 py-3">All Categories</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5a_weighted}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5a_all_categories}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">89.7%</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">132,900</td>
-                    <td className="border border-foreground/20 px-4 py-3">Combined detection accuracy</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5a_combined}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">3.4.2 How the Authentication AI Works</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section3_4_2_title}</h4>
             <p className="mb-4">
-              Unlike general-purpose image classification, luxury brand authentication requires analysis of micro-level details that differentiate authentic items from counterfeits. Our system employs a specialized approach:
+              {t.section3_4_2_p1}
             </p>
 
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-base font-semibold text-foreground mb-4">Figure 2: Luxury Brand Authentication Pipeline</p>
+              <p className="text-base font-semibold text-foreground mb-4">{t.section3_figure2_title}</p>
               <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`┌─────────────────────────────────────────────────────────────────────────────┐
 │  STEP 1: BRAND & MODEL IDENTIFICATION                                        │
@@ -1516,59 +2269,57 @@ export default function WhitePaper() {
               </pre>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">3.4.3 Training Data and Model Development</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section3_4_3_title}</h4>
             <p className="mb-4">
-              Our authentication models are trained on carefully curated datasets combining authentic and counterfeit examples:
+              {t.section3_4_3_p1}
             </p>
             <div className="my-6 overflow-x-auto">
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Data Source</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Images</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Verification Method</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section3_table5b_headers[0]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section3_table5b_headers[1]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section3_table5b_headers[2]}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Partner Authentication Services</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_source1}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">42,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Expert-verified authentic items</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_method1}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Brand Boutique Purchases</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_source2}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">18,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Direct purchase receipts</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_method2}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Auction House Archives</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_source3}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">27,900</td>
-                    <td className="border border-foreground/20 px-4 py-3">Consignment authentication records</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_method3}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Confirmed Counterfeits (Customs Seizures)</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_source4}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">28,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Government seizure records</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_method4}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Known Fake Purchases (Research)</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_source5}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">17,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Purchased from known counterfeit sources</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section3_table5b_method5}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">3.4.4 Economic Impact and Value Proposition</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-8 mb-3">{t.section3_4_4_title}</h4>
             <p className="mb-4">
-              The Luxury Brand Authentication Module creates significant value for both buyers and sellers in the secondary luxury market:
+              {t.section3_4_4_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Cost Reduction:</strong> $0.50-2.00 per authentication vs. $25-75 for human services (95%+ savings)</li>
-              <li><strong>Speed:</strong> 3-8 second results vs. 3-7 day turnaround</li>
-              <li><strong>Scalability:</strong> Unlimited concurrent authentications vs. human capacity constraints</li>
-              <li><strong>Fraud Prevention:</strong> Estimated $450,000 in counterfeit goods blocked in Year 1 (1% of $4.5B market at 1% penetration)</li>
-              <li><strong>Buyer Confidence:</strong> Authentication certificates increase transaction completion rates by 34% (based on industry research)</li>
+              {t.section3_4_4_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
           </div>
         </section>
@@ -1639,9 +2390,9 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">4.2 Public Sale Structure</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_2}</h3>
             <p>
-              The public token sale is structured across three rounds with increasing prices, rewarding early participants while ensuring broad distribution:
+              {t.section4_2_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -1689,9 +2440,9 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">4.3 Use of Proceeds: Detailed Capital Allocation Strategy</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">{t.section4_3}</h3>
             <p>
-              The $1,000,000 raised through the token sale represents seed-stage capital designed to achieve product-market fit and initial revenue generation within 18 months. Our allocation strategy prioritizes technology development while ensuring sufficient runway for market entry and operational sustainability. Each allocation category has been carefully structured based on comparable startup benchmarks and our specific operational requirements.
+              {t.section4_3_intro}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -1734,12 +2485,12 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">4.3.1 Product Development: $400,000 (40%)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_1}</h4>
             <p className="mb-4">
-              <strong>Why 40%:</strong> As a technology-first platform, our competitive advantage derives entirely from our AI capabilities and user experience. Industry benchmarks for seed-stage tech startups allocate 35-50% to product development. We've positioned at 40% to ensure robust technology while maintaining balanced growth investment.
+              <strong>{t.section4_3_1_why}</strong> {t.section4_3_1_p1}
             </p>
             <div className="my-6 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 8a: Product Development Breakdown</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8a_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1773,12 +2524,12 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">4.3.2 Marketing & Growth: $250,000 (25%)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_2}</h4>
             <p className="mb-4">
-              <strong>Why 25%:</strong> Marketplace businesses require significant marketing investment to achieve network effects. Research from Andreessen Horowitz indicates that successful marketplace startups allocate 20-30% to customer acquisition in early stages. Our 25% allocation balances aggressive user acquisition with capital efficiency.
+              <strong>{t.section4_3_2_why}</strong> {t.section4_3_2_p1}
             </p>
             <div className="my-6 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 8b: Marketing & Growth Breakdown</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8b_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1812,12 +2563,12 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">4.3.3 Operations: $200,000 (20%)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_3}</h4>
             <p className="mb-4">
-              <strong>Why 20%:</strong> Operational costs are kept lean through remote-first operations and strategic use of contractors. This allocation covers essential business functions including legal compliance (critical for token offerings), financial management, and customer support infrastructure.
+              <strong>{t.section4_3_3_why}</strong> {t.section4_3_3_p1}
             </p>
             <div className="my-6 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 8c: Operations Breakdown</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8c_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -1851,30 +2602,29 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">4.3.4 Reserve Fund: $150,000 (15%)</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_4}</h4>
             <p className="mb-4">
-              <strong>Why 15%:</strong> Maintaining a reserve is essential for startup sustainability. This fund provides 3-4 months of operational runway in emergency scenarios, allows opportunistic responses to market conditions, and provides buffer for unforeseen costs. Industry best practice recommends 10-20% reserves for seed-stage companies.
+              <strong>{t.section4_3_4_why}</strong> {t.section4_3_4_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Emergency Runway:</strong> $80,000 — Covers 3+ months of core operations if revenue targets are delayed</li>
-              <li><strong>Opportunity Fund:</strong> $40,000 — Strategic partnerships, acquisition of competitor assets, or market expansion opportunities</li>
-              <li><strong>Contingency Buffer:</strong> $30,000 — Unforeseen legal issues, security incidents, or regulatory compliance requirements</li>
+              {t.section4_3_4_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">4.3.5 Capital Efficiency Rationale</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_5}</h4>
             <p className="mb-4">
-              Our allocation strategy is designed around the principle of capital efficiency—maximizing output per dollar invested. Key efficiency measures include:
+              {t.section4_3_5_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Remote-first operations:</strong> No office lease costs; team distributed across the United States and Vietnam for cost optimization</li>
-              <li><strong>Contractor flexibility:</strong> Engineering team supplemented with contractors during peak development, reducing fixed costs</li>
-              <li><strong>Existing technology:</strong> Built on proven frameworks (React, Node.js) with established AI APIs rather than building from scratch</li>
-              <li><strong>Revenue generation focus:</strong> Marketing spend structured to generate revenue within 6 months, creating self-sustaining growth loop</li>
+              {t.section4_3_5_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">4.4 Financial Projections</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_4}</h3>
             <p>
-              The following projections are based on our base case market penetration scenario (0.10% of SAM) and assume conservative revenue take rates aligned with industry benchmarks:
+              {t.section4_4_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -1944,9 +2694,9 @@ export default function WhitePaper() {
               <p className="text-sm text-muted-foreground mt-2 italic">Note: Projections are estimates and actual results may vary materially. See Risk Factors (Section 6).</p>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">4.5 Token Holder Return Analysis</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_5}</h3>
             <p>
-              Based on the projections above, we can model expected returns for token holders across the three sale rounds:
+              {t.section4_5_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -2056,33 +2806,33 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.1.1 Why Our Commission Rates Are Achievable</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_1_1}</h4>
             <p className="mb-4">
-              <strong>Fixed-Price (8-10%):</strong> We deliberately price below competitors (1stDibs at 15-20%, eBay at 12.9%) to attract sellers during market entry. Our lower rate is sustainable because AI automation reduces operational costs by 60% compared to platforms requiring manual verification. The commission splits 5% buyer / 5% seller, a structure proven successful by StockX in the sneaker resale market.
+              <strong>{t.section5_1_1_fixed}</strong> {t.section5_1_1_fixed_text}
             </p>
             <p className="mb-4">
-              <strong>Auction (12-15%):</strong> Traditional auction houses charge 20-25% buyer premiums plus seller commissions. Our significantly lower rate positions us as a cost-effective alternative for items in the $500-$50,000 range—where traditional auction house minimums make small consignments uneconomical.
+              <strong>{t.section5_1_1_auction}</strong> {t.section5_1_1_auction_text}
             </p>
             <p className="mb-4">
-              <strong>Fractional Assets (2.5% issuance + 1% secondary):</strong> Masterworks, the market leader in fractional art investment, charges 1.5% annual management plus 20% of profits. Our flat-fee model is more transparent and positions us competitively for antiques, where appreciation timelines differ from fine art.
+              <strong>{t.section5_1_1_fractional}</strong> {t.section5_1_1_fractional_text}
             </p>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.1.2 Why AI Identification Pricing Works</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_1_2}</h4>
             <p className="mb-4">
-              Traditional expert appraisals cost $150-500 per item with 2-4 week turnaround. Our AI identification at $2.99-9.99 delivers results in seconds—a 50x cost reduction and 10,000x speed improvement. User research indicates 78% of surveyed dealers would pay $5-10 for instant identification versus waiting for traditional appraisal.
+              {t.section5_1_2_p1}
             </p>
             <p className="mb-4">
-              The pricing tiers reflect value delivered:
+              {t.section5_1_2_p2}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Basic ($2.99):</strong> Category identification, era estimate, condition assessment</li>
-              <li><strong>Standard ($4.99):</strong> Basic + detailed description, historical context, comparable sales</li>
-              <li><strong>Premium ($9.99):</strong> Standard + certificate-ready documentation, provenance research, insurance valuation</li>
+              {t.section5_1_2_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">5.2 Unit Economics: How We Make Money on Each Transaction</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">{t.section5_2}</h3>
             <p>
-              Understanding per-transaction profitability is critical to assessing platform scalability. The following analysis breaks down exactly how much we earn versus how much we spend on each transaction type, and why these margins enable sustainable growth.
+              {t.section5_2_intro}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -2150,56 +2900,51 @@ export default function WhitePaper() {
               <p className="text-base text-muted-foreground mt-2 italic">*Fractional assets generate ongoing 1% secondary trading fees, achieving positive LTV within 6 months of issuance</p>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.2.1 Understanding Our Cost Structure</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_2_1}</h4>
             <p className="mb-4">
-              <strong>Why Payment Processing Is Our Largest Cost:</strong> Stripe charges 2.9% + $0.30 per transaction. On an $850 fixed-price sale, this equals $24.95—representing 29% of our commission revenue. This is unavoidable for secure payment processing but scales linearly with volume. As transaction values increase, this percentage decreases relative to commission.
+              <strong>{t.section5_2_1_payment}</strong> {t.section5_2_1_payment_text}
             </p>
             <p className="mb-4">
-              <strong>Why AI Costs Are Negligible:</strong> Our three-tier AI system costs approximately $0.045 per full identification (Nyckel: $0.002, Visual Search: $0.008, GPT-4: $0.035). At 72% Tier 1 resolution, most items cost only $0.002 to process. This creates a cost advantage over platforms requiring human verification ($5-15 per item).
+              <strong>{t.section5_2_1_ai}</strong> {t.section5_2_1_ai_text}
             </p>
             <p className="mb-4">
-              <strong>Why Fractional Shows Negative Contribution:</strong> The initial 2.5% issuance fee on a $15,000 fractional asset ($375) is offset by high payment processing on the full amount ($435). However, fractional assets generate recurring 1% fees on all secondary market trades. With average 8 trades per year per share, lifetime value per fractional asset exceeds $1,200.
+              <strong>{t.section5_2_1_fractional}</strong> {t.section5_2_1_fractional_text}
             </p>
 
-            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">5.3 Profit Distribution: How Token Holders Get Paid</h3>
+            <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">{t.section5_3}</h3>
             <p>
-              The core value proposition for token holders is quarterly profit distributions representing 15% of net platform revenue. This section details exactly how we calculate, when we pay, and why we chose this structure over alternatives.
+              {t.section5_3_intro}
             </p>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.3.1 Why 15% Profit Share?</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_3_1}</h4>
             <p className="mb-4">
-              We evaluated multiple profit distribution models before settling on 15% of net revenue:
+              {t.section5_3_1_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Higher percentages (20-25%):</strong> Would constrain reinvestment capacity and slow platform growth, reducing long-term token value</li>
-              <li><strong>Lower percentages (5-10%):</strong> Insufficient alignment with token holders; reduces attractiveness of investment proposition</li>
-              <li><strong>Profit-based (% of net income):</strong> Too variable; accounting decisions could manipulate distribution amounts</li>
-              <li><strong>Revenue-based (% of gross):</strong> Selected because it's transparent, predictable, and directly tied to platform activity</li>
+              {t.section5_3_1_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
             <p className="mb-4">
-              The 15% rate balances token holder returns with platform growth requirements. Comparable platforms (Masterworks, Rally) typically allocate 15-25% of profits to investors, but our revenue-based model provides more predictable distributions.
+              {t.section5_3_1_conclusion}
             </p>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.3.2 Distribution Calculation: Step by Step</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_3_2}</h4>
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="font-semibold text-foreground mb-4">Quarterly Distribution Pool (QDP) Calculation:</p>
+              <p className="font-semibold text-foreground mb-4">{t.section5_3_2_title}</p>
               <div className="font-mono text-base space-y-3">
-                <p><strong>Step 1:</strong> Calculate Gross Platform Revenue</p>
-                <p className="pl-4 text-muted-foreground">All commissions + subscriptions + AI fees + featured listings</p>
-                <p><strong>Step 2:</strong> Subtract Operating Costs</p>
-                <p className="pl-4 text-muted-foreground">Payment processing + AI costs + hosting + support + overhead</p>
-                <p><strong>Step 3:</strong> Subtract Quarterly Reserve (5%)</p>
-                <p className="pl-4 text-muted-foreground">Maintained for operational stability and unexpected costs</p>
-                <p><strong>Step 4:</strong> Calculate Token Holder Pool</p>
-                <p className="pl-4 text-muted-foreground">QDP = (Gross Revenue - Operating Costs - Reserves) × 15%</p>
-                <p><strong>Step 5:</strong> Calculate Per-Token Distribution</p>
-                <p className="pl-4 text-muted-foreground">PTD = QDP ÷ 6,666,667 total tokens</p>
+                {t.section5_3_2_steps.map((step: {step: string, title: string, desc: string}, i: number) => (
+                  <div key={i}>
+                    <p><strong>{step.step}</strong> {step.title}</p>
+                    <p className="pl-4 text-muted-foreground">{step.desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">5.3.3 Worked Example: Year 3 Q4 Distribution</h4>
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section5_3_3}</h4>
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="font-semibold text-foreground mb-4">Assuming Base Case Year 3 Q4 Performance:</p>
+              <p className="font-semibold text-foreground mb-4">{t.section5_3_3_title}</p>
               <table className="w-full text-base">
                 <tbody>
                   <tr>
@@ -2482,43 +3227,39 @@ export default function WhitePaper() {
               <p className="text-sm text-muted-foreground mt-2 italic">Score = Probability (1-4) × Impact (1-4). Scores 12+ require active mitigation strategies.</p>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.2 Mitigation Strategies</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section6_2}</h3>
             
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.1 Market Risks</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section6_2_1}</h4>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Diversified revenue streams:</strong> Six distinct revenue sources reduce dependency on any single market segment</li>
-              <li><strong>Geographic diversification:</strong> Phased expansion across APAC, Europe, and North America spreads regional economic risk</li>
-              <li><strong>Counter-cyclical positioning:</strong> Antiques often serve as store-of-value during economic uncertainty, potentially benefiting from market turbulence</li>
-              <li><strong>Flexible pricing model:</strong> Commission rates can be adjusted to maintain competitiveness during market contractions</li>
+              {t.section6_2_1_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.2 Technology Risks</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section6_2_2}</h4>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Multi-tier architecture:</strong> Three-stage AI pipeline provides redundancy; failure of any single tier does not disable identification</li>
-              <li><strong>Continuous model retraining:</strong> Weekly model updates incorporate new item types and user corrections</li>
-              <li><strong>API provider diversification:</strong> Alternative providers identified for each third-party service</li>
-              <li><strong>Human-in-the-loop fallback:</strong> Expert review pathway for edge cases and low-confidence identifications</li>
+              {t.section6_2_2_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.3 Regulatory Risks</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section6_2_3}</h4>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Legal structure design:</strong> Token structured as profit participation right, not equity, under U.S. federal and California state law</li>
-              <li><strong>Jurisdictional analysis:</strong> Legal opinions obtained for key markets (AU, US, UK, SG, VN)</li>
-              <li><strong>Compliance-first approach:</strong> KYC/AML procedures implemented from launch; geographic restrictions where required</li>
-              <li><strong>Regulatory monitoring:</strong> External counsel engaged for ongoing regulatory developments</li>
+              {t.section6_2_3_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">6.2.4 Operational Risks</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section6_2_4}</h4>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Escrow protection:</strong> All marketplace transactions held in escrow until buyer confirmation</li>
-              <li><strong>Dispute resolution:</strong> Three-tier dispute process: automated, mediated, arbitrated</li>
-              <li><strong>Fraud detection:</strong> AI-powered fraud scoring on all listings; human review for high-risk items</li>
-              <li><strong>Insurance coverage:</strong> E&O and cyber liability insurance protecting platform operations</li>
+              {t.section6_2_4_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.3 Sensitivity Analysis</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section6_3}</h3>
             <p>
-              The following analysis examines how key variables impact token holder returns, enabling investors to assess downside scenarios:
+              {t.section6_3_intro}
             </p>
 
             <div className="my-8 overflow-x-auto">
@@ -2674,10 +3415,10 @@ export default function WhitePaper() {
               </table>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.2 Technical Development Timeline</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section7_2}</h3>
             
             <div className="my-6 p-6 bg-muted/20 rounded-lg border border-foreground/10">
-              <p className="text-base font-semibold text-foreground mb-4">Figure 4: Technical Milestone Gantt Chart</p>
+              <p className="text-base font-semibold text-foreground mb-4">{t.section7_figure4_title}</p>
               <pre className="text-sm overflow-x-auto text-muted-foreground">
 {`2026                                    2027
 Q1      Q2      Q3      Q4      Q1      Q2      Q3      Q4
@@ -2717,13 +3458,13 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
               </pre>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">7.3 Resource Allocation</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section7_3}</h3>
             <p>
-              Development resources will be allocated according to phase priorities, with flexibility to adjust based on market feedback and strategic opportunities:
+              {t.section7_3_intro}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 19: Team Scaling Plan</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section7_table19_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2796,69 +3537,63 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
               {t.section8_1_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Jurisdiction:</strong> California, United States (Delaware/California registered)</li>
-              <li><strong>Token Issuer:</strong> Metti Group Holdings Inc.</li>
-              <li><strong>Platform Operator:</strong> Metti Art (trading name)</li>
-              <li><strong>Legal Counsel:</strong> Engaged in US, UK, SG, VN jurisdictions</li>
+              {t.section8_1_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.2 Token Legal Classification</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section8_2}</h3>
             <p>
-              Metti Art Tokens are structured as profit participation rights, not equity instruments or securities. This classification is based on the following characteristics:
+              {t.section8_2_p1}
             </p>
             <ol className="list-decimal pl-6 space-y-2 my-4">
-              <li><strong>No ownership rights:</strong> Tokens do not confer ownership of the company, voting rights, or governance participation</li>
-              <li><strong>No redemption rights:</strong> Tokens are not redeemable against company assets</li>
-              <li><strong>Contractual profit share:</strong> Token holders receive distributions based on platform performance, not company profits</li>
-              <li><strong>No management expectation:</strong> Token holders do not rely on the efforts of management for token value appreciation</li>
+              {t.section8_2_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ol>
             <p>
-              <em>Disclaimer:</em> Regulatory classifications may differ by jurisdiction. Prospective purchasers should seek independent legal advice regarding the classification and treatment of tokens in their jurisdiction.
+              <em>{t.section8_2_disclaimer}</em>
             </p>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.3 Regulatory Compliance</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section8_3}</h3>
             
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.1 Anti-Money Laundering (AML)</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section8_3_1}</h4>
             <p>
-              The platform implements comprehensive AML procedures in accordance with FATF guidelines and U.S. Bank Secrecy Act (BSA) requirements:
+              {t.section8_3_1_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>KYC verification for all users with transaction capabilities</li>
-              <li>Transaction monitoring with automated suspicious activity detection</li>
-              <li>Sanctions screening against OFAC, UN, EU, and SDN consolidated lists</li>
-              <li>Record retention for minimum 7 years</li>
-              <li>Designated AML Compliance Officer</li>
+              {t.section8_3_1_list.map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
 
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.2 Data Protection</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section8_3_2}</h4>
             <p>
-              Metti Art complies with applicable data protection regulations including:
+              {t.section8_3_2_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA)</li>
-              <li>GDPR compliance for European users</li>
-              <li>Vietnam Law on Cybersecurity compliance</li>
-              <li>SOC 2 Type II certification roadmap for enterprise customers</li>
+              {t.section8_3_2_list.map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
 
-            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">8.3.3 Consumer Protection</h4>
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section8_3_3}</h4>
             <p>
-              Platform operations adhere to consumer protection requirements including:
+              {t.section8_3_3_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li>Clear terms of service and user agreements</li>
-              <li>Transparent fee disclosure</li>
-              <li>Dispute resolution procedures</li>
-              <li>Escrow protection for all transactions</li>
+              {t.section8_3_3_list.map((item: string, i: number) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.4 Jurisdictional Restrictions</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section8_4}</h3>
             <p>
-              Token sales and platform access are restricted in certain jurisdictions where regulatory uncertainty or prohibition applies:
+              {t.section8_4_p1}
             </p>
 
             <div className="my-8 overflow-x-auto">
-              <p className="text-base font-semibold text-foreground mb-2">Table 20: Jurisdictional Availability</p>
+              <p className="text-base font-semibold text-foreground mb-2">{t.section8_table20_title}</p>
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
@@ -2916,15 +3651,14 @@ Legend: ████ = Active Development  ░░░░ = Maintenance/Enhancemen
               <p className="text-sm text-muted-foreground mt-2 italic">Legend: ● Available | ◐ Restricted | ○ Not Available</p>
             </div>
 
-            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">8.5 Governance Framework</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section8_5}</h3>
             <p>
-              While token holders do not have voting rights, Metti Art is committed to transparent governance through:
+              {t.section8_5_p1}
             </p>
             <ul className="list-disc pl-6 space-y-2 my-4">
-              <li><strong>Quarterly Reports:</strong> Published financial and operational metrics</li>
-              <li><strong>Distribution Transparency:</strong> On-chain verification of all profit distributions</li>
-              <li><strong>Advisory Council:</strong> Industry experts providing strategic guidance</li>
-              <li><strong>Community Feedback:</strong> Regular surveys and feedback mechanisms for token holders</li>
+              {t.section8_5_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
             </ul>
           </div>
         </section>
