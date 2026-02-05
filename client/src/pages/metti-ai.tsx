@@ -1657,11 +1657,11 @@ export default function MettiAI() {
 
           <div className="grid md:grid-cols-5 gap-4 max-w-6xl mx-auto mb-12">
             {[
-              { year: "Year 1", gmv: "$50M", revenue: "$5M", users: "100K", phase: "Launch" },
-              { year: "Year 2", gmv: "$500M", revenue: "$50M", users: "1M", phase: "Growth" },
-              { year: "Year 3", gmv: "$2.5B", revenue: "$250M", users: "5M", phase: "Scale" },
-              { year: "Year 4", gmv: "$10B", revenue: "$1B", users: "15M", phase: "Expansion" },
-              { year: "Year 5", gmv: "$25B+", revenue: "$2.5B+", users: "50M+", phase: "Dominance" }
+              { year: "Year 1", gmv: "$2M", revenue: "$200K", users: "10K", phase: "Launch" },
+              { year: "Year 2", gmv: "$20M", revenue: "$2M", users: "100K", phase: "Growth" },
+              { year: "Year 3", gmv: "$100M", revenue: "$10M", users: "500K", phase: "Scale" },
+              { year: "Year 4", gmv: "$400M", revenue: "$40M", users: "2M", phase: "Expansion" },
+              { year: "Year 5", gmv: "$1B+", revenue: "$100M+", users: "5M+", phase: "Dominance" }
             ].map((data, index) => (
               <Card key={index} className={index === 4 ? "border-2 border-primary" : ""}>
                 <CardContent className="p-4 text-center">
@@ -1699,28 +1699,28 @@ export default function MettiAI() {
               <div className="grid grid-cols-5 gap-4">
                 <div>
                   <div className="text-sm text-muted-foreground">Year 1</div>
-                  <div className="text-xl font-bold text-primary">$750K</div>
-                  <div className="text-xs text-muted-foreground">$187K/quarter</div>
+                  <div className="text-xl font-bold text-primary">$30K</div>
+                  <div className="text-xs text-muted-foreground">$7.5K/quarter</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Year 2</div>
-                  <div className="text-xl font-bold text-primary">$7.5M</div>
-                  <div className="text-xs text-muted-foreground">$1.87M/quarter</div>
+                  <div className="text-xl font-bold text-primary">$300K</div>
+                  <div className="text-xs text-muted-foreground">$75K/quarter</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Year 3</div>
-                  <div className="text-xl font-bold text-primary">$37.5M</div>
-                  <div className="text-xs text-muted-foreground">$9.4M/quarter</div>
+                  <div className="text-xl font-bold text-primary">$1.5M</div>
+                  <div className="text-xs text-muted-foreground">$375K/quarter</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Year 4</div>
-                  <div className="text-xl font-bold text-primary">$150M</div>
-                  <div className="text-xs text-muted-foreground">$37.5M/quarter</div>
+                  <div className="text-xl font-bold text-primary">$6M</div>
+                  <div className="text-xs text-muted-foreground">$1.5M/quarter</div>
                 </div>
                 <div className="bg-primary/10 rounded-lg p-2">
                   <div className="text-sm text-muted-foreground">Year 5</div>
-                  <div className="text-2xl font-bold text-primary">$375M+</div>
-                  <div className="text-xs text-muted-foreground">$93M+/quarter</div>
+                  <div className="text-2xl font-bold text-primary">$15M+</div>
+                  <div className="text-xs text-muted-foreground">$3.75M+/quarter</div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mt-6">

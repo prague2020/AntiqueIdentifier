@@ -65,7 +65,7 @@ const translations = {
     section9_4_p2: "By the time competitors attempt to replicate our technology, we will have established brand trust, dealer relationships, and an AI training advantage measured in millions of authenticated items.",
     section9_5: "9.5 Path to Market Leadership",
     section9_5_p1: "Our three-phase strategy positions Metti Art as the definitive platform for antiques commerce:",
-    section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$50M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$500M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$2.5B+"]],
+    section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$2M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$20M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$100M+"]],
     references: "References",
     legalDisclaimer: "Legal Disclaimer",
     disclaimerP1: "This white paper is provided for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities or tokens. The information contained herein is subject to change without notice and may be incomplete or condensed.",
@@ -131,7 +131,7 @@ const translations = {
     section9_4_p2: "Khi đối thủ cố gắng sao chép công nghệ của chúng tôi, chúng tôi sẽ đã thiết lập niềm tin thương hiệu, mối quan hệ đại lý và lợi thế huấn luyện AI được đo bằng hàng triệu món đã được xác thực.",
     section9_5: "9.5 Con Đường Dẫn Đến Vị Trí Lãnh Đạo Thị Trường",
     section9_5_p1: "Chiến lược ba giai đoạn của chúng tôi định vị Metti Art như nền tảng dứt khoát cho thương mại đồ cổ:",
-    section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$50M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$500M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$2,5 tỷ+"]],
+    section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$2M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$20M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$100M+"]],
     references: "Tài Liệu Tham Khảo",
     legalDisclaimer: "Tuyên Bố Pháp Lý",
     disclaimerP1: "Sách trắng này chỉ được cung cấp cho mục đích thông tin và không cấu thành đề nghị bán hoặc chào mời đề nghị mua bất kỳ chứng khoán hoặc token nào. Thông tin trong tài liệu này có thể thay đổi mà không cần thông báo và có thể không đầy đủ hoặc bị rút gọn.",
@@ -489,27 +489,27 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Conservative (0.5%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$25M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$250M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.25B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$12.5B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$10M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$50M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$200M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$500M</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Base Case (1.0%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$50M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$500M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.5B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$25B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$20M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$100M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$400M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1B</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Optimistic (2.0%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$100M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$20B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$50B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$40M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$200M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$800M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2B</td>
                   </tr>
                 </tbody>
               </table>
@@ -1743,11 +1743,11 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">GMV</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$50M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$500M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.5B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$25B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$20M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$100M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$400M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1B</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
@@ -1759,35 +1759,35 @@ export default function WhitePaper() {
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Gross Revenue</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$50M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$250M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1B</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.5B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$200K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$10M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$40M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$100M</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Operating Costs</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4.25M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$35M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$150M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$500M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$170K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.4M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$6M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$20M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$40M</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2 font-semibold">Net Revenue</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$750K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$15M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$100M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$500M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1.5B</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$30K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$600K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$4M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$20M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$60M</td>
                   </tr>
                   <tr className="bg-muted/30">
                     <td className="border border-foreground/20 px-3 py-2 font-semibold">Token Holder Pool (15%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$750K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$7.5M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$37.5M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$150M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$375M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$30K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$300K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1.5M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$6M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$15M</td>
                   </tr>
                 </tbody>
               </table>
@@ -1815,23 +1815,23 @@ export default function WhitePaper() {
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 1 ($0.60)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$600</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,625/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,250/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$142,875</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$225/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,715</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 ($1.00)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,625/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,250/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$142,875</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$225/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,715</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 ($1.40)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,400</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,625/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,250/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$142,875</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$225/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,715</td>
                   </tr>
                 </tbody>
               </table>
@@ -2054,31 +2054,31 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="py-1">Quarterly Gross Revenue</td>
-                    <td className="py-1 text-right font-mono">$62,500,000</td>
+                    <td className="py-1 text-right font-mono">$2,500,000</td>
                   </tr>
                   <tr>
                     <td className="py-1">Less: Operating Costs (60%)</td>
-                    <td className="py-1 text-right font-mono">($37,500,000)</td>
+                    <td className="py-1 text-right font-mono">($1,500,000)</td>
                   </tr>
                   <tr>
                     <td className="py-1">Less: Quarterly Reserve (5%)</td>
-                    <td className="py-1 text-right font-mono">($3,125,000)</td>
+                    <td className="py-1 text-right font-mono">($125,000)</td>
                   </tr>
                   <tr className="border-t border-foreground/20">
                     <td className="py-1 font-semibold">Net Distributable Amount</td>
-                    <td className="py-1 text-right font-mono font-semibold">$21,875,000</td>
+                    <td className="py-1 text-right font-mono font-semibold">$875,000</td>
                   </tr>
                   <tr>
                     <td className="py-1">Token Holder Pool (15%)</td>
-                    <td className="py-1 text-right font-mono">$3,281,250</td>
+                    <td className="py-1 text-right font-mono">$131,250</td>
                   </tr>
                   <tr>
                     <td className="py-1">Per Token Distribution</td>
-                    <td className="py-1 text-right font-mono">$0.49</td>
+                    <td className="py-1 text-right font-mono">$0.02</td>
                   </tr>
                   <tr className="border-t border-foreground/20">
                     <td className="py-1 font-semibold">Holder with 1,000 tokens receives</td>
-                    <td className="py-1 text-right font-mono font-semibold">$492.19</td>
+                    <td className="py-1 text-right font-mono font-semibold">$19.69</td>
                   </tr>
                 </tbody>
               </table>
@@ -2144,39 +2144,39 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 1</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56.25</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$225.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$9.00</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 2</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$562.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$22.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$45.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$90.00</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 3</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,812.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,625</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$11,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$225.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$450.00</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 4</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$11,250</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$22,500</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$45,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$450.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$900.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,800</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 5</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$28,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,250</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112,500</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,500</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">5-Year Cumulative</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$42,806</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$85,612</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$171,225</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,712</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,425</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,849</td>
                   </tr>
                 </tbody>
               </table>
@@ -2202,7 +2202,7 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Metti Art Tokens (Base Case Y5)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">5,625%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">225%</td>
                     <td className="border border-foreground/20 px-3 py-2">Medium</td>
                     <td className="border border-foreground/20 px-3 py-2">High</td>
                   </tr>
@@ -2387,27 +2387,27 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">GMV Growth Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$39,375</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$47,813</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$56,250</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$64,688</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$73,125</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,575</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,913</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,588</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,925</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$39,375</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$47,813</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$56,250</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$64,688</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$73,125</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,575</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,913</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,588</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,925</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Operating Margin</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$33,750</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$45,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$56,250</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$67,500</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$78,750</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,350</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,800</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,700</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,150</td>
                   </tr>
                 </tbody>
               </table>
@@ -2416,7 +2416,7 @@ export default function WhitePaper() {
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
             <p>
-              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $16,875 per 1,000 tokens—representing a 1,688% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides exceptional returns to token holders, demonstrating the platform's robust business model.
+              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $675 per 1,000 tokens—representing a 67.5% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
             </p>
           </div>
         </section>
