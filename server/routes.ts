@@ -5114,6 +5114,88 @@ ${html}
     }
   });
 
+  app.post('/api/authenticate-image', async (req: any, res) => {
+    try {
+      const { brandName, imageData } = req.body;
+      if (!brandName || !imageData) {
+        return res.status(400).json({ message: 'brandName and imageData are required' });
+      }
+
+      const brands = await db.select().from(brandCategories)
+        .where(sql`LOWER(${brandCategories.name}) = LOWER(${brandName})`);
+      const brand = brands[0];
+
+      if (!brand) {
+        return res.json({
+          score: 50,
+          verdict: 'uncertain',
+          classification: 'Unknown',
+          confidence: 0,
+          isAuthentic: false,
+          error: 'Brand not found in database',
+          fallback: true,
+        });
+      }
+
+      if (!brand.nyckelFunctionId) {
+        return res.json({
+          score: 50,
+          verdict: 'uncertain',
+          classification: 'Unsynced',
+          confidence: 0,
+          isAuthentic: false,
+          error: 'Brand not synced to Nyckel AI yet',
+          fallback: true,
+        });
+      }
+
+      let result;
+      if (imageData.startsWith('data:')) {
+        const base64Match = imageData.match(/^data:([^;]+);base64,(.+)$/);
+        if (!base64Match) {
+          return res.status(400).json({ message: 'Invalid base64 image data' });
+        }
+        const mimeType = base64Match[1];
+        const base64 = base64Match[2];
+        const buffer = Buffer.from(base64, 'base64');
+        result = await nyckelClient.classifyImage(buffer, brand.nyckelFunctionId, mimeType);
+      } else {
+        result = await nyckelClient.classifyImageUrl(imageData, brand.nyckelFunctionId);
+      }
+
+      const confidence = result.confidence * 100;
+      const isReal = result.labelName.toLowerCase() === 'real';
+      const score = isReal ? confidence : (100 - confidence);
+      const verdict = score >= 90 ? 'authentic'
+        : score >= 75 ? 'likely_authentic'
+        : score >= 50 ? 'uncertain'
+        : score >= 30 ? 'likely_fake'
+        : 'fake';
+
+      res.json({
+        brand: brand.name,
+        classification: result.labelName,
+        confidence,
+        isAuthentic: isReal,
+        score,
+        verdict,
+        nyckelResponse: result,
+        fallback: false,
+      });
+    } catch (error) {
+      console.error('Error in authenticate-image:', error);
+      res.json({
+        score: 50,
+        verdict: 'uncertain',
+        classification: 'Error',
+        confidence: 0,
+        isAuthentic: false,
+        error: (error as Error).message,
+        fallback: true,
+      });
+    }
+  });
+
   app.post('/api/nyckel/classify/:brandId', async (req: any, res) => {
     try {
       const brandId = parseInt(req.params.brandId);

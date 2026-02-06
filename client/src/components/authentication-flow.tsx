@@ -111,37 +111,71 @@ export function AuthenticationFlow({
     },
   });
 
+  const classifyImage = useMutation({
+    mutationFn: async (imageData: string) => {
+      const res = await apiRequest('POST', '/api/authenticate-image', {
+        brandName: identifiedBrand,
+        imageData,
+      });
+      return res.json() as Promise<{
+        score: number;
+        verdict: string;
+        classification: string;
+        confidence: number;
+        isAuthentic: boolean;
+        fallback?: boolean;
+        error?: string;
+        nyckelResponse?: unknown;
+      }>;
+    },
+  });
+
   const submitCheckpointPhoto = useMutation({
     mutationFn: async ({ checkpointId, photoData }: { checkpointId: number; photoData: string }) => {
-      const score = 65 + Math.random() * 30;
-      const verdict = getVerdictFromScore(score);
-      
+      const aiResult = await classifyImage.mutateAsync(photoData);
+      const score = aiResult.score;
+      const verdict = aiResult.verdict;
+
       if (sessionId) {
         await apiRequest('POST', `/api/auth-sessions/${sessionId}/checkpoint-result`, {
           checkpointId,
-          photoUrl: photoData,
+          photoUrl: photoData.substring(0, 200),
           score: score.toFixed(2),
           verdict,
+          nyckelResponse: aiResult.nyckelResponse ? JSON.stringify(aiResult.nyckelResponse) : null,
         });
       }
-      
-      return { score, verdict };
+
+      return { score, verdict, fallback: aiResult.fallback, classification: aiResult.classification };
     },
   });
 
   const handleStartAuthentication = async () => {
     try {
-      await createSession.mutateAsync();
-      const simulatedMainScore = 70 + Math.random() * 25;
-      setMainScore(simulatedMainScore);
-      
-      if (sessionId) {
-        await apiRequest('PATCH', `/api/auth-sessions/${sessionId}/main-result`, {
-          mainScore: simulatedMainScore.toFixed(2),
-          mainVerdict: getVerdictFromScore(simulatedMainScore),
+      const sessionData = await createSession.mutateAsync();
+      setSessionId(sessionData.id);
+
+      let mainScoreValue: number;
+      let mainVerdictValue: string;
+
+      if (mainPhotoUrl) {
+        const aiResult = await classifyImage.mutateAsync(mainPhotoUrl);
+        mainScoreValue = aiResult.score;
+        mainVerdictValue = aiResult.verdict;
+      } else {
+        mainScoreValue = 50;
+        mainVerdictValue = 'uncertain';
+      }
+
+      setMainScore(mainScoreValue);
+
+      if (sessionData.id) {
+        await apiRequest('PATCH', `/api/auth-sessions/${sessionData.id}/main-result`, {
+          mainScore: mainScoreValue.toFixed(2),
+          mainVerdict: mainVerdictValue,
         });
       }
-      
+
       setCurrentStep('main_check');
     } catch {
       toast({
@@ -343,15 +377,15 @@ export function AuthenticationFlow({
               className="w-full" 
               size="lg" 
               onClick={handleStartAuthentication}
-              disabled={createSession.isPending}
+              disabled={createSession.isPending || classifyImage.isPending}
               data-testid="button-start-auth"
             >
-              {createSession.isPending ? (
+              {(createSession.isPending || classifyImage.isPending) ? (
                 <Loader2 className="h-5 w-5 mr-2 animate-spin" />
               ) : (
                 <Shield className="h-5 w-5 mr-2" />
               )}
-              Start Authentication ({checkpoints.length > 0 ? checkpoints.length + 1 : 1} checks)
+              {classifyImage.isPending ? 'Analyzing with AI...' : `Start Authentication (${checkpoints.length > 0 ? checkpoints.length + 1 : 1} checks)`}
             </Button>
           </div>
         )}
@@ -525,7 +559,7 @@ export function AuthenticationFlow({
                     ) : (
                       <Check className="h-4 w-4 mr-2" />
                     )}
-                    Analyze {checkpoints[currentCheckpointIndex].checkpointName}
+                    {submitCheckpointPhoto.isPending ? 'AI Analyzing...' : `Analyze ${checkpoints[currentCheckpointIndex].checkpointName}`}
                   </Button>
                 </div>
               </div>
