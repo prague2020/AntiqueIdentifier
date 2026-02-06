@@ -17,6 +17,7 @@ function isAuthenticated(req: any, res: any, next: any) {
 import { nyckelClient, extractLabel } from "./nyckelClient";
 import { enhancedSearchService } from "./enhancedSearchService";
 import { importService } from "./importService";
+import { syncBrandToNyckel, syncAllBrandsToNyckel, getSyncStatus, getSyncProgress, isSyncRunning, uploadTrainingImageToBrand } from "./nyckel-sync";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
 import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount, runFullAutomatedImagePopulation, getBackgroundJobStatus, runNyckelBackfillJob, getBackfillJobStatus } from "./brand-builder";
 import multer from "multer";
@@ -5047,6 +5048,102 @@ ${html}
     } catch (error) {
       console.error('Error seeding checkpoints:', error);
       res.status(500).json({ message: 'Failed to seed checkpoints' });
+    }
+  });
+
+  app.get('/api/nyckel/sync-status', async (req: any, res) => {
+    try {
+      const status = await getSyncStatus();
+      res.json(status);
+    } catch (error) {
+      console.error('Error getting sync status:', error);
+      res.status(500).json({ message: 'Failed to get sync status' });
+    }
+  });
+
+  app.get('/api/nyckel/sync-progress', async (req: any, res) => {
+    try {
+      const progress = getSyncProgress();
+      res.json({ running: isSyncRunning(), progress });
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to get sync progress' });
+    }
+  });
+
+  app.post('/api/nyckel/sync-brand/:id', async (req: any, res) => {
+    try {
+      const brandId = parseInt(req.params.id);
+      const result = await syncBrandToNyckel(brandId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error syncing brand:', error);
+      res.status(500).json({ message: 'Failed to sync brand', error: (error as Error).message });
+    }
+  });
+
+  app.post('/api/nyckel/sync-all', async (req: any, res) => {
+    try {
+      if (isSyncRunning()) {
+        return res.status(409).json({ message: 'Sync already in progress' });
+      }
+      
+      res.json({ message: 'Bulk sync started', running: true });
+      
+      syncAllBrandsToNyckel().then(result => {
+        console.log('Bulk sync complete:', result);
+      }).catch(err => {
+        console.error('Bulk sync failed:', err);
+      });
+    } catch (error) {
+      console.error('Error starting bulk sync:', error);
+      res.status(500).json({ message: 'Failed to start bulk sync' });
+    }
+  });
+
+  app.post('/api/nyckel/upload-training-image', async (req: any, res) => {
+    try {
+      const { brandId, imageUrl, isAuthentic, externalId } = req.body;
+      if (!brandId || !imageUrl || isAuthentic === undefined) {
+        return res.status(400).json({ message: 'brandId, imageUrl, and isAuthentic are required' });
+      }
+      const result = await uploadTrainingImageToBrand(brandId, imageUrl, isAuthentic, externalId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error uploading training image:', error);
+      res.status(500).json({ message: 'Failed to upload training image' });
+    }
+  });
+
+  app.post('/api/nyckel/classify/:brandId', async (req: any, res) => {
+    try {
+      const brandId = parseInt(req.params.brandId);
+      const [brand] = await db.select().from(brandCategories).where(eq(brandCategories.id, brandId));
+      
+      if (!brand || !brand.nyckelFunctionId) {
+        return res.status(400).json({ message: 'Brand not synced to Nyckel. Sync first.' });
+      }
+
+      const { imageUrl } = req.body;
+      if (!imageUrl) {
+        return res.status(400).json({ message: 'imageUrl is required' });
+      }
+
+      const result = await nyckelClient.classifyImageUrl(imageUrl, brand.nyckelFunctionId);
+      
+      const confidence = result.confidence * 100;
+      const isReal = result.labelName.toLowerCase() === 'real';
+      
+      res.json({
+        brand: brand.name,
+        classification: result.labelName,
+        confidence,
+        isAuthentic: isReal,
+        score: isReal ? confidence : (100 - confidence),
+        rawResult: result,
+      });
+    } catch (error) {
+      console.error('Error classifying with Nyckel:', error);
+      res.status(500).json({ message: 'Classification failed', error: (error as Error).message });
     }
   });
 

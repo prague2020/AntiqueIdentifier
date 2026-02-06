@@ -938,6 +938,9 @@ export default function BrandManagement() {
         {/* Full Automation - One Click Solution */}
         <FullAutomationPanel />
         
+        {/* Nyckel Per-Brand Function Sync */}
+        <NyckelFunctionSyncPanel />
+        
         {/* Nyckel Backfill - Sync to AI */}
         <NyckelBackfillPanel />
         
@@ -1139,6 +1142,234 @@ function BrandDatabaseBuilder() {
             <Label>Build Progress</Label>
             <ScrollArea className="h-[300px] border rounded-lg p-3 bg-black text-green-400 font-mono text-xs">
               {logs.map((log, i) => (
+                <div key={i} className="whitespace-pre-wrap">{log}</div>
+              ))}
+            </ScrollArea>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function NyckelFunctionSyncPanel() {
+  const { toast } = useToast();
+  const [password, setPassword] = useState("");
+  const [syncingBrandId, setSyncingBrandId] = useState<number | null>(null);
+
+  const { data: syncStatus, refetch: refetchSync } = useQuery<{
+    totalBrands: number;
+    synced: number;
+    unsynced: number;
+    totalLabels: number;
+    labelsSynced: number;
+    brands: Array<{ id: number; name: string; nyckelFunctionId: string | null; synced: boolean }>;
+  }>({
+    queryKey: ["/api/nyckel/sync-status"],
+    refetchInterval: 5000,
+  });
+
+  const { data: syncProgress } = useQuery<{
+    running: boolean;
+    progress: {
+      phase: string;
+      currentBrand: string;
+      completed: number;
+      total: number;
+      log: string[];
+      errors: number;
+    } | null;
+  }>({
+    queryKey: ["/api/nyckel/sync-progress"],
+    refetchInterval: 2000,
+  });
+
+  const syncBrandMutation = useMutation({
+    mutationFn: async (brandId: number) => {
+      setSyncingBrandId(brandId);
+      const res = await fetch(`/api/nyckel/sync-brand/${brandId}`, { method: "POST" });
+      if (!res.ok) throw new Error("Failed to sync brand");
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: data.success ? "Brand Synced" : "Sync Failed",
+        description: data.success
+          ? `Function created with ${data.labelsCreated} labels`
+          : data.error,
+        variant: data.success ? "default" : "destructive",
+      });
+      refetchSync();
+      setSyncingBrandId(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "Sync Failed", description: error.message, variant: "destructive" });
+      setSyncingBrandId(null);
+    },
+  });
+
+  const syncAllMutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/nyckel/sync-all", { method: "POST" });
+      if (!res.ok) throw new Error("Failed to start sync");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: "Bulk Sync Started", description: "Syncing all brands to Nyckel in background..." });
+      refetchSync();
+    },
+    onError: (error: Error) => {
+      toast({ title: "Sync Failed", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const handleSyncAll = () => {
+    if (password !== "pass") {
+      toast({ title: "Invalid Password", description: "Enter the correct password.", variant: "destructive" });
+      return;
+    }
+    syncAllMutation.mutate();
+  };
+
+  const isBulkRunning = syncProgress?.running || false;
+  const progress = syncProgress?.progress;
+  const percentComplete = progress && progress.total > 0
+    ? Math.round((progress.completed / progress.total) * 100)
+    : 0;
+
+  return (
+    <Card className="mt-4 border-2 border-blue-500/20" data-testid="card-nyckel-function-sync">
+      <CardHeader className="bg-blue-500/5">
+        <CardTitle className="flex items-center gap-2">
+          <Shield className="h-5 w-5 text-blue-500" />
+          Nyckel Per-Brand Functions (Real vs Fake)
+        </CardTitle>
+        <CardDescription>
+          Creates a dedicated Nyckel classification function for each brand with "Real" and "Fake" labels.
+          Each brand gets its own AI model that only classifies items for that brand.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4 pt-4">
+        {syncStatus && (
+          <div className="grid grid-cols-4 gap-2 text-center text-sm">
+            <div className="bg-muted/50 rounded-md p-2">
+              <div className="font-bold">{syncStatus.totalBrands}</div>
+              <div className="text-xs text-muted-foreground">Total Brands</div>
+            </div>
+            <div className="bg-muted/50 rounded-md p-2">
+              <div className="font-bold text-green-600">{syncStatus.synced}</div>
+              <div className="text-xs text-muted-foreground">Synced</div>
+            </div>
+            <div className="bg-muted/50 rounded-md p-2">
+              <div className="font-bold text-amber-600">{syncStatus.unsynced}</div>
+              <div className="text-xs text-muted-foreground">Not Synced</div>
+            </div>
+            <div className="bg-muted/50 rounded-md p-2">
+              <div className="font-bold text-blue-600">{syncStatus.labelsSynced} / {syncStatus.totalLabels}</div>
+              <div className="text-xs text-muted-foreground">Labels Synced</div>
+            </div>
+          </div>
+        )}
+
+        {isBulkRunning && progress && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">{progress.phase}</span>
+              <span className="text-sm text-muted-foreground">
+                {progress.completed} / {progress.total} ({percentComplete}%)
+              </span>
+            </div>
+            <div className="h-3 bg-muted rounded-full overflow-hidden">
+              <div
+                className="h-full bg-blue-500 transition-all duration-300"
+                style={{ width: `${percentComplete}%` }}
+              />
+            </div>
+            {progress.currentBrand && (
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+                <span className="text-sm">Syncing: {progress.currentBrand}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!isBulkRunning && (
+          <div className="flex gap-2">
+            <Input
+              type="password"
+              placeholder="Enter password 'pass' to sync all..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              data-testid="input-sync-password"
+            />
+            <Button
+              onClick={handleSyncAll}
+              disabled={!password || syncAllMutation.isPending}
+              className="whitespace-nowrap"
+              data-testid="button-sync-all-brands"
+            >
+              {syncAllMutation.isPending ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <RefreshCw className="h-4 w-4 mr-2" />
+              )}
+              Sync All Brands
+            </Button>
+          </div>
+        )}
+
+        {syncStatus && syncStatus.brands.length > 0 && (
+          <div className="space-y-2">
+            <Label className="text-sm font-medium">Brand Sync Status</Label>
+            <ScrollArea className="h-[300px] border rounded-lg">
+              <div className="p-2 space-y-1">
+                {syncStatus.brands.map((brand) => (
+                  <div
+                    key={brand.id}
+                    className="flex items-center justify-between gap-2 p-2 rounded-md bg-muted/30"
+                    data-testid={`brand-sync-row-${brand.id}`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      {brand.synced ? (
+                        <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                      ) : (
+                        <XCircle className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                      )}
+                      <span className="text-sm truncate">{brand.name}</span>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      {brand.nyckelFunctionId && (
+                        <Badge variant="outline" className="text-xs font-mono">
+                          {brand.nyckelFunctionId.substring(0, 12)}...
+                        </Badge>
+                      )}
+                      <Button
+                        size="sm"
+                        variant={brand.synced ? "outline" : "default"}
+                        onClick={() => syncBrandMutation.mutate(brand.id)}
+                        disabled={syncingBrandId === brand.id || isBulkRunning}
+                        data-testid={`button-sync-brand-${brand.id}`}
+                      >
+                        {syncingBrandId === brand.id ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <RefreshCw className="h-3 w-3" />
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
+        )}
+
+        {progress && progress.log.length > 0 && (
+          <div className="space-y-2">
+            <Label>Sync Log</Label>
+            <ScrollArea className="h-[200px] border rounded-lg p-3 bg-black text-blue-400 font-mono text-xs">
+              {progress.log.slice(-50).map((log, i) => (
                 <div key={i} className="whitespace-pre-wrap">{log}</div>
               ))}
             </ScrollArea>
