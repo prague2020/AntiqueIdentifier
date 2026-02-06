@@ -1014,6 +1014,79 @@ export const insertTrainingSampleSchema = createInsertSchema(trainingSamples).om
   createdAt: true,
 });
 
+// Authentication Checkpoints - Secondary check areas for each product (e.g., Zipper, Fabric, Stitching)
+export const authCheckpoints = pgTable("auth_checkpoints", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  brandId: integer("brand_id").references(() => brandCategories.id, { onDelete: 'cascade' }),
+  productName: varchar("product_name", { length: 255 }).notNull(),
+  checkpointName: varchar("checkpoint_name", { length: 255 }).notNull(),
+  description: text("description"),
+  photoInstructions: text("photo_instructions"),
+  exampleImageUrl: text("example_image_url"),
+  nyckelRealLabelId: varchar("nyckel_real_label_id", { length: 255 }),
+  nyckelFakeLabelId: varchar("nyckel_fake_label_id", { length: 255 }),
+  sortOrder: integer("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type AuthCheckpoint = typeof authCheckpoints.$inferSelect;
+export type InsertAuthCheckpoint = typeof authCheckpoints.$inferInsert;
+
+export const insertAuthCheckpointSchema = createInsertSchema(authCheckpoints).omit({
+  id: true,
+  nyckelRealLabelId: true,
+  nyckelFakeLabelId: true,
+  createdAt: true,
+});
+
+// Authentication Sessions - Full authentication flow tracking
+export const authSessions = pgTable("auth_sessions_auth", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: 'set null' }),
+  identifiedBrand: varchar("identified_brand", { length: 255 }),
+  identifiedProduct: varchar("identified_product", { length: 255 }),
+  mainPhotoUrl: text("main_photo_url"),
+  mainScore: numeric("main_score", { precision: 5, scale: 2 }),
+  mainVerdict: varchar("main_verdict", { length: 50 }),
+  overallScore: numeric("overall_score", { precision: 5, scale: 2 }),
+  overallVerdict: varchar("overall_verdict", { length: 50 }),
+  checkpointsCompleted: integer("checkpoints_completed").default(0),
+  totalCheckpoints: integer("total_checkpoints").default(0),
+  status: varchar("status", { length: 50 }).default("in_progress"),
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+export type AuthSession = typeof authSessions.$inferSelect;
+export type InsertAuthSession = typeof authSessions.$inferInsert;
+
+export const insertAuthSessionSchema = createInsertSchema(authSessions).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+// Authentication Checkpoint Results - Individual checkpoint photo results
+export const authCheckpointResults = pgTable("auth_checkpoint_results", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  sessionId: integer("session_id").references(() => authSessions.id, { onDelete: 'cascade' }),
+  checkpointId: integer("checkpoint_id").references(() => authCheckpoints.id, { onDelete: 'cascade' }),
+  photoUrl: text("photo_url"),
+  score: numeric("score", { precision: 5, scale: 2 }),
+  verdict: varchar("verdict", { length: 50 }),
+  nyckelResponse: text("nyckel_response"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type AuthCheckpointResult = typeof authCheckpointResults.$inferSelect;
+export type InsertAuthCheckpointResult = typeof authCheckpointResults.$inferInsert;
+
+export const insertAuthCheckpointResultSchema = createInsertSchema(authCheckpointResults).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Relations
 export const brandLabelsRelations = relations(brandLabels, ({ one, many }) => ({
   brand: one(brandCategories, {
@@ -1031,5 +1104,32 @@ export const trainingSamplesRelations = relations(trainingSamples, ({ one }) => 
   uploader: one(users, {
     fields: [trainingSamples.uploadedBy],
     references: [users.id],
+  }),
+}));
+
+export const authCheckpointsRelations = relations(authCheckpoints, ({ one, many }) => ({
+  brand: one(brandCategories, {
+    fields: [authCheckpoints.brandId],
+    references: [brandCategories.id],
+  }),
+  results: many(authCheckpointResults),
+}));
+
+export const authSessionsRelations = relations(authSessions, ({ one, many }) => ({
+  user: one(users, {
+    fields: [authSessions.userId],
+    references: [users.id],
+  }),
+  checkpointResults: many(authCheckpointResults),
+}));
+
+export const authCheckpointResultsRelations = relations(authCheckpointResults, ({ one }) => ({
+  session: one(authSessions, {
+    fields: [authCheckpointResults.sessionId],
+    references: [authSessions.id],
+  }),
+  checkpoint: one(authCheckpoints, {
+    fields: [authCheckpointResults.checkpointId],
+    references: [authCheckpoints.id],
   }),
 }));
