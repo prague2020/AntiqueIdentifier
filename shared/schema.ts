@@ -208,6 +208,8 @@ export const brandCategories = pgTable("brand_categories", {
   name: varchar("name", { length: 255 }).notNull().unique(),
   description: text("description"),
   sampleCount: integer("sample_count").default(0),
+  nyckelFunctionId: varchar("nyckel_function_id", { length: 255 }),
+  nyckelSynced: boolean("nyckel_synced").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
