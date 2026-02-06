@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults } from "@shared/schema";
 import { eq, and, ne, sql, inArray } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -4760,6 +4760,293 @@ ${html}
     } catch (error) {
       console.error('Error getting backfill status:', error);
       res.status(500).json({ message: 'Failed to get backfill status' });
+    }
+  });
+
+  // ============================================
+  // AUTHENTICATION CHECKPOINTS & FLOW
+  // ============================================
+
+  // Get checkpoints for a specific brand + product
+  app.get('/api/auth-checkpoints', async (req: any, res) => {
+    try {
+      const { brand, product } = req.query;
+      let query = db.select().from(authCheckpoints);
+      
+      if (brand && product) {
+        // Find the brand category ID
+        const [brandCat] = await db.select().from(brandCategories)
+          .where(eq(brandCategories.name, brand as string));
+        
+        if (brandCat) {
+          const checkpoints = await db.select().from(authCheckpoints)
+            .where(and(
+              eq(authCheckpoints.brandId, brandCat.id),
+              eq(authCheckpoints.productName, product as string),
+              eq(authCheckpoints.isActive, true)
+            ))
+            .orderBy(authCheckpoints.sortOrder);
+          return res.json(checkpoints);
+        }
+        return res.json([]);
+      }
+      
+      const allCheckpoints = await db.select().from(authCheckpoints)
+        .where(eq(authCheckpoints.isActive, true))
+        .orderBy(authCheckpoints.sortOrder);
+      res.json(allCheckpoints);
+    } catch (error) {
+      console.error('Error fetching auth checkpoints:', error);
+      res.status(500).json({ message: 'Failed to fetch checkpoints' });
+    }
+  });
+
+  // Create a new authentication session
+  app.post('/api/auth-sessions', async (req: any, res) => {
+    try {
+      const { identifiedBrand, identifiedProduct, mainPhotoUrl } = req.body;
+      const userId = req.user?.id || null;
+      
+      // Look up checkpoints for this product
+      const [brandCat] = await db.select().from(brandCategories)
+        .where(eq(brandCategories.name, identifiedBrand));
+      
+      let totalCheckpoints = 0;
+      if (brandCat) {
+        const checkpoints = await db.select().from(authCheckpoints)
+          .where(and(
+            eq(authCheckpoints.brandId, brandCat.id),
+            eq(authCheckpoints.productName, identifiedProduct),
+            eq(authCheckpoints.isActive, true)
+          ));
+        totalCheckpoints = checkpoints.length;
+      }
+      
+      const [session] = await db.insert(authSessions).values({
+        userId,
+        identifiedBrand,
+        identifiedProduct,
+        mainPhotoUrl,
+        totalCheckpoints,
+        status: 'in_progress',
+      }).returning();
+      
+      res.json(session);
+    } catch (error) {
+      console.error('Error creating auth session:', error);
+      res.status(500).json({ message: 'Failed to create authentication session' });
+    }
+  });
+
+  // Submit main authentication result
+  app.patch('/api/auth-sessions/:id/main-result', async (req: any, res) => {
+    try {
+      const sessionId = parseInt(req.params.id);
+      const { mainScore, mainVerdict } = req.body;
+      
+      const [updated] = await db.update(authSessions)
+        .set({ mainScore, mainVerdict })
+        .where(eq(authSessions.id, sessionId))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error('Error updating main result:', error);
+      res.status(500).json({ message: 'Failed to update main result' });
+    }
+  });
+
+  // Submit a checkpoint result
+  app.post('/api/auth-sessions/:id/checkpoint-result', async (req: any, res) => {
+    try {
+      const sessionId = parseInt(req.params.id);
+      const { checkpointId, photoUrl, score, verdict, nyckelResponse } = req.body;
+      
+      const [result] = await db.insert(authCheckpointResults).values({
+        sessionId,
+        checkpointId,
+        photoUrl,
+        score,
+        verdict,
+        nyckelResponse,
+      }).returning();
+      
+      // Update checkpoint count
+      await db.update(authSessions)
+        .set({ 
+          checkpointsCompleted: sql`COALESCE(${authSessions.checkpointsCompleted}, 0) + 1`
+        })
+        .where(eq(authSessions.id, sessionId));
+      
+      res.json(result);
+    } catch (error) {
+      console.error('Error submitting checkpoint result:', error);
+      res.status(500).json({ message: 'Failed to submit checkpoint result' });
+    }
+  });
+
+  // Complete authentication session with final verdict
+  app.patch('/api/auth-sessions/:id/complete', async (req: any, res) => {
+    try {
+      const sessionId = parseInt(req.params.id);
+      const { overallScore, overallVerdict } = req.body;
+      
+      const [updated] = await db.update(authSessions)
+        .set({ 
+          overallScore, 
+          overallVerdict, 
+          status: 'completed',
+          completedAt: new Date()
+        })
+        .where(eq(authSessions.id, sessionId))
+        .returning();
+      
+      res.json(updated);
+    } catch (error) {
+      console.error('Error completing auth session:', error);
+      res.status(500).json({ message: 'Failed to complete authentication session' });
+    }
+  });
+
+  // Get a session with its results
+  app.get('/api/auth-sessions/:id', async (req: any, res) => {
+    try {
+      const sessionId = parseInt(req.params.id);
+      const [session] = await db.select().from(authSessions)
+        .where(eq(authSessions.id, sessionId));
+      
+      if (!session) {
+        return res.status(404).json({ message: 'Session not found' });
+      }
+      
+      const results = await db.select().from(authCheckpointResults)
+        .where(eq(authCheckpointResults.sessionId, sessionId));
+      
+      res.json({ ...session, checkpointResults: results });
+    } catch (error) {
+      console.error('Error fetching auth session:', error);
+      res.status(500).json({ message: 'Failed to fetch session' });
+    }
+  });
+
+  // Admin: Create/manage auth checkpoints
+  app.post('/api/admin/auth-checkpoints', async (req: any, res) => {
+    try {
+      const { brandName, productName, checkpointName, description, photoInstructions, sortOrder } = req.body;
+      
+      // Find or create brand category
+      let [brandCat] = await db.select().from(brandCategories)
+        .where(eq(brandCategories.name, brandName));
+      
+      if (!brandCat) {
+        [brandCat] = await db.insert(brandCategories).values({
+          name: brandName,
+          description: `Luxury brand for authentication`,
+          sampleCount: 0
+        }).returning();
+      }
+      
+      const [checkpoint] = await db.insert(authCheckpoints).values({
+        brandId: brandCat.id,
+        productName,
+        checkpointName,
+        description,
+        photoInstructions,
+        sortOrder: sortOrder || 0,
+        isActive: true,
+      }).returning();
+      
+      res.json(checkpoint);
+    } catch (error) {
+      console.error('Error creating checkpoint:', error);
+      res.status(500).json({ message: 'Failed to create checkpoint' });
+    }
+  });
+
+  // Admin: Seed example checkpoints for Louis Vuitton Neverfull MM
+  app.post('/api/admin/auth-checkpoints/seed-example', async (req: any, res) => {
+    try {
+      // Find or create Louis Vuitton brand
+      let [lvBrand] = await db.select().from(brandCategories)
+        .where(eq(brandCategories.name, 'Louis Vuitton'));
+      
+      if (!lvBrand) {
+        [lvBrand] = await db.insert(brandCategories).values({
+          name: 'Louis Vuitton',
+          description: 'Handbags - Luxury brand for authentication training',
+          sampleCount: 0
+        }).returning();
+      }
+      
+      // Check if already seeded
+      const existing = await db.select().from(authCheckpoints)
+        .where(and(
+          eq(authCheckpoints.brandId, lvBrand.id),
+          eq(authCheckpoints.productName, 'Neverfull MM')
+        ));
+      
+      if (existing.length > 0) {
+        return res.json({ message: 'Already seeded', checkpoints: existing });
+      }
+      
+      const checkpointsToSeed = [
+        {
+          brandId: lvBrand.id,
+          productName: 'Neverfull MM',
+          checkpointName: 'Zipper',
+          description: 'The zipper pull on authentic Louis Vuitton Neverfull features the LV logo engraving with clean, sharp lettering. The pull tab should be smooth with no rough edges.',
+          photoInstructions: 'Take a close-up photo of the zipper pull on the interior pochette. Make sure the LV engraving is clearly visible. Hold the camera about 2 inches away.',
+          sortOrder: 1,
+          isActive: true,
+        },
+        {
+          brandId: lvBrand.id,
+          productName: 'Neverfull MM',
+          checkpointName: 'Canvas Pattern',
+          description: 'Authentic Monogram canvas has a precise, symmetrical pattern. The LV logos should be evenly spaced and the color should be a rich chocolate brown on a light tan/caramel background.',
+          photoInstructions: 'Photograph the front center of the bag showing at least 4-6 complete LV monogram logos. Ensure even lighting with no glare.',
+          sortOrder: 2,
+          isActive: true,
+        },
+        {
+          brandId: lvBrand.id,
+          productName: 'Neverfull MM',
+          checkpointName: 'Date Code',
+          description: 'Authentic Louis Vuitton bags made before 2021 have a date code stamped on a leather tab inside the bag. Post-2021 models use an RFID microchip instead. The date code format indicates the factory location and production date.',
+          photoInstructions: 'Look inside the bag near the side seam for a small leather tab with stamped characters. Take a clear, close-up photo of the entire date code. Use your phone flashlight if needed.',
+          sortOrder: 3,
+          isActive: true,
+        },
+        {
+          brandId: lvBrand.id,
+          productName: 'Neverfull MM',
+          checkpointName: 'Stitching',
+          description: 'Authentic Louis Vuitton uses a saddle stitch technique with waxed linen thread. Stitches should be perfectly even, angled at a consistent diagonal, and the thread should be a mustard/golden yellow color.',
+          photoInstructions: 'Focus on the stitching along the leather trim at the top of the bag. Capture at least 2 inches of stitching in your photo. Make sure individual stitches are clearly visible.',
+          sortOrder: 4,
+          isActive: true,
+        },
+        {
+          brandId: lvBrand.id,
+          productName: 'Neverfull MM',
+          checkpointName: 'Hardware',
+          description: 'Authentic Louis Vuitton hardware is made of solid brass with a gold-tone finish. The D-rings, clasps, and rivets should feel substantial, not lightweight. Hardware should have "Louis Vuitton" or "LV" engraving.',
+          photoInstructions: 'Take a close-up photo of one of the brass D-rings where the strap attaches to the bag. Make sure the engraving and finish are clearly visible.',
+          sortOrder: 5,
+          isActive: true,
+        }
+      ];
+      
+      const created = [];
+      for (const cp of checkpointsToSeed) {
+        const [result] = await db.insert(authCheckpoints).values(cp).returning();
+        created.push(result);
+      }
+      
+      res.json({ message: `Seeded ${created.length} checkpoints for LV Neverfull MM`, checkpoints: created });
+    } catch (error) {
+      console.error('Error seeding checkpoints:', error);
+      res.status(500).json({ message: 'Failed to seed checkpoints' });
     }
   });
 
