@@ -55,7 +55,7 @@ function getVerdictBadge(verdict: string) {
     case 'likely_authentic':
       return <Badge variant="default" className="bg-green-500 hover:bg-green-600">Likely Authentic</Badge>;
     case 'uncertain':
-      return <Badge variant="secondary">Uncertain</Badge>;
+      return <Badge variant="secondary">Unsure</Badge>;
     case 'likely_fake':
       return <Badge variant="destructive" className="bg-amber-600 hover:bg-amber-700">Likely Fake</Badge>;
     case 'fake':
@@ -193,9 +193,20 @@ export function AuthenticationFlow({
           if (mainScore) allScores.push(mainScore);
           const avgScore = allScores.reduce((a, b) => a + b, 0) / allScores.length;
           
+          const hasFake = allScores.some(s => s < 30);
+          const hasLowScore = allScores.some(s => s < 50);
+          let finalVerdict: string;
+          if (hasFake) {
+            finalVerdict = 'fake';
+          } else if (hasLowScore) {
+            finalVerdict = 'uncertain';
+          } else {
+            finalVerdict = getVerdictFromScore(avgScore);
+          }
+          
           await apiRequest('PATCH', `/api/auth-sessions/${sessionId}/complete`, {
             overallScore: avgScore.toFixed(2),
-            overallVerdict: getVerdictFromScore(avgScore),
+            overallVerdict: finalVerdict,
           });
         }
       }
@@ -208,11 +219,19 @@ export function AuthenticationFlow({
     }
   };
 
-  const overallScore = (() => {
+  const { overallScore, overallVerdict } = (() => {
     const allScores = checkpointResults.map(r => r.score);
     if (mainScore) allScores.push(mainScore);
-    if (allScores.length === 0) return 0;
-    return allScores.reduce((a, b) => a + b, 0) / allScores.length;
+    if (allScores.length === 0) return { overallScore: 0, overallVerdict: 'uncertain' };
+    const avgScore = allScores.reduce((a, b) => a + b, 0) / allScores.length;
+
+    const hasFake = allScores.some(s => s < 30);
+    if (hasFake) return { overallScore: avgScore, overallVerdict: 'fake' };
+
+    const hasLowScore = allScores.some(s => s < 50);
+    if (hasLowScore) return { overallScore: avgScore, overallVerdict: 'uncertain' };
+
+    return { overallScore: avgScore, overallVerdict: getVerdictFromScore(avgScore) };
   })();
 
   const totalSteps = checkpoints.length + 1;
@@ -539,25 +558,44 @@ export function AuthenticationFlow({
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4"
                 style={{
-                  backgroundColor: overallScore >= 85 ? 'rgba(34,197,94,0.1)' : 
-                    overallScore >= 60 ? 'rgba(245,158,11,0.1)' : 'rgba(239,68,68,0.1)'
+                  backgroundColor: overallVerdict === 'authentic' || overallVerdict === 'likely_authentic' 
+                    ? 'rgba(34,197,94,0.1)' 
+                    : overallVerdict === 'uncertain' 
+                      ? 'rgba(245,158,11,0.1)' 
+                      : 'rgba(239,68,68,0.1)'
                 }}
               >
-                {overallScore >= 85 ? (
+                {overallVerdict === 'authentic' || overallVerdict === 'likely_authentic' ? (
                   <ShieldCheck className="h-10 w-10 text-green-600 dark:text-green-400" />
-                ) : overallScore >= 60 ? (
+                ) : overallVerdict === 'uncertain' ? (
                   <ShieldAlert className="h-10 w-10 text-amber-600 dark:text-amber-400" />
                 ) : (
                   <ShieldX className="h-10 w-10 text-red-600 dark:text-red-400" />
                 )}
               </div>
               <h3 className="text-xl font-bold mb-1" data-testid="text-overall-verdict">
-                {getVerdictFromScore(overallScore) === 'authentic' ? 'Authentic' :
-                 getVerdictFromScore(overallScore) === 'likely_authentic' ? 'Likely Authentic' :
-                 getVerdictFromScore(overallScore) === 'uncertain' ? 'Uncertain' :
-                 getVerdictFromScore(overallScore) === 'likely_fake' ? 'Likely Fake' : 'Fake'}
+                {overallVerdict === 'authentic' ? 'Authentic' :
+                 overallVerdict === 'likely_authentic' ? 'Likely Authentic' :
+                 overallVerdict === 'uncertain' ? 'Unsure' :
+                 overallVerdict === 'likely_fake' ? 'Likely Fake' : 'Fake'}
               </h3>
-              <p className={`text-3xl font-bold ${getScoreColor(overallScore)}`} data-testid="text-overall-score">
+              {overallVerdict === 'fake' && (
+                <p className="text-sm text-red-600 dark:text-red-400 font-medium mb-2" data-testid="text-fake-reason">
+                  One or more checkpoints flagged this item as fake
+                </p>
+              )}
+              {overallVerdict === 'uncertain' && checkpointResults.some(r => r.score < 50) && (
+                <p className="text-sm text-amber-600 dark:text-amber-400 font-medium mb-2" data-testid="text-unsure-reason">
+                  One or more checkpoints scored too low to confirm authenticity
+                </p>
+              )}
+              <p className={`text-3xl font-bold ${
+                overallVerdict === 'fake' || overallVerdict === 'likely_fake' 
+                  ? 'text-red-600 dark:text-red-400' 
+                  : overallVerdict === 'uncertain' 
+                    ? 'text-amber-600 dark:text-amber-400' 
+                    : getScoreColor(overallScore)
+              }`} data-testid="text-overall-score">
                 {Math.round(overallScore)}%
               </p>
               <p className="text-sm text-muted-foreground mt-1">
