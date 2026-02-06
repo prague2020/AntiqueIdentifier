@@ -6,12 +6,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
+import { AuthenticationFlow } from "@/components/authentication-flow";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, History, Camera, RefreshCw } from "lucide-react";
+import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, ShieldCheck, History, Camera, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type IdentificationResult = AntiqueWithDetails & {
@@ -38,6 +39,9 @@ export default function Home() {
   const [firstPassResult, setFirstPassResult] = useState<IdentificationResult | null>(null);
   const [isSecondPass, setIsSecondPass] = useState(false);
   const [showSecondPassPrompt, setShowSecondPassPrompt] = useState(false);
+  
+  // Authentication flow state
+  const [showAuthFlow, setShowAuthFlow] = useState(false);
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
@@ -138,6 +142,7 @@ export default function Home() {
     setFirstPassResult(null);
     setIsSecondPass(false);
     setShowSecondPassPrompt(false);
+    setShowAuthFlow(false);
   };
   
   const handleSecondPass = () => {
@@ -378,8 +383,46 @@ export default function Home() {
               <>
                 <AntiqueDetails antique={identifiedAntique} />
                 
+                {/* Authenticate Button - Show after identification */}
+                {!showAuthFlow && !showSecondPassPrompt && (
+                  <Card className="mt-4 border-primary/30 bg-primary/5">
+                    <CardContent className="p-6">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                          <ShieldCheck className="h-6 w-6 text-primary" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold mb-1">Verify Authenticity</h3>
+                          <p className="text-sm text-muted-foreground">
+                            Run a multi-point authentication check to verify this item is genuine. We'll check specific details like zippers, fabric, stitching, and more.
+                          </p>
+                        </div>
+                        <Button 
+                          onClick={() => setShowAuthFlow(true)}
+                          data-testid="button-authenticate"
+                        >
+                          <Shield className="h-4 w-4 mr-2" />
+                          Authenticate
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Authentication Flow */}
+                {showAuthFlow && (
+                  <div className="mt-4">
+                    <AuthenticationFlow
+                      identifiedBrand={identifiedAntique.gptAnalysis?.brand || identifiedAntique.topMatch?.label?.split(' ')[0] || 'Unknown'}
+                      identifiedProduct={identifiedAntique.gptAnalysis?.model || identifiedAntique.topMatch?.label || (identifiedAntique as any).name || 'Unknown'}
+                      mainPhotoUrl={selectedFile ? URL.createObjectURL(selectedFile) : undefined}
+                      onClose={() => setShowAuthFlow(false)}
+                    />
+                  </div>
+                )}
+                
                 {/* Second Pass Prompt - Show when confidence is below threshold */}
-                {showSecondPassPrompt && (
+                {showSecondPassPrompt && !showAuthFlow && (
                   <Card className="mt-4 border-amber-500/50 bg-amber-500/5">
                     <CardContent className="p-6">
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
