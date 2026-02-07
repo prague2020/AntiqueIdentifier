@@ -2,18 +2,34 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
 import { AuthenticationFlow } from "@/components/authentication-flow";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import type { AntiqueWithDetails } from "@shared/schema";
-import { Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus, Loader2, Sparkles, Shield, ShieldCheck, History, Camera, RefreshCw } from "lucide-react";
+import {
+  Search, AlertCircle, Database, FlaskConical, Package, LogIn, UserPlus,
+  Loader2, Sparkles, Shield, ShieldCheck, History, Camera, RefreshCw,
+  Menu, ShoppingBag, Gavel, TrendingUp, Heart, MessageSquare, Bell,
+  CreditCard, LayoutDashboard, LogOut, User, X as XIcon, FileText, Map
+} from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import logoImage from "@assets/METTI-ART-01.png";
 
 type IdentificationResult = AntiqueWithDetails & {
   nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
@@ -34,6 +50,7 @@ export default function Home() {
   const { toast } = useToast();
   const { user, isLoading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   
   // Second pass state
   const [firstPassResult, setFirstPassResult] = useState<IdentificationResult | null>(null);
@@ -42,6 +59,27 @@ export default function Home() {
   
   // Authentication flow state
   const [showAuthFlow, setShowAuthFlow] = useState(false);
+
+  const { data: unreadMessagesCount = 0 } = useQuery<number>({
+    queryKey: ['/api/messages/unread-count'],
+    enabled: isAuthenticated,
+    refetchInterval: 30000,
+  });
+
+  const { data: notificationData } = useQuery<{ count: number }>({
+    queryKey: ['/api/notifications/unread-count'],
+    enabled: isAuthenticated,
+    refetchInterval: 30000,
+  });
+
+  const unreadNotificationCount = notificationData?.count || 0;
+
+  const { data: adminCheck } = useQuery<{ isAdmin: boolean }>({
+    queryKey: ['/api/admin/check'],
+    enabled: isAuthenticated,
+  });
+
+  const closeMenu = () => setMenuOpen(false);
 
   const analyzeImage = useMutation({
     mutationFn: async (file: File) => {
@@ -165,17 +203,107 @@ export default function Home() {
     );
   }
 
+  const unauthMenuContent = (
+    <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" data-testid="button-hamburger-menu">
+          <Menu className="h-6 w-6" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="right" className="w-80 p-0">
+        <SheetHeader className="p-4 pb-2">
+          <SheetTitle className="flex items-center gap-2">
+            <img src={logoImage} alt="Metti Art" className="h-8 w-auto" />
+            <span>Metti Art</span>
+          </SheetTitle>
+        </SheetHeader>
+        <ScrollArea className="h-[calc(100vh-60px)]">
+          <div className="p-4 pt-2 space-y-1">
+            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Marketplace</p>
+            <Link href="/catalog">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-catalog">
+                <ShoppingBag className="h-4 w-4 mr-3" />
+                Catalog (Buy Now)
+              </Button>
+            </Link>
+            <Link href="/auctions">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-auctions">
+                <Gavel className="h-4 w-4 mr-3" />
+                Auctions
+              </Button>
+            </Link>
+            <Link href="/invest">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-invest">
+                <TrendingUp className="h-4 w-4 mr-3" />
+                Invest (Fractional)
+              </Button>
+            </Link>
+
+            <Separator className="my-2" />
+            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
+            <Link href="/welcome">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-about">
+                <Sparkles className="h-4 w-4 mr-3" />
+                About Metti Art
+              </Button>
+            </Link>
+            <Link href="/metti-ai">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
+                <FileText className="h-4 w-4 mr-3" />
+                Metti AI / NFT
+              </Button>
+            </Link>
+            <Link href="/roadmap">
+              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-roadmap">
+                <Map className="h-4 w-4 mr-3" />
+                Roadmap
+              </Button>
+            </Link>
+
+            <Separator className="my-2" />
+            <div className="px-3 py-2 space-y-2">
+              <Link href="/auth">
+                <Button className="w-full" onClick={closeMenu} data-testid="menu-login">
+                  <LogIn className="h-4 w-4 mr-2" />
+                  Log In
+                </Button>
+              </Link>
+              <Link href="/auth?tab=register">
+                <Button variant="outline" className="w-full" onClick={closeMenu} data-testid="menu-register">
+                  <UserPlus className="h-4 w-4 mr-2" />
+                  Create Account
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </ScrollArea>
+      </SheetContent>
+    </Sheet>
+  );
+
   // Show login/signup prompt if not authenticated
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center mb-12">
+        <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <img src={logoImage} alt="Metti Art" className="h-10 w-auto" data-testid="logo-image" />
+              <span className="text-lg font-bold text-foreground hidden sm:inline">Metti Art</span>
+            </div>
+            <div className="flex items-center gap-2">
+              {unauthMenuContent}
+            </div>
+          </div>
+        </header>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="text-center mb-10">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
               <Search className="h-10 w-10 text-primary" />
             </div>
-            <h1 className="text-4xl font-bold mb-4">Antique Identifier</h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-4">Antique Identifier</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Our AI-powered tool identifies antiques instantly. Upload a photo and get detailed 
               information including estimated value, history, and more.
             </p>
@@ -189,13 +317,13 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Link href="/auth?redirect=/identify">
+              <Link href="/auth?redirect=/">
                 <Button className="w-full" size="lg" data-testid="button-login-to-identify">
                   <LogIn className="h-5 w-5 mr-2" />
                   Log In
                 </Button>
               </Link>
-              <Link href="/auth?tab=register&redirect=/identify">
+              <Link href="/auth?tab=register&redirect=/">
                 <Button variant="outline" className="w-full" size="lg" data-testid="button-signup-to-identify">
                   <UserPlus className="h-5 w-5 mr-2" />
                   Create Account
@@ -204,32 +332,32 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            <div className="text-center p-6">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+          <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <div className="text-center p-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-3">
                 <Sparkles className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-semibold mb-2">AI-Powered</h3>
-              <p className="text-sm text-muted-foreground">
-                Advanced AI analyzes your photos to identify antiques with high accuracy
+              <h3 className="font-semibold mb-1 text-sm sm:text-base">AI-Powered</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Advanced AI analyzes your photos
               </p>
             </div>
-            <div className="text-center p-6">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+            <div className="text-center p-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-3">
                 <History className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-semibold mb-2">Save to Inventory</h3>
-              <p className="text-sm text-muted-foreground">
-                Build your personal collection and track items you've identified
+              <h3 className="font-semibold mb-1 text-sm sm:text-base">Save Items</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Build your personal collection
               </p>
             </div>
-            <div className="text-center p-6">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
+            <div className="text-center p-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-3">
                 <Shield className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-semibold mb-2">Free to Use</h3>
-              <p className="text-sm text-muted-foreground">
-                Create an account and start identifying antiques at no cost
+              <h3 className="font-semibold mb-1 text-sm sm:text-base">Authenticate</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Verify item authenticity with AI
               </p>
             </div>
           </div>
@@ -238,22 +366,220 @@ export default function Home() {
     );
   }
 
+  const handleLogout = async () => {
+    closeMenu();
+    setLocation('/auth');
+  };
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border sticky top-0 bg-background z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+      {/* Header with Hamburger Menu */}
+      <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Search className="h-7 w-7 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Antique Identifier</h1>
+            <img 
+              src={logoImage}
+              alt="Metti Art" 
+              className="h-10 w-auto"
+              data-testid="logo-image"
+            />
+            <span className="text-lg font-bold text-foreground hidden sm:inline">Metti Art</span>
           </div>
-          <div className="flex items-center gap-4">
-            <Link href="/inventory">
-              <Button variant="outline" size="sm" data-testid="link-inventory">
-                <Package className="h-4 w-4 mr-2" />
-                My Inventory
-              </Button>
-            </Link>
+
+          <div className="flex items-center gap-2">
+            {isAuthenticated && (
+              <>
+                <Link href="/notifications">
+                  <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
+                    <Bell className="h-5 w-5" />
+                    {unreadNotificationCount > 0 && (
+                      <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                        {unreadNotificationCount}
+                      </Badge>
+                    )}
+                  </Button>
+                </Link>
+                <Link href="/messages">
+                  <Button variant="ghost" size="icon" className="relative" data-testid="button-messages-header">
+                    <MessageSquare className="h-5 w-5" />
+                    {unreadMessagesCount > 0 && (
+                      <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                        {unreadMessagesCount}
+                      </Badge>
+                    )}
+                  </Button>
+                </Link>
+              </>
+            )}
+
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" data-testid="button-hamburger-menu">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-80 p-0">
+                <SheetHeader className="p-4 pb-2">
+                  <SheetTitle className="flex items-center gap-2">
+                    <img src={logoImage} alt="Metti Art" className="h-8 w-auto" />
+                    <span>Metti Art</span>
+                  </SheetTitle>
+                </SheetHeader>
+                <ScrollArea className="h-[calc(100vh-60px)]">
+                  <div className="p-4 pt-2 space-y-1">
+                    <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Identify</p>
+                    <Link href="/">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-identify">
+                        <Search className="h-4 w-4 mr-3" />
+                        AI Identifier
+                      </Button>
+                    </Link>
+
+                    <Separator className="my-2" />
+                    <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Marketplace</p>
+                    <Link href="/catalog">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-catalog">
+                        <ShoppingBag className="h-4 w-4 mr-3" />
+                        Catalog (Buy Now)
+                      </Button>
+                    </Link>
+                    <Link href="/auctions">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-auctions">
+                        <Gavel className="h-4 w-4 mr-3" />
+                        Auctions
+                      </Button>
+                    </Link>
+                    <Link href="/invest">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-invest">
+                        <TrendingUp className="h-4 w-4 mr-3" />
+                        Invest (Fractional)
+                      </Button>
+                    </Link>
+
+                    {isAuthenticated && (
+                      <>
+                        <Separator className="my-2" />
+                        <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">My Account</p>
+                        <Link href="/inventory">
+                          <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-inventory">
+                            <Package className="h-4 w-4 mr-3" />
+                            My Collection
+                          </Button>
+                        </Link>
+                        <Link href="/watchlist">
+                          <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-watchlist">
+                            <Heart className="h-4 w-4 mr-3" />
+                            Watchlist
+                          </Button>
+                        </Link>
+                        <Link href="/messages">
+                          <Button variant="ghost" className="w-full justify-start relative" onClick={closeMenu} data-testid="menu-messages">
+                            <MessageSquare className="h-4 w-4 mr-3" />
+                            Messages
+                            {unreadMessagesCount > 0 && (
+                              <Badge className="ml-auto">{unreadMessagesCount}</Badge>
+                            )}
+                          </Button>
+                        </Link>
+                        <Link href="/notifications">
+                          <Button variant="ghost" className="w-full justify-start relative" onClick={closeMenu} data-testid="menu-notifications">
+                            <Bell className="h-4 w-4 mr-3" />
+                            Notifications
+                            {unreadNotificationCount > 0 && (
+                              <Badge className="ml-auto">{unreadNotificationCount}</Badge>
+                            )}
+                          </Button>
+                        </Link>
+                        <Link href="/seller/dashboard">
+                          <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-seller-dashboard">
+                            <LayoutDashboard className="h-4 w-4 mr-3" />
+                            Seller Dashboard
+                          </Button>
+                        </Link>
+
+                        {user?.accountType === 'dealer' && (
+                          <Link href="/pos">
+                            <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-pos">
+                              <CreditCard className="h-4 w-4 mr-3" />
+                              Point of Sale
+                            </Button>
+                          </Link>
+                        )}
+
+                        {adminCheck?.isAdmin && (
+                          <>
+                            <Separator className="my-2" />
+                            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Admin</p>
+                            <Link href="/admin">
+                              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-admin">
+                                <Shield className="h-4 w-4 mr-3" />
+                                Admin Panel
+                              </Button>
+                            </Link>
+                          </>
+                        )}
+                      </>
+                    )}
+
+                    <Separator className="my-2" />
+                    <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
+                    <Link href="/welcome">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-about">
+                        <Sparkles className="h-4 w-4 mr-3" />
+                        About Metti Art
+                      </Button>
+                    </Link>
+                    <Link href="/metti-ai">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
+                        <FileText className="h-4 w-4 mr-3" />
+                        Metti AI / NFT
+                      </Button>
+                    </Link>
+                    <Link href="/roadmap">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-roadmap">
+                        <Map className="h-4 w-4 mr-3" />
+                        Roadmap
+                      </Button>
+                    </Link>
+
+                    <Separator className="my-2" />
+
+                    {isAuthenticated ? (
+                      <div className="px-3 py-2">
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                            <User className="h-4 w-4 text-primary" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">{user?.firstName || 'User'}</p>
+                            <p className="text-xs text-muted-foreground">{user?.email || ''}</p>
+                          </div>
+                        </div>
+                        <Button variant="outline" className="w-full" onClick={handleLogout} data-testid="menu-logout">
+                          <LogOut className="h-4 w-4 mr-2" />
+                          Log Out
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="px-3 py-2 space-y-2">
+                        <Link href="/auth">
+                          <Button className="w-full" onClick={closeMenu} data-testid="menu-login">
+                            <LogIn className="h-4 w-4 mr-2" />
+                            Log In
+                          </Button>
+                        </Link>
+                        <Link href="/auth?tab=register">
+                          <Button variant="outline" className="w-full" onClick={closeMenu} data-testid="menu-register">
+                            <UserPlus className="h-4 w-4 mr-2" />
+                            Create Account
+                          </Button>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </ScrollArea>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </header>
