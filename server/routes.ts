@@ -5196,6 +5196,77 @@ ${html}
     }
   });
 
+  app.get('/api/brand-auth-availability', async (req: any, res) => {
+    try {
+      const { brandName } = req.query;
+      if (!brandName) {
+        return res.json({ available: false, reason: 'No brand specified' });
+      }
+
+      const brands = await db.select().from(brandCategories)
+        .where(sql`LOWER(${brandCategories.name}) = LOWER(${String(brandName)})`);
+      const brand = brands[0];
+
+      if (!brand) {
+        return res.json({ available: false, reason: 'Brand not in our database' });
+      }
+
+      if (!brand.nyckelFunctionId) {
+        return res.json({ available: false, reason: 'AI classifier not yet trained for this brand' });
+      }
+
+      return res.json({ available: true, brandId: brand.id, brandName: brand.name });
+    } catch (error) {
+      console.error('Error checking brand auth availability:', error);
+      res.status(500).json({ available: false, reason: 'Server error' });
+    }
+  });
+
+  app.post('/api/human-auth-checkout', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { brandName, productName, imageUrl } = req.body;
+
+      if (!brandName || !productName) {
+        return res.status(400).json({ message: 'brandName and productName are required' });
+      }
+
+      const origin = `${req.protocol}://${req.get('host')}`;
+
+      const session = await stripe.checkout.sessions.create({
+        line_items: [
+          {
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: `Human Authentication: ${brandName} ${productName}`,
+                description: 'Professional expert authentication of your luxury item by a certified authenticator.',
+                images: imageUrl ? [imageUrl] : undefined,
+              },
+              unit_amount: 5000,
+            },
+            quantity: 1,
+          },
+        ],
+        mode: 'payment',
+        success_url: `${origin}/auth-success?session_id={CHECKOUT_SESSION_ID}&type=human_auth`,
+        cancel_url: `${origin}/?auth_cancelled=true`,
+        metadata: {
+          type: 'human_authentication',
+          userId: userId.toString(),
+          brandName,
+          productName,
+          imageUrl: imageUrl || '',
+        },
+      });
+
+      res.json({ sessionId: session.id, url: session.url });
+    } catch (error) {
+      console.error('Error creating human auth checkout:', error);
+      res.status(500).json({ message: 'Failed to create checkout session' });
+    }
+  });
+
   app.post('/api/nyckel/classify/:brandId', async (req: any, res) => {
     try {
       const brandId = parseInt(req.params.brandId);
