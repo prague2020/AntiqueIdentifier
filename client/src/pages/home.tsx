@@ -242,7 +242,7 @@ export default function Home() {
 
             <Separator className="my-2" />
             <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
-            <Link href="/welcome">
+            <Link href="/">
               <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-about">
                 <Sparkles className="h-4 w-4 mr-3" />
                 About Metti Art
