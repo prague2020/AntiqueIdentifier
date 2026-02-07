@@ -720,7 +720,7 @@ export default function Home() {
                       data-testid="button-authenticate"
                     >
                       <ShieldCheck className="h-5 w-5 mr-2" />
-                      Authenticate This Item
+                      Authenticate
                     </Button>
                   </div>
                 )}
