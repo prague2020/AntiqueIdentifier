@@ -263,13 +263,13 @@ export default function Home() {
 
             <Separator className="my-2" />
             <div className="px-3 py-2 space-y-2">
-              <Link href="/auth">
+              <Link href="/auth?redirect=/identify">
                 <Button className="w-full" onClick={closeMenu} data-testid="menu-login">
                   <LogIn className="h-4 w-4 mr-2" />
                   Log In
                 </Button>
               </Link>
-              <Link href="/auth?tab=register">
+              <Link href="/auth?tab=register&redirect=/identify">
                 <Button variant="outline" className="w-full" onClick={closeMenu} data-testid="menu-register">
                   <UserPlus className="h-4 w-4 mr-2" />
                   Create Account
@@ -318,13 +318,13 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Link href="/auth?redirect=/">
+              <Link href="/auth?redirect=/identify">
                 <Button className="w-full" size="lg" data-testid="button-login-to-identify">
                   <LogIn className="h-5 w-5 mr-2" />
                   Log In
                 </Button>
               </Link>
-              <Link href="/auth?tab=register&redirect=/">
+              <Link href="/auth?tab=register&redirect=/identify">
                 <Button variant="outline" className="w-full" size="lg" data-testid="button-signup-to-identify">
                   <UserPlus className="h-5 w-5 mr-2" />
                   Create Account
