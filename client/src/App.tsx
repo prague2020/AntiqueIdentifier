@@ -52,9 +52,8 @@ import TermsOfServicePage from "@/pages/terms-of-service";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Landing} />
       <Route path="/identify" component={Home} />
-      <Route path="/welcome" component={Landing} />
       <Route path="/holdings" component={MettitechHoldingsPage} />
       <Route path="/mettitech" component={MettitechHoldingsPage} />
       <Route path="/onfa" component={ONFAMarketplacePage} />
