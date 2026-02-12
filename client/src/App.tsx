@@ -48,6 +48,7 @@ import WhitePaperPage from "@/pages/white-paper";
 import ONFAApiDocsPage from "@/pages/onfa-api-docs";
 import PrivacyPolicyPage from "@/pages/privacy-policy";
 import TermsOfServicePage from "@/pages/terms-of-service";
+import BugsPage from "@/pages/bugs";
 
 function Router() {
   return (
@@ -100,6 +101,7 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicyPage} />
       <Route path="/terms" component={TermsOfServicePage} />
       <Route path="/terms-of-service" component={TermsOfServicePage} />
+      <Route path="/bugs" component={BugsPage} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -1135,3 +1135,14 @@ export const authCheckpointResultsRelations = relations(authCheckpointResults, (
     references: [authCheckpoints.id],
   }),
 }));
+
+export const bugs = pgTable("bugs", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  title: text("title").notNull(),
+  completed: boolean("completed").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertBugSchema = createInsertSchema(bugs).omit({ id: true, createdAt: true });
+export type InsertBug = z.infer<typeof insertBugSchema>;
+export type Bug = typeof bugs.$inferSelect;

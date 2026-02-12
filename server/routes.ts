@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults, bugs, insertBugSchema } from "@shared/schema";
 import { eq, and, ne, sql, inArray } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -56,6 +56,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.download(backupPath, 'metti-backup-20260106.tar.gz');
     } else {
       res.status(404).send('Backup file not found');
+    }
+  });
+
+  app.get('/api/bugs', async (_req, res) => {
+    try {
+      const allBugs = await db.select().from(bugs).orderBy(bugs.createdAt);
+      res.json(allBugs);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/bugs', async (req, res) => {
+    try {
+      const parsed = insertBugSchema.parse(req.body);
+      const [newBug] = await db.insert(bugs).values(parsed).returning();
+      res.json(newBug);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.patch('/api/bugs/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { completed } = req.body;
+      const [updated] = await db.update(bugs).set({ completed }).where(eq(bugs.id, id)).returning();
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.delete('/api/bugs/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await db.delete(bugs).where(eq(bugs.id, id));
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
     }
   });
 
