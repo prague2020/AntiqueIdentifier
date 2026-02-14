@@ -49,6 +49,7 @@ import ONFAApiDocsPage from "@/pages/onfa-api-docs";
 import PrivacyPolicyPage from "@/pages/privacy-policy";
 import TermsOfServicePage from "@/pages/terms-of-service";
 import BugsPage from "@/pages/bugs";
+import WeeklyProgressPage from "@/pages/weekly-progress";
 
 function Router() {
   return (
@@ -102,6 +103,7 @@ function Router() {
       <Route path="/terms" component={TermsOfServicePage} />
       <Route path="/terms-of-service" component={TermsOfServicePage} />
       <Route path="/bugs" component={BugsPage} />
+      <Route path="/progress" component={WeeklyProgressPage} />
       <Route component={NotFound} />
     </Switch>
   );
