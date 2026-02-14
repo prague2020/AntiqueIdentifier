@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults, bugs, insertBugSchema } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults, bugs, insertBugSchema, fieldReports, insertFieldReportSchema } from "@shared/schema";
 import { eq, and, ne, sql, inArray } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -96,6 +96,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/field-reports', async (_req, res) => {
+    try {
+      const reports = await db.select().from(fieldReports).orderBy(fieldReports.createdAt);
+      res.json(reports);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/field-reports', async (req, res) => {
+    try {
+      const parsed = insertFieldReportSchema.parse(req.body);
+      const [report] = await db.insert(fieldReports).values(parsed).returning();
+      res.json(report);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/field-reports/stats', async (_req, res) => {
+    try {
+      const total = await db.select({ count: sql<number>`count(*)` }).from(fieldReports);
+      const byVerdict = await db.select({
+        verdict: fieldReports.userVerdict,
+        count: sql<number>`count(*)`
+      }).from(fieldReports).groupBy(fieldReports.userVerdict);
+      res.json({ total: total[0]?.count || 0, byVerdict });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
     }
   });
 

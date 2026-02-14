@@ -1146,3 +1146,19 @@ export const bugs = pgTable("bugs", {
 export const insertBugSchema = createInsertSchema(bugs).omit({ id: true, createdAt: true });
 export type InsertBug = z.infer<typeof insertBugSchema>;
 export type Bug = typeof bugs.$inferSelect;
+
+export const fieldReports = pgTable("field_reports", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: 'set null' }),
+  brandName: text("brand_name"),
+  imageUrl: text("image_url"),
+  aiResult: text("ai_result"),
+  aiConfidence: numeric("ai_confidence"),
+  userVerdict: text("user_verdict"),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertFieldReportSchema = createInsertSchema(fieldReports).omit({ id: true, createdAt: true });
+export type InsertFieldReport = z.infer<typeof insertFieldReportSchema>;
+export type FieldReport = typeof fieldReports.$inferSelect;
