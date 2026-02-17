@@ -311,59 +311,91 @@ const translations = {
     section4_2_p1: "The public token sale is structured across three rounds with increasing prices, rewarding early participants while ensuring broad distribution:",
     section4_table7_title: "Table 7: Token Sale Rounds",
     section4_table7_headers: ["Round", "Price/Token", "Tokens", "Raise Amount", "Cumulative"],
-    section4_table7_row1: ["Round 1 (Seed)", "$0.60", "333,333", "$200,000", "$200,000"],
-    section4_table7_row2: ["Round 2 (Private)", "$1.00", "333,333", "$333,333", "$533,333"],
-    section4_table7_row3: ["Round 3 (Public)", "$1.40", "333,334", "$466,667", "$1,000,000"],
-    section4_table7_total: ["Total", "$1.00 avg", "1,000,000", "$1,000,000", "$1,000,000"],
+    section4_table7_row1: ["Round 1 (Seed)", "$1.20", "333,333", "$400,000", "$400,000"],
+    section4_table7_row2: ["Round 2 (Private)", "$2.00", "333,333", "$666,667", "$1,066,667"],
+    section4_table7_row3: ["Round 3 (Public)", "$2.80", "333,334", "$933,333", "$2,000,000"],
+    section4_table7_total: ["Total", "$2.00 avg", "1,000,000", "$2,000,000", "$2,000,000"],
     section4_3: "4.3 Use of Proceeds",
-    section4_3_intro: "The $1,000,000 raised through the token sale represents seed-stage capital designed to achieve product-market fit and initial revenue generation within 18 months. Our allocation strategy prioritizes technology development while ensuring sufficient runway for market entry and operational sustainability. Each allocation category has been carefully structured based on comparable startup benchmarks and our specific operational requirements.",
-    section4_table8_title: "Table 8: Capital Allocation Summary",
+    section4_3_intro: "The $2,000,000 raised through the token sale follows a disciplined capital deployment strategy: $1,000,000 is allocated for operational expenses over the first 24 months, while the remaining $1,000,000 is held in strategic reserve for long-term sustainability, emergency runway, and opportunistic expansion. This approach ensures the platform can achieve operational breakeven within two years while maintaining a substantial financial cushion. Our spending plan prioritizes a lean core team, auction marketplace revenue growth, and AI authentication infrastructure.",
+    section4_table8_title: "Table 8: $2 Million Capital Allocation",
     section4_table8_headers: ["Category", "Allocation", "Amount", "Strategic Rationale"],
-    section4_table8_row1: ["Product Development", "40%", "$400,000", "Core platform, AI systems, mobile apps"],
-    section4_table8_row2: ["Marketing & Growth", "25%", "$250,000", "User acquisition, brand building, partnerships"],
-    section4_table8_row3: ["Operations", "20%", "$200,000", "Team salaries, legal, compliance"],
-    section4_table8_row4: ["Reserve Fund", "15%", "$150,000", "Working capital, contingencies, opportunities"],
-    section4_3_1: "4.3.1 Product Development: $400,000 (40%)",
-    section4_3_1_why: "Why 40%:",
-    section4_3_1_p1: "As a technology-first platform, our competitive advantage derives entirely from our AI capabilities and user experience. Industry benchmarks for seed-stage tech startups allocate 35-50% to product development. We've positioned at 40% to ensure robust technology while maintaining balanced growth investment.",
-    section4_table8a_title: "Table 8a: Product Development Breakdown",
-    section4_table8a_headers: ["Line Item", "Amount", "Specific Uses"],
-    section4_table8a_row1: ["Engineering Team (18 months)", "$220,000", "2-3 full-stack developers, 1 mobile developer, contractor support for peak periods"],
-    section4_table8a_row2: ["AI/ML Development", "$85,000", "Model training compute (Nyckel credits), GPT-4 API costs, dataset acquisition and labeling, ML engineer contractor"],
-    section4_table8a_row3: ["Infrastructure & Hosting", "$55,000", "Cloud hosting (AWS/Replit), CDN, database, image storage, security certificates, monitoring tools"],
-    section4_table8a_row4: ["Third-Party Services", "$40,000", "Payment processing setup (Stripe), email services, analytics, security audits, Apple/Google developer accounts"],
-    section4_3_2: "4.3.2 Marketing & Growth: $250,000 (25%)",
-    section4_3_2_why: "Why 25%:",
-    section4_3_2_p1: "Marketplace businesses require significant marketing investment to achieve network effects. Research from Andreessen Horowitz indicates that successful marketplace startups allocate 20-30% to customer acquisition in early stages. Our 25% allocation balances aggressive user acquisition with capital efficiency.",
-    section4_table8b_title: "Table 8b: Marketing & Growth Breakdown",
-    section4_table8b_row1: ["Digital Marketing", "$100,000", "Google Ads, Facebook/Instagram campaigns, SEO, content marketing, influencer partnerships in antique community"],
-    section4_table8b_row2: ["Partnership Development", "$60,000", "Trade show attendance (Antique Roadshow, Vegas Antique Arms), dealer network building, auction house partnerships"],
-    section4_table8b_row3: ["Brand Development", "$45,000", "Professional branding, video production, photography, website copywriting, press release distribution"],
-    section4_table8b_row4: ["User Incentives", "$45,000", "Referral bonuses, reduced commission promotions for early sellers, dealer onboarding incentives"],
-    section4_3_3: "4.3.3 Operations: $200,000 (20%)",
-    section4_3_3_why: "Why 20%:",
-    section4_3_3_p1: "Operational costs are kept lean through remote-first operations and strategic use of contractors. This allocation covers essential business functions including legal compliance (critical for token offerings), financial management, and customer support infrastructure.",
-    section4_table8c_title: "Table 8c: Operations Breakdown",
-    section4_table8c_row1: ["Legal & Compliance", "$75,000", "Token legal opinions (multi-jurisdiction), terms of service, privacy policies, AML/KYC compliance setup, ongoing legal counsel"],
-    section4_table8c_row2: ["Team Overhead", "$65,000", "CEO/founder salary supplement (18 months), operations manager, accounting/bookkeeping services"],
-    section4_table8c_row3: ["Customer Support", "$35,000", "Help desk software, part-time support staff, knowledge base development, dispute resolution training"],
-    section4_table8c_row4: ["Administrative", "$25,000", "Business insurance, accounting software, corporate registrations, office supplies, travel for key meetings"],
-    section4_3_4: "4.3.4 Reserve Fund: $150,000 (15%)",
-    section4_3_4_why: "Why 15%:",
-    section4_3_4_p1: "Maintaining a reserve is essential for startup sustainability. This fund provides 3-4 months of operational runway in emergency scenarios, allows opportunistic responses to market conditions, and provides buffer for unforeseen costs. Industry best practice recommends 10-20% reserves for seed-stage companies.",
+    section4_table8_row1: ["Team & Personnel (24 months)", "27%", "$540,000", "Core team: General Manager, Developer, Support Rep, Fractional Art Business Development"],
+    section4_table8_row2: ["Technology & AI Infrastructure", "6.4%", "$127,200", "AI services (Nyckel, OpenAI, SerpApi), hosting, third-party integrations"],
+    section4_table8_row3: ["Marketing & Dealer Acquisition", "7.5%", "$150,000", "Auction seller recruitment, digital marketing, trade shows, dealer incentives"],
+    section4_table8_row4: ["Legal & Compliance", "3.3%", "$65,000", "Token legal opinions, AML/KYC compliance, ongoing counsel"],
+    section4_table8_row5: ["Administrative & Contingency", "5.9%", "$117,800", "Insurance, accounting, travel, office, contingency buffer"],
+    section4_table8_row6: ["Strategic Reserve", "50%", "$1,000,000", "Long-term sustainability, emergency runway, opportunistic expansion"],
+    section4_3_1: "4.3.1 Team & Personnel: $540,000 (54% of Deployed Capital)",
+    section4_3_1_why: "Why 54% on Team:",
+    section4_3_1_p1: "Our competitive advantage is built by people. We maintain a lean four-person core team, each with a specific role essential to reaching profitability. There are no redundant positions—every hire directly drives revenue or product quality. The team operates remote-first from the United States, eliminating office overhead.",
+    section4_table8a_title: "Table 8a: Team & Personnel Breakdown (24 Months)",
+    section4_table8a_headers: ["Role", "Monthly", "24-Month Total", "Responsibilities"],
+    section4_table8a_row1: ["Matt — General Manager", "$6,500", "$156,000", "Day-to-day operations, dealer relationships, auction oversight, strategic planning, investor communications, manages all staff"],
+    section4_table8a_row2: ["Full-Stack Developer", "$8,000", "$192,000", "Platform development, AI integration, mobile app (Capacitor/iOS), auction system, payment processing, bug fixes, new features"],
+    section4_table8a_row3: ["Customer Support Representative", "$3,500", "$84,000", "User onboarding, seller support, auction dispute resolution, help desk, knowledge base, community management"],
+    section4_table8a_row4: ["Keith — Fractional Art Business Development", "$4,500", "$108,000", "Fractional art partnerships, high-value item sourcing, gallery and museum relationships, investment product structuring, secondary market growth"],
+    section4_3_2: "4.3.2 Technology & AI Infrastructure: $127,200 (12.7% of Deployed Capital)",
+    section4_3_2_why: "Why 12.7% on Technology:",
+    section4_3_2_p1: "Our AI authentication system is the core product differentiator. These costs cover the three-tier identification pipeline (Nyckel image classification, Google Lens via SerpApi, OpenAI GPT-4 Vision), cloud hosting, and all third-party service integrations. Costs scale with usage—as auction volume grows, AI processing costs increase proportionally but remain a fraction of the commission revenue they enable.",
+    section4_table8b_title: "Table 8b: Technology & AI Breakdown (24 Months)",
+    section4_table8b_row1: ["AI Services (Nyckel, OpenAI, SerpApi)", "$72,000", "Per-brand Nyckel classification functions ($0.002/query), GPT-4 Vision analysis ($0.035/query), Google Lens fallback ($0.008/query); scales with authentication volume"],
+    section4_table8b_row2: ["Cloud Hosting & Infrastructure", "$36,000", "Replit hosting, PostgreSQL database, CDN, image storage, SSL certificates, monitoring and uptime tools"],
+    section4_table8b_row3: ["Third-Party Services", "$19,200", "Stripe payment processing setup, email/notification services (Resend), analytics, Apple/Google developer accounts ($99/yr each), security audits"],
+    section4_3_3: "4.3.3 Marketing & Dealer Acquisition: $150,000 (15% of Deployed Capital)",
+    section4_3_3_why: "Why 15% on Marketing:",
+    section4_3_3_p1: "Auction revenue is our primary path to profitability. Every marketing dollar is focused on one goal: getting sellers to list items for auction on our platform. More auction listings means more bidding activity, higher final sale prices, and 12-15% commission on every transaction. We target antique dealers, estate sale companies, and collectors who currently sell through traditional auction houses at 25-50% fees. Our 12-15% commission is immediately compelling. Marketing spend is front-loaded in Year 1 to build the initial seller base, then shifts to retention and organic growth in Year 2.",
+    section4_table8c_title: "Table 8c: Marketing & Dealer Acquisition Breakdown (24 Months)",
+    section4_table8c_row1: ["Digital Marketing (Auction Seller Acquisition)", "$80,000", "Google Ads targeting 'sell antiques online,' Facebook/Instagram campaigns showcasing auction success stories, SEO for 'antique auction platform,' content marketing with authentication case studies"],
+    section4_table8c_row2: ["Trade Shows & Industry Events", "$30,000", "Antique Roadshow events, regional antique fairs, dealer association conferences—direct seller recruitment with live AI authentication demos"],
+    section4_table8c_row3: ["Dealer Onboarding Incentives", "$25,000", "First 3 auctions commission-free for new dealers, reduced commission for high-volume sellers, referral bonuses for dealers who bring other dealers"],
+    section4_table8c_row4: ["Brand & Content Development", "$15,000", "Video testimonials from early sellers, authentication accuracy case studies, press releases for milestone auction results"],
+    section4_3_4: "4.3.4 Legal & Compliance: $65,000 (6.5% of Deployed Capital)",
+    section4_3_4_why: "Why 6.5% on Legal:",
+    section4_3_4_p1: "Token offerings require specialized legal counsel across multiple jurisdictions. This allocation covers initial legal opinions, ongoing compliance, and the regulatory framework necessary for operating a marketplace with payment processing.",
     section4_3_4_list: [
-      { bold: "Emergency Runway:", text: " $80,000 — Covers 3+ months of core operations if revenue targets are delayed" },
-      { bold: "Opportunity Fund:", text: " $40,000 — Strategic partnerships, acquisition of competitor assets, or market expansion opportunities" },
-      { bold: "Contingency Buffer:", text: " $30,000 — Unforeseen legal issues, security incidents, or regulatory compliance requirements" }
+      { bold: "Token Legal Opinions:", text: " $35,000 — Multi-jurisdiction legal opinions (US, UK, Singapore, Vietnam) for token classification and compliance" },
+      { bold: "Ongoing Legal Counsel:", text: " $20,000 — Terms of service, privacy policies, marketplace dispute procedures, ongoing regulatory monitoring" },
+      { bold: "AML/KYC Compliance:", text: " $10,000 — Anti-money laundering setup, Know Your Customer verification systems, sanctions screening integration" }
     ],
-    section4_3_5: "4.3.5 Capital Efficiency Rationale",
-    section4_3_5_p1: "Our allocation strategy is designed around the principle of capital efficiency—maximizing output per dollar invested. Key efficiency measures include:",
+    section4_3_5: "4.3.5 Strategic Reserve: $1,000,000 (50% of Total Raise)",
+    section4_3_5_p1: "Half of the total raise is held in reserve. This is not idle capital—it's a deliberate strategy to ensure long-term survival and create optionality. Startups fail when they run out of money. By reserving $1,000,000, we guarantee that even if revenue targets take longer than expected, the company survives. The reserve also positions us to act on strategic opportunities—acquiring a competitor's user base, partnering with a major auction house, or expanding to new geographic markets—without needing to raise additional capital.",
     section4_3_5_list: [
-      { bold: "Remote-first operations:", text: " No office lease costs; team distributed across the United States and Vietnam for cost optimization" },
-      { bold: "Contractor flexibility:", text: " Engineering team supplemented with contractors during peak development, reducing fixed costs" },
-      { bold: "Existing technology:", text: " Built on proven frameworks (React, Node.js) with established AI APIs rather than building from scratch" },
-      { bold: "Revenue generation focus:", text: " Marketing spend structured to generate revenue within 6 months, creating self-sustaining growth loop" }
+      { bold: "Emergency Runway:", text: " $500,000 — Covers 12+ months of core operations if revenue ramp is slower than projected. Ensures the company never faces a cash crisis during the critical growth period" },
+      { bold: "Strategic Expansion:", text: " $300,000 — Reserved for high-impact opportunities: acquiring dealer networks, licensing deals with auction houses, geographic expansion to European or Asian markets" },
+      { bold: "Contingency & Insurance:", text: " $200,000 — Unforeseen legal challenges, security incidents, regulatory changes, or market downturns. Provides a financial buffer against black swan events" }
     ],
+    section4_3_6: "4.3.6 Two-Year Expense Timeline",
+    section4_3_6_p1: "The following table shows projected quarterly expenses across the 24-month deployment period. Expenses are front-loaded in Year 1 due to initial legal setup, marketing launch, and onboarding costs, then normalize in Year 2 as the team and systems stabilize.",
+    section4_table8d_title: "Table 8d: Quarterly Expense Projection (24 Months)",
+    section4_table8d_headers: ["Expense Category", "Y1 Total", "Y2 Total", "24-Month Total"],
+    section4_table8d_row1: ["Team & Personnel", "$270,000", "$270,000", "$540,000"],
+    section4_table8d_row2: ["Technology & AI", "$57,600", "$69,600", "$127,200"],
+    section4_table8d_row3: ["Marketing & Acquisition", "$90,000", "$60,000", "$150,000"],
+    section4_table8d_row4: ["Legal & Compliance", "$45,000", "$20,000", "$65,000"],
+    section4_table8d_row5: ["Administrative & Contingency", "$57,400", "$60,400", "$117,800"],
+    section4_table8d_total: ["TOTAL DEPLOYED", "$520,000", "$480,000", "$1,000,000"],
+    section4_3_7: "4.3.7 Two-Year Revenue Goals: Auction-First Strategy",
+    section4_3_7_p1: "Our revenue strategy is built around a simple insight: auctions generate the highest commission rates (12-15%) and create the most platform engagement. Every feature we build, every dealer we onboard, and every marketing dollar we spend is oriented toward driving auction volume. AI authentication is the hook—it gives sellers confidence to list, and buyers confidence to bid. Auctions are the revenue engine.",
+    section4_3_7_why: "Why Auctions First:",
+    section4_3_7_why_text: "Auction commissions at 12-15% are 50% higher than fixed-price commissions (8-10%). Auctions also create competitive bidding that pushes final prices above what fixed-price listings achieve—meaning higher commission on a higher sale price. A $1,000 item sold at fixed price earns $80-100 in commission. The same item at auction may sell for $1,200-1,500 after competitive bidding, earning $144-225 in commission. Auctions also drive repeat engagement: bidders return to the platform repeatedly during active auctions, increasing overall platform activity.",
+    section4_table8e_title: "Table 8e: Two-Year Revenue Targets",
+    section4_table8e_headers: ["Revenue Source", "Year 1 Target", "Year 2 Target", "2-Year Total"],
+    section4_table8e_row1: ["Auction Commissions (12-15%)", "$60,000", "$300,000", "$360,000"],
+    section4_table8e_row2: ["Fixed-Price Commissions (8-10%)", "$25,000", "$80,000", "$105,000"],
+    section4_table8e_row3: ["Human Authentication ($50/item)", "$15,000", "$50,000", "$65,000"],
+    section4_table8e_row4: ["Fractional Art Issuance Fees (2.5%)", "$5,000", "$50,000", "$55,000"],
+    section4_table8e_row5: ["AI Identification Fees (Premium)", "$10,000", "$30,000", "$40,000"],
+    section4_table8e_row6: ["Featured Listing Fees", "$5,000", "$15,000", "$20,000"],
+    section4_table8e_total: ["TOTAL REVENUE", "$120,000", "$525,000", "$645,000"],
+    section4_3_7_milestones: "Key Milestones:",
+    section4_3_7_milestones_list: [
+      { bold: "Month 6:", text: " 50 active auction sellers, $250K auction GMV, first profitable month possible" },
+      { bold: "Month 12:", text: " 150 active sellers, $500K cumulative auction GMV, Keith's first fractional art offering launched" },
+      { bold: "Month 18:", text: " 300 active sellers, $1.5M cumulative auction GMV, fractional art generating meaningful secondary market trading" },
+      { bold: "Month 24:", text: " 500+ active sellers, $3M cumulative auction GMV, platform approaching operational breakeven with ~$525K annual revenue vs ~$480K annual costs" }
+    ],
+    section4_3_7_breakeven: "Path to Breakeven:",
+    section4_3_7_breakeven_text: "At $480,000 in Year 2 operating costs and $525,000 in projected Year 2 revenue, the platform reaches operational breakeven by the end of Year 2. This means the $1,000,000 strategic reserve remains largely untouched, providing years of additional runway and positioning the company for growth without further fundraising.",
     section4_4: "4.4 Financial Projections",
     section4_4_p1: "The following projections are based on our base case market penetration scenario (0.10% of SAM) and assume conservative revenue take rates aligned with industry benchmarks:",
     section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
@@ -851,59 +883,91 @@ const translations = {
     section4_2_p1: "Đợt bán token công khai được cấu trúc qua ba vòng với giá tăng dần, thưởng cho những người tham gia sớm trong khi đảm bảo phân phối rộng rãi:",
     section4_table7_title: "Bảng 7: Các Vòng Bán Token",
     section4_table7_headers: ["Vòng", "Giá/Token", "Token", "Số Tiền Huy Động", "Tích Lũy"],
-    section4_table7_row1: ["Vòng 1 (Seed)", "$0,60", "333.333", "$200.000", "$200.000"],
-    section4_table7_row2: ["Vòng 2 (Private)", "$1,00", "333.333", "$333.333", "$533.333"],
-    section4_table7_row3: ["Vòng 3 (Public)", "$1,40", "333.334", "$466.667", "$1.000.000"],
-    section4_table7_total: ["Tổng", "$1,00 TB", "1.000.000", "$1.000.000", "$1.000.000"],
+    section4_table7_row1: ["Vòng 1 (Hạt giống)", "$1,20", "333.333", "$400.000", "$400.000"],
+    section4_table7_row2: ["Vòng 2 (Riêng tư)", "$2,00", "333.333", "$666.667", "$1.066.667"],
+    section4_table7_row3: ["Vòng 3 (Công khai)", "$2,80", "333.334", "$933.333", "$2.000.000"],
+    section4_table7_total: ["Tổng", "$2,00 tb", "1.000.000", "$2.000.000", "$2.000.000"],
     section4_3: "4.3 Sử Dụng Quỹ Huy Động",
-    section4_3_intro: "$1.000.000 huy động thông qua đợt bán token đại diện cho vốn giai đoạn seed được thiết kế để đạt product-market fit và tạo doanh thu ban đầu trong vòng 18 tháng. Chiến lược phân bổ của chúng tôi ưu tiên phát triển công nghệ trong khi đảm bảo đủ runway cho việc gia nhập thị trường và bền vững hoạt động. Mỗi hạng mục phân bổ được cấu trúc cẩn thận dựa trên các tiêu chuẩn startup tương đương và yêu cầu hoạt động cụ thể của chúng tôi.",
-    section4_table8_title: "Bảng 8: Tóm Tắt Phân Bổ Vốn",
+    section4_3_intro: "$2.000.000 huy động thông qua đợt bán token tuân theo chiến lược triển khai vốn có kỷ luật: $1.000.000 được phân bổ cho chi phí hoạt động trong 24 tháng đầu tiên, trong khi $1.000.000 còn lại được giữ làm quỹ dự trữ chiến lược cho sự bền vững dài hạn, runway khẩn cấp và mở rộng cơ hội. Cách tiếp cận này đảm bảo nền tảng có thể đạt hòa vốn hoạt động trong vòng hai năm trong khi duy trì tấm đệm tài chính đáng kể. Kế hoạch chi tiêu của chúng tôi ưu tiên đội ngũ cốt lõi tinh gọn, tăng trưởng doanh thu marketplace đấu giá và hạ tầng xác thực AI.",
+    section4_table8_title: "Bảng 8: Phân Bổ Vốn $2 Triệu",
     section4_table8_headers: ["Hạng Mục", "Phân Bổ", "Số Tiền", "Cơ Sở Chiến Lược"],
-    section4_table8_row1: ["Phát Triển Sản Phẩm", "40%", "$400.000", "Nền tảng cốt lõi, hệ thống AI, ứng dụng di động"],
-    section4_table8_row2: ["Marketing & Tăng Trưởng", "25%", "$250.000", "Thu hút người dùng, xây dựng thương hiệu, đối tác"],
-    section4_table8_row3: ["Vận Hành", "20%", "$200.000", "Lương đội ngũ, pháp lý, tuân thủ"],
-    section4_table8_row4: ["Quỹ Dự Trữ", "15%", "$150.000", "Vốn lưu động, dự phòng, cơ hội"],
-    section4_3_1: "4.3.1 Phát Triển Sản Phẩm: $400.000 (40%)",
-    section4_3_1_why: "Tại Sao 40%:",
-    section4_3_1_p1: "Là nền tảng công nghệ đầu tiên, lợi thế cạnh tranh của chúng tôi hoàn toàn đến từ khả năng AI và trải nghiệm người dùng. Tiêu chuẩn ngành cho các startup công nghệ giai đoạn seed phân bổ 35-50% cho phát triển sản phẩm. Chúng tôi định vị ở 40% để đảm bảo công nghệ vững chắc trong khi duy trì đầu tư tăng trưởng cân bằng.",
-    section4_table8a_title: "Bảng 8a: Chi Tiết Phát Triển Sản Phẩm",
-    section4_table8a_headers: ["Hạng Mục", "Số Tiền", "Mục Đích Cụ Thể"],
-    section4_table8a_row1: ["Đội Ngũ Kỹ Thuật (18 tháng)", "$220.000", "2-3 lập trình viên full-stack, 1 lập trình viên mobile, hỗ trợ contractor cho giai đoạn cao điểm"],
-    section4_table8a_row2: ["Phát Triển AI/ML", "$85.000", "Compute huấn luyện mô hình (Nyckel credits), chi phí API GPT-4, thu thập và gắn nhãn dataset, contractor kỹ sư ML"],
-    section4_table8a_row3: ["Hạ Tầng & Hosting", "$55.000", "Cloud hosting (AWS/Replit), CDN, database, lưu trữ hình ảnh, chứng chỉ bảo mật, công cụ giám sát"],
-    section4_table8a_row4: ["Dịch Vụ Bên Thứ Ba", "$40.000", "Thiết lập xử lý thanh toán (Stripe), dịch vụ email, phân tích, kiểm toán bảo mật, tài khoản nhà phát triển Apple/Google"],
-    section4_3_2: "4.3.2 Marketing & Tăng Trưởng: $250.000 (25%)",
-    section4_3_2_why: "Tại Sao 25%:",
-    section4_3_2_p1: "Các doanh nghiệp marketplace đòi hỏi đầu tư marketing đáng kể để đạt được hiệu ứng mạng. Nghiên cứu từ Andreessen Horowitz cho thấy các startup marketplace thành công phân bổ 20-30% cho thu hút khách hàng trong giai đoạn đầu. Phân bổ 25% của chúng tôi cân bằng thu hút người dùng tích cực với hiệu quả vốn.",
-    section4_table8b_title: "Bảng 8b: Chi Tiết Marketing & Tăng Trưởng",
-    section4_table8b_row1: ["Marketing Số", "$100.000", "Google Ads, chiến dịch Facebook/Instagram, SEO, content marketing, hợp tác influencer trong cộng đồng đồ cổ"],
-    section4_table8b_row2: ["Phát Triển Đối Tác", "$60.000", "Tham gia triển lãm (Antique Roadshow, Vegas Antique Arms), xây dựng mạng lưới đại lý, đối tác nhà đấu giá"],
-    section4_table8b_row3: ["Phát Triển Thương Hiệu", "$45.000", "Xây dựng thương hiệu chuyên nghiệp, sản xuất video, chụp ảnh, viết nội dung web, phân phối thông cáo báo chí"],
-    section4_table8b_row4: ["Khuyến Khích Người Dùng", "$45.000", "Thưởng giới thiệu, khuyến mãi giảm hoa hồng cho người bán sớm, khuyến khích onboard đại lý"],
-    section4_3_3: "4.3.3 Vận Hành: $200.000 (20%)",
-    section4_3_3_why: "Tại Sao 20%:",
-    section4_3_3_p1: "Chi phí vận hành được giữ tinh gọn thông qua hoạt động remote-first và sử dụng chiến lược contractor. Phân bổ này bao gồm các chức năng kinh doanh thiết yếu bao gồm tuân thủ pháp lý (quan trọng cho các đợt phát hành token), quản lý tài chính và cơ sở hạ tầng hỗ trợ khách hàng.",
-    section4_table8c_title: "Bảng 8c: Chi Tiết Vận Hành",
-    section4_table8c_row1: ["Pháp Lý & Tuân Thủ", "$75.000", "Ý kiến pháp lý token (đa khu vực pháp lý), điều khoản dịch vụ, chính sách quyền riêng tư, thiết lập tuân thủ AML/KYC, cố vấn pháp lý liên tục"],
-    section4_table8c_row2: ["Chi Phí Đội Ngũ", "$65.000", "Bổ sung lương CEO/founder (18 tháng), quản lý vận hành, dịch vụ kế toán/sổ sách"],
-    section4_table8c_row3: ["Hỗ Trợ Khách Hàng", "$35.000", "Phần mềm help desk, nhân viên hỗ trợ bán thời gian, phát triển knowledge base, đào tạo giải quyết tranh chấp"],
-    section4_table8c_row4: ["Hành Chính", "$25.000", "Bảo hiểm doanh nghiệp, phần mềm kế toán, đăng ký công ty, văn phòng phẩm, đi lại cho các cuộc họp quan trọng"],
-    section4_3_4: "4.3.4 Quỹ Dự Trữ: $150.000 (15%)",
-    section4_3_4_why: "Tại Sao 15%:",
-    section4_3_4_p1: "Duy trì quỹ dự trữ là thiết yếu cho sự bền vững của startup. Quỹ này cung cấp 3-4 tháng runway hoạt động trong các kịch bản khẩn cấp, cho phép phản ứng cơ hội với điều kiện thị trường, và cung cấp đệm cho các chi phí không lường trước. Thực tiễn tốt nhất trong ngành khuyến nghị dự trữ 10-20% cho các công ty giai đoạn seed.",
+    section4_table8_row1: ["Đội Ngũ & Nhân Sự (24 tháng)", "27%", "$540.000", "Đội ngũ cốt lõi: Giám Đốc Điều Hành, Lập Trình Viên, Nhân Viên Hỗ Trợ, Phát Triển Kinh Doanh Nghệ Thuật Phân Đoạn"],
+    section4_table8_row2: ["Công Nghệ & Hạ Tầng AI", "6,4%", "$127.200", "Dịch vụ AI (Nyckel, OpenAI, SerpApi), hosting, tích hợp bên thứ ba"],
+    section4_table8_row3: ["Marketing & Thu Hút Đại Lý", "7,5%", "$150.000", "Tuyển dụng người bán đấu giá, marketing số, triển lãm, khuyến khích đại lý"],
+    section4_table8_row4: ["Pháp Lý & Tuân Thủ", "3,3%", "$65.000", "Ý kiến pháp lý token, tuân thủ AML/KYC, cố vấn liên tục"],
+    section4_table8_row5: ["Hành Chính & Dự Phòng", "5,9%", "$117.800", "Bảo hiểm, kế toán, đi lại, văn phòng, đệm dự phòng"],
+    section4_table8_row6: ["Quỹ Dự Trữ Chiến Lược", "50%", "$1.000.000", "Bền vững dài hạn, runway khẩn cấp, mở rộng cơ hội"],
+    section4_3_1: "4.3.1 Đội Ngũ & Nhân Sự: $540.000 (54% Vốn Triển Khai)",
+    section4_3_1_why: "Tại Sao 54% cho Đội Ngũ:",
+    section4_3_1_p1: "Lợi thế cạnh tranh của chúng tôi được xây dựng bởi con người. Chúng tôi duy trì đội ngũ cốt lõi bốn người tinh gọn, mỗi người có vai trò cụ thể thiết yếu để đạt lợi nhuận. Không có vị trí thừa—mỗi nhân sự trực tiếp thúc đẩy doanh thu hoặc chất lượng sản phẩm. Đội ngũ hoạt động remote-first từ Hoa Kỳ, loại bỏ chi phí văn phòng.",
+    section4_table8a_title: "Bảng 8a: Chi Tiết Đội Ngũ & Nhân Sự (24 Tháng)",
+    section4_table8a_headers: ["Vai Trò", "Hàng Tháng", "Tổng 24 Tháng", "Trách Nhiệm"],
+    section4_table8a_row1: ["Matt — Giám Đốc Điều Hành", "$6.500", "$156.000", "Vận hành hàng ngày, quan hệ đại lý, giám sát đấu giá, lập kế hoạch chiến lược, liên lạc nhà đầu tư, quản lý toàn bộ nhân viên"],
+    section4_table8a_row2: ["Lập Trình Viên Full-Stack", "$8.000", "$192.000", "Phát triển nền tảng, tích hợp AI, ứng dụng di động (Capacitor/iOS), hệ thống đấu giá, xử lý thanh toán, sửa lỗi, tính năng mới"],
+    section4_table8a_row3: ["Nhân Viên Hỗ Trợ Khách Hàng", "$3.500", "$84.000", "Onboard người dùng, hỗ trợ người bán, giải quyết tranh chấp đấu giá, help desk, knowledge base, quản lý cộng đồng"],
+    section4_table8a_row4: ["Keith — Phát Triển Kinh Doanh Nghệ Thuật Phân Đoạn", "$4.500", "$108.000", "Đối tác nghệ thuật phân đoạn, tìm nguồn vật phẩm giá trị cao, quan hệ gallery và bảo tàng, cấu trúc sản phẩm đầu tư, tăng trưởng thị trường thứ cấp"],
+    section4_3_2: "4.3.2 Công Nghệ & Hạ Tầng AI: $127.200 (12,7% Vốn Triển Khai)",
+    section4_3_2_why: "Tại Sao 12,7% cho Công Nghệ:",
+    section4_3_2_p1: "Hệ thống xác thực AI là yếu tố khác biệt cốt lõi của sản phẩm. Chi phí này bao gồm pipeline nhận dạng ba tầng (phân loại hình ảnh Nyckel, Google Lens qua SerpApi, OpenAI GPT-4 Vision), cloud hosting và tất cả tích hợp dịch vụ bên thứ ba. Chi phí tăng theo mức sử dụng—khi khối lượng đấu giá tăng, chi phí xử lý AI tăng tỷ lệ nhưng vẫn chỉ là một phần nhỏ so với doanh thu hoa hồng mà chúng tạo ra.",
+    section4_table8b_title: "Bảng 8b: Chi Tiết Công Nghệ & AI (24 Tháng)",
+    section4_table8b_row1: ["Dịch Vụ AI (Nyckel, OpenAI, SerpApi)", "$72.000", "Hàm phân loại Nyckel theo thương hiệu ($0,002/truy vấn), phân tích GPT-4 Vision ($0,035/truy vấn), Google Lens dự phòng ($0,008/truy vấn); tăng theo khối lượng xác thực"],
+    section4_table8b_row2: ["Cloud Hosting & Hạ Tầng", "$36.000", "Hosting Replit, database PostgreSQL, CDN, lưu trữ hình ảnh, chứng chỉ SSL, công cụ giám sát và uptime"],
+    section4_table8b_row3: ["Dịch Vụ Bên Thứ Ba", "$19.200", "Thiết lập xử lý thanh toán Stripe, dịch vụ email/thông báo (Resend), phân tích, tài khoản nhà phát triển Apple/Google ($99/năm mỗi cái), kiểm toán bảo mật"],
+    section4_3_3: "4.3.3 Marketing & Thu Hút Đại Lý: $150.000 (15% Vốn Triển Khai)",
+    section4_3_3_why: "Tại Sao 15% cho Marketing:",
+    section4_3_3_p1: "Doanh thu đấu giá là con đường chính để đạt lợi nhuận. Mỗi đồng marketing đều tập trung vào một mục tiêu: đưa người bán lên danh sách đấu giá trên nền tảng của chúng tôi. Nhiều danh sách đấu giá hơn nghĩa là nhiều hoạt động đấu thầu hơn, giá bán cuối cùng cao hơn và hoa hồng 12-15% trên mỗi giao dịch. Chúng tôi nhắm vào các đại lý đồ cổ, công ty bán estate sale và nhà sưu tập hiện đang bán qua các nhà đấu giá truyền thống với phí 25-50%. Hoa hồng 12-15% của chúng tôi ngay lập tức hấp dẫn. Chi tiêu marketing tập trung vào Năm 1 để xây dựng cơ sở người bán ban đầu, sau đó chuyển sang giữ chân và tăng trưởng tự nhiên trong Năm 2.",
+    section4_table8c_title: "Bảng 8c: Chi Tiết Marketing & Thu Hút Đại Lý (24 Tháng)",
+    section4_table8c_row1: ["Marketing Số (Thu Hút Người Bán Đấu Giá)", "$80.000", "Google Ads nhắm 'bán đồ cổ trực tuyến,' chiến dịch Facebook/Instagram giới thiệu câu chuyện thành công đấu giá, SEO cho 'nền tảng đấu giá đồ cổ,' content marketing với case study xác thực"],
+    section4_table8c_row2: ["Triển Lãm & Sự Kiện Ngành", "$30.000", "Sự kiện Antique Roadshow, hội chợ đồ cổ khu vực, hội nghị hiệp hội đại lý—tuyển dụng người bán trực tiếp với demo xác thực AI trực tiếp"],
+    section4_table8c_row3: ["Khuyến Khích Onboard Đại Lý", "$25.000", "3 phiên đấu giá đầu tiên miễn hoa hồng cho đại lý mới, giảm hoa hồng cho người bán khối lượng lớn, thưởng giới thiệu cho đại lý mang đại lý khác đến"],
+    section4_table8c_row4: ["Phát Triển Thương Hiệu & Nội Dung", "$15.000", "Video chứng thực từ người bán sớm, case study độ chính xác xác thực, thông cáo báo chí cho kết quả đấu giá mốc quan trọng"],
+    section4_3_4: "4.3.4 Pháp Lý & Tuân Thủ: $65.000 (6,5% Vốn Triển Khai)",
+    section4_3_4_why: "Tại Sao 6,5% cho Pháp Lý:",
+    section4_3_4_p1: "Phát hành token đòi hỏi cố vấn pháp lý chuyên biệt tại nhiều khu vực pháp lý. Phân bổ này bao gồm ý kiến pháp lý ban đầu, tuân thủ liên tục và khung pháp lý cần thiết để vận hành marketplace có xử lý thanh toán.",
     section4_3_4_list: [
-      { bold: "Runway Khẩn Cấp:", text: " $80.000 — Bao gồm 3+ tháng hoạt động cốt lõi nếu mục tiêu doanh thu bị trì hoãn" },
-      { bold: "Quỹ Cơ Hội:", text: " $40.000 — Đối tác chiến lược, mua lại tài sản đối thủ, hoặc cơ hội mở rộng thị trường" },
-      { bold: "Đệm Dự Phòng:", text: " $30.000 — Vấn đề pháp lý không lường trước, sự cố bảo mật, hoặc yêu cầu tuân thủ quy định" }
+      { bold: "Ý Kiến Pháp Lý Token:", text: " $35.000 — Ý kiến pháp lý đa khu vực (Mỹ, Anh, Singapore, Việt Nam) cho phân loại và tuân thủ token" },
+      { bold: "Cố Vấn Pháp Lý Liên Tục:", text: " $20.000 — Điều khoản dịch vụ, chính sách quyền riêng tư, thủ tục giải quyết tranh chấp marketplace, giám sát quy định liên tục" },
+      { bold: "Tuân Thủ AML/KYC:", text: " $10.000 — Thiết lập chống rửa tiền, hệ thống xác minh Biết Khách Hàng, tích hợp sàng lọc chế tài" }
     ],
-    section4_3_5: "4.3.5 Cơ Sở Hiệu Quả Vốn",
-    section4_3_5_p1: "Chiến lược phân bổ của chúng tôi được thiết kế xung quanh nguyên tắc hiệu quả vốn—tối đa hóa sản lượng trên mỗi đồng đầu tư. Các biện pháp hiệu quả chính bao gồm:",
+    section4_3_5: "4.3.5 Quỹ Dự Trữ Chiến Lược: $1.000.000 (50% Tổng Huy Động)",
+    section4_3_5_p1: "Một nửa tổng số tiền huy động được giữ dự trữ. Đây không phải vốn nhàn rỗi—đó là chiến lược có chủ đích để đảm bảo tồn tại dài hạn và tạo ra tính linh hoạt. Startup thất bại khi hết tiền. Bằng cách dự trữ $1.000.000, chúng tôi đảm bảo rằng ngay cả khi mục tiêu doanh thu mất nhiều thời gian hơn dự kiến, công ty vẫn tồn tại. Quỹ dự trữ cũng cho phép chúng tôi hành động trước các cơ hội chiến lược—mua lại cơ sở người dùng của đối thủ, hợp tác với nhà đấu giá lớn, hoặc mở rộng sang thị trường địa lý mới—mà không cần huy động thêm vốn.",
     section4_3_5_list: [
-      { bold: "Hoạt động remote-first:", text: " Không có chi phí thuê văn phòng; đội ngũ phân tán trên khắp Hoa Kỳ và Việt Nam để tối ưu hóa chi phí" },
-      { bold: "Linh hoạt contractor:", text: " Đội ngũ kỹ thuật được bổ sung với contractor trong giai đoạn phát triển cao điểm, giảm chi phí cố định" },
-      { bold: "Công nghệ hiện có:", text: " Xây dựng trên các framework đã được chứng minh (React, Node.js) với các API AI đã thiết lập thay vì xây dựng từ đầu" },
-      { bold: "Tập trung tạo doanh thu:", text: " Chi tiêu marketing được cấu trúc để tạo doanh thu trong vòng 6 tháng, tạo vòng lặp tăng trưởng tự duy trì" }
+      { bold: "Runway Khẩn Cấp:", text: " $500.000 — Bao gồm 12+ tháng hoạt động cốt lõi nếu tốc độ tăng doanh thu chậm hơn dự kiến. Đảm bảo công ty không bao giờ đối mặt khủng hoảng tiền mặt trong giai đoạn tăng trưởng quan trọng" },
+      { bold: "Mở Rộng Chiến Lược:", text: " $300.000 — Dự trữ cho cơ hội tác động cao: mua lại mạng lưới đại lý, thỏa thuận cấp phép với nhà đấu giá, mở rộng địa lý sang thị trường Châu Âu hoặc Châu Á" },
+      { bold: "Dự Phòng & Bảo Hiểm:", text: " $200.000 — Thách thức pháp lý không lường trước, sự cố bảo mật, thay đổi quy định, hoặc suy thoái thị trường. Cung cấp đệm tài chính chống lại các sự kiện thiên nga đen" }
     ],
+    section4_3_6: "4.3.6 Lịch Trình Chi Phí Hai Năm",
+    section4_3_6_p1: "Bảng sau đây cho thấy chi phí dự kiến theo quý trong giai đoạn triển khai 24 tháng. Chi phí tập trung vào Năm 1 do thiết lập pháp lý ban đầu, ra mắt marketing và chi phí onboard, sau đó ổn định vào Năm 2 khi đội ngũ và hệ thống đã vào guồng.",
+    section4_table8d_title: "Bảng 8d: Dự Báo Chi Phí Theo Quý (24 Tháng)",
+    section4_table8d_headers: ["Hạng Mục Chi Phí", "Tổng Năm 1", "Tổng Năm 2", "Tổng 24 Tháng"],
+    section4_table8d_row1: ["Đội Ngũ & Nhân Sự", "$270.000", "$270.000", "$540.000"],
+    section4_table8d_row2: ["Công Nghệ & AI", "$57.600", "$69.600", "$127.200"],
+    section4_table8d_row3: ["Marketing & Thu Hút", "$90.000", "$60.000", "$150.000"],
+    section4_table8d_row4: ["Pháp Lý & Tuân Thủ", "$45.000", "$20.000", "$65.000"],
+    section4_table8d_row5: ["Hành Chính & Dự Phòng", "$57.400", "$60.400", "$117.800"],
+    section4_table8d_total: ["TỔNG TRIỂN KHAI", "$520.000", "$480.000", "$1.000.000"],
+    section4_3_7: "4.3.7 Mục Tiêu Doanh Thu Hai Năm: Chiến Lược Đấu Giá Đầu Tiên",
+    section4_3_7_p1: "Chiến lược doanh thu của chúng tôi được xây dựng dựa trên một nhận thức đơn giản: đấu giá tạo ra tỷ lệ hoa hồng cao nhất (12-15%) và tạo ra sự tham gia nền tảng nhiều nhất. Mọi tính năng chúng tôi xây dựng, mọi đại lý chúng tôi onboard và mọi đồng marketing chúng tôi chi đều hướng tới thúc đẩy khối lượng đấu giá. Xác thực AI là điểm thu hút—nó mang lại sự tự tin cho người bán để niêm yết và người mua để đấu thầu. Đấu giá là động cơ doanh thu.",
+    section4_3_7_why: "Tại Sao Đấu Giá Đầu Tiên:",
+    section4_3_7_why_text: "Hoa hồng đấu giá ở mức 12-15% cao hơn 50% so với hoa hồng giá cố định (8-10%). Đấu giá cũng tạo ra đấu thầu cạnh tranh đẩy giá cuối cùng cao hơn so với niêm yết giá cố định—nghĩa là hoa hồng cao hơn trên giá bán cao hơn. Một món $1.000 bán giá cố định kiếm được $80-100 hoa hồng. Cùng món đó tại đấu giá có thể bán được $1.200-1.500 sau đấu thầu cạnh tranh, kiếm được $144-225 hoa hồng. Đấu giá cũng thúc đẩy sự tham gia lặp lại: người đấu thầu quay lại nền tảng nhiều lần trong các phiên đấu giá đang hoạt động, tăng hoạt động tổng thể của nền tảng.",
+    section4_table8e_title: "Bảng 8e: Mục Tiêu Doanh Thu Hai Năm",
+    section4_table8e_headers: ["Nguồn Doanh Thu", "Mục Tiêu Năm 1", "Mục Tiêu Năm 2", "Tổng 2 Năm"],
+    section4_table8e_row1: ["Hoa Hồng Đấu Giá (12-15%)", "$60.000", "$300.000", "$360.000"],
+    section4_table8e_row2: ["Hoa Hồng Giá Cố Định (8-10%)", "$25.000", "$80.000", "$105.000"],
+    section4_table8e_row3: ["Xác Thực Bởi Người ($50/món)", "$15.000", "$50.000", "$65.000"],
+    section4_table8e_row4: ["Phí Phát Hành Nghệ Thuật Phân Đoạn (2,5%)", "$5.000", "$50.000", "$55.000"],
+    section4_table8e_row5: ["Phí Nhận Dạng AI (Premium)", "$10.000", "$30.000", "$40.000"],
+    section4_table8e_row6: ["Phí Niêm Yết Nổi Bật", "$5.000", "$15.000", "$20.000"],
+    section4_table8e_total: ["TỔNG DOANH THU", "$120.000", "$525.000", "$645.000"],
+    section4_3_7_milestones: "Cột Mốc Chính:",
+    section4_3_7_milestones_list: [
+      { bold: "Tháng 6:", text: " 50 người bán đấu giá hoạt động, $250K GMV đấu giá, tháng có lãi đầu tiên có thể xảy ra" },
+      { bold: "Tháng 12:", text: " 150 người bán hoạt động, $500K GMV đấu giá tích lũy, đợt phát hành nghệ thuật phân đoạn đầu tiên của Keith ra mắt" },
+      { bold: "Tháng 18:", text: " 300 người bán hoạt động, $1,5M GMV đấu giá tích lũy, nghệ thuật phân đoạn tạo ra giao dịch thị trường thứ cấp đáng kể" },
+      { bold: "Tháng 24:", text: " 500+ người bán hoạt động, $3M GMV đấu giá tích lũy, nền tảng tiến gần đến hòa vốn hoạt động với ~$525K doanh thu hàng năm so với ~$480K chi phí hàng năm" }
+    ],
+    section4_3_7_breakeven: "Con Đường Đến Hòa Vốn:",
+    section4_3_7_breakeven_text: "Với $480.000 chi phí hoạt động Năm 2 và $525.000 doanh thu dự kiến Năm 2, nền tảng đạt hòa vốn hoạt động vào cuối Năm 2. Điều này có nghĩa quỹ dự trữ chiến lược $1.000.000 hầu như không bị đụng đến, cung cấp nhiều năm runway bổ sung và định vị công ty cho tăng trưởng mà không cần huy động thêm.",
     section4_4: "4.4 Dự Báo Tài Chính",
     section4_4_p1: "Các dự báo sau dựa trên kịch bản thâm nhập thị trường cơ sở của chúng tôi (0,10% SAM) và giả định tỷ lệ doanh thu thận trọng phù hợp với tiêu chuẩn ngành:",
     section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
@@ -2410,31 +2474,31 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 1 (Seed)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$0.60</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.20</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">333,333</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$200,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$200,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$400,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$400,000</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 (Private)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.00</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">333,333</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$333,333</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$533,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$666,667</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,066,667</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 (Public)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.40</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.80</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">333,334</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$466,667</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$933,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">Total</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.00 avg</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.00 avg</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">1,000,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,000,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
                   </tr>
                 </tbody>
               </table>
@@ -2458,28 +2522,40 @@ export default function WhitePaper() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Product Development</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">40%</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$400,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Core platform, AI systems, mobile apps</td>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">{t.section4_table8_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row1[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row1[3]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Marketing & Growth</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">25%</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$250,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">User acquisition, brand building, partnerships</td>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">{t.section4_table8_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row2[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row2[3]}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Operations</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">20%</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$200,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Team salaries, legal, compliance</td>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">{t.section4_table8_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row3[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row3[3]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3 font-semibold">Reserve Fund</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">15%</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$150,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Working capital, contingencies, opportunities</td>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">{t.section4_table8_row4[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row4[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row4[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row4[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3 font-semibold">{t.section4_table8_row5[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row5[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row5[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row5[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row6[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row6[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8_row6[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8_row6[3]}</td>
                   </tr>
                 </tbody>
               </table>
@@ -2494,31 +2570,36 @@ export default function WhitePaper() {
               <table className="w-full text-base border-collapse border border-foreground/20">
                 <thead>
                   <tr className="bg-muted/30">
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Line Item</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Amount</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Specific Uses</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section4_table8a_headers[0]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8a_headers[1]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8a_headers[2]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section4_table8a_headers[3]}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Engineering Team (18 months)</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$220,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">2-3 full-stack developers, 1 mobile developer, contractor support for peak periods</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row1[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row1[3]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">AI/ML Development</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$85,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Model training compute (Nyckel credits), GPT-4 API costs, dataset acquisition and labeling, ML engineer contractor</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row2[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row2[3]}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Infrastructure & Hosting</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$55,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Cloud hosting (AWS/Replit), CDN, database, image storage, security certificates, monitoring tools</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row3[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row3[3]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Third-Party Services</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$40,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Payment processing setup (Stripe), email services, analytics, security audits, Apple/Google developer accounts</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row4[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row4[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row4[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row4[3]}</td>
                   </tr>
                 </tbody>
               </table>
@@ -2535,29 +2616,24 @@ export default function WhitePaper() {
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Line Item</th>
                     <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Amount</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Specific Uses</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Details</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Digital Marketing</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$100,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Google Ads, Facebook/Instagram campaigns, SEO, content marketing, influencer partnerships in antique community</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8b_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row1[2]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Partnership Development</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$60,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Trade show attendance (Antique Roadshow, Vegas Antique Arms), dealer network building, auction house partnerships</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8b_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row2[2]}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Brand Development</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$45,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Professional branding, video production, photography, website copywriting, press release distribution</td>
-                  </tr>
-                  <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">User Incentives</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$45,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Referral bonuses, reduced commission promotions for early sellers, dealer onboarding incentives</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8b_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8b_row3[2]}</td>
                   </tr>
                 </tbody>
               </table>
@@ -2574,29 +2650,29 @@ export default function WhitePaper() {
                   <tr className="bg-muted/30">
                     <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Line Item</th>
                     <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">Amount</th>
-                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Specific Uses</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">Details</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Legal & Compliance</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$75,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Token legal opinions (multi-jurisdiction), terms of service, privacy policies, AML/KYC compliance setup, ongoing legal counsel</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8c_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row1[2]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Team Overhead</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$65,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">CEO/founder salary supplement (18 months), operations manager, accounting/bookkeeping services</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8c_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row2[2]}</td>
                   </tr>
                   <tr>
-                    <td className="border border-foreground/20 px-4 py-3">Customer Support</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$35,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Help desk software, part-time support staff, knowledge base development, dispute resolution training</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8c_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row3[2]}</td>
                   </tr>
                   <tr className="bg-muted/10">
-                    <td className="border border-foreground/20 px-4 py-3">Administrative</td>
-                    <td className="border border-foreground/20 px-4 py-3 text-right">$25,000</td>
-                    <td className="border border-foreground/20 px-4 py-3">Business insurance, accounting software, corporate registrations, office supplies, travel for key meetings</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row4[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8c_row4[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8c_row4[2]}</td>
                   </tr>
                 </tbody>
               </table>
@@ -2621,6 +2697,138 @@ export default function WhitePaper() {
                 <li key={i}><strong>{item.bold}</strong>{item.text}</li>
               ))}
             </ul>
+
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_6}</h4>
+            <p className="mb-4">
+              {t.section4_3_6_p1}
+            </p>
+            <div className="my-6 overflow-x-auto">
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8d_title}</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section4_table8d_headers[0]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8d_headers[1]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8d_headers[2]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8d_headers[3]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row1[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row1[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row2[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row2[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row3[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row3[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_row4[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row4[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row4[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row4[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_row5[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row5[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row5[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_row5[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8d_total[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_total[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_total[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8d_total[3]}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_3_7}</h4>
+            <p className="mb-4">
+              {t.section4_3_7_p1}
+            </p>
+            <p className="mb-4">
+              <strong>{t.section4_3_7_why}</strong> {t.section4_3_7_why_text}
+            </p>
+            <div className="my-6 overflow-x-auto">
+              <p className="text-base font-semibold text-foreground mb-2">{t.section4_table8e_title}</p>
+              <table className="w-full text-base border-collapse border border-foreground/20">
+                <thead>
+                  <tr className="bg-muted/30">
+                    <th className="border border-foreground/20 px-4 py-3 text-left font-semibold">{t.section4_table8e_headers[0]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8e_headers[1]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8e_headers[2]}</th>
+                    <th className="border border-foreground/20 px-4 py-3 text-right font-semibold">{t.section4_table8e_headers[3]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row1[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row1[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row1[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row1[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row2[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row2[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row2[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row2[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row3[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row3[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row3[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row3[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row4[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row4[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row4[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row4[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row5[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row5[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row5[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row5[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/10">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_row6[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row6[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row6[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_row6[3]}</td>
+                  </tr>
+                  <tr className="bg-muted/30 font-semibold">
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8e_total[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_total[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_total[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8e_total[3]}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mb-4">
+              <strong>{t.section4_3_7_milestones}</strong>
+            </p>
+            <ul className="list-disc pl-6 space-y-2 my-4">
+              {t.section4_3_7_milestones_list.map((item: {bold: string, text: string}, i: number) => (
+                <li key={i}><strong>{item.bold}</strong>{item.text}</li>
+              ))}
+            </ul>
+            <p className="mb-4">
+              <strong>{t.section4_3_7_breakeven}</strong> {t.section4_3_7_breakeven_text}
+            </p>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_4}</h3>
             <p>
