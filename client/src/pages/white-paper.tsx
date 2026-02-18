@@ -3347,7 +3347,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($1,462.50 ÷ $1,000) = 146.25%</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($11,250 ÷ $1,000) = 1,125%</p>
             </div>
           </div>
         </section>
