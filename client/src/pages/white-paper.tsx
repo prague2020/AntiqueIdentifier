@@ -18,7 +18,7 @@ const translations = {
     date: "January 2026",
     abstract: "Abstract",
     abstractP1: "This paper presents Metti Art, a technology platform designed to address systemic inefficiencies in the $422 billion global art and antiques market through the application of multi-tier artificial intelligence systems, blockchain-based fractional ownership mechanisms, and integrated marketplace infrastructure. The platform employs a three-stage identification pipeline achieving 92.3% accuracy in object classification, combined with GPT-4 Vision for contextual analysis and valuation estimation.",
-    abstractP2: "We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions, indicate potential annual gross revenues of $10 million by Year 3 and $100 million by Year 5, with corresponding token holder distribution pools of $1.5 million and $15 million annually respectively.",
+    abstractP2: "We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions, indicate potential annual gross revenues of $13 million by Year 3 and $130 million by Year 5, with corresponding token holder distribution pools of $1.95 million and $19.5 million annually respectively.",
     keywords: "Keywords:",
     keywordsList: "Artificial Intelligence, Computer Vision, Antiques Authentication, Fractional Ownership, Token Economics, Digital Marketplace",
     tableOfContents: "Table of Contents",
@@ -57,7 +57,7 @@ const translations = {
     section9_3: "9.3 Competing with Christie's and Traditional Auction Houses",
     section9_3_p1: "The traditional auction house model—Christie's, Sotheby's, Heritage Auctions—is built on exclusivity, high commissions (25-50% buyer's premium), and slow processes. While these houses excel with museum-quality pieces, they ignore the $380+ billion market of mid-tier antiques and collectibles.",
     section9_3_p2: "Metti Art democratizes the auction experience:",
-    section9_3_list: ["Lower Fees: 8-12% total commission vs. 25-50% at traditional houses", "Faster Turnaround: List to sale in days, not months of consignment delays", "AI-Powered Valuation: Instant authentication vs. weeks waiting for human expert appraisals", "Fractional Ownership: High-value items accessible to everyday collectors through tokenized shares", "Global Reach: 24/7 bidding from collectors worldwide, not limited to scheduled sales events"],
+    section9_3_list: ["Lower Fees: 12-15% total commission vs. 25-50% at traditional houses", "Faster Turnaround: List to sale in days, not months of consignment delays", "AI-Powered Valuation: Instant authentication vs. weeks waiting for human expert appraisals", "Fractional Ownership: High-value items accessible to everyday collectors through tokenized shares", "Global Reach: 24/7 bidding from collectors worldwide, not limited to scheduled sales events"],
     section9_3_p3: "We're not replacing Christie's for a $50 million Picasso. We're capturing the vast middle market they've ignored—the $500 to $50,000 items that represent 95% of the antiques trade.",
     section9_4: "9.4 The AI Moat: Why Competitors Can't Easily Follow",
     section9_4_p1: "Our competitive advantage compounds over time:",
@@ -78,7 +78,7 @@ const translations = {
     section2_3: "2.3 Serviceable Obtainable Market (SOM)",
     section2_3_p1: "Our market penetration projections are modeled across three scenarios, reflecting varying levels of competitive success and market adoption:",
     section2_table3_title: "Table 3: Serviceable Obtainable Market by Scenario (5-Year Projection)",
-    section2_table3_note: "Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 10% of GMV (see Section 5)",
+    section2_table3_note: "Note: SOM represents Gross Merchandise Value (GMV); platform revenue is calculated at 13% of GMV (see Section 5)",
     section2_4: "2.4 Market Segment Deep Dive: Needs, Pain Points, and Solutions",
     section2_4_intro: "Each market segment presents unique characteristics, buyer behaviors, and unmet needs. This section analyzes each segment individually to demonstrate how Metti Art's capabilities address specific market gaps.",
     // Section 2.4.1 Fine Art
@@ -379,24 +379,24 @@ const translations = {
     section4_3_7_why_text: "Auction commissions at 12-15% are 50% higher than fixed-price commissions (8-10%). Auctions also create competitive bidding that pushes final prices above what fixed-price listings achieve—meaning higher commission on a higher sale price. A $1,000 item sold at fixed price earns $80-100 in commission. The same item at auction may sell for $1,200-1,500 after competitive bidding, earning $144-225 in commission. Auctions also drive repeat engagement: bidders return to the platform repeatedly during active auctions, increasing overall platform activity.",
     section4_table8e_title: "Table 8e: Two-Year Revenue Targets",
     section4_table8e_headers: ["Revenue Source", "Year 1 Target", "Year 2 Target", "2-Year Total"],
-    section4_table8e_row1: ["Auction Commissions (12-15%)", "$100,000", "$1,000,000", "$1,100,000"],
-    section4_table8e_row2: ["Fixed-Price Commissions (8-10%)", "$40,000", "$400,000", "$440,000"],
-    section4_table8e_row3: ["Human Authentication ($50/item)", "$15,000", "$150,000", "$165,000"],
-    section4_table8e_row4: ["Fractional Art Issuance Fees (2.5%)", "$10,000", "$200,000", "$210,000"],
-    section4_table8e_row5: ["AI Identification Fees (Premium)", "$20,000", "$150,000", "$170,000"],
-    section4_table8e_row6: ["Featured Listing Fees", "$15,000", "$100,000", "$115,000"],
-    section4_table8e_total: ["TOTAL REVENUE", "$200,000", "$2,000,000", "$2,200,000"],
+    section4_table8e_row1: ["Auction Commissions (12-15%)", "$130,000", "$1,300,000", "$1,430,000"],
+    section4_table8e_row2: ["Fixed-Price Commissions (8-10%)", "$52,000", "$520,000", "$572,000"],
+    section4_table8e_row3: ["Human Authentication ($50/item)", "$20,000", "$200,000", "$220,000"],
+    section4_table8e_row4: ["Fractional Art Issuance Fees (2.5%)", "$13,000", "$260,000", "$273,000"],
+    section4_table8e_row5: ["AI Identification Fees (Premium)", "$26,000", "$195,000", "$221,000"],
+    section4_table8e_row6: ["Featured Listing Fees", "$19,000", "$125,000", "$144,000"],
+    section4_table8e_total: ["TOTAL REVENUE", "$260,000", "$2,600,000", "$2,860,000"],
     section4_3_7_milestones: "Key Milestones:",
     section4_3_7_milestones_list: [
       { bold: "Month 6:", text: " 100 active auction sellers, $500K auction GMV, first revenue traction" },
-      { bold: "Month 12:", text: " 500 active sellers, $2M cumulative GMV, $200K annual revenue run rate" },
+      { bold: "Month 12:", text: " 500 active sellers, $2M cumulative GMV, $260K annual revenue run rate" },
       { bold: "Month 18:", text: " 1,500 active sellers, $8M cumulative GMV, fractional art generating meaningful secondary market trading" },
-      { bold: "Month 24:", text: " 3,000+ active sellers, $22M cumulative GMV, $2M annual revenue, platform highly profitable and positioned for Series B" }
+      { bold: "Month 24:", text: " 3,000+ active sellers, $22M cumulative GMV, $2.6M annual revenue, platform highly profitable and positioned for Series B" }
     ],
     section4_3_7_breakeven: "Path to Breakeven:",
-    section4_3_7_breakeven_text: "At $480,000 in Year 2 operating costs and $2,000,000 in projected Year 2 revenue, the platform is significantly profitable by mid-Year 2. This strong financial position means the $1,000,000 strategic reserve remains untouched, providing runway for aggressive growth and positioning the company for a Series B financing round in Year 3 to fund national expansion.",
+    section4_3_7_breakeven_text: "At $480,000 in Year 2 operating costs and $2,600,000 in projected Year 2 revenue, the platform is significantly profitable by mid-Year 2. This strong financial position means the $1,000,000 strategic reserve remains untouched, providing runway for aggressive growth and positioning the company for a Series B financing round in Year 3 to fund national expansion.",
     section4_3_7_seriesb: "Series B Financing (Year 3):",
-    section4_3_7_seriesb_text: "With projected Year 2 revenue of $2M and Year 3 revenue trajectory of $10M, the company will be well-positioned for a Series B financing round in Year 3. This follow-on raise would fund geographic expansion (European and Asian markets), scaling the team from 5 to 15+, enterprise auction house partnerships, and advanced AI capabilities. The strong unit economics and proven revenue model from Years 1-2 will provide compelling metrics for institutional investors.",
+    section4_3_7_seriesb_text: "With projected Year 2 revenue of $2.6M and Year 3 revenue trajectory of $13M, the company will be well-positioned for a Series B financing round in Year 3. This follow-on raise would fund geographic expansion (European and Asian markets), scaling the team from 5 to 15+, enterprise auction house partnerships, and advanced AI capabilities. The strong unit economics and proven revenue model from Years 1-2 will provide compelling metrics for institutional investors.",
     section4_4: "4.4 Financial Projections",
     section4_4_p1: "The following projections are based on our base case market penetration scenario (0.10% of SAM) and assume conservative revenue take rates aligned with industry benchmarks:",
     section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
@@ -471,7 +471,7 @@ const translations = {
     section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
     section5_table15_title: "Table 15: Investment Comparison Matrix",
     section5_table15_headers: ["Investment Type", "Typical Yield", "Liquidity", "Risk Level"],
-    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($1,125 ÷ $1,000) = 112.5%",
+    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($1,462.50 ÷ $1,000) = 146.25%",
     // Section 6 translations
     section6_1: "6.1 Risk Assessment Framework",
     section6_1_p1: "This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.",
@@ -591,7 +591,7 @@ const translations = {
     date: "Tháng 1 năm 2026",
     abstract: "Tóm Tắt",
     abstractP1: "Bài viết này giới thiệu Metti Art, một nền tảng công nghệ được thiết kế để giải quyết những bất cập có hệ thống trong thị trường nghệ thuật và đồ cổ trị giá 422 tỷ đô la toàn cầu thông qua việc ứng dụng hệ thống trí tuệ nhân tạo đa tầng, cơ chế sở hữu phân đoạn dựa trên blockchain và cơ sở hạ tầng thị trường tích hợp. Nền tảng sử dụng quy trình nhận dạng ba giai đoạn đạt độ chính xác 92,3% trong phân loại đối tượng, kết hợp với GPT-4 Vision để phân tích ngữ cảnh và ước tính định giá.",
-    abstractP2: "Chúng tôi đề xuất mô hình phân phối lợi nhuận dựa trên token, trong đó 15% doanh thu thuần của nền tảng được phân bổ hàng quý cho các chủ sở hữu token, tạo sự liên kết giữa thành công của nền tảng và lợi nhuận của nhà đầu tư. Dự báo tài chính của chúng tôi, dựa trên giả định thâm nhập thị trường thận trọng, cho thấy tổng doanh thu hàng năm tiềm năng 10 triệu đô la vào Năm thứ 3 và 100 triệu đô la vào Năm thứ 5, với quỹ phân phối cho chủ sở hữu token tương ứng là 1,5 triệu và 15 triệu đô la hàng năm.",
+    abstractP2: "Chúng tôi đề xuất mô hình phân phối lợi nhuận dựa trên token, trong đó 15% doanh thu thuần của nền tảng được phân bổ hàng quý cho các chủ sở hữu token, tạo sự liên kết giữa thành công của nền tảng và lợi nhuận của nhà đầu tư. Dự báo tài chính của chúng tôi, dựa trên giả định thâm nhập thị trường thận trọng, cho thấy tổng doanh thu hàng năm tiềm năng 13 triệu đô la vào Năm thứ 3 và 130 triệu đô la vào Năm thứ 5, với quỹ phân phối cho chủ sở hữu token tương ứng là 1,95 triệu và 19,5 triệu đô la hàng năm.",
     keywords: "Từ khóa:",
     keywordsList: "Trí Tuệ Nhân Tạo, Thị Giác Máy Tính, Xác Thực Đồ Cổ, Sở Hữu Phân Đoạn, Kinh Tế Token, Thị Trường Kỹ Thuật Số",
     tableOfContents: "Mục Lục",
@@ -630,7 +630,7 @@ const translations = {
     section9_3: "9.3 Cạnh Tranh với Christie's và Các Nhà Đấu Giá Truyền Thống",
     section9_3_p1: "Mô hình nhà đấu giá truyền thống—Christie's, Sotheby's, Heritage Auctions—được xây dựng trên sự độc quyền, hoa hồng cao (phí người mua 25-50%) và quy trình chậm. Trong khi các nhà này xuất sắc với các tác phẩm chất lượng bảo tàng, họ bỏ qua thị trường đồ cổ và sưu tầm tầm trung trị giá hơn 380 tỷ đô la.",
     section9_3_p2: "Metti Art dân chủ hóa trải nghiệm đấu giá:",
-    section9_3_list: ["Phí Thấp Hơn: Tổng hoa hồng 8-12% so với 25-50% tại các nhà truyền thống", "Quay Vòng Nhanh Hơn: Từ đăng đến bán trong vài ngày, không phải hàng tháng chờ ký gửi", "Chuyên Môn AI: Xác thực tức thì sánh ngang đánh giá chuyên gia với chi phí thấp hơn nhiều", "Sở Hữu Phân Đoạn: Các món giá trị cao có thể tiếp cận được với nhà sưu tầm thường qua cổ phần được token hóa", "Phạm Vi Toàn Cầu: Đấu giá 24/7 từ nhà sưu tầm trên toàn thế giới, không giới hạn trong các sự kiện bán hàng theo lịch trình"],
+    section9_3_list: ["Phí Thấp Hơn: Tổng hoa hồng 12-15% so với 25-50% tại các nhà truyền thống", "Quay Vòng Nhanh Hơn: Từ đăng đến bán trong vài ngày, không phải hàng tháng chờ ký gửi", "Chuyên Môn AI: Xác thực tức thì sánh ngang đánh giá chuyên gia với chi phí thấp hơn nhiều", "Sở Hữu Phân Đoạn: Các món giá trị cao có thể tiếp cận được với nhà sưu tầm thường qua cổ phần được token hóa", "Phạm Vi Toàn Cầu: Đấu giá 24/7 từ nhà sưu tầm trên toàn thế giới, không giới hạn trong các sự kiện bán hàng theo lịch trình"],
     section9_3_p3: "Chúng tôi không thay thế Christie's cho một bức Picasso 50 triệu đô la. Chúng tôi đang chiếm lĩnh thị trường tầm trung rộng lớn mà họ đã bỏ qua—các món từ 500 đến 50.000 đô la đại diện cho 95% thương mại đồ cổ.",
     section9_4: "9.4 Lợi Thế AI: Tại Sao Đối Thủ Không Thể Dễ Dàng Theo Đuổi",
     section9_4_p1: "Lợi thế cạnh tranh của chúng tôi tích lũy theo thời gian:",
@@ -651,7 +651,7 @@ const translations = {
     section2_3: "2.3 Thị Trường Có Thể Đạt Được (SOM)",
     section2_3_p1: "Dự báo thâm nhập thị trường của chúng tôi được mô hình hóa theo ba kịch bản, phản ánh các mức độ thành công cạnh tranh và áp dụng thị trường khác nhau:",
     section2_table3_title: "Bảng 3: Thị Trường Có Thể Đạt Được theo Kịch Bản (Dự Báo 5 Năm)",
-    section2_table3_note: "Lưu ý: SOM đại diện cho Tổng Giá Trị Giao Dịch (GMV); doanh thu nền tảng được tính ở mức 10% GMV (xem Phần 5)",
+    section2_table3_note: "Lưu ý: SOM đại diện cho Tổng Giá Trị Giao Dịch (GMV); doanh thu nền tảng được tính ở mức 13% GMV (xem Phần 5)",
     section2_4: "2.4 Phân Tích Sâu Phân Khúc Thị Trường: Nhu Cầu, Điểm Đau và Giải Pháp",
     section2_4_intro: "Mỗi phân khúc thị trường có đặc điểm, hành vi người mua và nhu cầu chưa được đáp ứng riêng. Phần này phân tích từng phân khúc riêng lẻ để chứng minh cách khả năng của Metti Art giải quyết các khoảng trống thị trường cụ thể.",
     // Section 2.4.1 Fine Art
@@ -952,24 +952,24 @@ const translations = {
     section4_3_7_why_text: "Hoa hồng đấu giá ở mức 12-15% cao hơn 50% so với hoa hồng giá cố định (8-10%). Đấu giá cũng tạo ra đấu thầu cạnh tranh đẩy giá cuối cùng cao hơn so với niêm yết giá cố định—nghĩa là hoa hồng cao hơn trên giá bán cao hơn. Một món $1.000 bán giá cố định kiếm được $80-100 hoa hồng. Cùng món đó tại đấu giá có thể bán được $1.200-1.500 sau đấu thầu cạnh tranh, kiếm được $144-225 hoa hồng. Đấu giá cũng thúc đẩy sự tham gia lặp lại: người đấu thầu quay lại nền tảng nhiều lần trong các phiên đấu giá đang hoạt động, tăng hoạt động tổng thể của nền tảng.",
     section4_table8e_title: "Bảng 8e: Mục Tiêu Doanh Thu Hai Năm",
     section4_table8e_headers: ["Nguồn Doanh Thu", "Mục Tiêu Năm 1", "Mục Tiêu Năm 2", "Tổng 2 Năm"],
-    section4_table8e_row1: ["Hoa Hồng Đấu Giá (12-15%)", "$100.000", "$1.000.000", "$1.100.000"],
-    section4_table8e_row2: ["Hoa Hồng Giá Cố Định (8-10%)", "$40.000", "$400.000", "$440.000"],
-    section4_table8e_row3: ["Xác Thực Bởi Người ($50/món)", "$15.000", "$150.000", "$165.000"],
-    section4_table8e_row4: ["Phí Phát Hành Nghệ Thuật Phân Đoạn (2,5%)", "$10.000", "$200.000", "$210.000"],
-    section4_table8e_row5: ["Phí Nhận Dạng AI (Premium)", "$20.000", "$150.000", "$170.000"],
-    section4_table8e_row6: ["Phí Niêm Yết Nổi Bật", "$15.000", "$100.000", "$115.000"],
-    section4_table8e_total: ["TỔNG DOANH THU", "$200.000", "$2.000.000", "$2.200.000"],
+    section4_table8e_row1: ["Hoa Hồng Đấu Giá (12-15%)", "$130.000", "$1.300.000", "$1.430.000"],
+    section4_table8e_row2: ["Hoa Hồng Giá Cố Định (8-10%)", "$52.000", "$520.000", "$572.000"],
+    section4_table8e_row3: ["Xác Thực Bởi Người ($50/món)", "$20.000", "$200.000", "$220.000"],
+    section4_table8e_row4: ["Phí Phát Hành Nghệ Thuật Phân Đoạn (2,5%)", "$13.000", "$260.000", "$273.000"],
+    section4_table8e_row5: ["Phí Nhận Dạng AI (Premium)", "$26.000", "$195.000", "$221.000"],
+    section4_table8e_row6: ["Phí Niêm Yết Nổi Bật", "$19.000", "$125.000", "$144.000"],
+    section4_table8e_total: ["TỔNG DOANH THU", "$260.000", "$2.600.000", "$2.860.000"],
     section4_3_7_milestones: "Cột Mốc Chính:",
     section4_3_7_milestones_list: [
       { bold: "Tháng 6:", text: " 100 người bán đấu giá hoạt động, $500K GMV đấu giá, lực kéo doanh thu đầu tiên" },
-      { bold: "Tháng 12:", text: " 500 người bán hoạt động, $2M GMV tích lũy, tốc độ doanh thu hàng năm $200K" },
+      { bold: "Tháng 12:", text: " 500 người bán hoạt động, $2M GMV tích lũy, tốc độ doanh thu hàng năm $260K" },
       { bold: "Tháng 18:", text: " 1.500 người bán hoạt động, $8M GMV tích lũy, nghệ thuật phân đoạn tạo ra giao dịch thị trường thứ cấp đáng kể" },
-      { bold: "Tháng 24:", text: " 3.000+ người bán hoạt động, $22M GMV tích lũy, $2M doanh thu hàng năm, nền tảng có lợi nhuận cao và sẵn sàng cho Series B" }
+      { bold: "Tháng 24:", text: " 3.000+ người bán hoạt động, $22M GMV tích lũy, $2,6M doanh thu hàng năm, nền tảng có lợi nhuận cao và sẵn sàng cho Series B" }
     ],
     section4_3_7_breakeven: "Con Đường Đến Hòa Vốn:",
-    section4_3_7_breakeven_text: "Với $480.000 chi phí hoạt động Năm 2 và $2.000.000 doanh thu dự kiến Năm 2, nền tảng có lợi nhuận đáng kể vào giữa Năm 2. Vị thế tài chính mạnh này có nghĩa quỹ dự trữ chiến lược $1.000.000 không bị đụng đến, cung cấp runway cho tăng trưởng tích cực và định vị công ty cho vòng gọi vốn Series B vào Năm 3 để tài trợ mở rộng toàn quốc.",
+    section4_3_7_breakeven_text: "Với $480.000 chi phí hoạt động Năm 2 và $2.600.000 doanh thu dự kiến Năm 2, nền tảng có lợi nhuận đáng kể vào giữa Năm 2. Vị thế tài chính mạnh này có nghĩa quỹ dự trữ chiến lược $1.000.000 không bị đụng đến, cung cấp runway cho tăng trưởng tích cực và định vị công ty cho vòng gọi vốn Series B vào Năm 3 để tài trợ mở rộng toàn quốc.",
     section4_3_7_seriesb: "Gọi Vốn Vòng B (Năm 3):",
-    section4_3_7_seriesb_text: "Với doanh thu dự kiến Năm 2 là $2M và quỹ đạo doanh thu Năm 3 là $10M, công ty sẽ ở vị thế tốt cho vòng gọi vốn Series B vào Năm 3. Đợt huy động tiếp theo này sẽ tài trợ mở rộng địa lý (thị trường Châu Âu và Châu Á), mở rộng đội ngũ từ 5 lên 15+ người, đối tác nhà đấu giá doanh nghiệp và khả năng AI tiên tiến. Kinh tế đơn vị mạnh và mô hình doanh thu đã được chứng minh từ Năm 1-2 sẽ cung cấp các chỉ số hấp dẫn cho nhà đầu tư tổ chức.",
+    section4_3_7_seriesb_text: "Với doanh thu dự kiến Năm 2 là $2,6M và quỹ đạo doanh thu Năm 3 là $13M, công ty sẽ ở vị thế tốt cho vòng gọi vốn Series B vào Năm 3. Đợt huy động tiếp theo này sẽ tài trợ mở rộng địa lý (thị trường Châu Âu và Châu Á), mở rộng đội ngũ từ 5 lên 15+ người, đối tác nhà đấu giá doanh nghiệp và khả năng AI tiên tiến. Kinh tế đơn vị mạnh và mô hình doanh thu đã được chứng minh từ Năm 1-2 sẽ cung cấp các chỉ số hấp dẫn cho nhà đầu tư tổ chức.",
     section4_4: "4.4 Dự Báo Tài Chính",
     section4_4_p1: "Các dự báo sau dựa trên kịch bản thâm nhập thị trường cơ sở của chúng tôi (0,10% SAM) và giả định tỷ lệ doanh thu thận trọng phù hợp với tiêu chuẩn ngành:",
     section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
@@ -1044,7 +1044,7 @@ const translations = {
     section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
     section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
     section5_table15_headers: ["Loại Đầu Tư", "Lợi Suất Điển Hình", "Thanh Khoản", "Mức Rủi Ro"],
-    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($1.125 ÷ $1.000) = 112,5%",
+    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($1.462,50 ÷ $1.000) = 146,25%",
     // Section 6 translations
     section6_1: "6.1 Khung Đánh Giá Rủi Ro",
     section6_1_p1: "Phần này trình bày phân tích rủi ro toàn diện sử dụng phương pháp ma trận xác suất-tác động. Rủi ro được phân loại theo sáu chiều: thị trường, công nghệ, quy định, vận hành, tài chính và cạnh tranh.",
@@ -2871,43 +2871,43 @@ export default function WhitePaper() {
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">10%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13%</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Gross Revenue</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$200K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$40M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$100M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$260K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.6M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$13M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$52M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$130M</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Operating Costs</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$170K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.4M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$20M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$40M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.7M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7.8M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$25M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$52M</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2 font-semibold">Net Revenue</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$30K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$600K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$4M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$20M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$60M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$90K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$900K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5.2M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$27M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$78M</td>
                   </tr>
                   <tr className="bg-muted/30">
                     <td className="border border-foreground/20 px-3 py-2 font-semibold">Token Holder Pool (15%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$30K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$300K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1.5M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$6M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$15M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$39K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$390K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1.95M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$7.8M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$19.5M</td>
                   </tr>
                 </tbody>
               </table>
@@ -2935,23 +2935,23 @@ export default function WhitePaper() {
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 1 ($0.60)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$600</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,712</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$146.25/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,462.50/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,226</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 ($1.00)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,712</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$146.25/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,462.50/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,226</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 ($1.40)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,400</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,712</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$146.25/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,462.50/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,226</td>
                   </tr>
                 </tbody>
               </table>
@@ -3169,31 +3169,31 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="py-1">Quarterly Gross Revenue</td>
-                    <td className="py-1 text-right font-mono">$2,500,000</td>
+                    <td className="py-1 text-right font-mono">$3,250,000</td>
                   </tr>
                   <tr>
                     <td className="py-1">Less: Operating Costs (60%)</td>
-                    <td className="py-1 text-right font-mono">($1,500,000)</td>
+                    <td className="py-1 text-right font-mono">($1,950,000)</td>
                   </tr>
                   <tr>
                     <td className="py-1">Less: Quarterly Reserve (5%)</td>
-                    <td className="py-1 text-right font-mono">($125,000)</td>
+                    <td className="py-1 text-right font-mono">($162,500)</td>
                   </tr>
                   <tr className="border-t border-foreground/20">
                     <td className="py-1 font-semibold">Net Distributable Amount</td>
-                    <td className="py-1 text-right font-mono font-semibold">$875,000</td>
+                    <td className="py-1 text-right font-mono font-semibold">$1,137,500</td>
                   </tr>
                   <tr>
                     <td className="py-1">Token Holder Pool (15%)</td>
-                    <td className="py-1 text-right font-mono">$131,250</td>
+                    <td className="py-1 text-right font-mono">$487,500</td>
                   </tr>
                   <tr>
                     <td className="py-1">Per Token Distribution</td>
-                    <td className="py-1 text-right font-mono">$0.02</td>
+                    <td className="py-1 text-right font-mono">$0.0366</td>
                   </tr>
                   <tr className="border-t border-foreground/20">
                     <td className="py-1 font-semibold">Holder with 1,000 tokens receives</td>
-                    <td className="py-1 text-right font-mono font-semibold">$19.69</td>
+                    <td className="py-1 text-right font-mono font-semibold">$36.56</td>
                   </tr>
                 </tbody>
               </table>
@@ -3259,39 +3259,39 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 1</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.13</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.25</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.46</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.93</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5.85</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 2</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$11.25</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$22.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$45.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$14.63</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$29.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$58.50</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 3</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$56.25</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$112.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$225.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$73.13</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$146.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$292.50</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 4</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$225.00</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$450.00</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$900.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$292.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$585</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,170</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 5</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$562.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$731.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,462.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,925</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">5-Year Cumulative</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$856</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,712</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,425</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,113</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,226</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,452</td>
                   </tr>
                 </tbody>
               </table>
@@ -3317,7 +3317,7 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Metti Art Tokens (Base Case Y5)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">112.5%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">146.25%</td>
                     <td className="border border-foreground/20 px-3 py-2">Medium</td>
                     <td className="border border-foreground/20 px-3 py-2">High</td>
                   </tr>
@@ -3347,7 +3347,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($1,125 ÷ $1,000) = 112.5%</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($1,462.50 ÷ $1,000) = 146.25%</p>
             </div>
           </div>
         </section>
