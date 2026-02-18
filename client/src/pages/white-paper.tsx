@@ -301,46 +301,47 @@ const translations = {
     section4_1_p1: "Metti Art Tokens (MAT) represent profit-sharing rights in platform revenue, structured to comply with applicable securities regulations while providing meaningful investor participation.",
     section4_table6_title: "Table 6: Token Distribution and Supply",
     section4_table6_headers: ["Allocation", "Tokens", "%", "Notes"],
-    section4_table6_row1: ["Public Sale", "1,000,000", "15.0%", "Three rounds at increasing prices"],
-    section4_table6_row2: ["Platform Reserve", "2,666,667", "40.0%", "Future development, partnerships"],
-    section4_table6_row3: ["Team & Advisors", "1,500,000", "22.5%", "4-year vesting, 1-year cliff"],
-    section4_table6_row4: ["Community Rewards", "1,000,000", "15.0%", "User incentives, referrals"],
-    section4_table6_row5: ["Liquidity Pool", "500,000", "7.5%", "Market making, exchanges"],
-    section4_table6_row6: ["Total Supply", "6,666,667", "100.0%", "Fixed supply (no minting)"],
+    section4_table6_row1: ["Public Sale", "2,000,000", "15.0%", "Three rounds at increasing prices"],
+    section4_table6_row2: ["Platform Reserve", "5,333,334", "40.0%", "Future development, partnerships"],
+    section4_table6_row3: ["Team & Advisors", "3,000,000", "22.5%", "4-year vesting, 1-year cliff"],
+    section4_table6_row4: ["Community Rewards", "2,000,000", "15.0%", "User incentives, referrals"],
+    section4_table6_row5: ["Liquidity Pool", "1,000,000", "7.5%", "Market making, exchanges"],
+    section4_table6_row6: ["Total Supply", "13,333,334", "100.0%", "Fixed supply (no minting)"],
     section4_2: "4.2 Token Sale Rounds",
     section4_2_p1: "The public token sale is structured across three rounds with increasing prices, rewarding early participants while ensuring broad distribution:",
     section4_table7_title: "Table 7: Token Sale Rounds",
     section4_table7_headers: ["Round", "Price/Token", "Tokens", "Raise Amount", "Cumulative"],
-    section4_table7_row1: ["Round 1 (Seed)", "$1.20", "333,333", "$400,000", "$400,000"],
-    section4_table7_row2: ["Round 2 (Private)", "$2.00", "333,333", "$666,667", "$1,066,667"],
-    section4_table7_row3: ["Round 3 (Public)", "$2.80", "333,334", "$933,333", "$2,000,000"],
-    section4_table7_total: ["Total", "$2.00 avg", "1,000,000", "$2,000,000", "$2,000,000"],
+    section4_table7_row1: ["Round 1 (Seed)", "$0.60", "666,666", "$400,000", "$400,000"],
+    section4_table7_row2: ["Round 2 (Private)", "$1.00", "666,667", "$666,667", "$1,066,667"],
+    section4_table7_row3: ["Round 3 (Public)", "$1.40", "666,667", "$933,334", "$2,000,000"],
+    section4_table7_total: ["Total", "$1.00 avg", "2,000,000", "$2,000,000", "$2,000,000"],
     section4_3: "4.3 Use of Proceeds",
     section4_3_intro: "The $2,000,000 raised through the token sale follows a disciplined capital deployment strategy: $1,000,000 is allocated for operational expenses over the first 24 months, while the remaining $1,000,000 is held in strategic reserve for long-term sustainability, emergency runway, and opportunistic expansion. This approach ensures the platform can achieve operational breakeven within two years while maintaining a substantial financial cushion. Our spending plan prioritizes a lean core team, auction marketplace revenue growth, and AI authentication infrastructure.",
     section4_table8_title: "Table 8: $2 Million Capital Allocation",
     section4_table8_headers: ["Category", "Allocation", "Amount", "Strategic Rationale"],
-    section4_table8_row1: ["Team & Personnel (24 months)", "27%", "$540,000", "Core team: General Manager, Developer, Support Rep, Fractional Art Business Development"],
-    section4_table8_row2: ["Technology & AI Infrastructure", "6.4%", "$127,200", "AI services (Nyckel, OpenAI, SerpApi), hosting, third-party integrations"],
+    section4_table8_row1: ["Team & Personnel (24 months)", "28.8%", "$576,000", "5-person core team: GM, Biz Dev, Developer/AI Dev, Support, Dealer Outreach"],
+    section4_table8_row2: ["Technology & AI Infrastructure", "1.2%", "$23,400", "AI services (Nyckel, SerpApi), hosting, third-party integrations"],
     section4_table8_row3: ["Marketing & Dealer Acquisition", "7.5%", "$150,000", "Auction seller recruitment, digital marketing, trade shows, dealer incentives"],
-    section4_table8_row4: ["Legal & Compliance", "3.3%", "$65,000", "Token legal opinions, AML/KYC compliance, ongoing counsel"],
-    section4_table8_row5: ["Administrative & Contingency", "5.9%", "$117,800", "Insurance, accounting, travel, office, contingency buffer"],
+    section4_table8_row4: ["Legal & Compliance", "1.0%", "$20,000", "Ongoing legal counsel, terms of service, privacy policies"],
+    section4_table8_row5: ["Administrative & Contingency", "11.5%", "$230,600", "Insurance, accounting, travel, contingency buffer for operational flexibility"],
     section4_table8_row6: ["Strategic Reserve", "50%", "$1,000,000", "Long-term sustainability, emergency runway, opportunistic expansion"],
-    section4_3_1: "4.3.1 Team & Personnel: $540,000 (54% of Deployed Capital)",
-    section4_3_1_why: "Why 54% on Team:",
-    section4_3_1_p1: "Our competitive advantage is built by people. We maintain a lean four-person core team, each with a specific role essential to reaching profitability. There are no redundant positions—every hire directly drives revenue or product quality. The team operates remote-first from the United States, eliminating office overhead.",
+    section4_3_1: "4.3.1 Team & Personnel: $576,000 (57.6% of Deployed Capital)",
+    section4_3_1_why: "Why 57.6% on Team:",
+    section4_3_1_p1: "Our competitive advantage is built by people. We maintain a lean five-person core team, each with a specific role essential to reaching profitability. There are no redundant positions—every hire directly drives revenue or product quality. The team operates remote-first from the United States, eliminating office overhead.",
     section4_table8a_title: "Table 8a: Team & Personnel Breakdown (24 Months)",
     section4_table8a_headers: ["Role", "Monthly", "24-Month Total", "Responsibilities"],
     section4_table8a_row1: ["Matt — General Manager", "$6,500", "$156,000", "Day-to-day operations, dealer relationships, auction oversight, strategic planning, investor communications, manages all staff"],
-    section4_table8a_row2: ["Full-Stack Developer", "$8,000", "$192,000", "Platform development, AI integration, mobile app (Capacitor/iOS), auction system, payment processing, bug fixes, new features"],
-    section4_table8a_row3: ["Customer Support Representative", "$3,500", "$84,000", "User onboarding, seller support, auction dispute resolution, help desk, knowledge base, community management"],
-    section4_table8a_row4: ["Keith — Fractional Art Business Development", "$4,500", "$108,000", "Fractional art partnerships, high-value item sourcing, gallery and museum relationships, investment product structuring, secondary market growth"],
-    section4_3_2: "4.3.2 Technology & AI Infrastructure: $127,200 (12.7% of Deployed Capital)",
-    section4_3_2_why: "Why 12.7% on Technology:",
-    section4_3_2_p1: "Our AI authentication system is the core product differentiator. These costs cover the three-tier identification pipeline (Nyckel image classification, Google Lens via SerpApi, OpenAI GPT-4 Vision), cloud hosting, and all third-party service integrations. Costs scale with usage—as auction volume grows, AI processing costs increase proportionally but remain a fraction of the commission revenue they enable.",
+    section4_table8a_row2: ["Keith — Fractional Art Business Development", "$6,500", "$156,000", "Fractional art partnerships, high-value item sourcing, gallery and museum relationships, investment product structuring, secondary market growth"],
+    section4_table8a_row3: ["Full-Stack Developer / AI Dev", "$4,000", "$96,000", "Platform development, AI integration (Nyckel/GPT-4), mobile app (Capacitor/iOS), auction system, payment processing, model training and optimization"],
+    section4_table8a_row4: ["Customer Support Representative", "$3,500", "$84,000", "User onboarding, seller support, auction dispute resolution, help desk, knowledge base, community management"],
+    section4_table8a_row5: ["Dealer Outreach Representative", "$3,500", "$84,000", "Direct outreach to fractional art dealers, trade show follow-up, dealer onboarding assistance, relationship management, CRM maintenance"],
+    section4_3_2: "4.3.2 Technology & AI Infrastructure: $23,400 (2.3% of Deployed Capital)",
+    section4_3_2_why: "Why 2.3% on Technology:",
+    section4_3_2_p1: "Our technology costs are remarkably low because we leverage existing cloud platforms and pay-as-you-go AI services. Nyckel handles per-brand image classification at $500/month, SerpApi provides Google Lens fallback at $75/month, and Replit hosting covers our infrastructure at $200/month. As auction volume grows, AI costs scale proportionally but remain a tiny fraction of the commission revenue they enable.",
     section4_table8b_title: "Table 8b: Technology & AI Breakdown (24 Months)",
-    section4_table8b_row1: ["AI Services (Nyckel, OpenAI, SerpApi)", "$72,000", "Per-brand Nyckel classification functions ($0.002/query), GPT-4 Vision analysis ($0.035/query), Google Lens fallback ($0.008/query); scales with authentication volume"],
-    section4_table8b_row2: ["Cloud Hosting & Infrastructure", "$36,000", "Replit hosting, PostgreSQL database, CDN, image storage, SSL certificates, monitoring and uptime tools"],
-    section4_table8b_row3: ["Third-Party Services", "$19,200", "Stripe payment processing setup, email/notification services (Resend), analytics, Apple/Google developer accounts ($99/yr each), security audits"],
+    section4_table8b_row1: ["AI Services (Nyckel, SerpApi)", "$13,800", "Nyckel per-brand classification functions ($500/month), Google Lens fallback via SerpApi ($75/month); scales with authentication volume"],
+    section4_table8b_row2: ["Cloud Hosting & Infrastructure", "$4,800", "Replit hosting, PostgreSQL database, CDN, image storage ($200/month)"],
+    section4_table8b_row3: ["Third-Party Services", "$4,800", "Stripe payment processing, email/notification services (Resend), analytics, Apple/Google developer accounts ($200/month)"],
     section4_3_3: "4.3.3 Marketing & Dealer Acquisition: $150,000 (15% of Deployed Capital)",
     section4_3_3_why: "Why 15% on Marketing:",
     section4_3_3_p1: "Auction revenue is our primary path to profitability. Every marketing dollar is focused on one goal: getting sellers to list items for auction on our platform. More auction listings means more bidding activity, higher final sale prices, and 12-15% commission on every transaction. We target antique dealers, estate sale companies, and collectors who currently sell through traditional auction houses at 25-50% fees. Our 12-15% commission is immediately compelling. Marketing spend is front-loaded in Year 1 to build the initial seller base, then shifts to retention and organic growth in Year 2.",
@@ -349,13 +350,12 @@ const translations = {
     section4_table8c_row2: ["Trade Shows & Industry Events", "$30,000", "Antique Roadshow events, regional antique fairs, dealer association conferences—direct seller recruitment with live AI authentication demos"],
     section4_table8c_row3: ["Dealer Onboarding Incentives", "$25,000", "First 3 auctions commission-free for new dealers, reduced commission for high-volume sellers, referral bonuses for dealers who bring other dealers"],
     section4_table8c_row4: ["Brand & Content Development", "$15,000", "Video testimonials from early sellers, authentication accuracy case studies, press releases for milestone auction results"],
-    section4_3_4: "4.3.4 Legal & Compliance: $65,000 (6.5% of Deployed Capital)",
-    section4_3_4_why: "Why 6.5% on Legal:",
-    section4_3_4_p1: "Token offerings require specialized legal counsel across multiple jurisdictions. This allocation covers initial legal opinions, ongoing compliance, and the regulatory framework necessary for operating a marketplace with payment processing.",
+    section4_3_4: "4.3.4 Legal & Compliance: $20,000 (2% of Deployed Capital)",
+    section4_3_4_why: "Why 2% on Legal:",
+    section4_3_4_p1: "We already have token legal opinions and AML/KYC compliance handled internally. This allocation covers ongoing legal needs as the platform scales.",
     section4_3_4_list: [
-      { bold: "Token Legal Opinions:", text: " $35,000 — Multi-jurisdiction legal opinions (US, UK, Singapore, Vietnam) for token classification and compliance" },
-      { bold: "Ongoing Legal Counsel:", text: " $20,000 — Terms of service, privacy policies, marketplace dispute procedures, ongoing regulatory monitoring" },
-      { bold: "AML/KYC Compliance:", text: " $10,000 — Anti-money laundering setup, Know Your Customer verification systems, sanctions screening integration" }
+      { bold: "Terms of Service & Privacy:", text: " $10,000 — Legal drafting and updates for marketplace terms, privacy policies, and user agreements across operating jurisdictions" },
+      { bold: "Ongoing Legal Counsel:", text: " $10,000 — General counsel retainer for marketplace disputes, regulatory monitoring, and compliance questions" }
     ],
     section4_3_5: "4.3.5 Strategic Reserve: $1,000,000 (50% of Total Raise)",
     section4_3_5_p1: "Half of the total raise is held in reserve. This is not idle capital—it's a deliberate strategy to ensure long-term survival and create optionality. Startups fail when they run out of money. By reserving $1,000,000, we guarantee that even if revenue targets take longer than expected, the company survives. The reserve also positions us to act on strategic opportunities—acquiring a competitor's user base, partnering with a major auction house, or expanding to new geographic markets—without needing to raise additional capital.",
@@ -368,11 +368,11 @@ const translations = {
     section4_3_6_p1: "The following table shows projected quarterly expenses across the 24-month deployment period. Expenses are front-loaded in Year 1 due to initial legal setup, marketing launch, and onboarding costs, then normalize in Year 2 as the team and systems stabilize.",
     section4_table8d_title: "Table 8d: Quarterly Expense Projection (24 Months)",
     section4_table8d_headers: ["Expense Category", "Y1 Total", "Y2 Total", "24-Month Total"],
-    section4_table8d_row1: ["Team & Personnel", "$270,000", "$270,000", "$540,000"],
-    section4_table8d_row2: ["Technology & AI", "$57,600", "$69,600", "$127,200"],
+    section4_table8d_row1: ["Team & Personnel", "$288,000", "$288,000", "$576,000"],
+    section4_table8d_row2: ["Technology & AI", "$11,700", "$11,700", "$23,400"],
     section4_table8d_row3: ["Marketing & Acquisition", "$90,000", "$60,000", "$150,000"],
-    section4_table8d_row4: ["Legal & Compliance", "$45,000", "$20,000", "$65,000"],
-    section4_table8d_row5: ["Administrative & Contingency", "$57,400", "$60,400", "$117,800"],
+    section4_table8d_row4: ["Legal & Compliance", "$15,000", "$5,000", "$20,000"],
+    section4_table8d_row5: ["Administrative & Contingency", "$115,300", "$115,300", "$230,600"],
     section4_table8d_total: ["TOTAL DEPLOYED", "$520,000", "$480,000", "$1,000,000"],
     section4_3_7: "4.3.7 Two-Year Revenue Goals: Auction-First Strategy",
     section4_3_7_p1: "Our revenue strategy is built around a simple insight: auctions generate the highest commission rates (12-15%) and create the most platform engagement. Every feature we build, every dealer we onboard, and every marketing dollar we spend is oriented toward driving auction volume. AI authentication is the hook—it gives sellers confidence to list, and buyers confidence to bid. Auctions are the revenue engine.",
@@ -405,7 +405,7 @@ const translations = {
     section4_5_p1: "Based on the projections above, we can model expected returns for token holders across the three sale rounds:",
     section4_table10_title: "Table 10: Projected Token Holder Returns (Per 1,000 Tokens)",
     section4_table10_headers: ["Round", "Investment", "Year 3 Return", "Year 5 Return", "5-Year Cumulative"],
-    section4_table10_note: "Calculation: (Annual Pool / 6,666,667 tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
+    section4_table10_note: "Calculation: (Annual Pool / 13,333,334 tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
     // Section 5 translations
     section5_1: "5.1 Revenue Stream Analysis: Why These Numbers Make Sense",
     section5_1_p1: "The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.",
@@ -454,7 +454,7 @@ const translations = {
       { step: "Step 2:", title: "Subtract Operating Costs", desc: "Payment processing + AI costs + hosting + support + overhead" },
       { step: "Step 3:", title: "Subtract Quarterly Reserve (5%)", desc: "Maintained for operational stability and unexpected costs" },
       { step: "Step 4:", title: "Calculate Token Holder Pool", desc: "QDP = (Gross Revenue - Operating Costs - Reserves) × 15%" },
-      { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 6,666,667 total tokens" }
+      { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 13,333,334 total tokens" }
     ],
     section5_3_3: "5.3.3 Worked Example: Year 3 Q4 Distribution",
     section5_3_3_title: "Assuming Base Case Year 3 Q4 Performance:",
@@ -465,7 +465,7 @@ const translations = {
     section5_table14_title: "Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)",
     section5_table14_headers: ["Year", "Conservative", "Base Case", "Optimistic"],
     section5_table14_cumulative: "5-Year Cumulative",
-    section5_table14_note: "Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.",
+    section5_table14_note: "Based on 13,333,334 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.",
     section5_4: "5.4 Comparison to Traditional Investments",
     section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
     section5_table15_title: "Table 15: Investment Comparison Matrix",
@@ -873,46 +873,47 @@ const translations = {
     section4_1_p1: "Token Metti Art (MAT) đại diện cho quyền chia sẻ lợi nhuận trong doanh thu nền tảng, được cấu trúc để tuân thủ các quy định chứng khoán hiện hành trong khi cung cấp sự tham gia có ý nghĩa cho nhà đầu tư.",
     section4_table6_title: "Bảng 6: Phân Phối và Cung Token",
     section4_table6_headers: ["Phân Bổ", "Token", "%", "Ghi Chú"],
-    section4_table6_row1: ["Bán Công Khai", "1.000.000", "15,0%", "Ba vòng với giá tăng dần"],
-    section4_table6_row2: ["Dự Trữ Nền Tảng", "2.666.667", "40,0%", "Phát triển tương lai, đối tác"],
-    section4_table6_row3: ["Đội Ngũ & Cố Vấn", "1.500.000", "22,5%", "Vesting 4 năm, cliff 1 năm"],
-    section4_table6_row4: ["Phần Thưởng Cộng Đồng", "1.000.000", "15,0%", "Khuyến khích người dùng, giới thiệu"],
-    section4_table6_row5: ["Pool Thanh Khoản", "500.000", "7,5%", "Tạo lập thị trường, sàn giao dịch"],
-    section4_table6_row6: ["Tổng Cung", "6.666.667", "100,0%", "Cung cố định (không đúc thêm)"],
+    section4_table6_row1: ["Bán Công Khai", "2.000.000", "15,0%", "Ba vòng với giá tăng dần"],
+    section4_table6_row2: ["Dự Trữ Nền Tảng", "5.333.334", "40,0%", "Phát triển tương lai, đối tác"],
+    section4_table6_row3: ["Đội Ngũ & Cố Vấn", "3.000.000", "22,5%", "Vesting 4 năm, cliff 1 năm"],
+    section4_table6_row4: ["Phần Thưởng Cộng Đồng", "2.000.000", "15,0%", "Khuyến khích người dùng, giới thiệu"],
+    section4_table6_row5: ["Pool Thanh Khoản", "1.000.000", "7,5%", "Tạo lập thị trường, sàn giao dịch"],
+    section4_table6_row6: ["Tổng Cung", "13.333.334", "100,0%", "Cung cố định (không đúc thêm)"],
     section4_2: "4.2 Các Vòng Bán Token",
     section4_2_p1: "Đợt bán token công khai được cấu trúc qua ba vòng với giá tăng dần, thưởng cho những người tham gia sớm trong khi đảm bảo phân phối rộng rãi:",
     section4_table7_title: "Bảng 7: Các Vòng Bán Token",
     section4_table7_headers: ["Vòng", "Giá/Token", "Token", "Số Tiền Huy Động", "Tích Lũy"],
-    section4_table7_row1: ["Vòng 1 (Hạt giống)", "$1,20", "333.333", "$400.000", "$400.000"],
-    section4_table7_row2: ["Vòng 2 (Riêng tư)", "$2,00", "333.333", "$666.667", "$1.066.667"],
-    section4_table7_row3: ["Vòng 3 (Công khai)", "$2,80", "333.334", "$933.333", "$2.000.000"],
-    section4_table7_total: ["Tổng", "$2,00 tb", "1.000.000", "$2.000.000", "$2.000.000"],
+    section4_table7_row1: ["Vòng 1 (Hạt giống)", "$0,60", "666.666", "$400.000", "$400.000"],
+    section4_table7_row2: ["Vòng 2 (Riêng tư)", "$1,00", "666.667", "$666.667", "$1.066.667"],
+    section4_table7_row3: ["Vòng 3 (Công khai)", "$1,40", "666.667", "$933.334", "$2.000.000"],
+    section4_table7_total: ["Tổng", "$1,00 tb", "2.000.000", "$2.000.000", "$2.000.000"],
     section4_3: "4.3 Sử Dụng Quỹ Huy Động",
     section4_3_intro: "$2.000.000 huy động thông qua đợt bán token tuân theo chiến lược triển khai vốn có kỷ luật: $1.000.000 được phân bổ cho chi phí hoạt động trong 24 tháng đầu tiên, trong khi $1.000.000 còn lại được giữ làm quỹ dự trữ chiến lược cho sự bền vững dài hạn, runway khẩn cấp và mở rộng cơ hội. Cách tiếp cận này đảm bảo nền tảng có thể đạt hòa vốn hoạt động trong vòng hai năm trong khi duy trì tấm đệm tài chính đáng kể. Kế hoạch chi tiêu của chúng tôi ưu tiên đội ngũ cốt lõi tinh gọn, tăng trưởng doanh thu marketplace đấu giá và hạ tầng xác thực AI.",
     section4_table8_title: "Bảng 8: Phân Bổ Vốn $2 Triệu",
     section4_table8_headers: ["Hạng Mục", "Phân Bổ", "Số Tiền", "Cơ Sở Chiến Lược"],
-    section4_table8_row1: ["Đội Ngũ & Nhân Sự (24 tháng)", "27%", "$540.000", "Đội ngũ cốt lõi: Giám Đốc Điều Hành, Lập Trình Viên, Nhân Viên Hỗ Trợ, Phát Triển Kinh Doanh Nghệ Thuật Phân Đoạn"],
-    section4_table8_row2: ["Công Nghệ & Hạ Tầng AI", "6,4%", "$127.200", "Dịch vụ AI (Nyckel, OpenAI, SerpApi), hosting, tích hợp bên thứ ba"],
+    section4_table8_row1: ["Đội Ngũ & Nhân Sự (24 tháng)", "28,8%", "$576.000", "Đội ngũ cốt lõi 5 người: GĐ Điều Hành, Phát Triển KD, Lập Trình Viên/AI, Hỗ Trợ, Tiếp Cận Đại Lý"],
+    section4_table8_row2: ["Công Nghệ & Hạ Tầng AI", "1,2%", "$23.400", "Dịch vụ AI (Nyckel, SerpApi), hosting, tích hợp bên thứ ba"],
     section4_table8_row3: ["Marketing & Thu Hút Đại Lý", "7,5%", "$150.000", "Tuyển dụng người bán đấu giá, marketing số, triển lãm, khuyến khích đại lý"],
-    section4_table8_row4: ["Pháp Lý & Tuân Thủ", "3,3%", "$65.000", "Ý kiến pháp lý token, tuân thủ AML/KYC, cố vấn liên tục"],
-    section4_table8_row5: ["Hành Chính & Dự Phòng", "5,9%", "$117.800", "Bảo hiểm, kế toán, đi lại, văn phòng, đệm dự phòng"],
+    section4_table8_row4: ["Pháp Lý & Tuân Thủ", "1,0%", "$20.000", "Cố vấn pháp lý liên tục, điều khoản dịch vụ, chính sách quyền riêng tư"],
+    section4_table8_row5: ["Hành Chính & Dự Phòng", "11,5%", "$230.600", "Bảo hiểm, kế toán, đi lại, đệm dự phòng cho linh hoạt vận hành"],
     section4_table8_row6: ["Quỹ Dự Trữ Chiến Lược", "50%", "$1.000.000", "Bền vững dài hạn, runway khẩn cấp, mở rộng cơ hội"],
-    section4_3_1: "4.3.1 Đội Ngũ & Nhân Sự: $540.000 (54% Vốn Triển Khai)",
-    section4_3_1_why: "Tại Sao 54% cho Đội Ngũ:",
-    section4_3_1_p1: "Lợi thế cạnh tranh của chúng tôi được xây dựng bởi con người. Chúng tôi duy trì đội ngũ cốt lõi bốn người tinh gọn, mỗi người có vai trò cụ thể thiết yếu để đạt lợi nhuận. Không có vị trí thừa—mỗi nhân sự trực tiếp thúc đẩy doanh thu hoặc chất lượng sản phẩm. Đội ngũ hoạt động remote-first từ Hoa Kỳ, loại bỏ chi phí văn phòng.",
+    section4_3_1: "4.3.1 Đội Ngũ & Nhân Sự: $576.000 (57,6% Vốn Triển Khai)",
+    section4_3_1_why: "Tại Sao 57,6% cho Đội Ngũ:",
+    section4_3_1_p1: "Lợi thế cạnh tranh của chúng tôi được xây dựng bởi con người. Chúng tôi duy trì đội ngũ cốt lõi năm người tinh gọn, mỗi người có vai trò cụ thể thiết yếu để đạt lợi nhuận. Không có vị trí thừa—mỗi nhân sự trực tiếp thúc đẩy doanh thu hoặc chất lượng sản phẩm. Đội ngũ hoạt động remote-first từ Hoa Kỳ, loại bỏ chi phí văn phòng.",
     section4_table8a_title: "Bảng 8a: Chi Tiết Đội Ngũ & Nhân Sự (24 Tháng)",
     section4_table8a_headers: ["Vai Trò", "Hàng Tháng", "Tổng 24 Tháng", "Trách Nhiệm"],
     section4_table8a_row1: ["Matt — Giám Đốc Điều Hành", "$6.500", "$156.000", "Vận hành hàng ngày, quan hệ đại lý, giám sát đấu giá, lập kế hoạch chiến lược, liên lạc nhà đầu tư, quản lý toàn bộ nhân viên"],
-    section4_table8a_row2: ["Lập Trình Viên Full-Stack", "$8.000", "$192.000", "Phát triển nền tảng, tích hợp AI, ứng dụng di động (Capacitor/iOS), hệ thống đấu giá, xử lý thanh toán, sửa lỗi, tính năng mới"],
-    section4_table8a_row3: ["Nhân Viên Hỗ Trợ Khách Hàng", "$3.500", "$84.000", "Onboard người dùng, hỗ trợ người bán, giải quyết tranh chấp đấu giá, help desk, knowledge base, quản lý cộng đồng"],
-    section4_table8a_row4: ["Keith — Phát Triển Kinh Doanh Nghệ Thuật Phân Đoạn", "$4.500", "$108.000", "Đối tác nghệ thuật phân đoạn, tìm nguồn vật phẩm giá trị cao, quan hệ gallery và bảo tàng, cấu trúc sản phẩm đầu tư, tăng trưởng thị trường thứ cấp"],
-    section4_3_2: "4.3.2 Công Nghệ & Hạ Tầng AI: $127.200 (12,7% Vốn Triển Khai)",
-    section4_3_2_why: "Tại Sao 12,7% cho Công Nghệ:",
-    section4_3_2_p1: "Hệ thống xác thực AI là yếu tố khác biệt cốt lõi của sản phẩm. Chi phí này bao gồm pipeline nhận dạng ba tầng (phân loại hình ảnh Nyckel, Google Lens qua SerpApi, OpenAI GPT-4 Vision), cloud hosting và tất cả tích hợp dịch vụ bên thứ ba. Chi phí tăng theo mức sử dụng—khi khối lượng đấu giá tăng, chi phí xử lý AI tăng tỷ lệ nhưng vẫn chỉ là một phần nhỏ so với doanh thu hoa hồng mà chúng tạo ra.",
+    section4_table8a_row2: ["Keith — Phát Triển Kinh Doanh Nghệ Thuật Phân Đoạn", "$6.500", "$156.000", "Đối tác nghệ thuật phân đoạn, tìm nguồn vật phẩm giá trị cao, quan hệ gallery và bảo tàng, cấu trúc sản phẩm đầu tư, tăng trưởng thị trường thứ cấp"],
+    section4_table8a_row3: ["Lập Trình Viên Full-Stack / AI Dev", "$4.000", "$96.000", "Phát triển nền tảng, tích hợp AI (Nyckel/GPT-4), ứng dụng di động (Capacitor/iOS), hệ thống đấu giá, xử lý thanh toán, đào tạo và tối ưu mô hình"],
+    section4_table8a_row4: ["Nhân Viên Hỗ Trợ Khách Hàng", "$3.500", "$84.000", "Onboard người dùng, hỗ trợ người bán, giải quyết tranh chấp đấu giá, help desk, knowledge base, quản lý cộng đồng"],
+    section4_table8a_row5: ["Nhân Viên Tiếp Cận Đại Lý", "$3.500", "$84.000", "Tiếp cận trực tiếp đại lý nghệ thuật phân đoạn, theo dõi triển lãm thương mại, hỗ trợ onboard đại lý, quản lý quan hệ, bảo trì CRM"],
+    section4_3_2: "4.3.2 Công Nghệ & Hạ Tầng AI: $23.400 (2,3% Vốn Triển Khai)",
+    section4_3_2_why: "Tại Sao 2,3% cho Công Nghệ:",
+    section4_3_2_p1: "Chi phí công nghệ của chúng tôi rất thấp vì chúng tôi tận dụng các nền tảng cloud hiện có và dịch vụ AI trả theo sử dụng. Nyckel xử lý phân loại hình ảnh theo thương hiệu với $500/tháng, SerpApi cung cấp Google Lens dự phòng với $75/tháng, và hosting Replit bao phủ hạ tầng của chúng tôi với $200/tháng. Khi khối lượng đấu giá tăng, chi phí AI tăng tỷ lệ nhưng vẫn chỉ là một phần rất nhỏ so với doanh thu hoa hồng mà chúng tạo ra.",
     section4_table8b_title: "Bảng 8b: Chi Tiết Công Nghệ & AI (24 Tháng)",
-    section4_table8b_row1: ["Dịch Vụ AI (Nyckel, OpenAI, SerpApi)", "$72.000", "Hàm phân loại Nyckel theo thương hiệu ($0,002/truy vấn), phân tích GPT-4 Vision ($0,035/truy vấn), Google Lens dự phòng ($0,008/truy vấn); tăng theo khối lượng xác thực"],
-    section4_table8b_row2: ["Cloud Hosting & Hạ Tầng", "$36.000", "Hosting Replit, database PostgreSQL, CDN, lưu trữ hình ảnh, chứng chỉ SSL, công cụ giám sát và uptime"],
-    section4_table8b_row3: ["Dịch Vụ Bên Thứ Ba", "$19.200", "Thiết lập xử lý thanh toán Stripe, dịch vụ email/thông báo (Resend), phân tích, tài khoản nhà phát triển Apple/Google ($99/năm mỗi cái), kiểm toán bảo mật"],
+    section4_table8b_row1: ["Dịch Vụ AI (Nyckel, SerpApi)", "$13.800", "Hàm phân loại Nyckel theo thương hiệu ($500/tháng), Google Lens dự phòng qua SerpApi ($75/tháng); tăng theo khối lượng xác thực"],
+    section4_table8b_row2: ["Cloud Hosting & Hạ Tầng", "$4.800", "Hosting Replit, database PostgreSQL, CDN, lưu trữ hình ảnh ($200/tháng)"],
+    section4_table8b_row3: ["Dịch Vụ Bên Thứ Ba", "$4.800", "Xử lý thanh toán Stripe, dịch vụ email/thông báo (Resend), phân tích, tài khoản nhà phát triển Apple/Google ($200/tháng)"],
     section4_3_3: "4.3.3 Marketing & Thu Hút Đại Lý: $150.000 (15% Vốn Triển Khai)",
     section4_3_3_why: "Tại Sao 15% cho Marketing:",
     section4_3_3_p1: "Doanh thu đấu giá là con đường chính để đạt lợi nhuận. Mỗi đồng marketing đều tập trung vào một mục tiêu: đưa người bán lên danh sách đấu giá trên nền tảng của chúng tôi. Nhiều danh sách đấu giá hơn nghĩa là nhiều hoạt động đấu thầu hơn, giá bán cuối cùng cao hơn và hoa hồng 12-15% trên mỗi giao dịch. Chúng tôi nhắm vào các đại lý đồ cổ, công ty bán estate sale và nhà sưu tập hiện đang bán qua các nhà đấu giá truyền thống với phí 25-50%. Hoa hồng 12-15% của chúng tôi ngay lập tức hấp dẫn. Chi tiêu marketing tập trung vào Năm 1 để xây dựng cơ sở người bán ban đầu, sau đó chuyển sang giữ chân và tăng trưởng tự nhiên trong Năm 2.",
@@ -921,13 +922,12 @@ const translations = {
     section4_table8c_row2: ["Triển Lãm & Sự Kiện Ngành", "$30.000", "Sự kiện Antique Roadshow, hội chợ đồ cổ khu vực, hội nghị hiệp hội đại lý—tuyển dụng người bán trực tiếp với demo xác thực AI trực tiếp"],
     section4_table8c_row3: ["Khuyến Khích Onboard Đại Lý", "$25.000", "3 phiên đấu giá đầu tiên miễn hoa hồng cho đại lý mới, giảm hoa hồng cho người bán khối lượng lớn, thưởng giới thiệu cho đại lý mang đại lý khác đến"],
     section4_table8c_row4: ["Phát Triển Thương Hiệu & Nội Dung", "$15.000", "Video chứng thực từ người bán sớm, case study độ chính xác xác thực, thông cáo báo chí cho kết quả đấu giá mốc quan trọng"],
-    section4_3_4: "4.3.4 Pháp Lý & Tuân Thủ: $65.000 (6,5% Vốn Triển Khai)",
-    section4_3_4_why: "Tại Sao 6,5% cho Pháp Lý:",
-    section4_3_4_p1: "Phát hành token đòi hỏi cố vấn pháp lý chuyên biệt tại nhiều khu vực pháp lý. Phân bổ này bao gồm ý kiến pháp lý ban đầu, tuân thủ liên tục và khung pháp lý cần thiết để vận hành marketplace có xử lý thanh toán.",
+    section4_3_4: "4.3.4 Pháp Lý & Tuân Thủ: $20.000 (2% Vốn Triển Khai)",
+    section4_3_4_why: "Tại Sao 2% cho Pháp Lý:",
+    section4_3_4_p1: "Chúng tôi đã có ý kiến pháp lý token và tuân thủ AML/KYC được xử lý nội bộ. Phân bổ này bao gồm các nhu cầu pháp lý liên tục khi nền tảng mở rộng.",
     section4_3_4_list: [
-      { bold: "Ý Kiến Pháp Lý Token:", text: " $35.000 — Ý kiến pháp lý đa khu vực (Mỹ, Anh, Singapore, Việt Nam) cho phân loại và tuân thủ token" },
-      { bold: "Cố Vấn Pháp Lý Liên Tục:", text: " $20.000 — Điều khoản dịch vụ, chính sách quyền riêng tư, thủ tục giải quyết tranh chấp marketplace, giám sát quy định liên tục" },
-      { bold: "Tuân Thủ AML/KYC:", text: " $10.000 — Thiết lập chống rửa tiền, hệ thống xác minh Biết Khách Hàng, tích hợp sàng lọc chế tài" }
+      { bold: "Điều Khoản Dịch Vụ & Quyền Riêng Tư:", text: " $10.000 — Soạn thảo và cập nhật pháp lý cho điều khoản marketplace, chính sách quyền riêng tư và thỏa thuận người dùng trên các khu vực pháp lý hoạt động" },
+      { bold: "Cố Vấn Pháp Lý Liên Tục:", text: " $10.000 — Retainer cố vấn chung cho tranh chấp marketplace, giám sát quy định và câu hỏi tuân thủ" }
     ],
     section4_3_5: "4.3.5 Quỹ Dự Trữ Chiến Lược: $1.000.000 (50% Tổng Huy Động)",
     section4_3_5_p1: "Một nửa tổng số tiền huy động được giữ dự trữ. Đây không phải vốn nhàn rỗi—đó là chiến lược có chủ đích để đảm bảo tồn tại dài hạn và tạo ra tính linh hoạt. Startup thất bại khi hết tiền. Bằng cách dự trữ $1.000.000, chúng tôi đảm bảo rằng ngay cả khi mục tiêu doanh thu mất nhiều thời gian hơn dự kiến, công ty vẫn tồn tại. Quỹ dự trữ cũng cho phép chúng tôi hành động trước các cơ hội chiến lược—mua lại cơ sở người dùng của đối thủ, hợp tác với nhà đấu giá lớn, hoặc mở rộng sang thị trường địa lý mới—mà không cần huy động thêm vốn.",
@@ -940,11 +940,11 @@ const translations = {
     section4_3_6_p1: "Bảng sau đây cho thấy chi phí dự kiến theo quý trong giai đoạn triển khai 24 tháng. Chi phí tập trung vào Năm 1 do thiết lập pháp lý ban đầu, ra mắt marketing và chi phí onboard, sau đó ổn định vào Năm 2 khi đội ngũ và hệ thống đã vào guồng.",
     section4_table8d_title: "Bảng 8d: Dự Báo Chi Phí Theo Quý (24 Tháng)",
     section4_table8d_headers: ["Hạng Mục Chi Phí", "Tổng Năm 1", "Tổng Năm 2", "Tổng 24 Tháng"],
-    section4_table8d_row1: ["Đội Ngũ & Nhân Sự", "$270.000", "$270.000", "$540.000"],
-    section4_table8d_row2: ["Công Nghệ & AI", "$57.600", "$69.600", "$127.200"],
+    section4_table8d_row1: ["Đội Ngũ & Nhân Sự", "$288.000", "$288.000", "$576.000"],
+    section4_table8d_row2: ["Công Nghệ & AI", "$11.700", "$11.700", "$23.400"],
     section4_table8d_row3: ["Marketing & Thu Hút", "$90.000", "$60.000", "$150.000"],
-    section4_table8d_row4: ["Pháp Lý & Tuân Thủ", "$45.000", "$20.000", "$65.000"],
-    section4_table8d_row5: ["Hành Chính & Dự Phòng", "$57.400", "$60.400", "$117.800"],
+    section4_table8d_row4: ["Pháp Lý & Tuân Thủ", "$15.000", "$5.000", "$20.000"],
+    section4_table8d_row5: ["Hành Chính & Dự Phòng", "$115.300", "$115.300", "$230.600"],
     section4_table8d_total: ["TỔNG TRIỂN KHAI", "$520.000", "$480.000", "$1.000.000"],
     section4_3_7: "4.3.7 Mục Tiêu Doanh Thu Hai Năm: Chiến Lược Đấu Giá Đầu Tiên",
     section4_3_7_p1: "Chiến lược doanh thu của chúng tôi được xây dựng dựa trên một nhận thức đơn giản: đấu giá tạo ra tỷ lệ hoa hồng cao nhất (12-15%) và tạo ra sự tham gia nền tảng nhiều nhất. Mọi tính năng chúng tôi xây dựng, mọi đại lý chúng tôi onboard và mọi đồng marketing chúng tôi chi đều hướng tới thúc đẩy khối lượng đấu giá. Xác thực AI là điểm thu hút—nó mang lại sự tự tin cho người bán để niêm yết và người mua để đấu thầu. Đấu giá là động cơ doanh thu.",
@@ -977,7 +977,7 @@ const translations = {
     section4_5_p1: "Dựa trên các dự báo trên, chúng tôi có thể mô hình hóa lợi nhuận dự kiến cho chủ sở hữu token qua ba vòng bán:",
     section4_table10_title: "Bảng 10: Lợi Nhuận Dự Kiến Chủ Sở Hữu Token (Mỗi 1.000 Token)",
     section4_table10_headers: ["Vòng", "Đầu Tư", "Lợi Nhuận Năm 3", "Lợi Nhuận Năm 5", "Tích Lũy 5 Năm"],
-    section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 6.666.667 token) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
+    section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 13.333.334 token) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
     // Section 5 translations
     section5_1: "5.1 Phân Tích Nguồn Doanh Thu: Tại Sao Những Con Số Này Hợp Lý",
     section5_1_p1: "Nền tảng Metti Art tạo doanh thu thông qua sáu cơ chế riêng biệt, mỗi cơ chế được thiết kế để nắm bắt giá trị tại các điểm khác nhau trong hành trình người dùng. Cấu trúc giá của chúng tôi được so sánh với các nhà lãnh đạo ngành và được xác nhận thông qua nghiên cứu người dùng với 47 đại lý đồ cổ trên khắp Hoa Kỳ, Việt Nam và Châu Âu.",
@@ -1026,7 +1026,7 @@ const translations = {
       { step: "Bước 2:", title: "Trừ Chi Phí Vận Hành", desc: "Xử lý thanh toán + chi phí AI + hosting + hỗ trợ + chi phí chung" },
       { step: "Bước 3:", title: "Trừ Dự Trữ Hàng Quý (5%)", desc: "Duy trì cho ổn định hoạt động và chi phí không lường trước" },
       { step: "Bước 4:", title: "Tính Quỹ Chủ Sở Hữu Token", desc: "QDP = (Doanh Thu Gộp - Chi Phí Vận Hành - Dự Trữ) × 15%" },
-      { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 6.666.667 tổng token" }
+      { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 13.333.334 tổng token" }
     ],
     section5_3_3: "5.3.3 Ví Dụ Thực Tế: Phân Phối Quý 4 Năm 3",
     section5_3_3_title: "Giả Định Hiệu Suất Quý 4 Năm 3 Trường Hợp Cơ Sở:",
@@ -1037,7 +1037,7 @@ const translations = {
     section5_table14_title: "Bảng 14: Kịch Bản Phân Phối Hàng Năm (Mỗi 1.000 Token Sở Hữu)",
     section5_table14_headers: ["Năm", "Thận Trọng", "Trường Hợp Cơ Sở", "Lạc Quan"],
     section5_table14_cumulative: "Tích Lũy 5 Năm",
-    section5_table14_note: "Dựa trên tổng cung 6.666.667 token. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
+    section5_table14_note: "Dựa trên tổng cung 13.333.334 token. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
     section5_4: "5.4 So Sánh với Đầu Tư Truyền Thống",
     section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
     section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
@@ -2416,37 +2416,37 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Public Sale (Round 1-3)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">1,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2,000,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">15.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">Immediate</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Team & Founders</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">1,333,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2,666,666</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">20.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">4-year vesting, 1-year cliff</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Development Fund</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">1,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2,000,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">15.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">3-year linear release</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Strategic Partners</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">666,667</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">1,333,334</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">10.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">2-year vesting</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Platform Treasury</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">2,666,667</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">5,333,334</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">40.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">Controlled release</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">Total Supply</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">6,666,667</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">13,333,334</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">100.0%</td>
                     <td className="border border-foreground/20 px-3 py-2">Fixed supply (no minting)</td>
                   </tr>
@@ -2474,29 +2474,29 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 1 (Seed)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.20</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">333,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$0.60</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">666,666</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$400,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$400,000</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 (Private)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.00</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">333,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.00</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">666,667</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$666,667</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,066,667</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 (Public)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.80</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">333,334</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$933,333</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.40</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">666,667</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$933,334</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">Total</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2.00 avg</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">1,000,000</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1.00 avg</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">2,000,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$2,000,000</td>
                   </tr>
@@ -2600,6 +2600,12 @@ export default function WhitePaper() {
                     <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row4[1]}</td>
                     <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row4[2]}</td>
                     <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row4[3]}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row5[0]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row5[1]}</td>
+                    <td className="border border-foreground/20 px-4 py-3 text-right">{t.section4_table8a_row5[2]}</td>
+                    <td className="border border-foreground/20 px-4 py-3">{t.section4_table8a_row5[3]}</td>
                   </tr>
                 </tbody>
               </table>
@@ -2943,7 +2949,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 6,666,667 tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 13,333,334 tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
             </div>
           </div>
         </section>
@@ -3283,7 +3289,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Based on 6,666,667 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Based on 13,333,334 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.4 Comparison to Traditional Investments</h3>
