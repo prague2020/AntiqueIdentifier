@@ -395,8 +395,10 @@ const translations = {
     ],
     section4_3_7_breakeven: "Path to Breakeven:",
     section4_3_7_breakeven_text: "At $10,000,000 in Year 2 operating costs and $24,000,000 in projected Year 2 revenue, the platform is significantly profitable from Year 1. This strong financial position means the $1,000,000 strategic reserve remains untouched, providing runway for aggressive growth and positioning the company for a Series B financing round in Year 3 to fund national expansion.",
-    section4_3_7_seriesb: "Series B Financing (Year 3):",
+    section4_3_7_seriesb: "Series B Financing & IPO Preparation (Year 3):",
     section4_3_7_seriesb_text: "With projected Year 2 revenue of $24M and Year 3 revenue trajectory of $100M, the company will be well-positioned for a Series B financing round in Year 3. This follow-on raise would fund geographic expansion (European and Asian markets), scaling the team from 5 to 15+, enterprise auction house partnerships, and advanced AI capabilities. The strong unit economics and proven revenue model from Years 1-2 will provide compelling metrics for institutional investors.",
+    section4_3_7_ipo: "Year 3 IPO Intention & Token Holder Exit Opportunity:",
+    section4_3_7_ipo_text: "Metti Group intends to pursue an Initial Public Offering (IPO) by Year 3, targeting a listing on a major exchange. With projected Year 3 gross revenue of $100M and net revenue of $60M, the company would command a significant valuation based on comparable marketplace multiples (typically 8-15x revenue for high-growth digital marketplaces). This IPO represents a landmark exit opportunity for token holders: tokens can be converted or exchanged for publicly traded equity at the IPO valuation, allowing early investors to realize substantial capital gains in addition to the quarterly distributions already received. By Year 3, cumulative distributions alone will have returned $5,648 per 1,000 tokens—and the IPO provides a pathway to unlock the full enterprise value of the platform. Token holders who entered at Round 1 ($0.60/token) or Round 2 ($1.00/token) would benefit from both the accumulated distributions and the equity conversion premium at IPO. This dual-return structure—ongoing revenue share plus equity exit—is designed to deliver exceptional value to early supporters of the Metti ecosystem.",
     section4_4: "4.4 Financial Projections",
     section4_4_p1: "The following projections are based on our base case market penetration scenario (0.10% of SAM) and assume conservative revenue take rates aligned with industry benchmarks:",
     section4_table9_title: "Table 9: Five-Year Financial Projections (Base Case)",
@@ -968,8 +970,10 @@ const translations = {
     ],
     section4_3_7_breakeven: "Con Đường Đến Hòa Vốn:",
     section4_3_7_breakeven_text: "Với $10.000.000 chi phí hoạt động Năm 2 và $24.000.000 doanh thu dự kiến Năm 2, nền tảng có lợi nhuận đáng kể từ Năm 1. Vị thế tài chính mạnh này có nghĩa quỹ dự trữ chiến lược $1.000.000 không bị đụng đến, cung cấp runway cho tăng trưởng tích cực và định vị công ty cho vòng gọi vốn Series B vào Năm 3 để tài trợ mở rộng toàn quốc.",
-    section4_3_7_seriesb: "Gọi Vốn Vòng B (Năm 3):",
+    section4_3_7_seriesb: "Gọi Vốn Vòng B & Chuẩn Bị IPO (Năm 3):",
     section4_3_7_seriesb_text: "Với doanh thu dự kiến Năm 2 là $24M và quỹ đạo doanh thu Năm 3 là $100M, công ty sẽ ở vị thế tốt cho vòng gọi vốn Series B vào Năm 3. Đợt huy động tiếp theo này sẽ tài trợ mở rộng địa lý (thị trường Châu Âu và Châu Á), mở rộng đội ngũ từ 5 lên 15+ người, đối tác nhà đấu giá doanh nghiệp và khả năng AI tiên tiến. Kinh tế đơn vị mạnh và mô hình doanh thu đã được chứng minh từ Năm 1-2 sẽ cung cấp các chỉ số hấp dẫn cho nhà đầu tư tổ chức.",
+    section4_3_7_ipo: "Ý Định IPO Năm 3 & Cơ Hội Thoái Vốn Cho Chủ Sở Hữu Token:",
+    section4_3_7_ipo_text: "Metti Group có ý định theo đuổi Phát Hành Cổ Phiếu Lần Đầu (IPO) vào Năm 3, nhắm mục tiêu niêm yết trên một sàn giao dịch lớn. Với doanh thu gộp dự kiến Năm 3 là $100M và doanh thu ròng $60M, công ty sẽ có định giá đáng kể dựa trên bội số thị trường tương đương (thường 8-15x doanh thu cho các sàn thương mại số tăng trưởng cao). IPO này đại diện cho cơ hội thoái vốn mang tính bước ngoặt cho chủ sở hữu token: token có thể được chuyển đổi hoặc trao đổi thành cổ phiếu giao dịch công khai theo định giá IPO, cho phép nhà đầu tư sớm thực hiện lợi nhuận vốn đáng kể ngoài các khoản phân phối hàng quý đã nhận. Đến Năm 3, riêng phân phối tích lũy đã trả lại $5.648 mỗi 1.000 token—và IPO cung cấp con đường mở khóa toàn bộ giá trị doanh nghiệp của nền tảng. Chủ sở hữu token tham gia từ Vòng 1 ($0,60/token) hoặc Vòng 2 ($1,00/token) sẽ được hưởng lợi từ cả phân phối tích lũy và phần thưởng chuyển đổi cổ phần tại IPO. Cấu trúc lợi nhuận kép này—chia sẻ doanh thu liên tục cộng thoái vốn cổ phần—được thiết kế để mang lại giá trị vượt trội cho những người ủng hộ sớm hệ sinh thái Metti.",
     section4_4: "4.4 Dự Báo Tài Chính",
     section4_4_p1: "Các dự báo sau dựa trên kịch bản thâm nhập thị trường cơ sở của chúng tôi (0,10% SAM) và giả định tỷ lệ doanh thu thận trọng phù hợp với tiêu chuẩn ngành:",
     section4_table9_title: "Bảng 9: Dự Báo Tài Chính 5 Năm (Trường Hợp Cơ Sở)",
@@ -2840,6 +2844,11 @@ export default function WhitePaper() {
             <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section4_3_7_seriesb}</h4>
             <p>
               {t.section4_3_7_seriesb_text}
+            </p>
+
+            <h4 className="text-base font-semibold text-foreground mt-4 mb-2">{t.section4_3_7_ipo}</h4>
+            <p>
+              {t.section4_3_7_ipo_text}
             </p>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">{t.section4_4}</h3>
