@@ -110,6 +110,11 @@ export function AuthenticateDialog({
     reason?: string;
     brandId?: number;
     brandName?: string;
+    inputBrand?: string;
+    matchMethod?: string;
+    matchConfidence?: number;
+    suggestHuman?: boolean;
+    matchedBrand?: string;
   }>({
     queryKey: ['/api/brand-auth-availability', brandName],
     queryFn: async () => {
@@ -216,7 +221,12 @@ export function AuthenticateDialog({
                 Authenticate Item
               </DialogTitle>
               <DialogDescription>
-                Choose how you'd like to verify the authenticity of this {brandName} {productName}.
+                Choose how you'd like to verify the authenticity of this {brandAvailability?.brandName || brandName} {productName}.
+                {brandAvailability?.matchMethod && brandAvailability.matchMethod !== 'exact' && brandAvailability.available && (
+                  <span className="block mt-1 text-xs">
+                    Matched "{brandName}" to {brandAvailability.brandName} in our database.
+                  </span>
+                )}
               </DialogDescription>
             </DialogHeader>
 
@@ -261,7 +271,9 @@ export function AuthenticateDialog({
                         </p>
                       ) : (
                         <p className="text-sm text-muted-foreground mt-1">
-                          {brandAvailability?.reason || 'AI authentication is not available for this brand yet.'}
+                          {brandAvailability?.suggestHuman
+                            ? `AI not available for "${brandName}". We recommend human expert authentication instead.`
+                            : brandAvailability?.reason || 'AI authentication is not available for this brand yet.'}
                         </p>
                       )}
                     </div>

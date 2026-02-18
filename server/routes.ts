@@ -20,6 +20,7 @@ import { importService } from "./importService";
 import { syncBrandToNyckel, syncAllBrandsToNyckel, getSyncStatus, getSyncProgress, isSyncRunning, uploadTrainingImageToBrand } from "./nyckel-sync";
 import { onfaApi, type ONFAListing, type ONFAUserAsset } from "./onfa-api";
 import { buildBrandDatabase, getMasterListPlan, getTotalBrandsCount, getTotalProductsCount, getTotalLabelsCount, LUXURY_BRAND_MASTER_LIST, populateLabelImages, getLabelsNeedingImagesCount, runFullAutomatedImagePopulation, getBackgroundJobStatus, runNyckelBackfillJob, getBackfillJobStatus } from "./brand-builder";
+import { findMatchingBrand } from "./brandMatcher";
 import multer from "multer";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -5193,31 +5194,36 @@ ${html}
         return res.status(400).json({ message: 'brandName and imageData are required' });
       }
 
-      const brands = await db.select().from(brandCategories)
-        .where(sql`LOWER(${brandCategories.name}) = LOWER(${brandName})`);
-      const brand = brands[0];
+      const match = await findMatchingBrand(brandName);
 
-      if (!brand) {
+      if (!match) {
         return res.json({
           score: 50,
           verdict: 'uncertain',
           classification: 'Unknown',
           confidence: 0,
           isAuthentic: false,
-          error: 'Brand not found in database',
+          error: `Brand "${brandName}" not found in our luxury brand database. Human authentication recommended.`,
           fallback: true,
+          suggestHuman: true,
         });
       }
 
-      if (!brand.nyckelFunctionId) {
+      console.log(`Brand match: "${brandName}" → "${match.brandName}" (${match.matchMethod}, confidence: ${(match.confidence * 100).toFixed(1)}%)`);
+
+      if (!match.nyckelFunctionId) {
         return res.json({
           score: 50,
           verdict: 'uncertain',
           classification: 'Unsynced',
           confidence: 0,
           isAuthentic: false,
-          error: 'Brand not synced to Nyckel AI yet',
+          matchedBrand: match.brandName,
+          matchConfidence: match.confidence,
+          matchMethod: match.matchMethod,
+          error: `Brand "${match.brandName}" recognized but AI classifier not yet trained. Human authentication recommended.`,
           fallback: true,
+          suggestHuman: true,
         });
       }
 
@@ -5230,9 +5236,9 @@ ${html}
         const mimeType = base64Match[1];
         const base64 = base64Match[2];
         const buffer = Buffer.from(base64, 'base64');
-        result = await nyckelClient.classifyImage(buffer, brand.nyckelFunctionId, mimeType);
+        result = await nyckelClient.classifyImage(buffer, match.nyckelFunctionId, mimeType);
       } else {
-        result = await nyckelClient.classifyImageUrl(imageData, brand.nyckelFunctionId);
+        result = await nyckelClient.classifyImageUrl(imageData, match.nyckelFunctionId);
       }
 
       const confidence = result.confidence * 100;
@@ -5245,7 +5251,10 @@ ${html}
         : 'fake';
 
       res.json({
-        brand: brand.name,
+        brand: match.brandName,
+        inputBrand: brandName,
+        matchMethod: match.matchMethod,
+        matchConfidence: match.confidence,
         classification: result.labelName,
         confidence,
         isAuthentic: isReal,
@@ -5275,19 +5284,31 @@ ${html}
         return res.json({ available: false, reason: 'No brand specified' });
       }
 
-      const brands = await db.select().from(brandCategories)
-        .where(sql`LOWER(${brandCategories.name}) = LOWER(${String(brandName)})`);
-      const brand = brands[0];
+      const match = await findMatchingBrand(String(brandName));
 
-      if (!brand) {
-        return res.json({ available: false, reason: 'Brand not in our database' });
+      if (!match) {
+        return res.json({ available: false, reason: 'Brand not in our database', suggestHuman: true });
       }
 
-      if (!brand.nyckelFunctionId) {
-        return res.json({ available: false, reason: 'AI classifier not yet trained for this brand' });
+      if (!match.nyckelFunctionId) {
+        return res.json({
+          available: false,
+          reason: 'AI classifier not yet trained for this brand',
+          matchedBrand: match.brandName,
+          matchMethod: match.matchMethod,
+          matchConfidence: match.confidence,
+          suggestHuman: true,
+        });
       }
 
-      return res.json({ available: true, brandId: brand.id, brandName: brand.name });
+      return res.json({
+        available: true,
+        brandId: match.brandId,
+        brandName: match.brandName,
+        inputBrand: brandName,
+        matchMethod: match.matchMethod,
+        matchConfidence: match.confidence,
+      });
     } catch (error) {
       console.error('Error checking brand auth availability:', error);
       res.status(500).json({ available: false, reason: 'Server error' });
