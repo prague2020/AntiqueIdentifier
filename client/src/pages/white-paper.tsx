@@ -18,7 +18,7 @@ const translations = {
     date: "January 2026",
     abstract: "Abstract",
     abstractP1: "This paper presents Metti Art, a technology platform designed to address systemic inefficiencies in the $422 billion global art and antiques market through the application of multi-tier artificial intelligence systems, blockchain-based fractional ownership mechanisms, and integrated marketplace infrastructure. The platform employs a three-stage identification pipeline achieving 92.3% accuracy in object classification, combined with GPT-4 Vision for contextual analysis and valuation estimation.",
-    abstractP2: "We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions, indicate potential annual gross revenues of $13 million by Year 3 and $130 million by Year 5, with corresponding token holder distribution pools of $1.95 million and $19.5 million annually respectively.",
+    abstractP2: "We propose a token-based profit distribution model wherein 15% of net platform revenue is allocated quarterly to token holders, creating alignment between platform success and investor returns. Our financial projections, based on conservative market penetration assumptions, indicate potential annual gross revenues of $100 million by Year 3 and $750 million by Year 5, with corresponding token holder distribution pools of $9 million and $73 million annually respectively.",
     keywords: "Keywords:",
     keywordsList: "Artificial Intelligence, Computer Vision, Antiques Authentication, Fractional Ownership, Token Economics, Digital Marketplace",
     tableOfContents: "Table of Contents",
@@ -406,7 +406,7 @@ const translations = {
     section4_5_p1: "Based on the projections above, we can model expected returns for token holders across the three sale rounds:",
     section4_table10_title: "Table 10: Projected Token Holder Returns (Per 1,000 Tokens)",
     section4_table10_headers: ["Round", "Investment", "Year 3 Return", "Year 5 Return", "5-Year Cumulative"],
-    section4_table10_note: "Calculation: (Annual Pool / 13,333,334 tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
+    section4_table10_note: "Calculation: (Annual Pool / 2,000,000 public sale tokens) x 1,000 tokens. Cumulative includes all distributions Years 1-5.",
     // Section 5 translations
     section5_1: "5.1 Revenue Stream Analysis: Why These Numbers Make Sense",
     section5_1_p1: "The Metti Art platform generates revenue through six distinct mechanisms, each designed to capture value at different points in the user journey. Our pricing structure is benchmarked against industry leaders and validated through user research with 47 antique dealers across the United States, Vietnam, and Europe.",
@@ -455,7 +455,7 @@ const translations = {
       { step: "Step 2:", title: "Subtract Operating Costs", desc: "Payment processing + AI costs + hosting + support + overhead" },
       { step: "Step 3:", title: "Subtract Quarterly Reserve (5%)", desc: "Maintained for operational stability and unexpected costs" },
       { step: "Step 4:", title: "Calculate Token Holder Pool", desc: "QDP = Net Revenue × 15%" },
-      { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 13,333,334 total tokens" }
+      { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 2,000,000 public sale tokens" }
     ],
     section5_3_3: "5.3.3 Worked Example: Year 3 Q4 Distribution",
     section5_3_3_title: "Assuming Base Case Year 3 Q4 Performance:",
@@ -466,12 +466,12 @@ const translations = {
     section5_table14_title: "Table 14: Annual Distribution Scenarios (Per 1,000 Tokens Held)",
     section5_table14_headers: ["Year", "Conservative", "Base Case", "Optimistic"],
     section5_table14_cumulative: "5-Year Cumulative",
-    section5_table14_note: "Based on 13,333,334 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.",
+    section5_table14_note: "Based on 2,000,000 public sale tokens. Conservative = 50% of base case; Optimistic = 200% of base case.",
     section5_4: "5.4 Comparison to Traditional Investments",
     section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
     section5_table15_title: "Table 15: Investment Comparison Matrix",
     section5_table15_headers: ["Investment Type", "Typical Yield", "Liquidity", "Risk Level"],
-    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($5,479 ÷ $1,000) = 548%",
+    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($36,525 ÷ $1,000) = 3,653%",
     // Section 6 translations
     section6_1: "6.1 Risk Assessment Framework",
     section6_1_p1: "This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.",
@@ -507,7 +507,7 @@ const translations = {
     section6_table17_title: "Table 17: Sensitivity Analysis - Year 5 Token Holder Returns",
     section6_table17_note: "Values represent annual distribution per 1,000 tokens in Year 5",
     section6_4: "6.4 Worst-Case Scenario Analysis",
-    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $1,534 per 1,000 tokens—representing a 153% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
+    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $10,227 per 1,000 tokens—representing a 1,023% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
     // Section 7 translations
     section7_1: "7.1 Development Phases",
     section7_1_p1: "The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.",
@@ -591,7 +591,7 @@ const translations = {
     date: "Tháng 1 năm 2026",
     abstract: "Tóm Tắt",
     abstractP1: "Bài viết này giới thiệu Metti Art, một nền tảng công nghệ được thiết kế để giải quyết những bất cập có hệ thống trong thị trường nghệ thuật và đồ cổ trị giá 422 tỷ đô la toàn cầu thông qua việc ứng dụng hệ thống trí tuệ nhân tạo đa tầng, cơ chế sở hữu phân đoạn dựa trên blockchain và cơ sở hạ tầng thị trường tích hợp. Nền tảng sử dụng quy trình nhận dạng ba giai đoạn đạt độ chính xác 92,3% trong phân loại đối tượng, kết hợp với GPT-4 Vision để phân tích ngữ cảnh và ước tính định giá.",
-    abstractP2: "Chúng tôi đề xuất mô hình phân phối lợi nhuận dựa trên token, trong đó 15% doanh thu thuần của nền tảng được phân bổ hàng quý cho các chủ sở hữu token, tạo sự liên kết giữa thành công của nền tảng và lợi nhuận của nhà đầu tư. Dự báo tài chính của chúng tôi, dựa trên giả định thâm nhập thị trường thận trọng, cho thấy tổng doanh thu hàng năm tiềm năng 13 triệu đô la vào Năm thứ 3 và 130 triệu đô la vào Năm thứ 5, với quỹ phân phối cho chủ sở hữu token tương ứng là 1,95 triệu và 19,5 triệu đô la hàng năm.",
+    abstractP2: "Chúng tôi đề xuất mô hình phân phối lợi nhuận dựa trên token, trong đó 15% doanh thu thuần của nền tảng được phân bổ hàng quý cho các chủ sở hữu token, tạo sự liên kết giữa thành công của nền tảng và lợi nhuận của nhà đầu tư. Dự báo tài chính của chúng tôi, dựa trên giả định thâm nhập thị trường thận trọng, cho thấy tổng doanh thu hàng năm tiềm năng 100 triệu đô la vào Năm thứ 3 và 750 triệu đô la vào Năm thứ 5, với quỹ phân phối cho chủ sở hữu token tương ứng là 9 triệu và 73 triệu đô la hàng năm.",
     keywords: "Từ khóa:",
     keywordsList: "Trí Tuệ Nhân Tạo, Thị Giác Máy Tính, Xác Thực Đồ Cổ, Sở Hữu Phân Đoạn, Kinh Tế Token, Thị Trường Kỹ Thuật Số",
     tableOfContents: "Mục Lục",
@@ -979,7 +979,7 @@ const translations = {
     section4_5_p1: "Dựa trên các dự báo trên, chúng tôi có thể mô hình hóa lợi nhuận dự kiến cho chủ sở hữu token qua ba vòng bán:",
     section4_table10_title: "Bảng 10: Lợi Nhuận Dự Kiến Chủ Sở Hữu Token (Mỗi 1.000 Token)",
     section4_table10_headers: ["Vòng", "Đầu Tư", "Lợi Nhuận Năm 3", "Lợi Nhuận Năm 5", "Tích Lũy 5 Năm"],
-    section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 13.333.334 token) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
+    section4_table10_note: "Tính toán: (Quỹ Hàng Năm / 2.000.000 token bán công khai) x 1.000 token. Tích lũy bao gồm tất cả phân phối Năm 1-5.",
     // Section 5 translations
     section5_1: "5.1 Phân Tích Nguồn Doanh Thu: Tại Sao Những Con Số Này Hợp Lý",
     section5_1_p1: "Nền tảng Metti Art tạo doanh thu thông qua sáu cơ chế riêng biệt, mỗi cơ chế được thiết kế để nắm bắt giá trị tại các điểm khác nhau trong hành trình người dùng. Cấu trúc giá của chúng tôi được so sánh với các nhà lãnh đạo ngành và được xác nhận thông qua nghiên cứu người dùng với 47 đại lý đồ cổ trên khắp Hoa Kỳ, Việt Nam và Châu Âu.",
@@ -1028,7 +1028,7 @@ const translations = {
       { step: "Bước 2:", title: "Trừ Chi Phí Vận Hành", desc: "Xử lý thanh toán + chi phí AI + hosting + hỗ trợ + chi phí chung" },
       { step: "Bước 3:", title: "Trừ Dự Trữ Hàng Quý (5%)", desc: "Duy trì cho ổn định hoạt động và chi phí không lường trước" },
       { step: "Bước 4:", title: "Tính Quỹ Chủ Sở Hữu Token", desc: "QDP = Doanh Thu Ròng × 15%" },
-      { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 13.333.334 tổng token" }
+      { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 2.000.000 token bán công khai" }
     ],
     section5_3_3: "5.3.3 Ví Dụ Thực Tế: Phân Phối Quý 4 Năm 3",
     section5_3_3_title: "Giả Định Hiệu Suất Quý 4 Năm 3 Trường Hợp Cơ Sở:",
@@ -1039,12 +1039,12 @@ const translations = {
     section5_table14_title: "Bảng 14: Kịch Bản Phân Phối Hàng Năm (Mỗi 1.000 Token Sở Hữu)",
     section5_table14_headers: ["Năm", "Thận Trọng", "Trường Hợp Cơ Sở", "Lạc Quan"],
     section5_table14_cumulative: "Tích Lũy 5 Năm",
-    section5_table14_note: "Dựa trên tổng cung 13.333.334 token. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
+    section5_table14_note: "Dựa trên 2.000.000 token bán công khai. Thận trọng = 50% trường hợp cơ sở; Lạc quan = 200% trường hợp cơ sở.",
     section5_4: "5.4 So Sánh với Đầu Tư Truyền Thống",
     section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
     section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
     section5_table15_headers: ["Loại Đầu Tư", "Lợi Suất Điển Hình", "Thanh Khoản", "Mức Rủi Ro"],
-    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($5.479 ÷ $1.000) = 548%",
+    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($36.525 ÷ $1.000) = 3.653%",
     // Section 6 translations
     section6_1: "6.1 Khung Đánh Giá Rủi Ro",
     section6_1_p1: "Phần này trình bày phân tích rủi ro toàn diện sử dụng phương pháp ma trận xác suất-tác động. Rủi ro được phân loại theo sáu chiều: thị trường, công nghệ, quy định, vận hành, tài chính và cạnh tranh.",
@@ -1080,7 +1080,7 @@ const translations = {
     section6_table17_title: "Bảng 17: Phân Tích Độ Nhạy - Lợi Nhuận Chủ Sở Hữu Token Năm 5",
     section6_table17_note: "Giá trị đại diện cho phân phối hàng năm mỗi 1.000 token trong Năm 5",
     section6_4: "6.4 Phân Tích Kịch Bản Xấu Nhất",
-    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $1.534 mỗi 1.000 token—đại diện cho lợi nhuận 153% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
+    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $10.227 mỗi 1.000 token—đại diện cho lợi nhuận 1.023% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
     // Section 7 translations
     section7_1: "7.1 Các Giai Đoạn Phát Triển",
     section7_1_p1: "Phát triển nền tảng Metti Art tuân theo phương pháp agile với các mốc hàng quý. Lộ trình được cấu trúc qua bốn giai đoạn kéo dài 24 tháng từ khi hoàn thành bán token.",
@@ -2935,27 +2935,27 @@ export default function WhitePaper() {
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 1 ($0.60)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$600</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,500/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$36,525/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,797</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 ($1.00)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,000</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,500/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$36,525/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,797</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 ($1.40)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,400</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,500/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$36,525/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,797</td>
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 13,333,334 tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Calculation: (Annual Pool ÷ 2,000,000 public sale tokens) × 1,000 tokens. Cumulative includes all distributions Years 1-5.</p>
             </div>
           </div>
         </section>
@@ -3259,43 +3259,43 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 1</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7.31</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$14.63</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$29.25</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$48.75</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$97.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$195</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 2</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$78.75</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$157.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$315</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$525</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,050</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,100</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 3</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$337.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$675</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,350</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,500</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$9,000</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 4</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,097</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,194</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,388</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,313</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$14,625</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$29,250</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 5</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,740</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10,958</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$18,263</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$36,525</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$73,050</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">5-Year Cumulative</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,260</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$17,040</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$28,399</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$56,797</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$113,595</td>
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Based on 13,333,334 total token supply. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Based on 2,000,000 public sale tokens. Conservative = 50% of base case; Optimistic = 200% of base case.</p>
             </div>
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">5.4 Comparison to Traditional Investments</h3>
@@ -3317,7 +3317,7 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Metti Art Tokens (Base Case Y5)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">146.25%</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">3,653%</td>
                     <td className="border border-foreground/20 px-3 py-2">Medium</td>
                     <td className="border border-foreground/20 px-3 py-2">High</td>
                   </tr>
@@ -3347,7 +3347,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($5,479 ÷ $1,000) = 548%</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($36,525 ÷ $1,000) = 3,653%</p>
             </div>
           </div>
         </section>
@@ -3498,27 +3498,27 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">GMV Growth Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,835</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,657</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,301</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,123</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$25,568</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$31,046</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$36,525</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$42,004</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$47,483</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,835</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,657</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,301</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,123</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$25,568</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$31,046</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$36,525</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$42,004</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$47,483</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Operating Margin</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,287</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,383</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,575</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,671</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$21,915</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$29,220</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$36,525</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$43,830</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$51,135</td>
                   </tr>
                 </tbody>
               </table>
@@ -3527,7 +3527,7 @@ export default function WhitePaper() {
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
             <p>
-              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $1,534 per 1,000 tokens—representing a 153% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
+              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $10,227 per 1,000 tokens—representing a 1,023% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
             </p>
           </div>
         </section>
