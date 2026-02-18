@@ -514,7 +514,7 @@ const translations = {
     section7_table18_headers: ["Phase", "Timeline", "Key Deliverables", "Success Metrics"],
     section7_phase1: "Phase 1: Foundation",
     section7_phase1_deliverables: ["Token sale completion", "Platform MVP launch", "AI system deployment", "Initial dealer partnerships"],
-    section7_phase1_metrics: ["$1M raised", "5,000 users", "$500K GMV"],
+    section7_phase1_metrics: ["$2M raised", "5,000 users", "$500K GMV"],
     section7_phase2: "Phase 2: Growth",
     section7_phase2_deliverables: ["Mobile app launch (iOS/Android)", "Live auction system", "POS integration", "Southeast Asia expansion"],
     section7_phase2_metrics: ["$5M GMV", "20,000 users", "500 active sellers"],
@@ -1086,7 +1086,7 @@ const translations = {
     section7_table18_headers: ["Giai Đoạn", "Thời Gian", "Sản Phẩm Chính", "Chỉ Số Thành Công"],
     section7_phase1: "Giai Đoạn 1: Nền Tảng",
     section7_phase1_deliverables: ["Hoàn thành bán token", "Ra mắt MVP nền tảng", "Triển khai hệ thống AI", "Đối tác đại lý ban đầu"],
-    section7_phase1_metrics: ["$1M huy động", "5.000 người dùng", "$500K GMV"],
+    section7_phase1_metrics: ["$2M huy động", "5.000 người dùng", "$500K GMV"],
     section7_phase2: "Giai Đoạn 2: Tăng Trưởng",
     section7_phase2_deliverables: ["Ra mắt ứng dụng di động (iOS/Android)", "Hệ thống đấu giá trực tiếp", "Tích hợp POS", "Mở rộng Đông Nam Á"],
     section7_phase2_metrics: ["$5M GMV", "20.000 người dùng", "500 người bán hoạt động"],
@@ -1292,7 +1292,7 @@ export default function WhitePaper() {
               <span className="text-muted-foreground">13</span>
             </div>
             <div className="flex justify-between pl-6">
-              <span className="text-muted-foreground">4.3 Detailed Use of Proceeds ($1M Allocation)</span>
+              <span className="text-muted-foreground">4.3 Detailed Use of Proceeds ($2M Allocation)</span>
               <span className="text-muted-foreground">14</span>
             </div>
             <div className="flex justify-between">
@@ -3556,7 +3556,7 @@ export default function WhitePaper() {
                     </td>
                     <td className="border border-foreground/20 px-3 py-2">
                       <ul className="list-disc pl-4 space-y-1">
-                        <li>$1M raised</li>
+                        <li>$2M raised</li>
                         <li>5,000 registered users</li>
                         <li>10,000 AI identifications</li>
                       </ul>
