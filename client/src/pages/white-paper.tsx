@@ -65,7 +65,7 @@ const translations = {
     section9_4_p2: "By the time competitors attempt to replicate our technology, we will have established brand trust, dealer relationships, and an AI training advantage measured in millions of authenticated items.",
     section9_5: "9.5 Path to Market Leadership",
     section9_5_p1: "Our three-phase strategy positions Metti Art as the definitive platform for antiques commerce:",
-    section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$2M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$20M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$100M+"]],
+    section9_5_phases: [["Phase", "Timeline", "Goal", "Target GMV"], ["Foundation", "Months 1-12", "Establish dealer network; prove AI accuracy; build inventory", "$2.6M"], ["Scale", "Months 12-24", "Launch fractional ownership; expand to EU markets; mobile apps", "$24M"], ["Dominance", "Months 24-36", "Full auction platform; Christie's-tier marketing; institutional partnerships", "$100M+"]],
     // Section 2 translations
     section2_1: "2.1 Total Addressable Market (TAM)",
     section2_1_p1: "The global art and antiques market represents a substantial economic sector with demonstrated resilience across economic cycles. Our market sizing methodology employs a bottom-up approach, segmenting by transaction type and geography.",
@@ -507,7 +507,7 @@ const translations = {
     section6_table17_title: "Table 17: Sensitivity Analysis - Year 5 Token Holder Returns",
     section6_table17_note: "Values represent annual distribution per 1,000 tokens in Year 5",
     section6_4: "6.4 Worst-Case Scenario Analysis",
-    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $315 per 1,000 tokens—representing a 31.5% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
+    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $410 per 1,000 tokens—representing a 41% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
     // Section 7 translations
     section7_1: "7.1 Development Phases",
     section7_1_p1: "The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.",
@@ -638,7 +638,7 @@ const translations = {
     section9_4_p2: "Khi đối thủ cố gắng sao chép công nghệ của chúng tôi, chúng tôi sẽ đã thiết lập niềm tin thương hiệu, mối quan hệ đại lý và lợi thế huấn luyện AI được đo bằng hàng triệu món đã được xác thực.",
     section9_5: "9.5 Con Đường Dẫn Đến Vị Trí Lãnh Đạo Thị Trường",
     section9_5_p1: "Chiến lược ba giai đoạn của chúng tôi định vị Metti Art như nền tảng dứt khoát cho thương mại đồ cổ:",
-    section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$2M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$20M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$100M+"]],
+    section9_5_phases: [["Giai Đoạn", "Thời Gian", "Mục Tiêu", "GMV Mục Tiêu"], ["Nền Tảng", "Tháng 1-12", "Thiết lập mạng lưới đại lý; chứng minh độ chính xác AI; xây dựng hàng tồn kho", "$2,6M"], ["Mở Rộng", "Tháng 12-24", "Ra mắt sở hữu phân đoạn; mở rộng sang thị trường EU; ứng dụng di động", "$24M"], ["Thống Lĩnh", "Tháng 24-36", "Nền tảng đấu giá đầy đủ; tiếp thị cấp Christie's; đối tác tổ chức", "$100M+"]],
     // Section 2 translations
     section2_1: "2.1 Tổng Thị Trường Có Thể Tiếp Cận (TAM)",
     section2_1_p1: "Thị trường nghệ thuật và đồ cổ toàn cầu đại diện cho một lĩnh vực kinh tế đáng kể với khả năng phục hồi được chứng minh qua các chu kỳ kinh tế. Phương pháp định cỡ thị trường của chúng tôi sử dụng cách tiếp cận từ dưới lên, phân đoạn theo loại giao dịch và địa lý.",
@@ -1080,7 +1080,7 @@ const translations = {
     section6_table17_title: "Bảng 17: Phân Tích Độ Nhạy - Lợi Nhuận Chủ Sở Hữu Token Năm 5",
     section6_table17_note: "Giá trị đại diện cho phân phối hàng năm mỗi 1.000 token trong Năm 5",
     section6_4: "6.4 Phân Tích Kịch Bản Xấu Nhất",
-    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $315 mỗi 1.000 token—đại diện cho lợi nhuận 31,5% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
+    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $410 mỗi 1.000 token—đại diện cho lợi nhuận 41% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
     // Section 7 translations
     section7_1: "7.1 Các Giai Đoạn Phát Triển",
     section7_1_p1: "Phát triển nền tảng Metti Art tuân theo phương pháp agile với các mốc hàng quý. Lộ trình được cấu trúc qua bốn giai đoạn kéo dài 24 tháng từ khi hoàn thành bán token.",
@@ -3498,27 +3498,27 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">GMV Growth Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$788</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$956</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,294</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,463</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,024</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,243</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,463</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,682</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,901</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$788</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$956</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,294</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,463</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,024</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,243</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,463</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,682</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,901</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Operating Margin</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$675</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$900</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,350</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,575</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$878</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,170</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$1,463</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,755</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,048</td>
                   </tr>
                 </tbody>
               </table>
@@ -3527,7 +3527,7 @@ export default function WhitePaper() {
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
             <p>
-              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $315 per 1,000 tokens—representing a 31.5% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
+              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $410 per 1,000 tokens—representing a 41% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
             </p>
           </div>
         </section>
@@ -3587,7 +3587,7 @@ export default function WhitePaper() {
                     </td>
                     <td className="border border-foreground/20 px-3 py-2">
                       <ul className="list-disc pl-4 space-y-1">
-                        <li>$2M GMV</li>
+                        <li>$2.6M GMV</li>
                         <li>15,000 users</li>
                         <li>100 dealer subscriptions</li>
                       </ul>
