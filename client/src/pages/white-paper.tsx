@@ -447,14 +447,14 @@ const translations = {
       { bold: "Profit-based (% of net income):", text: " Too variable; accounting decisions could manipulate distribution amounts" },
       { bold: "Revenue-based (% of gross):", text: " Selected because it's transparent, predictable, and directly tied to platform activity" }
     ],
-    section5_3_1_conclusion: "The 15% rate balances token holder returns with platform growth requirements. Comparable platforms (Masterworks, Rally) typically allocate 15-25% of profits to investors, but our revenue-based model provides more predictable distributions.",
+    section5_3_1_conclusion: "The 15% rate balances token holder returns with platform growth requirements. Comparable platforms (Masterworks, Rally) typically allocate 15-25% of profits to investors, and our net revenue-based model aligns with this industry standard while providing transparent, predictable distributions.",
     section5_3_2: "5.3.2 Distribution Calculation: Step by Step",
     section5_3_2_title: "Quarterly Distribution Pool (QDP) Calculation:",
     section5_3_2_steps: [
       { step: "Step 1:", title: "Calculate Gross Platform Revenue", desc: "All commissions + subscriptions + AI fees + featured listings" },
       { step: "Step 2:", title: "Subtract Operating Costs", desc: "Payment processing + AI costs + hosting + support + overhead" },
       { step: "Step 3:", title: "Subtract Quarterly Reserve (5%)", desc: "Maintained for operational stability and unexpected costs" },
-      { step: "Step 4:", title: "Calculate Token Holder Pool", desc: "QDP = (Gross Revenue - Operating Costs - Reserves) × 15%" },
+      { step: "Step 4:", title: "Calculate Token Holder Pool", desc: "QDP = Net Revenue × 15%" },
       { step: "Step 5:", title: "Calculate Per-Token Distribution", desc: "PTD = QDP ÷ 13,333,334 total tokens" }
     ],
     section5_3_3: "5.3.3 Worked Example: Year 3 Q4 Distribution",
@@ -471,7 +471,7 @@ const translations = {
     section5_4_p1: "To contextualize potential returns, we compare Metti Art Tokens to traditional investment alternatives with similar risk profiles:",
     section5_table15_title: "Table 15: Investment Comparison Matrix",
     section5_table15_headers: ["Investment Type", "Typical Yield", "Liquidity", "Risk Level"],
-    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($8,438 ÷ $1,000) = 844%",
+    section5_table15_note: "Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($5,479 ÷ $1,000) = 548%",
     // Section 6 translations
     section6_1: "6.1 Risk Assessment Framework",
     section6_1_p1: "This section presents a comprehensive risk analysis using a probability-impact matrix methodology. Risks are categorized across six dimensions: market, technology, regulatory, operational, financial, and competitive.",
@@ -507,7 +507,7 @@ const translations = {
     section6_table17_title: "Table 17: Sensitivity Analysis - Year 5 Token Holder Returns",
     section6_table17_note: "Values represent annual distribution per 1,000 tokens in Year 5",
     section6_4: "6.4 Worst-Case Scenario Analysis",
-    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $2,363 per 1,000 tokens—representing a 236% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
+    section6_4_p1: "In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $1,534 per 1,000 tokens—representing a 153% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.",
     // Section 7 translations
     section7_1: "7.1 Development Phases",
     section7_1_p1: "The Metti Art platform development follows an agile methodology with quarterly milestones. The roadmap is structured across four phases spanning 24 months from token sale completion.",
@@ -1020,14 +1020,14 @@ const translations = {
       { bold: "Dựa trên lợi nhuận (% thu nhập ròng):", text: " Quá biến động; quyết định kế toán có thể thao túng số tiền phân phối" },
       { bold: "Dựa trên doanh thu (% tổng):", text: " Được chọn vì minh bạch, có thể dự đoán, và gắn trực tiếp với hoạt động nền tảng" }
     ],
-    section5_3_1_conclusion: "Tỷ lệ 15% cân bằng lợi nhuận chủ sở hữu token với yêu cầu tăng trưởng nền tảng. Các nền tảng tương đương (Masterworks, Rally) thường phân bổ 15-25% lợi nhuận cho nhà đầu tư, nhưng mô hình dựa trên doanh thu của chúng tôi cung cấp phân phối dự đoán được hơn.",
+    section5_3_1_conclusion: "Tỷ lệ 15% cân bằng lợi nhuận chủ sở hữu token với yêu cầu tăng trưởng nền tảng. Các nền tảng tương đương (Masterworks, Rally) thường phân bổ 15-25% lợi nhuận cho nhà đầu tư, và mô hình dựa trên doanh thu ròng của chúng tôi phù hợp với tiêu chuẩn ngành này đồng thời cung cấp phân phối minh bạch, dự đoán được.",
     section5_3_2: "5.3.2 Tính Toán Phân Phối: Từng Bước",
     section5_3_2_title: "Tính Toán Quỹ Phân Phối Hàng Quý (QDP):",
     section5_3_2_steps: [
       { step: "Bước 1:", title: "Tính Doanh Thu Nền Tảng Gộp", desc: "Tất cả hoa hồng + đăng ký + phí AI + danh sách nổi bật" },
       { step: "Bước 2:", title: "Trừ Chi Phí Vận Hành", desc: "Xử lý thanh toán + chi phí AI + hosting + hỗ trợ + chi phí chung" },
       { step: "Bước 3:", title: "Trừ Dự Trữ Hàng Quý (5%)", desc: "Duy trì cho ổn định hoạt động và chi phí không lường trước" },
-      { step: "Bước 4:", title: "Tính Quỹ Chủ Sở Hữu Token", desc: "QDP = (Doanh Thu Gộp - Chi Phí Vận Hành - Dự Trữ) × 15%" },
+      { step: "Bước 4:", title: "Tính Quỹ Chủ Sở Hữu Token", desc: "QDP = Doanh Thu Ròng × 15%" },
       { step: "Bước 5:", title: "Tính Phân Phối Mỗi Token", desc: "PTD = QDP ÷ 13.333.334 tổng token" }
     ],
     section5_3_3: "5.3.3 Ví Dụ Thực Tế: Phân Phối Quý 4 Năm 3",
@@ -1044,7 +1044,7 @@ const translations = {
     section5_4_p1: "Để đặt lợi nhuận tiềm năng trong bối cảnh, chúng tôi so sánh Token Metti Art với các lựa chọn đầu tư truyền thống có hồ sơ rủi ro tương tự:",
     section5_table15_title: "Bảng 15: Ma Trận So Sánh Đầu Tư",
     section5_table15_headers: ["Loại Đầu Tư", "Lợi Suất Điển Hình", "Thanh Khoản", "Mức Rủi Ro"],
-    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($8.438 ÷ $1.000) = 844%",
+    section5_table15_note: "Lợi suất Token Metti Art được tính: (Phân Phối Năm 5 ÷ Giá Vòng 2) = ($5.479 ÷ $1.000) = 548%",
     // Section 6 translations
     section6_1: "6.1 Khung Đánh Giá Rủi Ro",
     section6_1_p1: "Phần này trình bày phân tích rủi ro toàn diện sử dụng phương pháp ma trận xác suất-tác động. Rủi ro được phân loại theo sáu chiều: thị trường, công nghệ, quy định, vận hành, tài chính và cạnh tranh.",
@@ -1080,7 +1080,7 @@ const translations = {
     section6_table17_title: "Bảng 17: Phân Tích Độ Nhạy - Lợi Nhuận Chủ Sở Hữu Token Năm 5",
     section6_table17_note: "Giá trị đại diện cho phân phối hàng năm mỗi 1.000 token trong Năm 5",
     section6_4: "6.4 Phân Tích Kịch Bản Xấu Nhất",
-    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $2.363 mỗi 1.000 token—đại diện cho lợi nhuận 236% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
+    section6_4_p1: "Trong kịch bản xấu nhất kết hợp nhiều yếu tố bất lợi (giảm 50% GMV dự báo, tỷ lệ thu thấp hơn 20%, chi phí vận hành cao hơn 30%), phân phối cho chủ sở hữu token Năm 5 sẽ khoảng $1.534 mỗi 1.000 token—đại diện cho lợi nhuận 153% trên giá mua Vòng 2. Mặc dù thấp hơn đáng kể so với dự báo cơ sở, kịch bản này vẫn mang lại lợi nhuận tích cực cho chủ sở hữu token, chứng minh mô hình kinh doanh vững chắc của nền tảng.",
     // Section 7 translations
     section7_1: "7.1 Các Giai Đoạn Phát Triển",
     section7_1_p1: "Phát triển nền tảng Metti Art tuân theo phương pháp agile với các mốc hàng quý. Lộ trình được cấu trúc qua bốn giai đoạn kéo dài 24 tháng từ khi hoàn thành bán token.",
@@ -2902,12 +2902,12 @@ export default function WhitePaper() {
                     <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$487M</td>
                   </tr>
                   <tr className="bg-muted/30">
-                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Token Holder Pool (15%)</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$390K</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$3.6M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$15M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$45M</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$112.5M</td>
+                    <td className="border border-foreground/20 px-3 py-2 font-semibold">Token Holder Pool (15% of Net)</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$195K</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$2.1M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$9M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$29.25M</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$73.05M</td>
                   </tr>
                 </tbody>
               </table>
@@ -2936,22 +2936,22 @@ export default function WhitePaper() {
                     <td className="border border-foreground/20 px-3 py-2">Round 1 ($0.60)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$600</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,438/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$13,237</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Round 2 ($1.00)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,000</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,438/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$13,237</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Round 3 ($1.40)</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,400</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$1,125/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,438/yr</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$13,237</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479/yr</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
                   </tr>
                 </tbody>
               </table>
@@ -3259,39 +3259,39 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 1</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7.31</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$14.63</td>
                     <td className="border border-foreground/20 px-3 py-2 text-right">$29.25</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$58.50</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 2</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$135</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$270</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$540</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$78.75</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$157.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$315</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 3</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$562.50</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,125</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,250</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$337.50</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$675</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,350</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Year 4</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,688</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,375</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,750</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$1,097</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,194</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,388</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Year 5</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,219</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,438</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$16,875</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$2,740</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,479</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$10,958</td>
                   </tr>
                   <tr className="bg-muted/30 font-semibold">
                     <td className="border border-foreground/20 px-3 py-2">5-Year Cumulative</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,619</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$13,237</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$26,474</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,260</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$8,520</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$17,040</td>
                   </tr>
                 </tbody>
               </table>
@@ -3347,7 +3347,7 @@ export default function WhitePaper() {
                   </tr>
                 </tbody>
               </table>
-              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($8,438 ÷ $1,000) = 844%</p>
+              <p className="text-sm text-muted-foreground mt-2 italic">Metti Art Token yield calculated as: (Y5 Distribution ÷ Round 2 Price) = ($5,479 ÷ $1,000) = 548%</p>
             </div>
           </div>
         </section>
@@ -3498,27 +3498,27 @@ export default function WhitePaper() {
                 <tbody>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">GMV Growth Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,907</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,172</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$8,438</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$9,704</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10,969</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,835</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,657</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,301</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,123</td>
                   </tr>
                   <tr className="bg-muted/10">
                     <td className="border border-foreground/20 px-3 py-2">Take Rate</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,907</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,172</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$8,438</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$9,704</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10,969</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,835</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,657</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,301</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,123</td>
                   </tr>
                   <tr>
                     <td className="border border-foreground/20 px-3 py-2">Operating Margin</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$5,063</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,750</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$8,438</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$10,126</td>
-                    <td className="border border-foreground/20 px-3 py-2 text-right">$11,813</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$3,287</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$4,383</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right font-semibold">$5,479</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$6,575</td>
+                    <td className="border border-foreground/20 px-3 py-2 text-right">$7,671</td>
                   </tr>
                 </tbody>
               </table>
@@ -3527,7 +3527,7 @@ export default function WhitePaper() {
 
             <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">6.4 Worst-Case Scenario Analysis</h3>
             <p>
-              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $2,363 per 1,000 tokens—representing a 236% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
+              In a worst-case scenario combining multiple adverse factors (50% reduction in projected GMV, 20% lower take rates, 30% higher operating costs), Year 5 token holder distributions would be approximately $1,534 per 1,000 tokens—representing a 153% return on Round 2 purchase price. While significantly below base case projections, this scenario still provides positive returns to token holders, demonstrating the platform's robust business model.
             </p>
           </div>
         </section>
