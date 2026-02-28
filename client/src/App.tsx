@@ -50,6 +50,7 @@ import PrivacyPolicyPage from "@/pages/privacy-policy";
 import TermsOfServicePage from "@/pages/terms-of-service";
 import BugsPage from "@/pages/bugs";
 import WeeklyProgressPage from "@/pages/weekly-progress";
+import EventsPage from "@/pages/events";
 
 function Router() {
   return (
@@ -104,6 +105,7 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfServicePage} />
       <Route path="/bugs" component={BugsPage} />
       <Route path="/progress" component={WeeklyProgressPage} />
+      <Route path="/events" component={EventsPage} />
       <Route component={NotFound} />
     </Switch>
   );

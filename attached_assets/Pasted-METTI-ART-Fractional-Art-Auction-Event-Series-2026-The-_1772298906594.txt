@@ -1,0 +1,198 @@
+METTI ART — Fractional Art Auction Event Series 2026
+"The Metti Collection" Live Auction & Wine Experience
+
+OVERVIEW
+Four live auction events featuring fractional ownership of authenticated luxury art and collectibles. Each event combines a curated wine experience with a live and online auction powered by the Metti Art platform. Artists and collectors are recruited through our AI-powered outreach system, and their networks drive ticket sales and bidder participation.
+Target: $1,000,000 GMV per event | 13% platform commission | 4 events total
+
+EVENT SCHEDULE
+Event
+City
+Date
+Venue Type
+1
+Los Angeles, CA
+Saturday, April 18, 2026
+Gallery/loft space, Arts District
+2
+San Francisco, CA
+Saturday, May 16, 2026
+SoMa gallery or Nob Hill venue
+3
+Ho Chi Minh City, Vietnam
+Saturday, June 13, 2026
+District 1 art space or rooftop venue
+4
+Hanoi, Vietnam
+Saturday, July 11, 2026
+Old Quarter gallery or French Quarter venue
+
+
+HOW WE POPULATE EACH EVENT
+Phase 1: Artist Identification & Outreach (8-10 weeks before event)
+Using Metti Art's AI mail system to:
+Scan and identify artists, collectors, and galleries in each city with high-value works suitable for fractional ownership
+Score artists by social following size, engagement rate, and art valuation
+Auto-generate personalized outreach emails introducing the Metti fractional ownership model
+Target: Contact 500 artists/collectors per city, convert 20-30 participating consignors
+Phase 2: Artist Activation — Fan & Follower Invites (6-8 weeks before)
+Each participating artist becomes a promotional partner:
+Artists receive a unique referral link and promo kit (graphics, captions, video templates)
+Artists promote the event to their followers with a personal stake — their work is being auctioned
+Incentive: Artists whose referrals generate the most ticket sales receive premium placement in the auction catalog and reduced consignment fees
+Target: Each artist drives 50-100 ticket sales through their network
+Goal: 15-25 artists per event, each reaching 5,000-50,000 followers
+Phase 3: Metti Platform & Digital Marketing (4-6 weeks before)
+Feature upcoming auction lots on the Metti Art marketplace with "Coming to Auction" badges
+Email campaign to existing Metti Art members and waitlist
+Social media ads targeting art collectors, luxury buyers, and wine enthusiasts in each city
+PR outreach to local art publications and lifestyle media
+Target: 2,000 unique page views per event listing on the platform
+Phase 4: Online Bidding Opens (1 week before)
+All lots listed on the Metti Art auction platform with fractional share options
+Pre-event online bidding opens for remote participants who can't attend in person
+This extends reach beyond the physical venue and drives up opening bids
+Target: 30% of final sales volume comes from online bidders
+
+EVENT FORMAT
+The Experience:
+Doors open with a 90-minute curated wine reception (local sommelier partnership)
+Live auction begins with a professional auctioneer
+Each lot is presented with its Metti AI authentication certificate displayed on screen
+Bidders can bid in person, on the Metti Art app, or via the website simultaneously
+Fractional shares are available for high-value pieces (buyers can purchase a percentage of ownership)
+Post-auction networking and artist meet-and-greet
+Door Fee Structure:
+General Admission: $75 (includes wine reception, bidding paddle)
+VIP: $150 (includes premium wine selection, reserved seating, early preview of lots, priority bidding)
+Artist/Consignor: Complimentary
+
+INVITE & ATTENDANCE GOALS PER EVENT
+Metric
+Target
+AI outreach emails sent
+500
+Artists/consignors confirmed
+20-25
+Artist follower reach (combined)
+200,000-500,000
+Tickets sold (in-person)
+200-300
+Online registered bidders
+500-1,000
+Total active bidders (in-person + online)
+400-600
+Auction lots
+40-60 per event
+Average lot value
+$17,000-$25,000
+
+
+TIMELINE PER EVENT
+Weeks Before
+Activity
+10 weeks
+AI mail system identifies and contacts artists in target city
+8 weeks
+Artist confirmations begin; consignment agreements signed
+8 weeks
+Venue secured; wine partner confirmed
+6 weeks
+Artists begin promoting to followers with referral links
+6 weeks
+Auction lots photographed, AI-authenticated, listed on platform
+4 weeks
+Digital marketing campaign launches; PR outreach begins
+4 weeks
+Ticket sales open on platform
+2 weeks
+Auction catalog published online; email blast to members
+1 week
+Online pre-bidding opens
+Event day
+Live auction + wine reception
+1 week after
+Settlement: commissions collected, artist payouts, fractional ownership recorded
+
+Rolling Schedule: Since events are one month apart, Phase 1 outreach for the next city begins the same week the current city's event happens. By Event 2, the team is managing three cities simultaneously at different phases.
+
+REVENUE PROJECTIONS
+Per Event:
+Revenue Stream
+Calculation
+Amount
+Auction commission
+$1,000,000 GMV x 13%
+$130,000
+General admission tickets
+200 x $75
+$15,000
+VIP tickets
+75 x $150
+$11,250
+Total revenue per event
+
+
+$156,250
+
+Costs Per Event (Estimated):
+Expense
+Amount
+Venue rental
+$8,000-$15,000
+Wine & catering
+$5,000-$8,000
+Auctioneer & staff
+$3,000-$5,000
+Marketing & ads
+$3,000-$5,000
+Travel & logistics (Vietnam events)
+$5,000-$10,000
+Insurance & permits
+$2,000-$3,000
+Total costs per event
+$26,000-$46,000
+
+Net revenue per event: $110,000-$130,000
+Full Series (4 Events):
+Metric
+Total
+Total GMV
+$4,000,000
+Total commission revenue
+$520,000
+Total ticket revenue
+$105,000
+Total gross revenue
+$625,000
+Total estimated costs
+$120,000-$180,000
+Net revenue from series
+$445,000-$505,000
+
+
+SUCCESS METRICS
+KPI
+Target
+GMV per event
+$1,000,000
+Sell-through rate
+75%+ of lots sold
+New platform registrations per event
+300+
+Repeat bidders (Event 2 onwards)
+20%+ returning from prior event
+Artist satisfaction score
+4.5/5
+Fractional ownership adoption
+30%+ of lots sold as fractional shares
+
+
+STRATEGIC VALUE
+Beyond the direct revenue, this event series:
+Builds the Metti Art member base with 1,200-2,000+ new registered users
+Creates authenticated inventory on the platform (160-240 lots across 4 events)
+Establishes Metti Art's presence in both US and Southeast Asian luxury markets
+Generates content and case studies for the white paper and investor presentations
+The Vietnam events position us for the Series B geographic expansion noted in the white paper
+Demonstrates the auction-first revenue model to token holders with real results before Y1 projections kick in
