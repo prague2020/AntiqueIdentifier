@@ -188,51 +188,18 @@ export default function RealEstateInvestorsPage() {
           }}
         />
         <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-20">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
-            {/* Text */}
-            <div className="flex-1 min-w-0">
-              <Badge className="mb-6 bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
-                Real Estate Tokens — Now on Metti
-              </Badge>
-              <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight tracking-tight" data-testid="text-hero-title">
-                Real Estate Returns.<br />
-                <span className="text-white/50">Plus a Premium</span><br />
-                You Can't Get Anywhere Else.
-              </h1>
-              <p className="text-lg text-white/60 leading-relaxed mb-8">
-                Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
-              </p>
-              <div className="flex flex-wrap gap-8 mb-4">
-                {[
-                  { value: "7–10%", label: "Annual yield — same as traditional" },
-                  { value: "+ 10–20%", label: "Exit premium — exclusive to tokens" },
-                  { value: "$500", label: "Minimum investment" },
-                  { value: "24/7", label: "Secondary market" },
-                ].map((stat, i) => (
-                  <div key={i} data-testid={`stat-hero-${i}`}>
-                    <p className={`text-3xl font-bold ${i === 1 ? "text-emerald-400" : "text-white"}`}>{stat.value}</p>
-                    <p className="text-sm text-white/40 mt-1">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-sm text-white/30 mb-8">
-                The yield is what you expect from real estate. The premium is what you get for holding a token instead of a paper share.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/invest">
-                  <Button size="lg" data-testid="button-start-investing">
-                    Start Investing
-                  </Button>
-                </Link>
-                <Link href="/white-paper">
-                  <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper">
-                    Read the White Paper
-                  </Button>
-                </Link>
-              </div>
-            </div>
-            {/* RWA Image */}
-            <div className="flex-shrink-0 w-full lg:w-[480px]">
+          <Badge className="mb-6 inline-flex bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
+            Real Estate Tokens — Now on Metti
+          </Badge>
+
+          {/* Two-column: heading + RWA image */}
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 mb-10">
+            <h1 className="flex-1 text-5xl md:text-6xl font-bold leading-tight tracking-tight" data-testid="text-hero-title">
+              Real Estate Returns.<br />
+              <span className="text-white/50">Plus a Premium</span><br />
+              You Can't Get Anywhere Else.
+            </h1>
+            <div className="flex-shrink-0 w-full lg:w-[420px]">
               <img
                 src={rwaImage}
                 alt="Tokenized real estate — property linked to digital coins via smart contract"
@@ -240,6 +207,39 @@ export default function RealEstateInvestorsPage() {
                 data-testid="img-rwa"
               />
             </div>
+          </div>
+
+          {/* Full-width content below */}
+          <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-3xl">
+            Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
+          </p>
+          <div className="flex flex-wrap gap-8 mb-4">
+            {[
+              { value: "7–10%", label: "Annual yield — same as traditional" },
+              { value: "+ 10–20%", label: "Exit premium — exclusive to tokens" },
+              { value: "$500", label: "Minimum investment" },
+              { value: "24/7", label: "Secondary market" },
+            ].map((stat, i) => (
+              <div key={i} data-testid={`stat-hero-${i}`}>
+                <p className={`text-3xl font-bold ${i === 1 ? "text-emerald-400" : "text-white"}`}>{stat.value}</p>
+                <p className="text-sm text-white/40 mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-white/30 mb-8">
+            The yield is what you expect from real estate. The premium is what you get for holding a token instead of a paper share.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/invest">
+              <Button size="lg" data-testid="button-start-investing">
+                Start Investing
+              </Button>
+            </Link>
+            <Link href="/white-paper">
+              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper">
+                Read the White Paper
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
