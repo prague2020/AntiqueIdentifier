@@ -27,11 +27,11 @@ const sellingPoints = [
   {
     number: "01",
     icon: TrendingUp,
-    title: "You Sell for More Than You Paid",
-    subtitle: "Fungibility creates a built-in premium",
-    body: "Real estate tokens are more liquid than a traditional property share. Because they can be listed and sold instantly on an open market, secondary buyers pay a premium for that flexibility — typically 10–20% above the underlying asset value. You bought at asset price. You can sell at liquidity premium.",
+    title: "You Get the Same Returns as Traditional Real Estate — Plus a Premium",
+    subtitle: "The yield is identical. The exit is better.",
+    body: "The rental yield and property appreciation on a Metti token are exactly the same as they would be in a traditional syndicate investing in the same property — 7–10% annually. The difference is what happens when you exit. A traditional investor sells a paper LLC share to whoever they can find. A Metti token holder lists on a secondary market where buyers are specifically paying a premium for the fungibility and flexibility that the token gives them — typically 10–20% above the underlying asset value. You don't trade yield for liquidity. You get both.",
     stat: "10–20%",
-    statLabel: "Typical liquidity premium on secondary sale",
+    statLabel: "Exit premium on top of identical underlying returns",
     accent: "border-emerald-500/30",
     badge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
   },
@@ -141,11 +141,14 @@ const assetTypes = [
   },
 ];
 
-const returnModel = [
-  { source: "Rental Income", type: "Recurring", desc: "Monthly or quarterly distributions proportional to your token holdings" },
-  { source: "Asset Appreciation", type: "Capital Gain", desc: "Property value increases reflected in token price over time" },
-  { source: "Liquidity Premium", type: "Secondary Sale", desc: "Buyers on the secondary market pay above-NAV for the flexibility of liquid real estate tokens" },
-  { source: "Final Distribution", type: "Exit", desc: "Proportional share of net proceeds when the underlying property is sold" },
+const returnModelTraditional = [
+  { source: "Rental Income", type: "Recurring", desc: "Monthly or quarterly distributions proportional to your token holdings — identical to a traditional syndicate share." },
+  { source: "Asset Appreciation", type: "Capital Gain", desc: "Property value increases are reflected in your token's value over time — the same as any real estate investment." },
+  { source: "Final Distribution", type: "Exit", desc: "When the underlying property sells, you receive your proportional share of net proceeds — just as you would in a traditional syndicate." },
+];
+
+const returnModelPremium = [
+  { source: "Liquidity Exit Premium", type: "Token Exclusive", desc: "Secondary buyers on the Metti marketplace pay above the underlying asset NAV specifically because they want the fungibility and flexibility of a token. Traditional paper shares carry an illiquidity discount — Metti tokens carry a liquidity premium instead. This is the return that traditional real estate investors simply cannot access." },
 ];
 
 export default function RealEstateInvestorsPage() {
@@ -181,26 +184,29 @@ export default function RealEstateInvestorsPage() {
               Real Estate Tokens — Now on Metti
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight tracking-tight" data-testid="text-hero-title">
-              Own Real Estate<br />
-              <span className="text-white/50">From $500.</span><br />
-              Sell It Tomorrow.
+              Real Estate Returns.<br />
+              <span className="text-white/50">Plus a Premium</span><br />
+              You Can't Get Anywhere Else.
             </h1>
             <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-2xl">
-              Tokenized real estate gives you genuine fractional ownership of income-generating properties — with rental distributions paid automatically, a secondary market open 24/7, and the ability to exit your position in minutes, not years.
+              Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
             </p>
-            <div className="flex flex-wrap gap-8 mb-10">
+            <div className="flex flex-wrap gap-8 mb-4">
               {[
+                { value: "7–10%", label: "Annual yield — same as traditional" },
+                { value: "+ 10–20%", label: "Exit premium — exclusive to tokens" },
                 { value: "$500", label: "Minimum investment" },
-                { value: "7–10%", label: "Projected annual yield" },
-                { value: "10–20%", label: "Liquidity premium on resale" },
-                { value: "24/7", label: "Secondary market access" },
+                { value: "24/7", label: "Secondary market" },
               ].map((stat, i) => (
                 <div key={i} data-testid={`stat-hero-${i}`}>
-                  <p className="text-3xl font-bold text-white">{stat.value}</p>
+                  <p className={`text-3xl font-bold ${i === 1 ? "text-emerald-400" : "text-white"}`}>{stat.value}</p>
                   <p className="text-sm text-white/40 mt-1">{stat.label}</p>
                 </div>
               ))}
             </div>
+            <p className="text-sm text-white/30 mb-8 max-w-xl">
+              The yield is what you expect from real estate. The premium is what you get for holding a token instead of a paper share.
+            </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/invest">
                 <Button size="lg" data-testid="button-start-investing">
@@ -300,34 +306,77 @@ export default function RealEstateInvestorsPage() {
           <div className="text-center mb-10">
             <Badge className="mb-4 bg-white/10 text-white/60 border-white/20">Returns</Badge>
             <h2 className="text-3xl font-bold mb-4" data-testid="text-returns-heading">
-              Four Ways Your Investment Makes Money
+              Traditional Returns — Plus One You Can't Get Elsewhere
             </h2>
-            <p className="text-white/50 max-w-xl mx-auto">
-              Most tokenized real estate platforms offer one return mechanism. Metti offers four — stacked on top of each other.
+            <p className="text-white/50 max-w-2xl mx-auto leading-relaxed">
+              The first three returns are identical to what any traditional real estate investor receives. The fourth is exclusive to token holders — and it's the one that makes the total return structurally superior.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            {returnModel.map((item, i) => (
+          <div className="mb-4">
+            <p className="text-xs text-white/30 uppercase tracking-widest mb-3 px-1">Same as traditional real estate</p>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {returnModelTraditional.map((item, i) => (
+                <div
+                  key={i}
+                  className="rounded-md border border-white/10 bg-white/5 p-5"
+                  data-testid={`card-return-traditional-${i}`}
+                >
+                  <div className="flex items-start justify-between gap-3 flex-wrap mb-3">
+                    <p className="font-semibold text-white text-sm">{item.source}</p>
+                    <Badge className="bg-white/10 text-white/40 border-white/20 text-xs">{item.type}</Badge>
+                  </div>
+                  <p className="text-sm text-white/40 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mb-5">
+            <p className="text-xs text-emerald-400/70 uppercase tracking-widest mb-3 px-1">Token holders only — not available in traditional real estate</p>
+            {returnModelPremium.map((item, i) => (
               <div
                 key={i}
-                className="rounded-md border border-white/10 bg-white/5 p-6"
-                data-testid={`card-return-${i}`}
+                className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-6"
+                data-testid={`card-return-premium-${i}`}
               >
                 <div className="flex items-start justify-between gap-3 flex-wrap mb-3">
-                  <p className="font-semibold text-white">{item.source}</p>
-                  <Badge className="bg-white/10 text-white/50 border-white/20 text-xs">{item.type}</Badge>
+                  <p className="font-bold text-white">{item.source}</p>
+                  <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-xs">{item.type}</Badge>
                 </div>
-                <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-white/60 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-5 rounded-md border border-white/10 bg-white/5 p-6">
-            <p className="text-sm text-white/40 leading-relaxed">
-              <span className="text-white/60 font-medium">Example: </span>
-              You invest $5,000 in a tokenized apartment building with a 7% projected annual yield. Over 3 years you receive $1,050/year in automatic distributions ($3,150 total). The property appreciates 15%. You sell your tokens on the secondary market at a 12% liquidity premium. Total return on $5,000 invested: approximately <span className="text-white/70 font-medium">$1,850+ in income + $1,350 in capital appreciation = $3,200+ on a $5,000 position.</span>
-            </p>
+          <div className="rounded-md border border-white/10 bg-white/5 p-6">
+            <p className="text-xs text-white/40 uppercase tracking-widest mb-3">Side-by-side example — same $5,000 in the same property</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="rounded-md border border-white/10 p-4" data-testid="example-traditional">
+                <p className="text-sm font-semibold text-white/50 mb-3">Traditional syndicate investor</p>
+                <ul className="space-y-2 text-sm text-white/40">
+                  <li className="flex justify-between gap-4"><span>3-year rental income (7%/yr)</span><span>+$1,050</span></li>
+                  <li className="flex justify-between gap-4"><span>Property appreciation (15%)</span><span>+$750</span></li>
+                  <li className="flex justify-between gap-4"><span>Liquidity premium at exit</span><span className="text-white/25">$0 — no market</span></li>
+                </ul>
+                <div className="border-t border-white/10 mt-3 pt-3 flex justify-between text-sm">
+                  <span className="text-white/50 font-medium">Total gain</span>
+                  <span className="text-white/50 font-bold">+$1,800</span>
+                </div>
+              </div>
+              <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4" data-testid="example-token">
+                <p className="text-sm font-semibold text-emerald-400 mb-3">Metti token holder — same property</p>
+                <ul className="space-y-2 text-sm text-white/60">
+                  <li className="flex justify-between gap-4"><span>3-year rental income (7%/yr)</span><span>+$1,050</span></li>
+                  <li className="flex justify-between gap-4"><span>Property appreciation (15%)</span><span>+$750</span></li>
+                  <li className="flex justify-between gap-4"><span>Liquidity premium at exit (12%)</span><span className="text-emerald-400 font-medium">+$600</span></li>
+                </ul>
+                <div className="border-t border-emerald-500/20 mt-3 pt-3 flex justify-between text-sm">
+                  <span className="text-white/70 font-medium">Total gain</span>
+                  <span className="text-white font-bold">+$2,400 <span className="text-emerald-400 text-xs font-normal ml-1">+33% more</span></span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
