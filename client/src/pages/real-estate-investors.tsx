@@ -228,12 +228,12 @@ export default function RealEstateInvestorsPage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/invest">
-              <Button size="lg" data-testid="button-start-investing">
+              <Button size="lg" className="bg-blue-500/20 border border-blue-400/30 text-blue-100 backdrop-blur-sm shadow-[0_0_28px_rgba(96,165,250,0.25)] px-8" data-testid="button-start-investing">
                 Start Investing
               </Button>
             </Link>
             <Link href="/white-paper">
-              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper">
+              <Button variant="outline" size="lg" className="border-white/15 text-white/70 bg-white/5 backdrop-blur-sm px-8" data-testid="button-whitepaper">
                 Read the White Paper
               </Button>
             </Link>
@@ -595,13 +595,13 @@ export default function RealEstateInvestorsPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/invest">
-              <Button size="default" data-testid="button-go-invest">
+              <Button size="lg" className="bg-blue-500/20 border border-blue-400/30 text-blue-100 backdrop-blur-sm shadow-[0_0_28px_rgba(96,165,250,0.25)] px-8" data-testid="button-go-invest">
                 Browse Properties
                 <ArrowUpRight className="w-4 h-4 ml-1" />
               </Button>
             </Link>
             <Link href="/white-paper">
-              <Button variant="outline" size="default" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper-footer">
+              <Button variant="outline" size="lg" className="border-white/15 text-white/70 bg-white/5 backdrop-blur-sm px-8" data-testid="button-whitepaper-footer">
                 White Paper
               </Button>
             </Link>
