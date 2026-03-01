@@ -1,3 +1,4 @@
+import rwaImage from "@assets/RWA.png";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -120,24 +121,32 @@ const assetTypes = [
     title: "Multi-Family Residential",
     yield: "6–8% projected yield",
     desc: "Apartment buildings in growing US and Southeast Asian markets. Stable rental income with long-term appreciation potential driven by urbanization.",
+    photo: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&auto=format&fit=crop&q=80",
+    photoAlt: "Modern apartment building exterior",
   },
   {
     icon: Globe,
     title: "International Commercial",
     yield: "7–10% projected yield",
     desc: "Office and retail space in Vietnam and Southeast Asia — markets with strong GDP growth and rising commercial property demand. Access international cap rates without leaving your home country.",
+    photo: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&auto=format&fit=crop&q=80",
+    photoAlt: "Ho Chi Minh City skyline",
   },
   {
     icon: Layers,
     title: "Development Projects",
     yield: "15–25% projected return",
     desc: "Pre-construction token sales fund development. Token holders receive a stake in the completed asset. Higher risk, higher return — and fully transparent on-chain.",
+    photo: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&auto=format&fit=crop&q=80",
+    photoAlt: "Construction cranes at a development site",
   },
   {
     icon: BarChart3,
     title: "Diversified Portfolios",
     yield: "7–9% blended yield",
     desc: "A single token representing fractional ownership across a portfolio of 5–10 properties. Diversified income streams, geographies, and asset types — in one position.",
+    photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&auto=format&fit=crop&q=80",
+    photoAlt: "City skyline with multiple buildings",
   },
 ];
 
@@ -178,46 +187,58 @@ export default function RealEstateInvestorsPage() {
               "radial-gradient(ellipse at 10% 50%, rgba(16,185,129,0.18) 0%, transparent 55%), radial-gradient(ellipse at 90% 20%, rgba(99,102,241,0.15) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.1) 0%, transparent 60%)",
           }}
         />
-        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24">
-          <div className="max-w-3xl">
-            <Badge className="mb-6 bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
-              Real Estate Tokens — Now on Metti
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight tracking-tight" data-testid="text-hero-title">
-              Real Estate Returns.<br />
-              <span className="text-white/50">Plus a Premium</span><br />
-              You Can't Get Anywhere Else.
-            </h1>
-            <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-2xl">
-              Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
-            </p>
-            <div className="flex flex-wrap gap-8 mb-4">
-              {[
-                { value: "7–10%", label: "Annual yield — same as traditional" },
-                { value: "+ 10–20%", label: "Exit premium — exclusive to tokens" },
-                { value: "$500", label: "Minimum investment" },
-                { value: "24/7", label: "Secondary market" },
-              ].map((stat, i) => (
-                <div key={i} data-testid={`stat-hero-${i}`}>
-                  <p className={`text-3xl font-bold ${i === 1 ? "text-emerald-400" : "text-white"}`}>{stat.value}</p>
-                  <p className="text-sm text-white/40 mt-1">{stat.label}</p>
-                </div>
-              ))}
+        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-20">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+            {/* Text */}
+            <div className="flex-1 min-w-0">
+              <Badge className="mb-6 bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
+                Real Estate Tokens — Now on Metti
+              </Badge>
+              <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight tracking-tight" data-testid="text-hero-title">
+                Real Estate Returns.<br />
+                <span className="text-white/50">Plus a Premium</span><br />
+                You Can't Get Anywhere Else.
+              </h1>
+              <p className="text-lg text-white/60 leading-relaxed mb-8">
+                Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
+              </p>
+              <div className="flex flex-wrap gap-8 mb-4">
+                {[
+                  { value: "7–10%", label: "Annual yield — same as traditional" },
+                  { value: "+ 10–20%", label: "Exit premium — exclusive to tokens" },
+                  { value: "$500", label: "Minimum investment" },
+                  { value: "24/7", label: "Secondary market" },
+                ].map((stat, i) => (
+                  <div key={i} data-testid={`stat-hero-${i}`}>
+                    <p className={`text-3xl font-bold ${i === 1 ? "text-emerald-400" : "text-white"}`}>{stat.value}</p>
+                    <p className="text-sm text-white/40 mt-1">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-white/30 mb-8">
+                The yield is what you expect from real estate. The premium is what you get for holding a token instead of a paper share.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/invest">
+                  <Button size="lg" data-testid="button-start-investing">
+                    Start Investing
+                  </Button>
+                </Link>
+                <Link href="/white-paper">
+                  <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper">
+                    Read the White Paper
+                  </Button>
+                </Link>
+              </div>
             </div>
-            <p className="text-sm text-white/30 mb-8 max-w-xl">
-              The yield is what you expect from real estate. The premium is what you get for holding a token instead of a paper share.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/invest">
-                <Button size="lg" data-testid="button-start-investing">
-                  Start Investing
-                </Button>
-              </Link>
-              <Link href="/white-paper">
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" data-testid="button-whitepaper">
-                  Read the White Paper
-                </Button>
-              </Link>
+            {/* RWA Image */}
+            <div className="flex-shrink-0 w-full lg:w-[480px]">
+              <img
+                src={rwaImage}
+                alt="Tokenized real estate — property linked to digital coins via smart contract"
+                className="w-full h-auto object-contain"
+                data-testid="img-rwa"
+              />
             </div>
           </div>
         </div>
@@ -419,6 +440,25 @@ export default function RealEstateInvestorsPage() {
           </div>
         </section>
 
+        {/* Atmospheric banner */}
+        <div
+          className="relative rounded-md overflow-hidden h-48 md:h-64"
+          data-testid="banner-cityscape"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&auto=format&fit=crop&q=80"
+            alt="Aerial view of a modern city skyline"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.4) 50%, rgba(2,6,23,0.7) 100%)" }} />
+          <div className="relative h-full flex flex-col justify-center px-8 md:px-12">
+            <p className="text-xs text-white/40 uppercase tracking-widest mb-2">Investing in cities</p>
+            <p className="text-2xl md:text-3xl font-bold text-white max-w-lg leading-snug">
+              From Los Angeles to Ho Chi Minh City — own a piece of markets that are growing.
+            </p>
+          </div>
+        </div>
+
         {/* Asset types */}
         <section>
           <div className="text-center mb-10">
@@ -435,19 +475,29 @@ export default function RealEstateInvestorsPage() {
             {assetTypes.map((asset, i) => (
               <div
                 key={i}
-                className="rounded-md border border-white/10 bg-white/5 p-6"
+                className="rounded-md border border-white/10 bg-white/5 overflow-hidden"
                 data-testid={`card-asset-${i}`}
               >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 rounded-md bg-white/10 w-9 h-9 flex items-center justify-center flex-shrink-0">
-                    <asset.icon className="w-4 h-4 text-white/60" />
+                <div className="relative h-40 overflow-hidden">
+                  <img
+                    src={asset.photo}
+                    alt={asset.photoAlt}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 40%, rgba(2,6,23,0.95) 100%)" }} />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <div className="p-1.5 rounded-md bg-black/40 backdrop-blur-sm">
+                        <asset.icon className="w-3.5 h-3.5 text-white/80" />
+                      </div>
+                      <p className="font-semibold text-white text-sm drop-shadow">{asset.title}</p>
+                    </div>
+                    <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-xs backdrop-blur-sm">{asset.yield}</Badge>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-white text-sm">{asset.title}</p>
-                  </div>
-                  <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-xs flex-shrink-0">{asset.yield}</Badge>
                 </div>
-                <p className="text-sm text-white/50 leading-relaxed mt-3">{asset.desc}</p>
+                <div className="p-5">
+                  <p className="text-sm text-white/50 leading-relaxed">{asset.desc}</p>
+                </div>
               </div>
             ))}
           </div>
