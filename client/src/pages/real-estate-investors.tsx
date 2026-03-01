@@ -211,7 +211,7 @@ export default function RealEstateInvestorsPage() {
 
           {/* Full-width content below */}
           <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-3xl">
-            Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — and then add something traditional investors never get: a secondary market exit premium, paid by buyers who specifically want the fungibility and flexibility that only a token can offer.
+            Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — plus an exit premium.
           </p>
           <div className="flex flex-wrap gap-8 mb-4">
             {[
