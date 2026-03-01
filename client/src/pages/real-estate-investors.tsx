@@ -1,4 +1,4 @@
-import rwaImage from "@assets/RWA.png";
+import rwaVideo from "@assets/RWA.mp4";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -187,29 +187,26 @@ export default function RealEstateInvestorsPage() {
               "radial-gradient(ellipse at 10% 50%, rgba(16,185,129,0.18) 0%, transparent 55%), radial-gradient(ellipse at 90% 20%, rgba(99,102,241,0.15) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.1) 0%, transparent 60%)",
           }}
         />
-        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-20">
-          <Badge className="mb-6 inline-flex bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
+        {/* Full-width video header */}
+        <div className="w-full" data-testid="video-rwa-header">
+          <video
+            src={rwaVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-auto object-cover"
+          />
+        </div>
+
+        {/* Sub-header and content */}
+        <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-20">
+          <Badge className="mb-5 inline-flex bg-white/10 text-white/70 border-white/20 text-sm px-4 py-1" data-testid="badge-hero">
             Real Estate Tokens — Now on Metti
           </Badge>
-
-          {/* Two-column: heading + RWA image */}
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 mb-10">
-            <h1 className="flex-1 text-5xl md:text-6xl font-bold leading-tight tracking-tight" data-testid="text-hero-title">
-              Real Estate Returns.<br />
-              <span className="text-white/50">Plus a Premium</span><br />
-              You Can't Get Anywhere Else.
-            </h1>
-            <div className="flex-shrink-0 w-full lg:w-[420px]">
-              <img
-                src={rwaImage}
-                alt="Tokenized real estate — property linked to digital coins via smart contract"
-                className="w-full h-auto object-contain"
-                data-testid="img-rwa"
-              />
-            </div>
-          </div>
-
-          {/* Full-width content below */}
+          <h1 className="text-3xl md:text-4xl font-semibold leading-snug tracking-tight mb-6 text-white/90" data-testid="text-hero-title">
+            Real Estate Returns. <span className="text-white/50">Plus a Premium</span> You Can't Get Anywhere Else.
+          </h1>
           <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-3xl">
             Metti real estate tokens deliver the same rental yield and appreciation as a traditional property investment — plus an exit premium.
           </p>
