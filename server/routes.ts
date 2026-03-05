@@ -5393,6 +5393,80 @@ ${html}
     }
   });
 
+  // GET /api/user/subscription — returns current subscription tier
+  app.get('/api/user/subscription', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.id || req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+      const [user] = await db.select({
+        subscriptionTier: users.subscriptionTier,
+        subscriptionExpiresAt: users.subscriptionExpiresAt,
+      }).from(users).where(eq(users.id, userId));
+
+      const tier = user?.subscriptionTier || 'none';
+      const expiresAt = user?.subscriptionExpiresAt;
+      const now = new Date();
+      const isActive = !expiresAt || expiresAt > now;
+      const activeTier = isActive ? tier : 'none';
+
+      res.json({
+        tier: activeTier,
+        hasBasic: activeTier === 'basic' || activeTier === 'auth',
+        hasAuth: activeTier === 'auth',
+        expiresAt,
+      });
+    } catch (error) {
+      console.error('Subscription check error:', error);
+      res.status(500).json({ message: 'Failed to check subscription' });
+    }
+  });
+
+  // POST /api/webhooks/revenuecat — receives RevenueCat subscription events
+  app.post('/api/webhooks/revenuecat', express.json(), async (req, res) => {
+    try {
+      const event = req.body?.event;
+      if (!event) return res.status(400).json({ message: 'No event' });
+
+      const eventType: string = event.type || '';
+      const appUserId: string = event.app_user_id || '';
+      const productId: string = event.product_id || '';
+      const expirationAt: string | null = event.expiration_at_ms
+        ? new Date(parseInt(event.expiration_at_ms)).toISOString()
+        : null;
+
+      const activeEvents = ['INITIAL_PURCHASE', 'RENEWAL', 'UNCANCELLATION', 'PRODUCT_CHANGE', 'SUBSCRIBER_ALIAS'];
+      const inactiveEvents = ['CANCELLATION', 'EXPIRATION', 'BILLING_ISSUE', 'SUBSCRIBER_DELETED'];
+
+      if (!appUserId) return res.status(400).json({ message: 'No app_user_id' });
+
+      let tier = 'none';
+      if (activeEvents.includes(eventType)) {
+        if (productId.includes('auth')) tier = 'auth';
+        else if (productId.includes('basic')) tier = 'basic';
+        else tier = 'basic';
+      } else if (inactiveEvents.includes(eventType)) {
+        tier = 'none';
+      } else {
+        return res.status(200).json({ message: 'Event ignored' });
+      }
+
+      await db.update(users)
+        .set({
+          subscriptionTier: tier,
+          subscriptionExpiresAt: expirationAt ? new Date(expirationAt) : null,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, appUserId));
+
+      console.log(`[RevenueCat] User ${appUserId} → tier: ${tier} (${eventType})`);
+      res.status(200).json({ message: 'OK' });
+    } catch (error) {
+      console.error('RevenueCat webhook error:', error);
+      res.status(500).json({ message: 'Webhook processing failed' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

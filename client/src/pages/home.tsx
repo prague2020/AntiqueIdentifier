@@ -9,6 +9,8 @@ import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
 import { AuthenticationFlow } from "@/components/authentication-flow";
 import { AuthenticateDialog } from "@/components/authenticate-dialog";
+import { SubscriptionPaywall } from "@/components/subscription-paywall";
+import { useSubscription } from "@/hooks/use-subscription";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -50,6 +52,7 @@ export default function Home() {
   const [useNyckel, setUseNyckel] = useState(false);
   const { toast } = useToast();
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { hasBasic, hasAuth, isLoading: subLoading } = useSubscription();
   const [, setLocation] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   
@@ -60,6 +63,7 @@ export default function Home() {
   
   // Authentication flow state
   const [showAuthFlow, setShowAuthFlow] = useState(false);
+  const [showAuthPaywall, setShowAuthPaywall] = useState(false);
 
   const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
@@ -363,6 +367,23 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  // Show subscription paywall if logged in but no active subscription
+  if (isAuthenticated && !subLoading && !hasBasic) {
+    return (
+      <div className="min-h-screen bg-background">
+        <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <img src={logoImage} alt="Metti Art" className="h-10 w-auto" data-testid="logo-image" />
+              <span className="text-lg font-bold text-foreground hidden sm:inline">Metti Art</span>
+            </div>
+          </div>
+        </header>
+        <SubscriptionPaywall requiredTier="basic" />
       </div>
     );
   }
@@ -713,15 +734,28 @@ export default function Home() {
                 {/* Authenticate Button - Only shows after successful identification */}
                 {!showSecondPassPrompt && (
                   <div className="mt-4">
-                    <Button 
-                      onClick={() => setShowAuthFlow(true)}
-                      className="w-full"
-                      size="lg"
-                      data-testid="button-authenticate"
-                    >
-                      <ShieldCheck className="h-5 w-5 mr-2" />
-                      Authenticate
-                    </Button>
+                    {hasAuth ? (
+                      <Button 
+                        onClick={() => setShowAuthFlow(true)}
+                        className="w-full"
+                        size="lg"
+                        data-testid="button-authenticate"
+                      >
+                        <ShieldCheck className="h-5 w-5 mr-2" />
+                        Authenticate
+                      </Button>
+                    ) : (
+                      <div className="rounded-md border border-border bg-muted/30 p-4 flex items-center gap-4" data-testid="auth-upsell">
+                        <ShieldCheck className="h-8 w-8 text-muted-foreground flex-shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium">Full Authentication</p>
+                          <p className="text-xs text-muted-foreground">Upgrade to verify provenance — $18.99/mo</p>
+                        </div>
+                        <Button size="sm" onClick={() => setShowAuthPaywall(true)} data-testid="button-upgrade-auth">
+                          Upgrade
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -775,6 +809,16 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* Auth upgrade paywall sheet */}
+      <Sheet open={showAuthPaywall} onOpenChange={setShowAuthPaywall}>
+        <SheetContent side="bottom" className="max-h-[90vh] overflow-y-auto">
+          <SheetHeader>
+            <SheetTitle>Upgrade Your Plan</SheetTitle>
+          </SheetHeader>
+          <SubscriptionPaywall requiredTier="auth" />
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

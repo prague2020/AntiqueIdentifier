@@ -39,6 +39,8 @@ export const users = pgTable("users", {
   stripeOnboardingComplete: boolean("stripe_onboarding_complete").default(false),
   stripePayoutsEnabled: boolean("stripe_payouts_enabled").default(false),
   isAdmin: boolean("is_admin").default(false),
+  subscriptionTier: varchar("subscription_tier", { length: 50 }).default('none'),
+  subscriptionExpiresAt: timestamp("subscription_expires_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
