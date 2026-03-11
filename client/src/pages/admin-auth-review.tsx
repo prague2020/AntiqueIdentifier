@@ -9,12 +9,22 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
-import { Shield, ShieldCheck, ShieldX, Clock, CheckCircle, AlertCircle, Loader2, ArrowLeft } from "lucide-react";
+import { Shield, ShieldCheck, Clock, CheckCircle, AlertCircle, Loader2, ArrowLeft, BookOpen } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
 import { Link } from "wouter";
 import type { HumanAuthRequest, AuthSession } from "@shared/schema";
+
+type BrandLabel = {
+  id: number;
+  name: string;
+  brandId: number | null;
+  nyckelLabelId: string | null;
+  isAuthentic: boolean | null;
+  category: string | null;
+  sampleCount: number;
+};
 
 function verdictBadge(verdict: string | null | undefined) {
   if (!verdict) return <Badge variant="secondary" data-testid="badge-verdict-none">Pending</Badge>;
@@ -80,7 +90,7 @@ function HumanAuthCard({ request, onSave }: { request: HumanAuthRequest; onSave:
           />
         )}
         <div className="space-y-2">
-          <Select value={verdict} onValueChange={setVerdict} data-testid={`select-verdict-${request.id}`}>
+          <Select value={verdict} onValueChange={setVerdict}>
             <SelectTrigger data-testid={`trigger-verdict-${request.id}`}>
               <SelectValue placeholder="Select verdict..." />
             </SelectTrigger>
@@ -91,7 +101,7 @@ function HumanAuthCard({ request, onSave }: { request: HumanAuthRequest; onSave:
             </SelectContent>
           </Select>
           <Textarea
-            placeholder="Notes for the user (optional)..."
+            placeholder="Notes for the record (optional)..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
@@ -111,30 +121,54 @@ function HumanAuthCard({ request, onSave }: { request: HumanAuthRequest; onSave:
   );
 }
 
-function AISessionCard({ session, onSave }: { session: AuthSession; onSave: () => void }) {
+function AISessionCard({ session, allLabels }: { session: AuthSession; allLabels: BrandLabel[] }) {
   const { toast } = useToast();
-  const [override, setOverride] = useState(session.adminOverrideVerdict || "");
-  const [notes, setNotes] = useState(session.adminOverrideNotes || "");
   const [expanded, setExpanded] = useState(false);
-
-  const mutation = useMutation({
-    mutationFn: async () => {
-      return await apiRequest("PATCH", `/api/admin/ai-auth-sessions/${session.id}/override`, {
-        adminOverrideVerdict: override,
-        adminOverrideNotes: notes,
-      });
-    },
-    onSuccess: () => {
-      toast({ title: "Override saved" });
-      onSave();
-    },
-    onError: () => {
-      toast({ title: "Failed to save override", variant: "destructive" });
-    },
-  });
+  const [selectedLabelId, setSelectedLabelId] = useState("");
+  const [trained, setTrained] = useState(false);
 
   const aiVerdict = session.overallVerdict || session.mainVerdict;
   const score = session.overallScore || session.mainScore;
+  const imageUrl = session.mainPhotoUrl;
+
+  // Try to match labels by brand name
+  const brandName = (session.identifiedBrand || "").toLowerCase();
+  const matchedLabels = allLabels.filter(
+    (l) => l.name.toLowerCase().includes(brandName) || brandName.includes(l.name.toLowerCase().split(" ")[0])
+  );
+  const displayLabels = matchedLabels.length > 0 ? matchedLabels : allLabels;
+
+  const realLabels = displayLabels.filter((l) => l.isAuthentic !== false);
+  const fakeLabels = displayLabels.filter((l) => l.isAuthentic === false);
+
+  const mutation = useMutation({
+    mutationFn: async (labelId: string) => {
+      return await apiRequest("POST", "/api/brand-labels/samples", {
+        labelId,
+        imageUrl,
+      });
+    },
+    onSuccess: () => {
+      toast({ title: "Image added to training data" });
+      setTrained(true);
+      setExpanded(false);
+      queryClient.invalidateQueries({ queryKey: ["/api/brand-labels"] });
+    },
+    onError: () => {
+      toast({ title: "Failed to add training sample", variant: "destructive" });
+    },
+  });
+
+  const handleTrain = (isReal: boolean) => {
+    const targetLabels = isReal ? realLabels : fakeLabels;
+    // If a specific label is selected use that, otherwise pick the first matching one
+    const labelId = selectedLabelId || (targetLabels[0]?.id?.toString() ?? "");
+    if (!labelId) {
+      toast({ title: "No matching label found for this brand", variant: "destructive" });
+      return;
+    }
+    mutation.mutate(labelId);
+  };
 
   return (
     <Card data-testid={`card-ai-session-${session.id}`}>
@@ -147,62 +181,94 @@ function AISessionCard({ session, onSave }: { session: AuthSession; onSave: () =
             <CardDescription data-testid={`text-ai-date-${session.id}`}>
               {session.createdAt ? format(new Date(session.createdAt), "MMM d, yyyy h:mm a") : "—"}
               {" · "}User: {session.userId ?? "unknown"}
-              {score ? ` · AI Score: ${parseFloat(score as string).toFixed(0)}%` : ""}
+              {score ? ` · AI: ${parseFloat(score as string).toFixed(0)}%` : ""}
             </CardDescription>
           </div>
           <div className="flex gap-2 flex-wrap">
             <Badge variant="outline" data-testid={`badge-ai-verdict-${session.id}`}>
-              AI: {aiVerdict || "none"}
+              {aiVerdict || "no verdict"}
             </Badge>
-            {session.adminOverrideVerdict && verdictBadge(session.adminOverrideVerdict)}
+            {trained && <Badge className="bg-green-600 text-white">Trained</Badge>}
           </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
-        {session.mainPhotoUrl && (
+        {imageUrl && (
           <img
-            src={session.mainPhotoUrl}
+            src={imageUrl}
             alt="Item"
             className="rounded-md max-h-40 object-contain border border-border"
             data-testid={`img-ai-item-${session.id}`}
           />
         )}
+        {!imageUrl && (
+          <p className="text-xs text-muted-foreground" data-testid={`text-no-image-${session.id}`}>No image available</p>
+        )}
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setExpanded(!expanded)}
-          data-testid={`button-expand-${session.id}`}
+          disabled={!imageUrl || trained}
+          data-testid={`button-expand-train-${session.id}`}
         >
-          {expanded ? "Hide" : "Override verdict"}
+          <BookOpen className="h-4 w-4 mr-2" />
+          {trained ? "Added to training" : expanded ? "Cancel" : "Add to training data"}
         </Button>
+
         {expanded && (
-          <div className="space-y-2 pt-1">
-            <Select value={override} onValueChange={setOverride} data-testid={`select-override-${session.id}`}>
-              <SelectTrigger data-testid={`trigger-override-${session.id}`}>
-                <SelectValue placeholder="Override to..." />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="authentic">Authentic</SelectItem>
-                <SelectItem value="fake">Fake</SelectItem>
-                <SelectItem value="inconclusive">Inconclusive</SelectItem>
-              </SelectContent>
-            </Select>
-            <Textarea
-              placeholder="Reason for override (optional)..."
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              rows={2}
-              data-testid={`textarea-override-notes-${session.id}`}
-            />
-            <Button
-              size="sm"
-              onClick={() => mutation.mutate()}
-              disabled={mutation.isPending || !override}
-              data-testid={`button-save-override-${session.id}`}
-            >
-              {mutation.isPending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
-              Save Override
-            </Button>
+          <div className="space-y-3 pt-1 border-t border-border">
+            <p className="text-xs text-muted-foreground">
+              Select the correct label for this image. This will train the AI on whether the item is real or fake.
+            </p>
+
+            {allLabels.length === 0 ? (
+              <p className="text-xs text-muted-foreground">
+                No training labels found. Create brand labels first in Brand Management.
+              </p>
+            ) : (
+              <>
+                <Select value={selectedLabelId} onValueChange={setSelectedLabelId}>
+                  <SelectTrigger data-testid={`trigger-label-${session.id}`}>
+                    <SelectValue placeholder={matchedLabels.length > 0 ? `${matchedLabels.length} labels matched` : "Select a label..."} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {displayLabels.map((label) => (
+                      <SelectItem key={label.id} value={label.id.toString()}>
+                        {label.name} — {label.isAuthentic === false ? "Fake" : "Real"} ({label.sampleCount} samples)
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    onClick={() => handleTrain(true)}
+                    disabled={mutation.isPending || realLabels.length === 0}
+                    data-testid={`button-train-real-${session.id}`}
+                  >
+                    {mutation.isPending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : null}
+                    This is Real
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => handleTrain(false)}
+                    disabled={mutation.isPending || fakeLabels.length === 0}
+                    data-testid={`button-train-fake-${session.id}`}
+                  >
+                    {mutation.isPending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : null}
+                    This is Fake
+                  </Button>
+                </div>
+                {(realLabels.length === 0 || fakeLabels.length === 0) && (
+                  <p className="text-xs text-muted-foreground">
+                    Missing real or fake label for this brand.{" "}
+                    <Link href="/admin/brands" className="underline">Create labels in Brand Management.</Link>
+                  </p>
+                )}
+              </>
+            )}
           </div>
         )}
       </CardContent>
@@ -230,9 +296,13 @@ export default function AdminAuthReview() {
   const {
     data: aiSessions = [],
     isLoading: loadingAI,
-    refetch: refetchAI,
   } = useQuery<AuthSession[]>({
     queryKey: ["/api/admin/ai-auth-sessions"],
+    enabled: adminCheck?.isAdmin === true,
+  });
+
+  const { data: allLabels = [] } = useQuery<BrandLabel[]>({
+    queryKey: ["/api/brand-labels"],
     enabled: adminCheck?.isAdmin === true,
   });
 
@@ -249,7 +319,6 @@ export default function AdminAuthReview() {
 
   const pendingHuman = humanRequests.filter((r) => r.status !== "completed");
   const completedHuman = humanRequests.filter((r) => r.status === "completed");
-  const overriddenAI = aiSessions.filter((s) => s.adminOverrideVerdict);
 
   return (
     <div className="min-h-screen bg-background">
@@ -264,7 +333,7 @@ export default function AdminAuthReview() {
           <div>
             <h1 className="text-2xl font-semibold" data-testid="text-page-title">Authentication Review</h1>
             <p className="text-sm text-muted-foreground">
-              Review human auth requests and override AI verdicts
+              Review human auth requests and assign AI session images to training labels
             </p>
           </div>
         </div>
@@ -315,7 +384,7 @@ export default function AdminAuthReview() {
                 </Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger value="ai" data-testid="tab-ai">AI Override</TabsTrigger>
+            <TabsTrigger value="ai" data-testid="tab-ai">AI Training</TabsTrigger>
           </TabsList>
 
           <TabsContent value="human" className="space-y-4 mt-4">
@@ -373,6 +442,10 @@ export default function AdminAuthReview() {
           </TabsContent>
 
           <TabsContent value="ai" className="space-y-4 mt-4">
+            <p className="text-sm text-muted-foreground">
+              Review images from AI authentication sessions. Assign each photo to the correct training label
+              to improve the AI's accuracy over time.
+            </p>
             {loadingAI ? (
               <div className="flex justify-center py-12" data-testid="loading-ai">
                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -391,10 +464,7 @@ export default function AdminAuthReview() {
                   <AISessionCard
                     key={s.id}
                     session={s}
-                    onSave={() => {
-                      queryClient.invalidateQueries({ queryKey: ["/api/admin/ai-auth-sessions"] });
-                      refetchAI();
-                    }}
+                    allLabels={allLabels}
                   />
                 ))}
               </div>
