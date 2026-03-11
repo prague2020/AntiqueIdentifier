@@ -5331,6 +5331,24 @@ ${html}
         : score >= 30 ? 'likely_fake'
         : 'fake';
 
+      // Save session for admin training review (non-blocking)
+      try {
+        const userId = req.user?.id || null;
+        await db.insert(authSessions).values({
+          userId,
+          identifiedBrand: match.brandName,
+          identifiedProduct: req.body.productName || null,
+          mainPhotoUrl: imageData,
+          mainScore: score.toFixed(2),
+          mainVerdict: verdict,
+          overallVerdict: verdict,
+          status: 'completed',
+          completedAt: new Date(),
+        });
+      } catch (saveErr) {
+        console.error('Non-fatal: failed to save auth session for training:', saveErr);
+      }
+
       res.json({
         brand: match.brandName,
         inputBrand: brandName,
