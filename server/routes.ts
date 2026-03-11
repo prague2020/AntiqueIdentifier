@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults, bugs, insertBugSchema, fieldReports, insertFieldReportSchema } from "@shared/schema";
+import { users, insertPosSaleSchema, listings, transactions, brandCategories, brandSamples, insertBrandCategorySchema, type BrandCategory, type BrandSample, brandLabels, trainingSamples, insertBrandLabelSchema, insertTrainingSampleSchema, type BrandLabel, type TrainingSample, authCheckpoints, authSessions, authCheckpointResults, humanAuthRequests, bugs, insertBugSchema, fieldReports, insertFieldReportSchema } from "@shared/schema";
 import { eq, and, ne, sql, inArray } from "drizzle-orm";
 import { setupAuth } from "./auth";
 
@@ -212,8 +212,27 @@ ${html}
             metadata: session.metadata,
             amountTotal: session.amount_total,
           });
+
+          // Handle human authentication payment — separate flow from marketplace
+          if (session.metadata?.type === 'human_authentication') {
+            const { userId, brandName, productName, imageUrl } = session.metadata;
+            const existing = await db.select().from(humanAuthRequests)
+              .where(eq(humanAuthRequests.stripeSessionId, session.id));
+            if (existing.length === 0) {
+              await db.insert(humanAuthRequests).values({
+                userId: userId || null,
+                stripeSessionId: session.id,
+                brandName,
+                productName,
+                imageUrl: imageUrl || null,
+                status: 'pending',
+              });
+              console.log(`Human auth request created for user ${userId}: ${brandName} ${productName}`);
+            }
+            return res.json({ received: true });
+          }
           
-          // Extract metadata
+          // Marketplace purchase flow
           const listingId = parseInt(session.metadata.listingId);
           const buyerId = session.metadata.buyerId;
           const sellerId = session.metadata.sellerId;
@@ -223,24 +242,20 @@ ${html}
           const isAuction = session.metadata.isAuction === 'true';
           const reserveFee = session.metadata.reserveFee ? parseFloat(session.metadata.reserveFee) : 0;
           
-          // Calculate sale price (total - reserve fee for auctions)
           const totalPaid = session.amount_total / 100;
           const salePrice = isAuction ? totalPaid - reserveFee : totalPaid;
           
-          // Check if transaction already exists (idempotency)
           const existingTransaction = await storage.getTransactionByListing(listingId);
           if (existingTransaction) {
             console.log(`Transaction already exists for listing ${listingId}`);
             return res.json({ received: true, message: 'Transaction already processed' });
           }
           
-          // If auction with reserve fee, mark it as paid
           if (isAuction && reserveFee > 0) {
             await storage.markReserveFeePaid(listingId);
             console.log(`Marked reserve fee as paid for listing ${listingId}`);
           }
           
-          // Create transaction record
           const transaction = await storage.createTransaction({
             listingId,
             buyerId,
@@ -253,13 +268,11 @@ ${html}
             status: 'completed',
           });
           
-          // Update listing status to sold
           await storage.updateListingStatus(listingId, 'sold');
           
           const commissionType = isAuction ? '10%' : '2.5%';
           console.log(`${isAuction ? 'Auction' : 'Fixed-price'} transaction created for listing ${listingId}, sale price: $${salePrice}, commission: ${commissionType}, reserve fee: $${reserveFee}`);
 
-          // Process automatic payout if seller has Stripe Connect enabled
           const seller = await storage.getUser(sellerId);
           if (seller && seller.stripeAccountId && seller.stripePayoutsEnabled) {
             try {
@@ -292,7 +305,6 @@ ${html}
                 status: 'failed',
                 failureReason: error.message,
               });
-              
               console.error(`Automatic payout failed for seller ${seller.id}:`, error);
             }
           }
@@ -389,6 +401,75 @@ ${html}
     } catch (error) {
       console.error("Error updating admin setting:", error);
       res.status(500).json({ message: "Failed to update admin setting" });
+    }
+  });
+
+  // --- Auth Review Queue ---
+
+  // GET all human auth requests (admin)
+  app.get('/api/admin/auth-reviews', isAdmin, async (req: any, res) => {
+    try {
+      const requests = await db.select().from(humanAuthRequests)
+        .orderBy(humanAuthRequests.createdAt);
+      res.json(requests);
+    } catch (error) {
+      console.error('Error fetching auth reviews:', error);
+      res.status(500).json({ message: 'Failed to fetch auth reviews' });
+    }
+  });
+
+  // PATCH human auth request — submit verdict
+  app.patch('/api/admin/auth-reviews/:id', isAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { adminVerdict, adminNotes, status } = req.body;
+      const adminId = req.user.id;
+      const [updated] = await db.update(humanAuthRequests)
+        .set({
+          adminVerdict: adminVerdict || null,
+          adminNotes: adminNotes || null,
+          status: status || 'completed',
+          adminId,
+          completedAt: new Date(),
+        })
+        .where(eq(humanAuthRequests.id, id))
+        .returning();
+      res.json(updated);
+    } catch (error) {
+      console.error('Error updating auth review:', error);
+      res.status(500).json({ message: 'Failed to update auth review' });
+    }
+  });
+
+  // GET all completed AI auth sessions (admin)
+  app.get('/api/admin/ai-auth-sessions', isAdmin, async (req: any, res) => {
+    try {
+      const sessions = await db.select().from(authSessions)
+        .orderBy(authSessions.createdAt);
+      res.json(sessions);
+    } catch (error) {
+      console.error('Error fetching AI auth sessions:', error);
+      res.status(500).json({ message: 'Failed to fetch AI auth sessions' });
+    }
+  });
+
+  // PATCH AI auth session — admin override verdict
+  app.patch('/api/admin/ai-auth-sessions/:id/override', isAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { adminOverrideVerdict, adminOverrideNotes } = req.body;
+      const [updated] = await db.update(authSessions)
+        .set({
+          adminOverrideVerdict: adminOverrideVerdict || null,
+          adminOverrideNotes: adminOverrideNotes || null,
+          adminOverrideAt: new Date(),
+        })
+        .where(eq(authSessions.id, id))
+        .returning();
+      res.json(updated);
+    } catch (error) {
+      console.error('Error overriding AI auth session:', error);
+      res.status(500).json({ message: 'Failed to override session' });
     }
   });
 

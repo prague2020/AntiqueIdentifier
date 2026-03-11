@@ -55,6 +55,10 @@ The core system design revolves around the three-tier AI identification system f
 **Admin Panel:**
 - **Configurable Settings**: Dynamic commission rates and reserve fees.
 - **Admin Access Control**: Role-based access with protected routes.
+- **Authentication Review Queue** (`/admin/auth-review`): Two-tab admin interface:
+  - **Human Queue**: Shows all paid ($50) human authentication requests with item photos, brand/product info, and verdict controls (Authentic/Fake/Inconclusive). Pending requests are highlighted; completed requests are archived below.
+  - **AI Override**: Lists all AI authentication sessions. Admins can expand any session to override the AI verdict with their own assessment and notes.
+- **Stripe Webhook**: When a `human_authentication` Stripe checkout completes, the payment is automatically saved to the `human_auth_requests` table for the review queue.
 
 **Dealer Features:**
 - **Point of Sale (POS) System**: In-person sales tracking with inventory quick-select, multiple payment methods, customer info capture, and automatic receipt generation.

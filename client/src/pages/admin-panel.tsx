@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Shield, Loader2, Database, Tag, ChevronRight } from "lucide-react";
+import { Shield, Loader2, Database, Tag, ChevronRight, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
@@ -253,6 +253,27 @@ export default function AdminPanel() {
                       </Button>
                     </Link>
                   </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <ShieldCheck className="h-5 w-5" />
+                    Authentication Review Queue
+                  </CardTitle>
+                  <CardDescription>
+                    Review paid human authentication requests and override AI verdicts
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Link href="/admin/auth-review">
+                    <Button className="w-full" data-testid="button-go-auth-review">
+                      <ShieldCheck className="h-4 w-4 mr-2" />
+                      Open Review Queue
+                      <ChevronRight className="h-4 w-4 ml-auto" />
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
 

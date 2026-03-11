@@ -1058,6 +1058,9 @@ export const authSessions = pgTable("auth_sessions_auth", {
   checkpointsCompleted: integer("checkpoints_completed").default(0),
   totalCheckpoints: integer("total_checkpoints").default(0),
   status: varchar("status", { length: 50 }).default("in_progress"),
+  adminOverrideVerdict: varchar("admin_override_verdict", { length: 50 }),
+  adminOverrideNotes: text("admin_override_notes"),
+  adminOverrideAt: timestamp("admin_override_at"),
   createdAt: timestamp("created_at").defaultNow(),
   completedAt: timestamp("completed_at"),
 });
@@ -1137,6 +1140,30 @@ export const authCheckpointResultsRelations = relations(authCheckpointResults, (
     references: [authCheckpoints.id],
   }),
 }));
+
+// Human Authentication Requests - paid expert review queue
+export const humanAuthRequests = pgTable("human_auth_requests", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: 'set null' }),
+  stripeSessionId: varchar("stripe_session_id", { length: 255 }).unique(),
+  brandName: varchar("brand_name", { length: 255 }).notNull(),
+  productName: varchar("product_name", { length: 255 }).notNull(),
+  imageUrl: text("image_url"),
+  status: varchar("status", { length: 50 }).default("pending"),
+  adminVerdict: varchar("admin_verdict", { length: 50 }),
+  adminNotes: text("admin_notes"),
+  adminId: varchar("admin_id").references(() => users.id, { onDelete: 'set null' }),
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+export type HumanAuthRequest = typeof humanAuthRequests.$inferSelect;
+export type InsertHumanAuthRequest = typeof humanAuthRequests.$inferInsert;
+export const insertHumanAuthRequestSchema = createInsertSchema(humanAuthRequests).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
 
 export const bugs = pgTable("bugs", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),

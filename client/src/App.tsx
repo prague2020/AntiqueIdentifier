@@ -21,6 +21,7 @@ import SellerDashboardPage from "@/pages/seller-dashboard";
 import MessagesPage from "@/pages/messages";
 import ConversationPage from "@/pages/conversation";
 import AdminPanel from "@/pages/admin-panel";
+import AdminAuthReview from "@/pages/admin-auth-review";
 import BecomeAdmin from "@/pages/become-admin";
 import SeedDemo from "@/pages/seed-demo";
 import PosPage from "@/pages/pos";
@@ -89,6 +90,7 @@ function Router() {
       <Route path="/categories" component={CategoryBrowsePage} />
       <Route path="/bulk-upload" component={BulkUploadPage} />
       <Route path="/admin" component={AdminPanel} />
+      <Route path="/admin/auth-review" component={AdminAuthReview} />
       <Route path="/admin/brands" component={BrandManagementPage} />
       <Route path="/admin/brands/instructions" component={BrandInstructionsPage} />
       <Route path="/admin/labels" component={LabelManagementPage} />
