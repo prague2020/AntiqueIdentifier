@@ -39,6 +39,8 @@ export function AppHeader() {
   const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isAuthenticated = !!user;
+  const isNativeApp = !!(window as any).Capacitor?.isNative;
+  const logoHref = isNativeApp ? "/identify" : "/";
 
   const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
@@ -76,7 +78,7 @@ export function AppHeader() {
     <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         {/* Logo - Always Visible */}
-        <Link href="/">
+        <Link href={logoHref}>
           <div className="cursor-pointer hover-elevate rounded-md px-2 py-1 flex items-center gap-3">
             <img 
               src={logoImage}
