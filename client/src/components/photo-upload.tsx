@@ -91,7 +91,7 @@ export function PhotoUpload({ onPhotoSelected, isAnalyzing }: PhotoUploadProps) 
                     Drag and drop or click to select a photo
                   </p>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col gap-3 w-full max-w-xs">
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -103,9 +103,11 @@ export function PhotoUpload({ onPhotoSelected, isAnalyzing }: PhotoUploadProps) 
                   <Button
                     onClick={() => fileInputRef.current?.click()}
                     variant="default"
+                    size="lg"
+                    className="w-full py-6 text-base"
                     data-testid="button-choose-file"
                   >
-                    <Upload className="h-4 w-4 mr-2" />
+                    <Upload className="h-6 w-6 mr-3" />
                     Choose File
                   </Button>
                   <input
@@ -120,10 +122,12 @@ export function PhotoUpload({ onPhotoSelected, isAnalyzing }: PhotoUploadProps) 
                   <Button
                     onClick={() => cameraInputRef.current?.click()}
                     variant="outline"
+                    size="lg"
+                    className="w-full py-6 text-base"
                     data-testid="button-take-photo"
                   >
-                    <Camera className="h-4 w-4 mr-2" />
-                    Take Photo
+                    <Camera className="h-6 w-6 mr-3" />
+                    Take a Photo
                   </Button>
                 </div>
               </div>
