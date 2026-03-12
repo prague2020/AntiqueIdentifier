@@ -13,14 +13,14 @@ export default function TermsOfService() {
             <section>
               <h2 className="text-xl font-semibold mb-3">1. Acceptance of Terms</h2>
               <p className="text-muted-foreground">
-                By accessing or using the Antique Identifier Store application ("App") and related services, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
+                By accessing or using the Collector AI application ("App") and related services, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold mb-3">2. Description of Service</h2>
               <p className="text-muted-foreground">
-                Antique Identifier Store provides AI-powered antique identification, valuation estimation, and marketplace services. Our services include image analysis, price estimation, inventory management, and a platform for buying and selling antiques and collectibles.
+                Collector AI provides AI-powered antique identification, valuation estimation, and marketplace services. Our services include image analysis, price estimation, inventory management, and a platform for buying and selling antiques and collectibles.
               </p>
             </section>
 

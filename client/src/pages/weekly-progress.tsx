@@ -269,7 +269,7 @@ export default function WeeklyProgressPage() {
               <h3 className="font-semibold mb-2">Capacitor Configuration</h3>
               <div className="space-y-1 text-sm text-muted-foreground">
                 <p>App ID: com.mettigroup.mettiart</p>
-                <p>App Name: Antique Identifier Store</p>
+                <p>App Name: Collector AI</p>
                 <p>Server URL: https://mettiart.live/identify</p>
                 <p>Splash screen: 2 second display, dark navy background (#1a365d)</p>
                 <p>iOS: Automatic content inset, link preview disabled</p>

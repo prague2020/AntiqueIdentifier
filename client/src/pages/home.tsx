@@ -307,7 +307,7 @@ export default function Home() {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
               <Search className="h-10 w-10 text-primary" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold mb-4">Antique Identifier</h1>
+            <h1 className="text-3xl sm:text-4xl font-bold mb-4">Collector AI</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Our AI-powered tool identifies antiques instantly. Upload a photo and get detailed 
               information including estimated value, history, and more.
@@ -318,7 +318,7 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle>Sign in to Continue</CardTitle>
               <CardDescription>
-                Create a free account or log in to use the Antique Identifier and save items to your inventory.
+                Create a free account or log in to use Collector AI and save items to your inventory.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
