@@ -127,7 +127,7 @@ export function PhotoUpload({ onPhotoSelected, isAnalyzing }: PhotoUploadProps) 
                     data-testid="button-take-photo"
                   >
                     <Camera className="h-6 w-6 mr-3" />
-                    Take a Photo
+                    Take Photo
                   </Button>
                 </div>
               </div>
