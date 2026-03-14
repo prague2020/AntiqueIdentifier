@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/use-auth";
+import { useRevenueCat } from "@/hooks/use-revenuecat";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import AuthPage from "@/pages/auth-page";
@@ -115,10 +116,16 @@ function Router() {
   );
 }
 
+function RevenueCatInit() {
+  useRevenueCat();
+  return null;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <RevenueCatInit />
         <TooltipProvider>
           <Toaster />
           <Router />

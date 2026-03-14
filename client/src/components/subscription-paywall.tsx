@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
+import { purchaseProduct, restorePurchases } from "@/hooks/use-revenuecat";
 import {
   Shield,
   ShieldCheck,
@@ -99,23 +100,9 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
 
   const handlePurchase = async (productId: string) => {
     if (!native) return;
-    const Purchases = (window as any).Purchases;
-    if (!Purchases) {
-      toast({ title: "Not available", description: "In-app purchases not configured.", variant: "destructive" });
-      return;
-    }
     try {
       setPurchasing(productId);
-      const offerings = await Purchases.getOfferings();
-      const offering = offerings?.current;
-      const pkg = offering?.availablePackages?.find(
-        (p: any) => p.product?.productIdentifier === productId
-      );
-      if (!pkg) {
-        toast({ title: "Product not found", description: "Please try again later.", variant: "destructive" });
-        return;
-      }
-      await Purchases.purchasePackage({ aPackage: pkg });
+      await purchaseProduct(productId);
       await queryClient.invalidateQueries({ queryKey: ['/api/user/subscription'] });
       toast({ title: "Subscribed!", description: "Your subscription is now active." });
     } catch (err: any) {
@@ -128,11 +115,9 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
 
   const handleRestore = async () => {
     if (!native) return;
-    const Purchases = (window as any).Purchases;
-    if (!Purchases) return;
     try {
       setRestoring(true);
-      await Purchases.restorePurchases();
+      await restorePurchases();
       await queryClient.invalidateQueries({ queryKey: ['/api/user/subscription'] });
       toast({ title: "Purchases restored", description: "Your subscription has been restored." });
     } catch (err: any) {
