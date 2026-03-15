@@ -1,8 +1,8 @@
 workflows:
 
-  # ── OLD ACCOUNT (com.mettigroup.mettiart) ── working TestFlight builds
+  # ── PRE-METTI IRA ACCOUNT (com.mettigroup.mettiart) ── working TestFlight builds
   ios-workflow-old-account:
-    name: iOS Build — Old Account (Metti IRA)
+    name: iOS Build — Previous Account (Working)
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: mobile
@@ -77,9 +77,9 @@ workflows:
         auth: integration
         submit_to_testflight: true
 
-  # ── NEW ACCOUNT (com.mettiart.app) ── Kenneth Ly's account
+  # ── METTI IRA ACCOUNT (com.mettiart.app) ── current account, Kenneth Ly
   ios-workflow-new-account:
-    name: iOS Build — New Account (Kenneth Ly)
+    name: iOS Build — Metti IRA / Current Account
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: mobile
