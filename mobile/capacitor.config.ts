@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.mettigroup.mettiart',
+  appId: 'com.mettiart.app',
   appName: 'Collector AI',
   webDir: 'www',
   server: {
