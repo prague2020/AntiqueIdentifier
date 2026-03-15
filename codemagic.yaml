@@ -1,8 +1,8 @@
 workflows:
 
-  # ── PRE-METTI IRA ACCOUNT (com.mettigroup.mettiart) ── working TestFlight builds
+  # ── MATTHEW SMITH ACCOUNT (com.mettigroup.mettiart) ── working TestFlight builds
   ios-workflow-old-account:
-    name: iOS Build — Previous Account (Working)
+    name: iOS Build — Matthew Smith (Working)
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: mobile
@@ -77,9 +77,9 @@ workflows:
         auth: integration
         submit_to_testflight: true
 
-  # ── METTI IRA ACCOUNT (com.mettiart.app) ── current account, Kenneth Ly
+  # ── METTI IRA ACCOUNT (com.mettiart.app) ── Dr. Kenneth's account
   ios-workflow-new-account:
-    name: iOS Build — Metti IRA / Current Account
+    name: iOS Build — Metti IRA / Dr. Kenneth
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: mobile
