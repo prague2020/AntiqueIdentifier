@@ -48,4 +48,6 @@ integrations = ["javascript_log_in_with_replit:1.0.0", "javascript_database:1.0.
 [userenv]
 
 [userenv.development]
-VITE_REVENUECAT_IOS_KEY = "test_KhYsVKdSdacAeEAPERuWavVMfXH"
+
+[userenv.shared]
+VITE_REVENUECAT_IOS_KEY = "appl_SDDZCygtYTpmRpOBmknzToDoHnF"
