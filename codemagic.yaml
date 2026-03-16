@@ -86,12 +86,10 @@ workflows:
     integrations:
       app_store_connect: Metti Art New
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.mettiart.app
       vars:
         XCODE_WORKSPACE: "App.xcworkspace"
         XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.mettiart.app"
       node: 20
       xcode: latest
       cocoapods: default
@@ -118,6 +116,16 @@ workflows:
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
+      - name: Set up keychain and install certificate
+        script: |
+          keychain initialize
+          echo $CM_CERTIFICATE | base64 --decode > /tmp/certificate.p12
+          keychain add-certificates --certificate /tmp/certificate.p12 --certificate-password $CM_CERTIFICATE_PASSWORD
+      - name: Install provisioning profile
+        script: |
+          PROFILE_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$PROFILE_DIR"
+          echo $CM_PROVISIONING_PROFILE | base64 --decode > "$PROFILE_DIR/metti_art_app_store.mobileprovision"
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles --project ios/App/*.xcodeproj
