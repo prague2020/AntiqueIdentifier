@@ -52,23 +52,19 @@ export async function purchaseProduct(productId: string): Promise<void> {
   const Purchases = await getPurchases();
   if (!Purchases) throw new Error("Purchases not available");
 
-  const { offerings } = await withTimeout(
-    Purchases.getOfferings(),
+  const { products } = await withTimeout(
+    Purchases.getProducts({ productIdentifiers: [productId] }),
     15000,
-    "getOfferings"
-  );
-  const current = offerings.current;
-
-  const pkg = current?.availablePackages?.find(
-    (p: any) => p.product?.productIdentifier === productId
+    "getProducts"
   );
 
-  if (!pkg) throw new Error("Product not found. Please check your App Store connection and try again.");
+  const product = products?.[0];
+  if (!product) throw new Error("Product not found. Please check your App Store connection and try again.");
 
   await withTimeout(
-    Purchases.purchasePackage({ aPackage: pkg }),
+    Purchases.purchaseStoreProduct({ product }),
     60000,
-    "purchasePackage"
+    "purchaseStoreProduct"
   );
 }
 
