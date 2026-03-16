@@ -41,6 +41,10 @@ workflows:
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
+      - name: Set development team in Xcode project
+        script: |
+          sed -i "" "s/DEVELOPMENT_TEAM = \"\"/DEVELOPMENT_TEAM = NT8D7MCR24/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i "" "s/DEVELOPMENT_TEAM = ;/DEVELOPMENT_TEAM = NT8D7MCR24;/g" ios/App/App.xcodeproj/project.pbxproj
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles --project ios/App/*.xcodeproj
