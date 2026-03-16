@@ -62,7 +62,7 @@ const plans = [
     border: "border-blue-500/20",
     features: [
       "AI-powered antique identification",
-      "3-tier AI system (Nyckel + Google Lens + GPT-4)",
+      "3-tier AI system (Nyckel + Visual Search + GPT-4)",
       "Price estimation",
       "Save items to your inventory",
       "Listing on the marketplace",
