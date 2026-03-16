@@ -39,20 +39,37 @@ export function useRevenueCat() {
   }, [user?.id]);
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error(`${label} timed out after ${ms / 1000}s`)), ms)
+    ),
+  ]);
+}
+
 export async function purchaseProduct(productId: string): Promise<void> {
   const Purchases = await getPurchases();
   if (!Purchases) throw new Error("Purchases not available");
 
-  const { offerings } = await Purchases.getOfferings();
+  const { offerings } = await withTimeout(
+    Purchases.getOfferings(),
+    15000,
+    "getOfferings"
+  );
   const current = offerings.current;
 
   const pkg = current?.availablePackages?.find(
     (p: any) => p.product?.productIdentifier === productId
   );
 
-  if (!pkg) throw new Error("Product not found in current offering");
+  if (!pkg) throw new Error("Product not found. Please check your App Store connection and try again.");
 
-  await Purchases.purchasePackage({ aPackage: pkg });
+  await withTimeout(
+    Purchases.purchasePackage({ aPackage: pkg }),
+    60000,
+    "purchasePackage"
+  );
 }
 
 export async function restorePurchases(): Promise<void> {
