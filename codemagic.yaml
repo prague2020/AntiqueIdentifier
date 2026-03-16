@@ -120,6 +120,10 @@ workflows:
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
+      - name: Set development team in Xcode project
+        script: |
+          sed -i "" "s/DEVELOPMENT_TEAM = \"\"/DEVELOPMENT_TEAM = 63FHLP5Y99/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i "" "s/DEVELOPMENT_TEAM = ;/DEVELOPMENT_TEAM = 63FHLP5Y99;/g" ios/App/App.xcodeproj/project.pbxproj
       - name: Set up keychain and install certificate
         script: |
           keychain initialize
