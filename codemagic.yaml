@@ -55,6 +55,7 @@ workflows:
             -sdk iphoneos \
             -configuration Release \
             -archivePath build/App.xcarchive \
+            DEVELOPMENT_TEAM=NT8D7MCR24 \
             archive
       - name: Export IPA
         script: |
