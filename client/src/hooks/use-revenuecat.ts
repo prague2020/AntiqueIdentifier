@@ -11,7 +11,7 @@ async function getPurchases() {
   try {
     const mod = await import("@revenuecat/purchases-capacitor");
     return mod.Purchases;
-  } catch {
+  } catch (e: any) {
     return null;
   }
 }
@@ -39,33 +39,50 @@ export function useRevenueCat() {
   }, [user?.id]);
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string, log?: (msg: string) => void): Promise<T> {
   return Promise.race([
     promise,
     new Promise<T>((_, reject) =>
-      setTimeout(() => reject(new Error(`${label} timed out after ${ms / 1000}s`)), ms)
+      setTimeout(() => {
+        log?.(`TIMEOUT: ${label} after ${ms / 1000}s`);
+        reject(new Error(`${label} timed out after ${ms / 1000}s`));
+      }, ms)
     ),
   ]);
 }
 
-export async function purchaseProduct(productId: string): Promise<void> {
-  const Purchases = await getPurchases();
-  if (!Purchases) throw new Error("Purchases not available");
+export async function purchaseProduct(productId: string, log?: (msg: string) => void): Promise<void> {
+  log?.(`isNative: ${isNative()}`);
+  log?.(`RC_API_KEY present: ${!!RC_API_KEY}`);
 
+  log?.("Loading Purchases module...");
+  const Purchases = await getPurchases();
+  log?.(`Purchases module: ${Purchases ? "loaded" : "null"}`);
+  if (!Purchases) throw new Error("RevenueCat Purchases module not available on this platform");
+
+  log?.(`Fetching product: ${productId}`);
   const { products } = await withTimeout(
     Purchases.getProducts({ productIdentifiers: [productId] }),
     15000,
-    "getProducts"
+    "getProducts",
+    log
   );
 
+  log?.(`Products returned: ${products?.length ?? 0}`);
   const product = products?.[0];
-  if (!product) throw new Error("Product not found. Please check your App Store connection and try again.");
+  if (!product) throw new Error(`Product "${productId}" not found in App Store. Ensure it is approved in App Store Connect.`);
+
+  log?.(`Product found: ${product.productIdentifier} — ${product.localizedTitle}`);
+  log?.("Initiating purchase...");
 
   await withTimeout(
     Purchases.purchaseStoreProduct({ product }),
     60000,
-    "purchaseStoreProduct"
+    "purchaseStoreProduct",
+    log
   );
+
+  log?.("Purchase complete.");
 }
 
 export async function restorePurchases(): Promise<void> {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
@@ -13,6 +13,7 @@ import {
   Smartphone,
   RotateCcw,
   Loader2,
+  X,
 } from "lucide-react";
 
 /*
@@ -96,17 +97,50 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
   const { toast } = useToast();
   const [purchasing, setPurchasing] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
+  const [debugLogs, setDebugLogs] = useState<string[]>([]);
+  const [showDebug, setShowDebug] = useState(false);
+  const safetyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const native = isNative();
 
+  const addLog = (msg: string) => {
+    const ts = new Date().toLocaleTimeString();
+    setDebugLogs(prev => [...prev, `[${ts}] ${msg}`]);
+  };
+
+  useEffect(() => {
+    if (purchasing) {
+      setShowDebug(true);
+      safetyTimer.current = setTimeout(() => {
+        addLog("SAFETY TIMEOUT: resetting after 35s");
+        setPurchasing(null);
+      }, 35000);
+    } else {
+      if (safetyTimer.current) clearTimeout(safetyTimer.current);
+    }
+    return () => { if (safetyTimer.current) clearTimeout(safetyTimer.current); };
+  }, [purchasing]);
+
   const handlePurchase = async (productId: string) => {
-    if (!native) return;
+    if (!native) {
+      addLog("Not native — cannot purchase");
+      return;
+    }
+    setDebugLogs([]);
+    setShowDebug(true);
     try {
       setPurchasing(productId);
-      await purchaseProduct(productId);
+      addLog(`Starting purchase: ${productId}`);
+      await purchaseProduct(productId, addLog);
+      addLog("Invalidating subscription cache...");
       await queryClient.invalidateQueries({ queryKey: ['/api/user/subscription'] });
+      addLog("Done. Subscription active.");
       toast({ title: "Subscribed!", description: "Your subscription is now active." });
     } catch (err: any) {
-      if (err?.userCancelled) return;
+      if (err?.userCancelled) {
+        addLog("User cancelled purchase");
+        return;
+      }
+      addLog(`ERROR: ${err?.message || String(err)}`);
       toast({ title: "Purchase failed", description: err?.message || "Please try again.", variant: "destructive" });
     } finally {
       setPurchasing(null);
@@ -129,6 +163,22 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8" data-testid="subscription-paywall">
+
+      {showDebug && debugLogs.length > 0 && (
+        <div className="mb-4 rounded-md bg-black text-green-400 text-xs font-mono p-3 relative">
+          <button
+            className="absolute top-2 right-2 text-green-400 opacity-60"
+            onClick={() => setShowDebug(false)}
+          >
+            <X className="h-3 w-3" />
+          </button>
+          <div className="font-bold mb-1 text-green-300">Purchase Debug Log</div>
+          {debugLogs.map((line, i) => (
+            <div key={i}>{line}</div>
+          ))}
+        </div>
+      )}
+
       <div className="text-center mb-8">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
           <Sparkles className="h-8 w-8 text-primary" />
