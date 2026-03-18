@@ -6,68 +6,70 @@ const RC_API_KEY = import.meta.env.VITE_REVENUECAT_IOS_KEY as string;
 const isNative = () =>
   typeof window !== "undefined" && !!(window as any).Capacitor?.isNativePlatform?.();
 
-// Returns the Purchases module + isConfigured status from a SINGLE native call.
-// Never call isConfigured() again after this — the bridge serializes calls and
-// a duplicate check causes an indefinite hang.
-async function getPurchases(log?: (msg: string) => void): Promise<{ purchases: any; isConfigured: boolean } | null> {
-  if (!isNative()) {
-    log?.("getPurchases: not native");
-    return null;
-  }
+// Just loads the JS module. Does NOT touch the native bridge.
+// Safe to call at any time, including app startup.
+async function loadPurchasesModule(): Promise<any | null> {
+  if (!isNative()) return null;
   try {
-    log?.("Dynamic import starting...");
     const mod = await Promise.race([
       import("@revenuecat/purchases-capacitor"),
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error("Module import timed out after 10s")), 10000)
       ),
     ]);
-    log?.("Dynamic import complete");
-
-    const purchases = mod.Purchases;
-    let configured = false;
-
-    try {
-      const result = await Promise.race([
-        purchases.isConfigured(),
-        new Promise<{ isConfigured: boolean }>((_, reject) =>
-          setTimeout(() => reject(new Error("isConfigured timed out")), 5000)
-        ),
-      ]);
-      configured = result?.isConfigured ?? false;
-    } catch (e: any) {
-      log?.(`isConfigured check: ${e?.message}`);
-    }
-    log?.(`Plugin bridge responding. isConfigured: ${configured}`);
-
-    return { purchases, isConfigured: configured };
-  } catch (e: any) {
-    log?.(`getPurchases error: ${e?.message || String(e)}`);
+    return mod.Purchases;
+  } catch {
     return null;
   }
 }
 
+// Called only when user taps Buy. Checks isConfigured() once (with timeout)
+// and configures if needed. Never called twice in the same flow.
+async function getReadyPurchases(log?: (msg: string) => void): Promise<{ purchases: any; isConfigured: boolean } | null> {
+  if (!isNative()) {
+    log?.("Not native");
+    return null;
+  }
+  log?.("Dynamic import starting...");
+  const Purchases = await loadPurchasesModule();
+  if (!Purchases) {
+    log?.("Module load failed");
+    return null;
+  }
+  log?.("Dynamic import complete");
+
+  let configured = false;
+  try {
+    const result = await Promise.race([
+      Purchases.isConfigured(),
+      new Promise<{ isConfigured: boolean }>((_, reject) =>
+        setTimeout(() => reject(new Error("isConfigured timed out after 5s")), 5000)
+      ),
+    ]);
+    configured = result?.isConfigured ?? false;
+  } catch (e: any) {
+    log?.(`isConfigured check: ${e?.message}`);
+  }
+  log?.(`Plugin bridge responding. isConfigured: ${configured}`);
+  return { purchases: Purchases, isConfigured: configured };
+}
+
+// Called at app startup — only does logIn(), never touches isConfigured().
+// The AppDelegate already handles configure(); touching the bridge at startup
+// before the WebView is fully ready can crash the app.
 export function useRevenueCat() {
   const { user } = useAuth();
 
   useEffect(() => {
-    if (!isNative() || !RC_API_KEY) return;
+    if (!isNative() || !RC_API_KEY || !user?.id) return;
 
     (async () => {
       try {
-        const result = await getPurchases();
-        if (!result) return;
-        const { purchases: Purchases, isConfigured } = result;
-
-        if (!isConfigured) {
-          await Purchases.configure({ apiKey: RC_API_KEY });
-        }
-
-        if (user?.id) {
-          await Purchases.logIn({ appUserID: String(user.id) });
-        }
+        const Purchases = await loadPurchasesModule();
+        if (!Purchases) return;
+        await Purchases.logIn({ appUserID: String(user.id) });
       } catch (err) {
-        console.error("[RevenueCat] Init error:", err);
+        console.error("[RevenueCat] logIn error:", err);
       }
     })();
   }, [user?.id]);
@@ -92,13 +94,11 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
   if (!RC_API_KEY) throw new Error("RevenueCat API key not configured (VITE_REVENUECAT_IOS_KEY missing)");
 
   log?.("Loading Purchases module...");
-  const result = await getPurchases(log);
+  const result = await getReadyPurchases(log);
   if (!result) throw new Error("RevenueCat Purchases module not available on this platform");
 
   const { purchases: Purchases, isConfigured } = result;
 
-  // Use isConfigured from getPurchases() — do NOT call isConfigured() again.
-  // A second native bridge call causes an indefinite hang.
   if (!isConfigured) {
     log?.("Not configured — calling configure() now...");
     try {
@@ -137,7 +137,7 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
 }
 
 export async function restorePurchases(): Promise<void> {
-  const result = await getPurchases();
-  if (!result) throw new Error("Purchases not available");
-  await result.purchases.restorePurchases();
+  const Purchases = await loadPurchasesModule();
+  if (!Purchases) throw new Error("Purchases not available");
+  await Purchases.restorePurchases();
 }
