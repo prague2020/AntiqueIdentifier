@@ -50,7 +50,7 @@ const PRODUCT_BASIC = "com.mettiart.basic";
 const PRODUCT_AUTH = "com.mettiart.auth";
 
 // Bump this string on every deploy so the debug log confirms which JS version is running
-const JS_BUILD = "2026-03-18-v6";
+const JS_BUILD = "2026-03-18-v7";
 
 async function getNativeVersion(): Promise<string> {
   try {
