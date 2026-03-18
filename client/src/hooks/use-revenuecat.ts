@@ -6,7 +6,10 @@ const RC_API_KEY = import.meta.env.VITE_REVENUECAT_IOS_KEY as string;
 const isNative = () =>
   typeof window !== "undefined" && !!(window as any).Capacitor?.isNativePlatform?.();
 
-async function getPurchases(log?: (msg: string) => void) {
+// Returns the Purchases module + isConfigured status from a SINGLE native call.
+// Never call isConfigured() again after this — the bridge serializes calls and
+// a duplicate check causes an indefinite hang.
+async function getPurchases(log?: (msg: string) => void): Promise<{ purchases: any; isConfigured: boolean } | null> {
   if (!isNative()) {
     log?.("getPurchases: not native");
     return null;
@@ -21,25 +24,23 @@ async function getPurchases(log?: (msg: string) => void) {
     ]);
     log?.("Dynamic import complete");
 
-    const Purchases = mod.Purchases;
+    const purchases = mod.Purchases;
+    let configured = false;
 
-    // Verify the plugin is actually registered on the native bridge
-    // isConfigured() may not exist in older native plugin versions — treat any response as success
-    let bridgeCheck: { isConfigured?: boolean } = {};
     try {
-      bridgeCheck = await Promise.race([
-        Purchases.isConfigured(),
+      const result = await Promise.race([
+        purchases.isConfigured(),
         new Promise<{ isConfigured: boolean }>((_, reject) =>
           setTimeout(() => reject(new Error("isConfigured timed out")), 5000)
         ),
       ]);
+      configured = result?.isConfigured ?? false;
     } catch (e: any) {
-      // If method doesn't exist on older native bridge, that's OK — bridge is still responding
-      log?.(`isConfigured not available on native bridge: ${e?.message}`);
+      log?.(`isConfigured check: ${e?.message}`);
     }
-    log?.(`Plugin bridge responding. isConfigured: ${bridgeCheck?.isConfigured ?? "unknown"}`);
+    log?.(`Plugin bridge responding. isConfigured: ${configured}`);
 
-    return Purchases;
+    return { purchases, isConfigured: configured };
   } catch (e: any) {
     log?.(`getPurchases error: ${e?.message || String(e)}`);
     return null;
@@ -54,10 +55,10 @@ export function useRevenueCat() {
 
     (async () => {
       try {
-        const Purchases = await getPurchases();
-        if (!Purchases) return;
+        const result = await getPurchases();
+        if (!result) return;
+        const { purchases: Purchases, isConfigured } = result;
 
-        const { isConfigured } = await Purchases.isConfigured();
         if (!isConfigured) {
           await Purchases.configure({ apiKey: RC_API_KEY });
         }
@@ -91,29 +92,23 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
   if (!RC_API_KEY) throw new Error("RevenueCat API key not configured (VITE_REVENUECAT_IOS_KEY missing)");
 
   log?.("Loading Purchases module...");
-  const Purchases = await getPurchases(log);
-  if (!Purchases) throw new Error("RevenueCat Purchases module not available on this platform");
+  const result = await getPurchases(log);
+  if (!result) throw new Error("RevenueCat Purchases module not available on this platform");
 
-  // Configure if not already done — useRevenueCat's useEffect may not have
-  // run yet when the user taps Buy, so purchaseProduct must be self-sufficient.
-  try {
-    const { isConfigured } = await Purchases.isConfigured();
-    if (!isConfigured) {
-      log?.("Not configured yet — calling configure() now...");
-      await Purchases.configure({ apiKey: RC_API_KEY });
-      log?.("configure() complete.");
-    } else {
-      log?.("Already configured.");
-    }
-  } catch (e: any) {
-    // isConfigured() may throw on some bridge versions — attempt configure anyway
-    log?.(`isConfigured check threw: ${e?.message} — configuring anyway...`);
+  const { purchases: Purchases, isConfigured } = result;
+
+  // Use isConfigured from getPurchases() — do NOT call isConfigured() again.
+  // A second native bridge call causes an indefinite hang.
+  if (!isConfigured) {
+    log?.("Not configured — calling configure() now...");
     try {
       await Purchases.configure({ apiKey: RC_API_KEY });
-      log?.("configure() complete (fallback path).");
+      log?.("configure() complete.");
     } catch (configErr: any) {
       log?.(`configure() error: ${configErr?.message}`);
     }
+  } else {
+    log?.("Already configured.");
   }
 
   log?.(`Fetching product: ${productId}`);
@@ -142,7 +137,7 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
 }
 
 export async function restorePurchases(): Promise<void> {
-  const Purchases = await getPurchases();
-  if (!Purchases) throw new Error("Purchases not available");
-  await Purchases.restorePurchases();
+  const result = await getPurchases();
+  if (!result) throw new Error("Purchases not available");
+  await result.purchases.restorePurchases();
 }
