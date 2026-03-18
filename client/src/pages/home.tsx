@@ -34,6 +34,12 @@ import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import logoImage from "@assets/METTI-ART-01.png";
 
+// ─── PAYMENTS TOGGLE ───────────────────────────────────────────────────────────
+// false = all logged-in users get free access (soft-launch / paywall disabled).
+// true  = paywall is active and a subscription is required.
+const PAYMENTS_ENABLED = false;
+// ───────────────────────────────────────────────────────────────────────────────
+
 type IdentificationResult = AntiqueWithDetails & {
   nyckelResults?: Array<{ sampleId: string; distance: number; externalId?: string }>;
   topMatch?: { label: string; distance: number; sampleId: string; matchedImageUrl?: string };
@@ -323,14 +329,14 @@ export default function Home() {
             </CardHeader>
             <CardContent className="space-y-4">
               <Link href="/auth?redirect=/identify">
-                <Button className="w-full" size="lg" data-testid="button-login-to-identify">
-                  <LogIn className="h-5 w-5 mr-2" />
+                <Button className="w-full py-6 text-xl" size="lg" data-testid="button-login-to-identify">
+                  <LogIn className="h-6 w-6 mr-2" />
                   Log In
                 </Button>
               </Link>
               <Link href="/auth?tab=register&redirect=/identify">
-                <Button variant="outline" className="w-full" size="lg" data-testid="button-signup-to-identify">
-                  <UserPlus className="h-5 w-5 mr-2" />
+                <Button variant="outline" className="w-full py-6 text-xl" size="lg" data-testid="button-signup-to-identify">
+                  <UserPlus className="h-6 w-6 mr-2" />
                   Create Account
                 </Button>
               </Link>
@@ -372,7 +378,7 @@ export default function Home() {
   }
 
   // Show subscription paywall if logged in but no active subscription
-  if (isAuthenticated && !subLoading && !hasBasic) {
+  if (PAYMENTS_ENABLED && isAuthenticated && !subLoading && !hasBasic) {
     return (
       <div className="min-h-screen bg-background">
         <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
@@ -734,7 +740,7 @@ export default function Home() {
                 {/* Authenticate Button - Only shows after successful identification */}
                 {!showSecondPassPrompt && (
                   <div className="mt-4">
-                    {hasAuth ? (
+                    {(hasAuth || !PAYMENTS_ENABLED) ? (
                       <Button 
                         onClick={() => setShowAuthFlow(true)}
                         className="w-full"
