@@ -106,14 +106,17 @@ workflows:
       - name: Add iOS platform
         script: |
           mkdir -p www
+          echo '<!DOCTYPE html><html><body>Loading...</body></html>' > www/index.html
+          echo "=== Running cap add ios ==="
           npx cap add ios 2>&1 || true
-          ls ios/App/Podfile && echo "Podfile exists" || echo "WARNING: Podfile missing"
+          echo "=== Searching for Podfile ==="
+          find . -name "Podfile" -not -path "*/Pods/*" 2>/dev/null || echo "No Podfile found after cap add ios"
       - name: Sync Capacitor
         script: |
           npx cap sync ios
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 25))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 26))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
@@ -122,7 +125,14 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'This app accesses your photos to identify antiques and collectibles'" ios/App/App/Info.plist || true
       - name: Install CocoaPods dependencies
         script: |
-          cd ios/App && pod install
+          PODFILE_PATH=$(find . -name "Podfile" -not -path "*/Pods/*" | head -1)
+          if [ -z "$PODFILE_PATH" ]; then
+            echo "ERROR: No Podfile found anywhere. cap add ios failed."
+            exit 1
+          fi
+          PODFILE_DIR=$(dirname "$PODFILE_PATH")
+          echo "Installing pods in: $PODFILE_DIR"
+          cd "$PODFILE_DIR" && pod install
       - name: Set up keychain and install certificate
         script: |
           keychain initialize
