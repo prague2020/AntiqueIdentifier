@@ -6,12 +6,35 @@ const RC_API_KEY = import.meta.env.VITE_REVENUECAT_IOS_KEY as string;
 const isNative = () =>
   typeof window !== "undefined" && !!(window as any).Capacitor?.isNativePlatform?.();
 
-async function getPurchases() {
-  if (!isNative()) return null;
+async function getPurchases(log?: (msg: string) => void) {
+  if (!isNative()) {
+    log?.("getPurchases: not native");
+    return null;
+  }
   try {
-    const mod = await import("@revenuecat/purchases-capacitor");
-    return mod.Purchases;
+    log?.("Dynamic import starting...");
+    const mod = await Promise.race([
+      import("@revenuecat/purchases-capacitor"),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Module import timed out after 10s")), 10000)
+      ),
+    ]);
+    log?.("Dynamic import complete");
+
+    const Purchases = mod.Purchases;
+
+    // Verify the plugin is actually registered on the native bridge
+    const isConfigured = await Promise.race([
+      Purchases.isConfigured(),
+      new Promise<{ isConfigured: boolean }>((_, reject) =>
+        setTimeout(() => reject(new Error("isConfigured timed out")), 5000)
+      ),
+    ]);
+    log?.(`Plugin bridge responding. isConfigured: ${isConfigured?.isConfigured}`);
+
+    return Purchases;
   } catch (e: any) {
+    log?.(`getPurchases error: ${e?.message || String(e)}`);
     return null;
   }
 }
@@ -27,7 +50,10 @@ export function useRevenueCat() {
         const Purchases = await getPurchases();
         if (!Purchases) return;
 
-        await Purchases.configure({ apiKey: RC_API_KEY });
+        const { isConfigured } = await Purchases.isConfigured();
+        if (!isConfigured) {
+          await Purchases.configure({ apiKey: RC_API_KEY });
+        }
 
         if (user?.id) {
           await Purchases.logIn({ appUserID: String(user.id) });
@@ -56,7 +82,7 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
   log?.(`RC_API_KEY present: ${!!RC_API_KEY}`);
 
   log?.("Loading Purchases module...");
-  const Purchases = await getPurchases();
+  const Purchases = await getPurchases(log);
   log?.(`Purchases module: ${Purchases ? "loaded" : "null"}`);
   if (!Purchases) throw new Error("RevenueCat Purchases module not available on this platform");
 
