@@ -105,13 +105,15 @@ workflows:
           npm install -D typescript
       - name: Add iOS platform
         script: |
-          npx cap add ios || true
+          mkdir -p www
+          npx cap add ios 2>&1 || true
+          ls ios/App/Podfile && echo "Podfile exists" || echo "WARNING: Podfile missing"
       - name: Sync Capacitor
         script: |
           npx cap sync ios
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 24))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 25))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
