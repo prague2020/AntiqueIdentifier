@@ -182,6 +182,14 @@ for line in content.split('\n')[:4]:
     print(line)
 print('Done.')
 PYEOF
+      - name: Verify Podfile patch
+        script: |
+          PODFILE='ios/App/Podfile'
+          echo "=== Podfile platform line:"
+          grep "platform :ios" "$PODFILE" || echo "WARNING: platform line not found"
+          echo "=== METTI_DEPLOYMENT_TARGET_PATCH marker:"
+          grep "METTI_DEPLOYMENT_TARGET_PATCH" "$PODFILE" || { echo "ERROR: deployment target patch marker missing — Podfile injection failed"; exit 1; }
+          echo "Podfile patch verified."
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
