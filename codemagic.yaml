@@ -111,10 +111,11 @@ workflows:
       - name: Patch iOS deployment target
         script: |
           # Patch the Capacitor iOS Podfile template so cap sync generates 16.0
+          # NOTE: macOS BSD sed requires -i '' (not just -i like Linux)
           TEMPLATE=$(find node_modules/@capacitor/ios -name "Podfile" | head -1)
           if [ -n "$TEMPLATE" ]; then
             echo "Patching template: $TEMPLATE"
-            sed -i "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$TEMPLATE"
+            sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$TEMPLATE"
             head -3 "$TEMPLATE"
           else
             echo "WARNING: Capacitor iOS Podfile template not found"
@@ -122,15 +123,15 @@ workflows:
           # Also patch any existing Podfile already created by cap add ios
           PODFILE=$(find ios -name "Podfile" -not -path "*/Pods/*" | head -1)
           if [ -n "$PODFILE" ]; then
-            sed -i "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$PODFILE"
-            echo "Patched: $PODFILE -> $(head -1 $PODFILE)"
+            sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$PODFILE"
+            echo "Patched Podfile: $(head -1 $PODFILE)"
           fi
       - name: Sync Capacitor
         script: |
           npx cap sync ios
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 30))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 31))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
