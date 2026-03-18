@@ -108,46 +108,68 @@ workflows:
           mkdir -p www
           echo '<!DOCTYPE html><html><body>Loading...</body></html>' > www/index.html
           npx cap add ios 2>&1 || true
-      - name: Patch iOS deployment target
-        script: |
-          # Patch the Capacitor iOS Podfile template so cap sync generates 16.0
-          # NOTE: macOS BSD sed requires -i '' (not just -i like Linux)
-          TEMPLATE=$(find node_modules/@capacitor/ios -name "Podfile" | head -1)
-          if [ -n "$TEMPLATE" ]; then
-            echo "Patching template: $TEMPLATE"
-            sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$TEMPLATE"
-            head -3 "$TEMPLATE"
-          else
-            echo "WARNING: Capacitor iOS Podfile template not found"
-          fi
-          # Also patch any existing Podfile already created by cap add ios
-          PODFILE=$(find ios -name "Podfile" -not -path "*/Pods/*" | head -1)
-          if [ -n "$PODFILE" ]; then
-            sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$PODFILE"
-            echo "Patched Podfile: $(head -1 $PODFILE)"
-          fi
       - name: Sync Capacitor
         script: |
-          npx cap sync ios
+          # Allow cap sync to fail on pod install — it still writes the Podfile
+          # with all plugin entries (including RevenueCat) before failing
+          npx cap sync ios || true
+      - name: Patch Podfile deployment target
+        script: |
+          # cap sync regenerates the Podfile with platform :ios, '13.0' then
+          # runs pod install (which fails). The Podfile is fully written by then.
+          # We patch it here with Python (reliable on macOS) and add a
+          # post_install hook as belt-and-suspenders.
+          python3 - <<'PYEOF'
+import re, sys, os
+
+podfile_path = 'ios/App/Podfile'
+if not os.path.exists(podfile_path):
+    print('ERROR: Podfile not found at', podfile_path)
+    sys.exit(1)
+
+with open(podfile_path, 'r') as f:
+    content = f.read()
+
+print('=== Before patch (first 4 lines):')
+for line in content.split('\n')[:4]:
+    print(line)
+
+# Set deployment target to 16.0
+content = re.sub(r"platform :ios, '[^']*'", "platform :ios, '16.0'", content)
+
+# Add post_install hook to force all targets to 16.0 (belt-and-suspenders)
+hook = """
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+    end
+  end
+end
+"""
+if 'post_install' not in content:
+    content += hook
+
+with open(podfile_path, 'w') as f:
+    f.write(content)
+
+print('=== After patch (first 4 lines):')
+for line in content.split('\n')[:4]:
+    print(line)
+print('Done.')
+PYEOF
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios/App && pod install
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 31))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 32))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Collector AI'" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'This app uses the camera to identify antiques and collectibles'" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'This app accesses your photos to identify antiques and collectibles'" ios/App/App/Info.plist || true
-      - name: Install CocoaPods dependencies
-        script: |
-          PODFILE_PATH=$(find . -name "Podfile" -not -path "*/Pods/*" | head -1)
-          if [ -z "$PODFILE_PATH" ]; then
-            echo "ERROR: No Podfile found anywhere. cap add ios failed."
-            exit 1
-          fi
-          PODFILE_DIR=$(dirname "$PODFILE_PATH")
-          echo "Installing pods in: $PODFILE_DIR"
-          cd "$PODFILE_DIR" && pod install
       - name: Set up keychain and install certificate
         script: |
           keychain initialize
