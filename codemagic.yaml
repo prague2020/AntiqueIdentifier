@@ -118,70 +118,65 @@ workflows:
           # cap sync regenerates the Podfile with platform :ios, '13.0' then
           # runs pod install (which fails). The Podfile is fully written by then.
           # We patch it here with Python (reliable on macOS).
-          # Strategy:
-          #   1. Replace platform :ios version with 16.0
-          #   2. Inject deployment-target enforcement INTO the existing
-          #      post_install block (Capacitor always generates one), or add
-          #      a new block if somehow absent. Idempotent via marker comment.
+          # NOTE: All heredoc content must be indented to YAML block level;
+          # YAML strips that indent before handing the script to the shell.
           python3 - <<'PYEOF'
-import re, sys, os
+          import re, sys, os
 
-podfile_path = 'ios/App/Podfile'
-if not os.path.exists(podfile_path):
-    print('ERROR: Podfile not found at', podfile_path)
-    sys.exit(1)
+          podfile_path = 'ios/App/Podfile'
+          if not os.path.exists(podfile_path):
+              print('ERROR: Podfile not found at', podfile_path)
+              sys.exit(1)
 
-with open(podfile_path, 'r') as f:
-    content = f.read()
+          with open(podfile_path, 'r') as f:
+              content = f.read()
 
-print('=== Before patch (first 4 lines):')
-for line in content.split('\n')[:4]:
-    print(line)
+          print('=== Before patch (first 4 lines):')
+          for line in content.split('\n')[:4]:
+              print(line)
 
-# 1. Set platform deployment target to 16.0
-content = re.sub(r"platform :ios, '[^']*'", "platform :ios, '16.0'", content)
+          # 1. Set platform deployment target to 16.0
+          content = re.sub(r"platform :ios, '[^']*'", "platform :ios, '16.0'", content)
 
-# 2. Inject deployment-target enforcement into post_install block.
-#    Capacitor generates: post_install do |installer| ... end
-#    We inject our loop right after the opening line.
-MARKER = '# METTI_DEPLOYMENT_TARGET_PATCH'
-target_loop = (
-    '  ' + MARKER + '\n'
-    '  installer.pods_project.targets.each do |target|\n'
-    '    target.build_configurations.each do |config|\n'
-    "      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'\n"
-    '    end\n'
-    '  end\n'
-)
+          # 2. Inject deployment-target enforcement into post_install block.
+          #    Capacitor generates: post_install do |installer| ... end
+          #    We inject our loop right after the opening line.
+          MARKER = '# METTI_DEPLOYMENT_TARGET_PATCH'
+          target_loop = (
+              '  ' + MARKER + '\n'
+              '  installer.pods_project.targets.each do |target|\n'
+              '    target.build_configurations.each do |config|\n'
+              "      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'\n"
+              '    end\n'
+              '  end\n'
+          )
 
-if MARKER not in content:
-    if 'post_install do |installer|' in content:
-        # Inject into the existing Capacitor-generated post_install block
-        content = content.replace(
-            'post_install do |installer|\n',
-            'post_install do |installer|\n' + target_loop,
-            1
-        )
-        print('Injected deployment target loop into existing post_install block')
-    else:
-        # No post_install at all — add one
-        content += (
-            '\npost_install do |installer|\n'
-            + target_loop
-            + 'end\n'
-        )
-        print('Added new post_install block with deployment target loop')
-else:
-    print('Deployment target patch already applied (idempotent, skipping)')
+          if MARKER not in content:
+              if 'post_install do |installer|' in content:
+                  content = content.replace(
+                      'post_install do |installer|\n',
+                      'post_install do |installer|\n' + target_loop,
+                      1
+                  )
+                  print('Injected deployment target loop into existing post_install block')
+              else:
+                  content += (
+                      '\npost_install do |installer|\n'
+                      + target_loop
+                      + 'end\n'
+                  )
+                  print('Added new post_install block with deployment target loop')
+          else:
+              print('Deployment target patch already applied (idempotent, skipping)')
 
-with open(podfile_path, 'w') as f:
-    f.write(content)
+          with open(podfile_path, 'w') as f:
+              f.write(content)
 
-print('=== After patch (first 4 lines):')
-for line in content.split('\n')[:4]:
-    print(line)
-print('Done.')
-PYEOF
+          print('=== After patch (first 4 lines):')
+          for line in content.split('\n')[:4]:
+              print(line)
+          print('Done.')
+          PYEOF
       - name: Verify Podfile patch
         script: |
           PODFILE='ios/App/Podfile'
