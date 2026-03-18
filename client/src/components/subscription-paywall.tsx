@@ -49,6 +49,23 @@ import {
 const PRODUCT_BASIC = "com.mettiart.basic";
 const PRODUCT_AUTH = "com.mettiart.auth";
 
+// Bump this string on every deploy so the debug log confirms which JS version is running
+const JS_BUILD = "2026-03-18-v4";
+
+async function getNativeVersion(): Promise<string> {
+  try {
+    const cap = (window as any).Capacitor;
+    if (!cap?.isNativePlatform?.()) return "web";
+    // @capacitor/app is not installed; try calling the plugin directly via bridge
+    const result = await cap.Plugins?.App?.getInfo?.();
+    if (result?.version && result?.build) return `${result.version} (${result.build})`;
+    if (result?.version) return result.version;
+    return "native";
+  } catch {
+    return "native";
+  }
+}
+
 const isNative = () => !!(window as any).Capacitor?.isNativePlatform?.();
 
 const plans = [
@@ -129,6 +146,8 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
     setShowDebug(true);
     try {
       setPurchasing(productId);
+      const nativeVer = await getNativeVersion();
+      addLog(`JS: ${JS_BUILD} | App: ${nativeVer}`);
       addLog(`Starting purchase: ${productId}`);
       await purchaseProduct(productId, addLog);
       addLog("Invalidating subscription cache...");
@@ -172,7 +191,7 @@ export function SubscriptionPaywall({ requiredTier = "basic" }: SubscriptionPayw
           >
             <X className="h-3 w-3" />
           </button>
-          <div className="font-bold mb-1 text-green-300">Purchase Debug Log</div>
+          <div className="font-bold mb-1 text-green-300">Purchase Debug Log <span className="text-yellow-400 font-normal">[{JS_BUILD}]</span></div>
           {debugLogs.map((line, i) => (
             <div key={i}>{line}</div>
           ))}
