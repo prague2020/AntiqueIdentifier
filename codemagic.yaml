@@ -185,6 +185,19 @@ workflows:
           echo "=== METTI_DEPLOYMENT_TARGET_PATCH marker:"
           grep "METTI_DEPLOYMENT_TARGET_PATCH" "$PODFILE" || { echo "ERROR: deployment target patch marker missing — Podfile injection failed"; exit 1; }
           echo "Podfile patch verified."
+      - name: Patch Xcode project deployment target
+        script: |
+          # The Podfile post_install hook only covers pod targets.
+          # The main App target in project.pbxproj is still 13.0 — patch it too.
+          PBXPROJ=$(find ios -name "project.pbxproj" | head -1)
+          if [ -z "$PBXPROJ" ]; then
+            echo "WARNING: project.pbxproj not found yet (cap add ios may not have run)"
+          else
+            echo "Patching: $PBXPROJ"
+            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/g' "$PBXPROJ"
+            echo "Result:"
+            grep "IPHONEOS_DEPLOYMENT_TARGET" "$PBXPROJ"
+          fi
       - name: Install CocoaPods dependencies
         script: |
           cd ios/App && pod install
