@@ -1,0 +1,50 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "0wyJ6at4IuoIV39NJNh5i"
+uri = "file://attached_assets/screenshots/01_identify_1290x2796.png"
+type = "image"
+title = "01 — Identify / Upload (1290×2796)"
+
+[[outputs]]
+id = "1qIIVKugchgDBfMC7QPDB"
+uri = "file://attached_assets/screenshots/02_ai_results_1290x2796.png"
+type = "image"
+title = "02 — AI Results (1290×2796)"
+
+[[outputs]]
+id = "HzDlO1yF19dWrsqGSox9U"
+uri = "file://attached_assets/screenshots/03_marketplace_1290x2796.png"
+type = "image"
+title = "03 — Marketplace Browse (1290×2796)"
+
+[[outputs]]
+id = "wHeCwHN1e2YObfvoeW0Be"
+uri = "file://attached_assets/screenshots/04_auction_1290x2796.png"
+type = "image"
+title = "04 — Live Auction (1290×2796)"
+
+[[outputs]]
+id = "FkI4PaG89J2qTJkkrNQ8_"
+uri = "file://attached_assets/screenshots/05_authentication_1290x2796.png"
+type = "image"
+title = "05 — Authentication Certificate (1290×2796)"
+
+[[outputs]]
+id = "6LPMq7PCvLom8C8zkc238"
+uri = "file://attached_assets/screenshots/06_inventory_1290x2796.png"
+type = "image"
+title = "06 — My Collection / Inventory (1290×2796)"
+
+[[outputs]]
+id = "EoTHq_CzSfpwndvNzJ_SO"
+uri = "file://attached_assets/screenshots/07_signin_1290x2796.png"
+type = "image"
+title = "07 — Sign In Screen (1290×2796)"
+
+[[outputs]]
+id = "04-2qf9DvWwIVW37KlQAg"
+uri = "file://attached_assets/screenshots/08_holdings_1290x2796.png"
+type = "image"
+title = "08 — Fractional Holdings (1290×2796)"
