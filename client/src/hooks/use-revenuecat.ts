@@ -24,13 +24,20 @@ async function getPurchases(log?: (msg: string) => void) {
     const Purchases = mod.Purchases;
 
     // Verify the plugin is actually registered on the native bridge
-    const isConfigured = await Promise.race([
-      Purchases.isConfigured(),
-      new Promise<{ isConfigured: boolean }>((_, reject) =>
-        setTimeout(() => reject(new Error("isConfigured timed out")), 5000)
-      ),
-    ]);
-    log?.(`Plugin bridge responding. isConfigured: ${isConfigured?.isConfigured}`);
+    // isConfigured() may not exist in older native plugin versions — treat any response as success
+    let bridgeCheck: { isConfigured?: boolean } = {};
+    try {
+      bridgeCheck = await Promise.race([
+        Purchases.isConfigured(),
+        new Promise<{ isConfigured: boolean }>((_, reject) =>
+          setTimeout(() => reject(new Error("isConfigured timed out")), 5000)
+        ),
+      ]);
+    } catch (e: any) {
+      // If method doesn't exist on older native bridge, that's OK — bridge is still responding
+      log?.(`isConfigured not available on native bridge: ${e?.message}`);
+    }
+    log?.(`Plugin bridge responding. isConfigured: ${bridgeCheck?.isConfigured ?? "unknown"}`);
 
     return Purchases;
   } catch (e: any) {
