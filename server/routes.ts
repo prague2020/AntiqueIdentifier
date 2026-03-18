@@ -5459,6 +5459,28 @@ ${html}
     }
   });
 
+  // Direct human auth submission — bypasses payment for soft launch
+  app.post('/api/human-auth-submit', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { brandName, productName, imageUrl } = req.body;
+      if (!brandName || !productName) {
+        return res.status(400).json({ message: 'brandName and productName are required' });
+      }
+      await db.insert(humanAuthRequests).values({
+        userId,
+        brandName,
+        productName,
+        imageUrl: imageUrl && imageUrl.startsWith('http') ? imageUrl : null,
+        status: 'pending',
+      });
+      res.json({ success: true, message: 'Authentication request submitted. Our team will review it within 24-48 hours.' });
+    } catch (error) {
+      console.error('Error submitting human auth request:', error);
+      res.status(500).json({ message: 'Failed to submit authentication request' });
+    }
+  });
+
   app.post('/api/nyckel/classify/:brandId', async (req: any, res) => {
     try {
       const brandId = parseInt(req.params.brandId);

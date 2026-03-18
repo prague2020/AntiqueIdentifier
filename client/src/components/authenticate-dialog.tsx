@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+
 import {
   Dialog,
   DialogContent,
@@ -31,6 +32,10 @@ import {
   ChevronLeft,
   ImagePlus,
 } from "lucide-react";
+
+// Set to true to require $50 Stripe payment for human authentication.
+// Keep false during soft launch / App Store review.
+const HUMAN_AUTH_PAYMENTS_ENABLED = false;
 
 interface AuthenticateDialogProps {
   open: boolean;
@@ -94,7 +99,7 @@ function getVerdictBg(verdict: string): string {
   }
 }
 
-type DialogView = "choose" | "photo_guide" | "ai_running" | "ai_result" | "human_submitted";
+type DialogView = "choose" | "photo_guide" | "ai_running" | "ai_result" | "human_submitted" | "no_match";
 type AuthMode = "ai" | "human";
 
 export function AuthenticateDialog({
@@ -196,7 +201,10 @@ export function AuthenticateDialog({
 
   const humanAuthCheckout = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest("POST", "/api/human-auth-checkout", {
+      const endpoint = HUMAN_AUTH_PAYMENTS_ENABLED
+        ? "/api/human-auth-checkout"
+        : "/api/human-auth-submit";
+      const res = await apiRequest("POST", endpoint, {
         brandName: displayBrand || "Unknown Item",
         productName: displayProduct || "Unidentified",
         imageUrl: mainPhotoUrl?.startsWith("http") ? mainPhotoUrl : undefined,
@@ -204,14 +212,16 @@ export function AuthenticateDialog({
       return res.json();
     },
     onSuccess: (data) => {
-      if (data.url) {
+      if (HUMAN_AUTH_PAYMENTS_ENABLED && data.url) {
         window.location.href = data.url;
+      } else {
+        setView("human_submitted");
       }
     },
     onError: (error: Error) => {
       toast({
-        title: "Checkout Failed",
-        description: error.message || "Unable to start checkout. Please try again.",
+        title: "Submission Failed",
+        description: error.message || "Unable to submit request. Please try again.",
         variant: "destructive",
       });
     },
@@ -349,7 +359,10 @@ export function AuthenticateDialog({
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-semibold">Human Authentication</h3>
-                        <Badge variant="secondary" className="text-xs">$50</Badge>
+                        {HUMAN_AUTH_PAYMENTS_ENABLED
+                          ? <Badge variant="secondary" className="text-xs">$50</Badge>
+                          : <Badge variant="secondary" className="text-xs">Free — Soft Launch</Badge>
+                        }
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
                         A certified expert will manually inspect your item photos and provide a detailed authentication report within 24–48 hours.
@@ -496,7 +509,11 @@ export function AuthenticateDialog({
                   {humanAuthCheckout.isPending || aiAuthenticate.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin mr-2" />
                   ) : null}
-                  {selectedMode === "ai" ? "Run AI Analysis" : "Continue to Payment ($50)"}
+                  {selectedMode === "ai"
+                    ? "Run AI Analysis"
+                    : HUMAN_AUTH_PAYMENTS_ENABLED
+                      ? "Continue to Payment ($50)"
+                      : "Submit for Expert Review"}
                 </Button>
               </div>
             </div>
@@ -515,6 +532,25 @@ export function AuthenticateDialog({
                   Running AI real vs. fake classification on your {displayBrand || "item"}...
                 </p>
               </div>
+            </div>
+          </div>
+        )}
+
+        {view === "human_submitted" && (
+          <div className="py-8 text-center">
+            <div className="flex flex-col items-center gap-4">
+              <div className="h-16 w-16 rounded-full bg-green-500/10 flex items-center justify-center">
+                <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-lg mb-1">Request Submitted</h3>
+                <p className="text-muted-foreground text-sm">
+                  Your {displayBrand ? `${displayBrand} ` : ""}item has been sent to our authentication team. You'll receive a verdict within 24–48 hours.
+                </p>
+              </div>
+              <Button className="mt-2 w-full" onClick={() => handleClose(false)} data-testid="button-done">
+                Done
+              </Button>
             </div>
           </div>
         )}
