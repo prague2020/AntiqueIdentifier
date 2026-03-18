@@ -88,10 +88,33 @@ export async function purchaseProduct(productId: string, log?: (msg: string) => 
   log?.(`isNative: ${isNative()}`);
   log?.(`RC_API_KEY present: ${!!RC_API_KEY}`);
 
+  if (!RC_API_KEY) throw new Error("RevenueCat API key not configured (VITE_REVENUECAT_IOS_KEY missing)");
+
   log?.("Loading Purchases module...");
   const Purchases = await getPurchases(log);
-  log?.(`Purchases module: ${Purchases ? "loaded" : "null"}`);
   if (!Purchases) throw new Error("RevenueCat Purchases module not available on this platform");
+
+  // Configure if not already done — useRevenueCat's useEffect may not have
+  // run yet when the user taps Buy, so purchaseProduct must be self-sufficient.
+  try {
+    const { isConfigured } = await Purchases.isConfigured();
+    if (!isConfigured) {
+      log?.("Not configured yet — calling configure() now...");
+      await Purchases.configure({ apiKey: RC_API_KEY });
+      log?.("configure() complete.");
+    } else {
+      log?.("Already configured.");
+    }
+  } catch (e: any) {
+    // isConfigured() may throw on some bridge versions — attempt configure anyway
+    log?.(`isConfigured check threw: ${e?.message} — configuring anyway...`);
+    try {
+      await Purchases.configure({ apiKey: RC_API_KEY });
+      log?.("configure() complete (fallback path).");
+    } catch (configErr: any) {
+      log?.(`configure() error: ${configErr?.message}`);
+    }
+  }
 
   log?.(`Fetching product: ${productId}`);
   const { products } = await withTimeout(
