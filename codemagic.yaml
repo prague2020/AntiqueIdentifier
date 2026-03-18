@@ -107,16 +107,21 @@ workflows:
         script: |
           mkdir -p www
           echo '<!DOCTYPE html><html><body>Loading...</body></html>' > www/index.html
-          echo "=== Running cap add ios ==="
           npx cap add ios 2>&1 || true
-          echo "=== Searching for Podfile ==="
-          find . -name "Podfile" -not -path "*/Pods/*" 2>/dev/null || echo "No Podfile found after cap add ios"
+          PODFILE=$(find . -name "Podfile" -not -path "*/Pods/*" | head -1)
+          if [ -n "$PODFILE" ]; then
+            echo "Patching deployment target to 16.0 in $PODFILE"
+            sed -i "s/platform :ios, '[0-9.]*'/platform :ios, '16.0'/" "$PODFILE"
+            head -3 "$PODFILE"
+          else
+            echo "WARNING: No Podfile found to patch"
+          fi
       - name: Sync Capacitor
         script: |
           npx cap sync ios
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 28))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 29))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
