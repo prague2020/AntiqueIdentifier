@@ -203,13 +203,69 @@ workflows:
           cd ios/App && pod install
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 32))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 33))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Collector AI'" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'This app uses the camera to identify antiques and collectibles'" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'This app accesses your photos to identify antiques and collectibles'" ios/App/App/Info.plist || true
+      - name: Configure RevenueCat natively in AppDelegate
+        script: |
+          # Patch AppDelegate.swift to call Purchases.configure() at native startup.
+          # This guarantees isConfigured=true before any JS runs — eliminates timing
+          # issues from useEffect and removes dependency on JS configure() calls.
+          # Python heredoc indented to col 10; YAML strips those spaces before shell exec.
+          python3 - <<'PYEOF'
+          import os, sys
+
+          appdelegate_path = 'ios/App/App/AppDelegate.swift'
+          if not os.path.exists(appdelegate_path):
+              print('ERROR: AppDelegate.swift not found at', appdelegate_path)
+              sys.exit(1)
+
+          RC_API_KEY = os.environ.get('VITE_REVENUECAT_IOS_KEY', '')
+          if not RC_API_KEY:
+              print('ERROR: VITE_REVENUECAT_IOS_KEY env var not set')
+              sys.exit(1)
+
+          with open(appdelegate_path, 'r') as f:
+              content = f.read()
+
+          # 1. Add RevenueCat import (idempotent)
+          if 'import RevenueCat' not in content:
+              content = content.replace('import Capacitor', 'import Capacitor\nimport RevenueCat', 1)
+              print('Added: import RevenueCat')
+          else:
+              print('import RevenueCat already present')
+
+          # 2. Add Purchases.configure() call (idempotent via marker)
+          MARKER = '// RC_CONFIGURED'
+          if MARKER not in content:
+              configure_line = f'        Purchases.configure(withAPIKey: "{RC_API_KEY}") {MARKER}\n'
+              # Standard Capacitor AppDelegate text
+              target = '// Override point for customization after application launch.\n        return true'
+              replacement = f'// Override point for customization after application launch.\n        {configure_line}        return true'
+              if target in content:
+                  content = content.replace(target, replacement, 1)
+                  print('Added: Purchases.configure() before return true')
+              else:
+                  # Fallback: inject before first "return true" in the file
+                  idx = content.find('return true')
+                  if idx != -1:
+                      content = content[:idx] + configure_line + content[idx:]
+                      print('Added: Purchases.configure() (fallback path)')
+                  else:
+                      print('WARNING: Could not locate return true in AppDelegate')
+          else:
+              print('Purchases.configure() already patched (idempotent)')
+
+          with open(appdelegate_path, 'w') as f:
+              f.write(content)
+
+          print('=== Patched AppDelegate.swift (first 600 chars):')
+          print(content[:600])
+          PYEOF
       - name: Set up keychain and install certificate
         script: |
           keychain initialize
