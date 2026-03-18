@@ -17,13 +17,13 @@ title = "02 — AI Results (1290×2796)"
 id = "HzDlO1yF19dWrsqGSox9U"
 uri = "file://attached_assets/screenshots/03_marketplace_1290x2796.png"
 type = "image"
-title = "03 — Marketplace Browse (1290×2796)"
+title = "03 — Marketplace (1290×2796)"
 
 [[outputs]]
 id = "wHeCwHN1e2YObfvoeW0Be"
 uri = "file://attached_assets/screenshots/04_auction_1290x2796.png"
 type = "image"
-title = "04 — Live Auction (1290×2796)"
+title = "04 — Auction Catalog (1290×2796)"
 
 [[outputs]]
 id = "FkI4PaG89J2qTJkkrNQ8_"
@@ -48,3 +48,39 @@ id = "04-2qf9DvWwIVW37KlQAg"
 uri = "file://attached_assets/screenshots/08_holdings_1290x2796.png"
 type = "image"
 title = "08 — Fractional Holdings (1290×2796)"
+
+[[outputs]]
+id = "3Mm6sBToS_2-38jWE0L-i"
+uri = "file://attached_assets/screenshots/01_signin_1290x2796.png"
+type = "image"
+title = "01 — Sign In (1290×2796)"
+
+[[outputs]]
+id = "TMqgaNSNRJsP0L9TrJm1w"
+uri = "file://attached_assets/screenshots/02_landing_1290x2796.png"
+type = "image"
+title = "02 — Landing Page (1290×2796)"
+
+[[outputs]]
+id = "Hplf6Bm1KtKQsquTqOaR9"
+uri = "file://attached_assets/screenshots/05_catalog_1290x2796.png"
+type = "image"
+title = "05 — Item Catalog (1290×2796)"
+
+[[outputs]]
+id = "7D5z_7QdkYsusebOxY2x8"
+uri = "file://attached_assets/screenshots/06_fractional_1290x2796.png"
+type = "image"
+title = "06 — Fractional Invest (1290×2796)"
+
+[[outputs]]
+id = "9xscOZ4JYTbzQGiNRejYW"
+uri = "file://attached_assets/screenshots/07_onfa_1290x2796.png"
+type = "image"
+title = "07 — ONFA NFT Exchange (1290×2796)"
+
+[[outputs]]
+id = "4t9pcYZa0mnl2iRfzmv7m"
+uri = "file://attached_assets/screenshots/08_identify_1290x2796.png"
+type = "image"
+title = "08 — Identify / Upload (1290×2796)"
