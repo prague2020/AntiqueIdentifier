@@ -101,8 +101,8 @@ workflows:
     scripts:
       - name: Install npm dependencies
         script: |
-          npm install
-          npm install -D typescript
+          npm install --legacy-peer-deps
+          npm install -D typescript --legacy-peer-deps
       - name: Add iOS platform
         script: |
           mkdir -p www
@@ -116,7 +116,7 @@ workflows:
           npx cap sync ios
       - name: Increment build number
         script: |
-          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 27))
+          cd ios/App && agvtool new-version -all $((BUILD_NUMBER + 28))
       - name: Add required Info.plist keys
         script: |
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist

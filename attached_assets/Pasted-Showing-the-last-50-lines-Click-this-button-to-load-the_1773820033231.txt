@@ -1,0 +1,50 @@
+Showing the last 50 lines. Click this button to load the full log
+
+Build failed :|
+Step 2 script `Install npm dependencies` exited with status code 1
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: metti-art-mobile@1.0.1
+npm error Found: @capacitor/core@6.2.1
+npm error node_modules/@capacitor/core
+npm error   @capacitor/core@"^6.0.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @capacitor/core@">=7.0.0" from @revenuecat/purchases-capacitor@10.4.0
+npm error node_modules/@revenuecat/purchases-capacitor
+npm error   @revenuecat/purchases-capacitor@"^10.0.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /Users/builder/.npm/_logs/2026-03-18T07_46_00_496Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /Users/builder/.npm/_logs/2026-03-18T07_46_00_496Z-debug-0.log
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: metti-art-mobile@1.0.1
+npm error Found: @capacitor/core@6.2.1
+npm error node_modules/@capacitor/core
+npm error   @capacitor/core@"^6.0.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @capacitor/core@">=7.0.0" from @revenuecat/purchases-capacitor@10.4.0
+npm error node_modules/@revenuecat/purchases-capacitor
+npm error   @revenuecat/purchases-capacitor@"^10.0.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /Users/builder/.npm/_logs/2026-03-18T07_46_03_305Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /Users/builder/.npm/_logs/2026-03-18T07_46_03_305Z-debug-0.log
+
+
+Build failed :|
+Step 2 script `Install npm dependencies` exited with status code 1
