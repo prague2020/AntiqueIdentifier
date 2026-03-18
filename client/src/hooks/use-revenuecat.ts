@@ -6,23 +6,6 @@ const RC_API_KEY = import.meta.env.VITE_REVENUECAT_IOS_KEY as string;
 const isNative = () =>
   typeof window !== "undefined" && !!(window as any).Capacitor?.isNativePlatform?.();
 
-// Access the RevenueCat Capacitor plugin directly from the native bridge.
-// registerPlugin('Purchases') in @revenuecat/purchases-capacitor puts the plugin
-// at window.Capacitor.Plugins.Purchases — no dynamic import needed.
-function getPlugin(log?: (msg: string) => void): any | null {
-  if (!isNative()) {
-    log?.("Not native — skipping");
-    return null;
-  }
-  const plugin = (window as any).Capacitor?.Plugins?.Purchases;
-  if (!plugin) {
-    log?.("Purchases plugin not found on native bridge");
-    return null;
-  }
-  log?.("Plugin found on native bridge");
-  return plugin;
-}
-
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string, log?: (msg: string) => void): Promise<T> {
   return Promise.race([
     promise,
@@ -35,89 +18,89 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string, log?: (m
   ]);
 }
 
-// Called at app startup — logs the user into RevenueCat if signed in.
-// AppDelegate already handles Purchases.configure(), so we just call logIn().
+// Intentional no-op.
+// Calling ANY RevenueCat bridge method (logIn, isConfigured, configure, etc.)
+// before the SDK is configured crashes the native app.
+// All RevenueCat logic is deferred to purchaseProduct() when the user taps Buy.
 export function useRevenueCat() {
   const { user } = useAuth();
+  useEffect(() => { void user; }, [user?.id]);
+}
 
-  useEffect(() => {
-    if (!isNative() || !RC_API_KEY || !user?.id) return;
+// Lazily import @revenuecat/purchases-capacitor so registerPlugin('Purchases')
+// runs at call-time (not at app startup). Called only when the user taps Buy.
+let cachedPurchases: any = null;
+async function loadPlugin(log?: (msg: string) => void): Promise<any | null> {
+  if (!isNative()) { log?.("Not native"); return null; }
+  if (cachedPurchases) { log?.("Plugin already loaded (cached)"); return cachedPurchases; }
 
-    (async () => {
-      try {
-        const plugin = getPlugin();
-        if (!plugin) return;
-        await plugin.logIn({ appUserID: String(user.id) });
-      } catch (err) {
-        console.error("[RevenueCat] logIn error:", err);
-      }
-    })();
-  }, [user?.id]);
+  log?.("Importing RevenueCat module...");
+  try {
+    const mod = await withTimeout(
+      import("@revenuecat/purchases-capacitor"),
+      15000,
+      "module import",
+      log
+    );
+    cachedPurchases = mod.Purchases;
+    log?.("Module ready");
+    return cachedPurchases;
+  } catch (e: any) {
+    log?.(`Import failed: ${e?.message}`);
+    return null;
+  }
 }
 
 export async function purchaseProduct(productId: string, log?: (msg: string) => void): Promise<void> {
   log?.(`isNative: ${isNative()}`);
   log?.(`RC_API_KEY present: ${!!RC_API_KEY}`);
-
   if (!RC_API_KEY) throw new Error("RevenueCat API key not configured");
 
-  const plugin = getPlugin(log);
-  if (!plugin) throw new Error("RevenueCat plugin not available — native build required");
+  const Purchases = await loadPlugin(log);
+  if (!Purchases) throw new Error("RevenueCat plugin unavailable — native build required");
 
-  // Check if already configured (single call, with timeout)
+  // Single isConfigured() call with timeout
   let configured = false;
   try {
-    const result = await withTimeout(
-      plugin.isConfigured(),
-      5000,
-      "isConfigured",
-      log
-    );
-    configured = result?.isConfigured ?? false;
+    const r = await withTimeout(Purchases.isConfigured(), 5000, "isConfigured", log);
+    configured = r?.isConfigured ?? false;
   } catch (e: any) {
-    log?.(`isConfigured check: ${e?.message}`);
+    log?.(`isConfigured: ${e?.message}`);
   }
   log?.(`isConfigured: ${configured}`);
 
   if (!configured) {
-    log?.("Configuring RevenueCat...");
+    log?.("Configuring...");
     try {
-      await withTimeout(plugin.configure({ apiKey: RC_API_KEY }), 10000, "configure", log);
+      await withTimeout(Purchases.configure({ apiKey: RC_API_KEY }), 10000, "configure", log);
       log?.("configure() done");
     } catch (e: any) {
       log?.(`configure() error: ${e?.message}`);
     }
   } else {
-    log?.("Already configured — skipping configure()");
+    log?.("Already configured");
   }
 
-  log?.(`Fetching product: ${productId}`);
+  log?.(`getProducts: ${productId}`);
   const { products } = await withTimeout(
-    plugin.getProducts({ productIdentifiers: [productId] }),
+    Purchases.getProducts({ productIdentifiers: [productId] }),
     15000,
     "getProducts",
     log
   );
 
-  log?.(`Products returned: ${products?.length ?? 0}`);
+  log?.(`Products: ${products?.length ?? 0}`);
   const product = products?.[0];
   if (!product) throw new Error(`Product "${productId}" not found in App Store`);
 
-  log?.(`Found: ${product.productIdentifier} — ${product.localizedTitle}`);
+  log?.(`Found: ${product.productIdentifier}`);
   log?.("Initiating purchase...");
-
-  await withTimeout(
-    plugin.purchaseStoreProduct({ product }),
-    60000,
-    "purchaseStoreProduct",
-    log
-  );
-
+  await withTimeout(Purchases.purchaseStoreProduct({ product }), 60000, "purchaseStoreProduct", log);
   log?.("Purchase complete.");
 }
 
 export async function restorePurchases(): Promise<void> {
-  const plugin = getPlugin();
-  if (!plugin) throw new Error("Purchases not available");
-  await plugin.restorePurchases();
+  const Purchases = await loadPlugin();
+  if (!Purchases) throw new Error("Purchases not available");
+  await Purchases.restorePurchases();
 }
