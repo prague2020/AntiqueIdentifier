@@ -5433,7 +5433,7 @@ ${html}
               product_data: {
                 name: `Human Authentication: ${brandName} ${productName}`,
                 description: 'Professional expert authentication of your luxury item by a certified authenticator.',
-                images: imageUrl ? [imageUrl] : undefined,
+                images: imageUrl && imageUrl.startsWith('http') ? [imageUrl] : undefined,
               },
               unit_amount: 5000,
             },
