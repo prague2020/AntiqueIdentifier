@@ -1,5 +1,6 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/useAuth';
+import { AppHeader } from '@/components/app-header';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -119,6 +120,7 @@ export default function SavedSearchesPage() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background">
+        <AppHeader />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <h1 className="text-3xl font-bold text-foreground mb-6" data-testid="text-page-title">
             Saved Searches
@@ -140,6 +142,7 @@ export default function SavedSearchesPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <AppHeader />
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>

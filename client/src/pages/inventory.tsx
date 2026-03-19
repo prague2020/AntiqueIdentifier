@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link, useLocation } from "wouter";
+import { AppHeader } from "@/components/app-header";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
@@ -290,35 +291,31 @@ export default function InventoryPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border sticky top-0 bg-background z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Package className="h-7 w-7 text-primary" />
-              <h1 className="text-2xl font-bold text-foreground" data-testid="heading-inventory">
-                My Inventory
-              </h1>
-            </div>
-            <div className="flex items-center gap-2">
-              <Link href="/identify">
-                <Button variant="outline" data-testid="link-identifier">
-                  <Search className="h-4 w-4 mr-2" />
-                  Identify Antique
-                </Button>
-              </Link>
-              <Link href="/identify">
-                <Button data-testid="button-add-item">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add Item
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <AppHeader />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-3">
+            <Package className="h-7 w-7 text-primary" />
+            <h1 className="text-2xl font-bold text-foreground" data-testid="heading-inventory">
+              My Inventory
+            </h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/identify">
+              <Button variant="outline" data-testid="link-identifier">
+                <Search className="h-4 w-4 mr-2" />
+                Identify Antique
+              </Button>
+            </Link>
+            <Link href="/identify">
+              <Button data-testid="button-add-item">
+                <Plus className="h-4 w-4 mr-2" />
+                Add Item
+              </Button>
+            </Link>
+          </div>
+        </div>
         {/* Stats Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           <Card>
