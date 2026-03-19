@@ -56,6 +56,7 @@ workflows:
             -configuration Release \
             -archivePath build/App.xcarchive \
             DEVELOPMENT_TEAM=NT8D7MCR24 \
+            TARGETED_DEVICE_FAMILY=1 \
             archive
       - name: Export IPA
         script: |
@@ -290,6 +291,7 @@ workflows:
             -sdk iphoneos \
             -configuration Release \
             -archivePath build/App.xcarchive \
+            TARGETED_DEVICE_FAMILY=1 \
             archive
       - name: Export IPA
         script: |
