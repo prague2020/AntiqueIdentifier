@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { PhotoUpload } from "@/components/photo-upload";
 import { AntiqueDetails } from "@/components/antique-details";
@@ -55,7 +54,7 @@ const CONFIDENCE_THRESHOLD = 92; // Threshold for prompting second pass
 export default function Home() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [identifiedAntique, setIdentifiedAntique] = useState<IdentificationResult | null>(null);
-  const [useNyckel, setUseNyckel] = useState(false);
+  const useNyckel = false;
   const { toast } = useToast();
   const { user, isLoading, isAuthenticated } = useAuth();
   const { hasBasic, hasAuth, isLoading: subLoading } = useSubscription();
@@ -644,22 +643,6 @@ export default function Home() {
               </Button>
             )}
 
-            <div className="flex items-center space-x-2 p-3 rounded-lg bg-muted/50 border border-border">
-              <Checkbox 
-                id="use-nyckel" 
-                checked={useNyckel}
-                onCheckedChange={(checked) => setUseNyckel(checked as boolean)}
-                data-testid="checkbox-use-nyckel"
-              />
-              <div className="flex-1">
-                <Label 
-                  htmlFor="use-nyckel" 
-                  className="text-sm font-medium leading-none cursor-pointer"
-                >
-                  Version Switch
-                </Label>
-              </div>
-            </div>
           </div>
 
           {/* Right Column - Results */}
