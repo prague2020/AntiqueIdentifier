@@ -14,7 +14,6 @@ import {
   Target,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
   Star,
   Clock,
   Zap,
@@ -958,17 +957,6 @@ export default function AuthSalesPlanPage() {
           </CardContent>
         </Card>
 
-        {/* CTA */}
-        <div className="border rounded-md p-8 text-center space-y-4">
-          <p className="text-lg font-semibold">Ready to start outreach?</p>
-          <p className="text-base text-muted-foreground max-w-md mx-auto">
-            Use the call lists above to prioritise your first 10 outreach conversations. Focus Phase 1 on auction houses and specialty insurers — fastest path to a signed pilot agreement.
-          </p>
-          <Button data-testid="button-download-plan">
-            <ExternalLink className="h-4 w-4 mr-2" />
-            Print / Export This Plan
-          </Button>
-        </div>
 
       </main>
     </div>
