@@ -606,20 +606,20 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
               <Icon className="h-6 w-6 text-foreground" />
             </div>
             <div>
-              <CardTitle className="text-xl">{sector.label}</CardTitle>
-              <p className="text-base text-muted-foreground mt-0.5">{sector.tagline}</p>
+              <CardTitle className="text-3xl">{sector.label}</CardTitle>
+              <p className="text-xl text-muted-foreground mt-0.5">{sector.tagline}</p>
             </div>
           </div>
           <Badge variant={sector.priorityColor as any}>{sector.priority}</Badge>
         </div>
 
         <div className="flex flex-wrap gap-5 mt-3">
-          <div className="flex items-center gap-2 text-base">
+          <div className="flex items-center gap-2 text-xl">
             <DollarSign className="h-4 w-4 text-muted-foreground" />
             <span className="text-muted-foreground">Contract size:</span>
             <span className="font-semibold">{sector.contractSize}</span>
           </div>
-          <div className="flex items-center gap-2 text-base">
+          <div className="flex items-center gap-2 text-xl">
             <Clock className="h-4 w-4 text-muted-foreground" />
             <span className="text-muted-foreground">Sales cycle:</span>
             <span className="font-semibold">{sector.salesCycle}</span>
@@ -628,13 +628,13 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
       </CardHeader>
 
       <CardContent className="space-y-5">
-        <p className="text-base text-muted-foreground leading-relaxed">{sector.pitch}</p>
+        <p className="text-xl text-muted-foreground leading-relaxed">{sector.pitch}</p>
 
         <div>
-          <p className="text-base font-semibold mb-3">Key Value Propositions</p>
+          <p className="text-xl font-semibold mb-3">Key Value Propositions</p>
           <ul className="space-y-2">
             {sector.valueProps.map((vp, i) => (
-              <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+              <li key={i} className="flex items-start gap-2 text-xl text-muted-foreground">
                 <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
                 {vp}
               </li>
@@ -643,8 +643,8 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
         </div>
 
         <div className="bg-muted rounded-md p-4">
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Sales Approach</p>
-          <p className="text-base text-muted-foreground leading-relaxed">{sector.approach}</p>
+          <p className="text-lg font-semibold uppercase tracking-wide text-muted-foreground mb-2">Sales Approach</p>
+          <p className="text-xl text-muted-foreground leading-relaxed">{sector.approach}</p>
         </div>
 
         <Button
@@ -662,32 +662,32 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
 
         {expanded && (
           <div className="space-y-4 pt-1">
-            <p className="text-base font-semibold">Sales Call List</p>
+            <p className="text-xl font-semibold">Sales Call List</p>
             {sector.contacts.map((c, i) => (
               <div key={i} className="border rounded-md p-4 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-base">{c.org}</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">{c.country} · {c.division}</p>
+                    <p className="font-semibold text-xl">{c.org}</p>
+                    <p className="text-lg text-muted-foreground mt-0.5">{c.country} · {c.division}</p>
                   </div>
                   <Badge variant="outline" className="shrink-0">{c.country}</Badge>
                 </div>
                 <div className="flex flex-wrap gap-x-5 gap-y-2">
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-lg text-muted-foreground">
                     <Users className="h-4 w-4 shrink-0" />
                     <span>{c.contact}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-lg text-muted-foreground">
                     <Mail className="h-4 w-4 shrink-0" />
                     <span>{c.email}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-lg text-muted-foreground">
                     <Globe className="h-4 w-4 shrink-0" />
                     <span>{c.web}</span>
                   </div>
                 </div>
                 <div className="bg-muted rounded px-3 py-2">
-                  <p className="text-sm text-muted-foreground leading-relaxed">{c.notes}</p>
+                  <p className="text-lg text-muted-foreground leading-relaxed">{c.notes}</p>
                 </div>
               </div>
             ))}
@@ -714,8 +714,8 @@ export default function AuthSalesPlanPage() {
             <Badge variant="default">Confidential</Badge>
             <Badge variant="outline">Enterprise Sales</Badge>
           </div>
-          <h1 className="text-4xl font-bold">Metti Art Sales and Finance Plan</h1>
-          <p className="text-lg text-muted-foreground mt-3 max-w-2xl leading-relaxed">
+          <h1 className="text-6xl font-bold">Metti Art Sales and Finance Plan</h1>
+          <p className="text-2xl text-muted-foreground mt-3 max-w-2xl leading-relaxed">
             Strategic roadmap for raising investment to advance Metti Art's authentication technology, then licensing that technology to enterprise partners across government customs, insurance, and financial/auction institutions.
           </p>
         </div>
@@ -731,8 +731,8 @@ export default function AuthSalesPlanPage() {
             <Card key={stat.label}>
               <CardContent className="pt-5 pb-5">
                 <stat.icon className="h-5 w-5 text-muted-foreground mb-3" />
-                <p className="text-3xl font-bold">{stat.value}</p>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+                <p className="text-5xl font-bold">{stat.value}</p>
+                <p className="text-lg text-muted-foreground mt-1">{stat.label}</p>
               </CardContent>
             </Card>
           ))}
@@ -746,29 +746,29 @@ export default function AuthSalesPlanPage() {
                 <Star className="h-6 w-6 text-foreground" />
               </div>
               <div>
-                <CardTitle className="text-xl">Equity Offering for Strategic Partners</CardTitle>
-                <p className="text-base text-muted-foreground mt-0.5">Public stock as a tool to accelerate enterprise adoption</p>
+                <CardTitle className="text-3xl">Equity Offering for Strategic Partners</CardTitle>
+                <p className="text-xl text-muted-foreground mt-0.5">Public stock as a tool to accelerate enterprise adoption</p>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
-            <p className="text-base text-muted-foreground leading-relaxed">{STOCK_OFFERING.summary}</p>
+            <p className="text-xl text-muted-foreground leading-relaxed">{STOCK_OFFERING.summary}</p>
 
             <div className="grid sm:grid-cols-2 gap-4">
               {STOCK_OFFERING.points.map((p) => (
                 <div key={p.title} className="bg-muted rounded-md p-5">
-                  <p className="text-lg font-semibold mb-2">{p.title}</p>
-                  <p className="text-base text-muted-foreground leading-relaxed">{p.desc}</p>
+                  <p className="text-2xl font-semibold mb-2">{p.title}</p>
+                  <p className="text-xl text-muted-foreground leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
 
             <div>
-              <p className="text-base font-semibold mb-4">Use of Raised Funds</p>
+              <p className="text-xl font-semibold mb-4">Use of Raised Funds</p>
               <div className="space-y-3">
                 {STOCK_OFFERING.use_of_funds.map((f) => (
                   <div key={f.item}>
-                    <div className="flex justify-between text-base mb-1.5">
+                    <div className="flex justify-between text-xl mb-1.5">
                       <span className="text-muted-foreground">{f.item}</span>
                       <span className="font-semibold">{f.pct}%</span>
                     </div>
@@ -793,13 +793,13 @@ export default function AuthSalesPlanPage() {
                 <TrendingUp className="h-6 w-6 text-foreground" />
               </div>
               <div>
-                <CardTitle className="text-xl">The Core Proposition: Invest, Then License</CardTitle>
-                <p className="text-base text-muted-foreground mt-0.5">How we turn enterprise partners into long-term stakeholders</p>
+                <CardTitle className="text-3xl">The Core Proposition: Invest, Then License</CardTitle>
+                <p className="text-xl text-muted-foreground mt-0.5">How we turn enterprise partners into long-term stakeholders</p>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
-            <p className="text-base text-muted-foreground leading-relaxed">
+            <p className="text-xl text-muted-foreground leading-relaxed">
               Metti Art's authentication technology is already operational — but the most powerful version of it requires significant further investment in AI model training, brand coverage expansion, and regulatory certification. We bring that opportunity directly to the enterprises who will benefit most from it: we ask them to fund the development, and in return we give them the right to use it.
             </p>
 
@@ -809,9 +809,9 @@ export default function AuthSalesPlanPage() {
                   <div className="p-2 rounded-md bg-muted">
                     <DollarSign className="h-5 w-5 text-foreground" />
                   </div>
-                  <p className="text-lg font-semibold">Step 1 — The Ask</p>
+                  <p className="text-2xl font-semibold">Step 1 — The Ask</p>
                 </div>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-xl text-muted-foreground leading-relaxed">
                   We approach enterprise partners — customs agencies, insurers, auction houses, and private banks — with a targeted investment proposal. Each partner funds the development of specific capabilities they need: new brand categories, new language models, new API integrations, or regulatory compliance certifications for their market.
                 </p>
                 <ul className="space-y-2">
@@ -821,7 +821,7 @@ export default function AuthSalesPlanPage() {
                     "Partners co-own the roadmap — their operational priorities shape what gets built",
                     "Government partners may qualify for grant-backed co-investment programmes",
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                    <li key={i} className="flex items-start gap-2 text-xl text-muted-foreground">
                       <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
                       {item}
                     </li>
@@ -834,9 +834,9 @@ export default function AuthSalesPlanPage() {
                   <div className="p-2 rounded-md bg-muted">
                     <Shield className="h-5 w-5 text-foreground" />
                   </div>
-                  <p className="text-lg font-semibold">Step 2 — The Return</p>
+                  <p className="text-2xl font-semibold">Step 2 — The Return</p>
                 </div>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-xl text-muted-foreground leading-relaxed">
                   In exchange for their investment, partners receive a commercial licensing agreement giving them the right to deploy Metti Art's authentication technology within their operations — at a preferential rate that reflects their role in building it.
                 </p>
                 <ul className="space-y-2">
@@ -846,7 +846,7 @@ export default function AuthSalesPlanPage() {
                     "Early access to every new capability funded by the programme, before public release",
                     "Anchor partners receive a perpetual license to the specific models they funded",
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                    <li key={i} className="flex items-start gap-2 text-xl text-muted-foreground">
                       <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
                       {item}
                     </li>
@@ -856,8 +856,8 @@ export default function AuthSalesPlanPage() {
             </div>
 
             <div className="bg-muted rounded-md p-5">
-              <p className="text-base font-semibold mb-2">Why This Model Works for Both Sides</p>
-              <p className="text-base text-muted-foreground leading-relaxed">
+              <p className="text-xl font-semibold mb-2">Why This Model Works for Both Sides</p>
+              <p className="text-xl text-muted-foreground leading-relaxed">
                 Enterprise partners are not passive investors — they are buying a technology that solves a real operational problem. By funding its development, they guarantee that the technology is built to their exact requirements, certified for their regulatory environment, and available to them first. For Metti Art, this model provides the capital to build without diluting equity to venture capitalists who add no operational value. Every pound raised goes directly into building a better product for the partners who are also the customers.
               </p>
             </div>
@@ -869,9 +869,9 @@ export default function AuthSalesPlanPage() {
                 { tier: "Anchor Partner", amount: "$1M – $2M+", license: "Perpetual license, unlimited", white_label: true },
               ].map((t) => (
                 <div key={t.tier} className="bg-muted rounded-md p-4 space-y-2">
-                  <p className="text-base font-semibold">{t.tier}</p>
-                  <p className="text-lg font-bold">{t.amount}</p>
-                  <p className="text-sm text-muted-foreground">{t.license}</p>
+                  <p className="text-xl font-semibold">{t.tier}</p>
+                  <p className="text-2xl font-bold">{t.amount}</p>
+                  <p className="text-lg text-muted-foreground">{t.license}</p>
                   {t.white_label && (
                     <Badge variant="outline">White-label included</Badge>
                   )}
@@ -883,8 +883,8 @@ export default function AuthSalesPlanPage() {
 
         {/* Sector Plans */}
         <div>
-          <h2 className="text-2xl font-bold mb-2">Target Verticals</h2>
-          <p className="text-base text-muted-foreground mb-6">
+          <h2 className="text-4xl font-bold mb-2">Target Verticals</h2>
+          <p className="text-xl text-muted-foreground mb-6">
             Expand each vertical to reveal the full sales call list with contacts, divisions, and outreach notes.
           </p>
           <div className="space-y-6">
@@ -901,7 +901,7 @@ export default function AuthSalesPlanPage() {
               <div className="p-3 rounded-md bg-muted">
                 <Clock className="h-6 w-6 text-foreground" />
               </div>
-              <CardTitle className="text-xl">Recommended Sales Execution Timeline</CardTitle>
+              <CardTitle className="text-3xl">Recommended Sales Execution Timeline</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
@@ -941,11 +941,11 @@ export default function AuthSalesPlanPage() {
                 <div key={phase.phase} className="border rounded-md p-5">
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <Badge variant="outline">{phase.phase}</Badge>
-                    <span className="font-semibold text-base">{phase.label}</span>
+                    <span className="font-semibold text-xl">{phase.label}</span>
                   </div>
                   <ul className="space-y-2">
                     {phase.steps.map((step, i) => (
-                      <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                      <li key={i} className="flex items-start gap-2 text-xl text-muted-foreground">
                         <span className="text-foreground font-semibold shrink-0">{i + 1}.</span>
                         {step}
                       </li>
