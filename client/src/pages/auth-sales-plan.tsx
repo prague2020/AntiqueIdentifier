@@ -565,7 +565,7 @@ const SECTORS = [
 
 const STOCK_OFFERING = {
   headline: "Funding Growth Through Public Equity",
-  summary: "Collector AI is raising growth capital by offering equity to strategic enterprise partners. Institutional buyers who integrate the platform receive preferential access to an early-stage public offering — aligning their financial interest with the platform's success and accelerating adoption across their networks.",
+  summary: "Metti Art is raising growth capital by offering equity to strategic enterprise partners. Institutional buyers who integrate the platform receive preferential access to an early-stage public offering — aligning their financial interest with the platform's success and accelerating adoption across their networks.",
   points: [
     {
       title: "Strategic Alignment",
@@ -707,7 +707,7 @@ export default function AuthSalesPlanPage() {
         <div>
           <img
             src={logoImage}
-            alt="Collector AI / Metti Art"
+            alt="Metti Art"
             className="h-14 w-auto mb-6 dark:invert"
           />
           <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -716,7 +716,7 @@ export default function AuthSalesPlanPage() {
           </div>
           <h1 className="text-4xl font-bold">Metti Art Sales and Finance Plan</h1>
           <p className="text-lg text-muted-foreground mt-3 max-w-2xl leading-relaxed">
-            Strategic roadmap for raising investment to advance Collector AI's authentication technology, then licensing that technology to enterprise partners across government customs, insurance, and financial/auction institutions.
+            Strategic roadmap for raising investment to advance Metti Art's authentication technology, then licensing that technology to enterprise partners across government customs, insurance, and financial/auction institutions.
           </p>
         </div>
 
@@ -800,7 +800,7 @@ export default function AuthSalesPlanPage() {
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-base text-muted-foreground leading-relaxed">
-              Collector AI's authentication technology is already operational — but the most powerful version of it requires significant further investment in AI model training, brand coverage expansion, and regulatory certification. We bring that opportunity directly to the enterprises who will benefit most from it: we ask them to fund the development, and in return we give them the right to use it.
+              Metti Art's authentication technology is already operational — but the most powerful version of it requires significant further investment in AI model training, brand coverage expansion, and regulatory certification. We bring that opportunity directly to the enterprises who will benefit most from it: we ask them to fund the development, and in return we give them the right to use it.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-6">
@@ -837,7 +837,7 @@ export default function AuthSalesPlanPage() {
                   <p className="text-lg font-semibold">Step 2 — The Return</p>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  In exchange for their investment, partners receive a commercial licensing agreement giving them the right to deploy Collector AI's authentication technology within their operations — at a preferential rate that reflects their role in building it.
+                  In exchange for their investment, partners receive a commercial licensing agreement giving them the right to deploy Metti Art's authentication technology within their operations — at a preferential rate that reflects their role in building it.
                 </p>
                 <ul className="space-y-2">
                   {[
