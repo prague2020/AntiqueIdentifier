@@ -2,19 +2,19 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/use-auth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { 
   Package, 
   User, 
   LogOut,
   LayoutDashboard,
-  Camera,
   MessageSquare,
   Shield,
   CreditCard,
   Heart,
   Bell,
-  Menu
+  Menu,
+  Trash2
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -30,17 +30,43 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useState } from "react";
 import logoImage from "@assets/METTI-ART-01.png";
 import { LanguageSelector } from "@/components/language-selector";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export function AppHeader() {
   const { user, logoutMutation } = useAuth();
   const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const { toast } = useToast();
   const isAuthenticated = !!user;
   const isNativeApp = !!(window as any).Capacitor?.isNative;
   const logoHref = isNativeApp ? "/identify" : "/";
+
+  const deleteAccountMutation = useMutation({
+    mutationFn: () => apiRequest('DELETE', '/api/user'),
+    onSuccess: () => {
+      toast({ title: 'Account deleted', description: 'Your account and all data have been permanently deleted.' });
+      setLocation('/');
+      window.location.reload();
+    },
+    onError: () => {
+      toast({ title: 'Error', description: 'Failed to delete account. Please try again.', variant: 'destructive' });
+    },
+  });
 
   const { data: unreadMessagesCount = 0 } = useQuery<number>({
     queryKey: ['/api/messages/unread-count'],
@@ -75,6 +101,7 @@ export function AppHeader() {
   };
 
   return (
+    <>
     <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         {/* Logo - Always Visible */}
@@ -198,6 +225,15 @@ export function AppHeader() {
                   <DropdownMenuItem onClick={handleLogout} data-testid="menu-logout">
                     <LogOut className="h-4 w-4 mr-2" />
                     Log Out
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => setDeleteDialogOpen(true)}
+                    className="text-destructive focus:text-destructive"
+                    data-testid="menu-delete-account"
+                  >
+                    <Trash2 className="h-4 w-4 mr-2" />
+                    Delete Account
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -331,6 +367,15 @@ export function AppHeader() {
                       <LogOut className="h-4 w-4 mr-2" />
                       Log Out
                     </Button>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-destructive hover:text-destructive"
+                      onClick={() => { closeMobileMenu(); setDeleteDialogOpen(true); }}
+                      data-testid="mobile-menu-delete-account"
+                    >
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Delete Account
+                    </Button>
                   </div>
                 </>
               ) : (
@@ -351,5 +396,28 @@ export function AppHeader() {
         </Sheet>
       </div>
     </header>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Account</AlertDialogTitle>
+          <AlertDialogDescription>
+            This will permanently delete your account, inventory, listings, messages, and all associated data. This action cannot be undone.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel data-testid="dialog-cancel-delete">Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            className="bg-destructive text-destructive-foreground"
+            onClick={() => deleteAccountMutation.mutate()}
+            disabled={deleteAccountMutation.isPending}
+            data-testid="dialog-confirm-delete"
+          >
+            {deleteAccountMutation.isPending ? 'Deleting...' : 'Delete Account'}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

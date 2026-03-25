@@ -1,0 +1,138 @@
+iOS Submission
+Resubmit to App Review
+Unresolved Issues
+
+Your app version was rejected and no other items submitted can be accepted or approved. You can make edits to your app version below.
+
+Items Submitted (1)
+You can review and make edits to your items below, or communicate with Apple. Accepted items won't be available for release until all items with issues are resubmitted and accepted. You can also remove those items and resubmit them later.
+Item
+Type
+Review Status
+Action
+iOS App 1.0
+
+1.0 (79)
+
+App Version
+Rejected
+2.1.0 Performance: App Completeness
+
+2.3.8 Performance: Accurate Metadata
+
+5.1.1 Legal: Privacy - Data Collection and Storage
+
+See More
+Edit
+
+Messages (1)
+
+AppleYesterday 10:25 AM
+Hello, 
+
+Thank you for submitting the new app, Metti Art, for review. We noticed some issues that require your attention. Please see below for additional information.
+
+If you have any questions, we are here to help. Reply to this message in App Store Connect and let us know.
+
+Review Environment
+Submission ID: d3cb4f20-b88b-4902-b0d4-6319c91065c2
+Review date: March 23, 2026
+Review Device: iPad Air (5th generation)
+Version reviewed: 1.0
+
+Guideline 2.3.8 - Performance - Accurate Metadata
+
+Issue Description
+
+The app or its metadata does not appear to include final content. Specifically, the app icons appear to be placeholder icons.
+
+Next Steps
+
+To resolve this issue, please ensure all the app icons are finalized and similar enough to each other to avoid creating confusion. When users search for the app on their devices, they should be able to recognize it.
+
+Resources
+
+- Learn more about adding icons.
+- Learn more about accurate metadata requirements in guideline 2.3.8.
+Guideline 2.1(b) - Information Needed
+
+We have started our review, but we need additional information to continue. Specifically, it appears the app may access or include paid digital content or services, and we want to understand your business model before completing our review. 
+
+Next Steps
+
+Please review the following questions and provide as much detailed information about your business model as you can.
+
+1. Does your app access any paid content or services? This includes content and services paid outside of the app.
+2. What are the paid content or services?
+3. Do individual customers pay for the content or services?
+4. If no, does a company or organization pay for the content or services?
+5. Where do they pay, and what's the payment method?
+6. If users create an account to use your app, are there fees involved?
+7. How do users obtain an account?
+8. Who is the target audience of this app?
+9. Apart from selling to companies, is the service sold to a single user, consumer, or family?
+Guideline 5.1.1(v) - Data Collection and Storage
+
+Issue Description
+
+The app supports account creation but does not include an option to initiate account deletion. Apps that support account creation must also offer account deletion to give users more control of the data they've shared while using an app.
+
+Follow these requirements when updating an app to support account deletion:
+
+- Only offering to temporarily deactivate or disable an account is insufficient.
+- If users need to visit a website to finish deleting their account, include a link directly to the website page where they can complete the process.
+- Apps may include confirmation steps to prevent users from accidentally deleting their account. However, only apps in highly-regulated industries may require users to use customer service resources, such as making a phone call or sending an email, to complete account deletion.
+
+Next Steps
+
+Update the app to support account deletion. Once account deletion has been added, or if it is already in place, reply to this message with a screen recording captured on a physical device that demonstrates:
+
+- Creating a new account or signing in with the demo account
+- Navigating to the account deletion option
+- The complete account deletion flow from initiation to confirmation
+
+Include the recording in the Notes field of the App Review Information section in App Store Connect for future submissions.
+
+If the app is unable to offer account deletion or needs to provide additional customer service flows to facilitate and confirm account deletion, either because the app operates in a highly-regulated industry or for some other reason, reply to App Review in App Store Connect and provide additional information or documentation. For questions regarding legal obligations, check with legal counsel.
+
+Resources
+
+Review frequently asked questions and learn more about the account deletion requirements.
+Guideline 2.3.8 - Performance - Accurate Metadata
+Issue Description
+
+The app name displayed on app marketplaces and the app name displayed on the device do not sufficiently match, which makes it difficult for users to find apps they have downloaded. These names do not need to match exactly, but they need to be similar to avoid confusion.
+
+Marketplace app name: Metti Art
+
+Name displayed on the device: Collector AI
+
+Next Steps
+
+Change one or both names so they are more similar and the user can easily locate the app they downloaded. Do not change the Bundle Identifier, which is used to uniquely identify the app. 
+
+Resources
+
+- Learn how to view and edit app information.
+- Learn how to manage an app's information property list.
+Support
+- Reply to this message in your preferred language if you need assistance. If you need additional support, use the Contact Us module.
+- Consult with fellow developers and Apple engineers on the Apple Developer Forums.
+- Provide feedback on this message and your review experience by completing a short survey.
+
+We look forward to reviewing your resubmission.
+
+Best regards,
+
+App Review
+Reply to App Review
+
+Date Submitted
+Mar 18, 2026 at 6:31 PM
+Submission ID
+d3cb4f20-b88b-4902-b0d4-6319c91065c2
+Submitted By
+Matthew Smith
+Last Updated By
+Apple
+Cancel Submission

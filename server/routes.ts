@@ -5588,6 +5588,21 @@ ${html}
     }
   });
 
+  // DELETE /api/user — permanently deletes the authenticated user's account and all data
+  app.delete('/api/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.id || req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+      await storage.deleteUser(userId);
+      req.logout?.(() => {});
+      req.session?.destroy?.(() => {});
+      res.json({ message: 'Account deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting user account:', error);
+      res.status(500).json({ message: 'Failed to delete account' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

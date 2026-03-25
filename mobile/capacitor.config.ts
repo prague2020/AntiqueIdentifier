@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mettiart.app',
-  appName: 'Collector AI',
+  appName: 'Metti Art',
   webDir: 'www',
   server: {
     url: 'https://mettiart.live/identify',

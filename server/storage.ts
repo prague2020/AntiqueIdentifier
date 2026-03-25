@@ -217,6 +217,9 @@ export interface IStorage {
   recordListingView(data: InsertListingView): Promise<void>;
   getListingViewCount(listingId: number): Promise<number>;
   getListingUniqueViewCount(listingId: number): Promise<number>;
+
+  // Account deletion
+  deleteUser(userId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1491,6 +1494,22 @@ export class DatabaseStorage implements IStorage {
       .from(listingViews)
       .where(eq(listingViews.listingId, listingId));
     return result?.count || 0;
+  }
+
+  async deleteUser(userId: string): Promise<void> {
+    await db.delete(notifications).where(eq(notifications.userId, userId));
+    await db.delete(watchlist).where(eq(watchlist.userId, userId));
+    await db.delete(savedSearches).where(eq(savedSearches.userId, userId));
+    await db.delete(listingViews).where(eq(listingViews.userId, userId));
+    await db.delete(reviews).where(eq(reviews.reviewerId, userId));
+    await db.delete(offers).where(or(eq(offers.buyerId, userId), eq(offers.sellerId, userId)));
+    await db.delete(bids).where(eq(bids.userId, userId));
+    await db.delete(messages).where(or(eq(messages.senderId, userId), eq(messages.receiverId, userId)));
+    await db.delete(transactions).where(or(eq(transactions.buyerId, userId), eq(transactions.sellerId, userId)));
+    await db.delete(userInventory).where(eq(userInventory.userId, userId));
+    await db.delete(listings).where(eq(listings.userId, userId));
+    await db.delete(searchHistory).where(eq(searchHistory.userId, userId));
+    await db.delete(users).where(eq(users.id, userId));
   }
 }
 
