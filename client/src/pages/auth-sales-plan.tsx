@@ -715,9 +715,9 @@ export default function AuthSalesPlanPage() {
             <Badge variant="default">Confidential</Badge>
             <Badge variant="outline">Enterprise Sales</Badge>
           </div>
-          <h1 className="text-4xl font-bold">Authentication Sales Plan</h1>
+          <h1 className="text-4xl font-bold">Metti Art Sales and Finance Plan</h1>
           <p className="text-lg text-muted-foreground mt-3 max-w-2xl leading-relaxed">
-            Strategic roadmap for monetising Collector AI's anti-counterfeiting technology across three high-value enterprise verticals — government customs, insurance, and financial/auction institutions.
+            Strategic roadmap for raising investment to advance Collector AI's authentication technology, then licensing that technology to enterprise partners across government customs, insurance, and financial/auction institutions.
           </p>
         </div>
 
@@ -782,6 +782,102 @@ export default function AuthSalesPlanPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Investment → Licensing Model */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-md bg-muted">
+                <TrendingUp className="h-6 w-6 text-foreground" />
+              </div>
+              <div>
+                <CardTitle className="text-xl">The Core Proposition: Invest, Then License</CardTitle>
+                <p className="text-base text-muted-foreground mt-0.5">How we turn enterprise partners into long-term stakeholders</p>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Collector AI's authentication technology is already operational — but the most powerful version of it requires significant further investment in AI model training, brand coverage expansion, and regulatory certification. We bring that opportunity directly to the enterprises who will benefit most from it: we ask them to fund the development, and in return we give them the right to use it.
+            </p>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div className="border rounded-md p-5 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-md bg-muted">
+                    <DollarSign className="h-5 w-5 text-foreground" />
+                  </div>
+                  <p className="text-lg font-semibold">Step 1 — The Ask</p>
+                </div>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  We approach enterprise partners — customs agencies, insurers, auction houses, and private banks — with a targeted investment proposal. Each partner funds the development of specific capabilities they need: new brand categories, new language models, new API integrations, or regulatory compliance certifications for their market.
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    "Minimum investment from $250K (pilot partner) to $2M+ (anchor partner)",
+                    "Investment can be structured as equity, a development grant, or a forgivable advance against licensing fees",
+                    "Partners co-own the roadmap — their operational priorities shape what gets built",
+                    "Government partners may qualify for grant-backed co-investment programmes",
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                      <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border rounded-md p-5 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-md bg-muted">
+                    <Shield className="h-5 w-5 text-foreground" />
+                  </div>
+                  <p className="text-lg font-semibold">Step 2 — The Return</p>
+                </div>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  In exchange for their investment, partners receive a commercial licensing agreement giving them the right to deploy Collector AI's authentication technology within their operations — at a preferential rate that reflects their role in building it.
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    "Multi-year licensing rights at a fixed annual fee — no per-authentication surcharges during the license term",
+                    "White-label deployment option: the technology appears inside their own apps and workflows",
+                    "Early access to every new capability funded by the programme, before public release",
+                    "Anchor partners receive a perpetual license to the specific models they funded",
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                      <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="bg-muted rounded-md p-5">
+              <p className="text-base font-semibold mb-2">Why This Model Works for Both Sides</p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Enterprise partners are not passive investors — they are buying a technology that solves a real operational problem. By funding its development, they guarantee that the technology is built to their exact requirements, certified for their regulatory environment, and available to them first. For Metti Art, this model provides the capital to build without diluting equity to venture capitalists who add no operational value. Every pound raised goes directly into building a better product for the partners who are also the customers.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-4">
+              {[
+                { tier: "Pilot Partner", amount: "$250K – $500K", license: "3-year license, 1 use case", white_label: false },
+                { tier: "Growth Partner", amount: "$500K – $1M", license: "5-year license, 3 use cases", white_label: true },
+                { tier: "Anchor Partner", amount: "$1M – $2M+", license: "Perpetual license, unlimited", white_label: true },
+              ].map((t) => (
+                <div key={t.tier} className="bg-muted rounded-md p-4 space-y-2">
+                  <p className="text-base font-semibold">{t.tier}</p>
+                  <p className="text-lg font-bold">{t.amount}</p>
+                  <p className="text-sm text-muted-foreground">{t.license}</p>
+                  {t.white_label && (
+                    <Badge variant="outline">White-label included</Badge>
+                  )}
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>
