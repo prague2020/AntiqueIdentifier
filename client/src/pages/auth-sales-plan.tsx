@@ -1,4 +1,3 @@
-import { AppHeader } from "@/components/app-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,7 +5,6 @@ import {
   Building2,
   Shield,
   Landmark,
-  Phone,
   Mail,
   Globe,
   TrendingUp,
@@ -334,49 +332,49 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
       <CardHeader className="pb-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-md bg-muted">
-              <Icon className="h-5 w-5 text-foreground" />
+            <div className="p-3 rounded-md bg-muted">
+              <Icon className="h-6 w-6 text-foreground" />
             </div>
             <div>
-              <CardTitle className="text-lg">{sector.label}</CardTitle>
-              <p className="text-sm text-muted-foreground mt-0.5">{sector.tagline}</p>
+              <CardTitle className="text-xl">{sector.label}</CardTitle>
+              <p className="text-base text-muted-foreground mt-0.5">{sector.tagline}</p>
             </div>
           </div>
           <Badge variant={sector.priorityColor as any}>{sector.priority}</Badge>
         </div>
 
-        <div className="flex flex-wrap gap-4 mt-3">
-          <div className="flex items-center gap-1.5 text-sm">
+        <div className="flex flex-wrap gap-5 mt-3">
+          <div className="flex items-center gap-2 text-base">
             <DollarSign className="h-4 w-4 text-muted-foreground" />
             <span className="text-muted-foreground">Contract size:</span>
-            <span className="font-medium">{sector.contractSize}</span>
+            <span className="font-semibold">{sector.contractSize}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-sm">
+          <div className="flex items-center gap-2 text-base">
             <Clock className="h-4 w-4 text-muted-foreground" />
             <span className="text-muted-foreground">Sales cycle:</span>
-            <span className="font-medium">{sector.salesCycle}</span>
+            <span className="font-semibold">{sector.salesCycle}</span>
           </div>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
-        <p className="text-sm text-muted-foreground leading-relaxed">{sector.pitch}</p>
+      <CardContent className="space-y-5">
+        <p className="text-base text-muted-foreground leading-relaxed">{sector.pitch}</p>
 
         <div>
-          <p className="text-sm font-semibold mb-2">Key Value Propositions</p>
-          <ul className="space-y-1">
+          <p className="text-base font-semibold mb-3">Key Value Propositions</p>
+          <ul className="space-y-2">
             {sector.valueProps.map((vp, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <Zap className="h-3.5 w-3.5 mt-0.5 shrink-0 text-foreground" />
+              <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                <Zap className="h-4 w-4 mt-0.5 shrink-0 text-foreground" />
                 {vp}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="bg-muted rounded-md p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">Sales Approach</p>
-          <p className="text-sm text-muted-foreground leading-relaxed">{sector.approach}</p>
+        <div className="bg-muted rounded-md p-4">
+          <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Sales Approach</p>
+          <p className="text-base text-muted-foreground leading-relaxed">{sector.approach}</p>
         </div>
 
         <Button
@@ -393,33 +391,33 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
         </Button>
 
         {expanded && (
-          <div className="space-y-3 pt-1">
-            <p className="text-sm font-semibold">Sales Call List</p>
+          <div className="space-y-4 pt-1">
+            <p className="text-base font-semibold">Sales Call List</p>
             {sector.contacts.map((c, i) => (
-              <div key={i} className="border rounded-md p-3 space-y-2">
+              <div key={i} className="border rounded-md p-4 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-sm">{c.org}</p>
-                    <p className="text-xs text-muted-foreground">{c.country} · {c.division}</p>
+                    <p className="font-semibold text-base">{c.org}</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">{c.country} · {c.division}</p>
                   </div>
-                  <Badge variant="outline" className="text-xs shrink-0">{c.country}</Badge>
+                  <Badge variant="outline" className="shrink-0">{c.country}</Badge>
                 </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Users className="h-3 w-3" />
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Users className="h-4 w-4 shrink-0" />
                     <span>{c.contact}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Mail className="h-3 w-3" />
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Mail className="h-4 w-4 shrink-0" />
                     <span>{c.email}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Globe className="h-3 w-3" />
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Globe className="h-4 w-4 shrink-0" />
                     <span>{c.web}</span>
                   </div>
                 </div>
-                <div className="bg-muted rounded px-2 py-1.5">
-                  <p className="text-xs text-muted-foreground leading-relaxed">{c.notes}</p>
+                <div className="bg-muted rounded px-3 py-2">
+                  <p className="text-sm text-muted-foreground leading-relaxed">{c.notes}</p>
                 </div>
               </div>
             ))}
@@ -433,8 +431,6 @@ function SectorCard({ sector }: { sector: typeof SECTORS[0] }) {
 export default function AuthSalesPlanPage() {
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader />
-
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
 
         {/* Header */}
@@ -443,8 +439,8 @@ export default function AuthSalesPlanPage() {
             <Badge variant="default">Confidential</Badge>
             <Badge variant="outline">Enterprise Sales</Badge>
           </div>
-          <h1 className="text-3xl font-bold">Authentication Sales Plan</h1>
-          <p className="text-muted-foreground mt-2 max-w-2xl">
+          <h1 className="text-4xl font-bold">Authentication Sales Plan</h1>
+          <p className="text-lg text-muted-foreground mt-3 max-w-2xl leading-relaxed">
             Strategic roadmap for monetising Collector AI's anti-counterfeiting technology across three high-value enterprise verticals — government customs, insurance, and financial/auction institutions.
           </p>
         </div>
@@ -458,10 +454,10 @@ export default function AuthSalesPlanPage() {
             { label: "Est. Year-1 Revenue Potential", value: "$2–8M", icon: DollarSign },
           ].map((stat) => (
             <Card key={stat.label}>
-              <CardContent className="pt-4 pb-4">
-                <stat.icon className="h-4 w-4 text-muted-foreground mb-2" />
-                <p className="text-2xl font-bold">{stat.value}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{stat.label}</p>
+              <CardContent className="pt-5 pb-5">
+                <stat.icon className="h-5 w-5 text-muted-foreground mb-3" />
+                <p className="text-3xl font-bold">{stat.value}</p>
+                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
               </CardContent>
             </Card>
           ))}
@@ -471,37 +467,37 @@ export default function AuthSalesPlanPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-md bg-muted">
-                <Star className="h-5 w-5 text-foreground" />
+              <div className="p-3 rounded-md bg-muted">
+                <Star className="h-6 w-6 text-foreground" />
               </div>
               <div>
-                <CardTitle>Equity Offering for Strategic Partners</CardTitle>
-                <p className="text-sm text-muted-foreground mt-0.5">Public stock as a tool to accelerate enterprise adoption</p>
+                <CardTitle className="text-xl">Equity Offering for Strategic Partners</CardTitle>
+                <p className="text-base text-muted-foreground mt-0.5">Public stock as a tool to accelerate enterprise adoption</p>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-5">
-            <p className="text-sm text-muted-foreground leading-relaxed">{STOCK_OFFERING.summary}</p>
+          <CardContent className="space-y-6">
+            <p className="text-base text-muted-foreground leading-relaxed">{STOCK_OFFERING.summary}</p>
 
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-4">
               {STOCK_OFFERING.points.map((p) => (
-                <div key={p.title} className="bg-muted rounded-md p-3">
-                  <p className="text-sm font-semibold">{p.title}</p>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{p.desc}</p>
+                <div key={p.title} className="bg-muted rounded-md p-4">
+                  <p className="text-base font-semibold">{p.title}</p>
+                  <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
 
             <div>
-              <p className="text-sm font-semibold mb-3">Use of Raised Funds</p>
-              <div className="space-y-2">
+              <p className="text-base font-semibold mb-4">Use of Raised Funds</p>
+              <div className="space-y-3">
                 {STOCK_OFFERING.use_of_funds.map((f) => (
                   <div key={f.item}>
-                    <div className="flex justify-between text-sm mb-1">
+                    <div className="flex justify-between text-base mb-1.5">
                       <span className="text-muted-foreground">{f.item}</span>
-                      <span className="font-medium">{f.pct}%</span>
+                      <span className="font-semibold">{f.pct}%</span>
                     </div>
-                    <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                    <div className="h-2 bg-muted rounded-full overflow-hidden">
                       <div
                         className="h-full bg-foreground rounded-full"
                         style={{ width: `${f.pct}%` }}
@@ -516,11 +512,11 @@ export default function AuthSalesPlanPage() {
 
         {/* Sector Plans */}
         <div>
-          <h2 className="text-xl font-bold mb-1">Target Verticals</h2>
-          <p className="text-sm text-muted-foreground mb-5">
+          <h2 className="text-2xl font-bold mb-2">Target Verticals</h2>
+          <p className="text-base text-muted-foreground mb-6">
             Expand each vertical to reveal the full sales call list with contacts, divisions, and outreach notes.
           </p>
-          <div className="space-y-5">
+          <div className="space-y-6">
             {SECTORS.map((sector) => (
               <SectorCard key={sector.id} sector={sector} />
             ))}
@@ -531,10 +527,10 @@ export default function AuthSalesPlanPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-md bg-muted">
-                <Clock className="h-5 w-5 text-foreground" />
+              <div className="p-3 rounded-md bg-muted">
+                <Clock className="h-6 w-6 text-foreground" />
               </div>
-              <CardTitle>Recommended Sales Execution Timeline</CardTitle>
+              <CardTitle className="text-xl">Recommended Sales Execution Timeline</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
@@ -571,15 +567,15 @@ export default function AuthSalesPlanPage() {
                   ],
                 },
               ].map((phase) => (
-                <div key={phase.phase} className="border rounded-md p-4">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                <div key={phase.phase} className="border rounded-md p-5">
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
                     <Badge variant="outline">{phase.phase}</Badge>
-                    <span className="font-semibold text-sm">{phase.label}</span>
+                    <span className="font-semibold text-base">{phase.label}</span>
                   </div>
-                  <ul className="space-y-1">
+                  <ul className="space-y-2">
                     {phase.steps.map((step, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span className="text-foreground font-medium shrink-0">{i + 1}.</span>
+                      <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                        <span className="text-foreground font-semibold shrink-0">{i + 1}.</span>
                         {step}
                       </li>
                     ))}
@@ -591,9 +587,9 @@ export default function AuthSalesPlanPage() {
         </Card>
 
         {/* CTA */}
-        <div className="border rounded-md p-6 text-center space-y-3">
-          <p className="font-semibold">Ready to start outreach?</p>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto">
+        <div className="border rounded-md p-8 text-center space-y-4">
+          <p className="text-lg font-semibold">Ready to start outreach?</p>
+          <p className="text-base text-muted-foreground max-w-md mx-auto">
             Use the call lists above to prioritise your first 10 outreach conversations. Focus Phase 1 on auction houses and specialty insurers — fastest path to a signed pilot agreement.
           </p>
           <Button data-testid="button-download-plan">
