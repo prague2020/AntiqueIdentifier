@@ -1,3 +1,4 @@
+import logoImage from "@assets/METTI-ART-01.png";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -705,6 +706,11 @@ export default function AuthSalesPlanPage() {
 
         {/* Header */}
         <div>
+          <img
+            src={logoImage}
+            alt="Collector AI / Metti Art"
+            className="h-14 w-auto mb-6 dark:invert"
+          />
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <Badge variant="default">Confidential</Badge>
             <Badge variant="outline">Enterprise Sales</Badge>
@@ -751,9 +757,9 @@ export default function AuthSalesPlanPage() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               {STOCK_OFFERING.points.map((p) => (
-                <div key={p.title} className="bg-muted rounded-md p-4">
-                  <p className="text-base font-semibold">{p.title}</p>
-                  <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{p.desc}</p>
+                <div key={p.title} className="bg-muted rounded-md p-5">
+                  <p className="text-lg font-semibold mb-2">{p.title}</p>
+                  <p className="text-base text-muted-foreground leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
