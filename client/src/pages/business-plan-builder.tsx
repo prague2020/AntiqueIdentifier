@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,29 +9,102 @@ import {
   FileText, Building2, TrendingUp, Users, Target, BarChart3,
   Briefcase, Megaphone, Settings, DollarSign, PieChart,
   AlertTriangle, Loader2, ArrowRight, Edit3, Check, RefreshCw,
-  MessageSquare, ChevronDown, ChevronUp,
+  MessageSquare, ChevronDown, ChevronUp, CircleDot,
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // ── Section metadata ─────────────────────────────────────────────────────────
 
 const SECTIONS = [
-  { id: "executive_summary",    title: "Executive Summary",               icon: FileText      },
-  { id: "business_overview",    title: "Business Overview",               icon: Building2     },
-  { id: "market_analysis",      title: "Industry & Market Analysis",      icon: TrendingUp    },
-  { id: "target_market",        title: "Target Market",                   icon: Target        },
-  { id: "competitive_analysis", title: "Competitive Analysis",            icon: BarChart3     },
-  { id: "products_services",    title: "Products & Services",             icon: Briefcase     },
-  { id: "marketing_strategy",   title: "Marketing & Sales Strategy",      icon: Megaphone     },
-  { id: "operations",           title: "Operations Plan",                 icon: Settings      },
-  { id: "management_team",      title: "Management & Team",               icon: Users         },
-  { id: "financial_projections",title: "Financial Projections",           icon: DollarSign    },
-  { id: "funding",              title: "Funding Requirements",            icon: PieChart      },
-  { id: "risk_analysis",        title: "Risk Analysis & Mitigation",      icon: AlertTriangle },
+  {
+    id: "executive_summary",
+    title: "Executive Summary",
+    icon: FileText,
+    focus: "Summarize the entire business: who you are, what you do, the market opportunity, why you will win, and what you are asking for.",
+    research: "Synthesizing company overview…",
+  },
+  {
+    id: "business_overview",
+    title: "Business Overview",
+    icon: Building2,
+    focus: "Describe the company in full: founding story, mission, legal structure, stage, and core value proposition.",
+    research: "Describing the business model…",
+  },
+  {
+    id: "market_analysis",
+    title: "Industry & Market Analysis",
+    icon: TrendingUp,
+    focus: "Size the total addressable market, describe industry trends, growth drivers, and the regulatory environment.",
+    research: "Analyzing industry trends and market size…",
+  },
+  {
+    id: "target_market",
+    title: "Target Market",
+    icon: Target,
+    focus: "Define the ideal customer segments, their demographics, pain points, buying behaviour, and why they need this product now.",
+    research: "Profiling target customer segments…",
+  },
+  {
+    id: "competitive_analysis",
+    title: "Competitive Analysis",
+    icon: BarChart3,
+    focus: "Map the competitive landscape: key competitors, their weaknesses, and the company's defensible differentiation.",
+    research: "Mapping the competitive landscape…",
+  },
+  {
+    id: "products_services",
+    title: "Products & Services",
+    icon: Briefcase,
+    focus: "Detail the product or service offering, its features, technology, IP, and the roadmap for future development.",
+    research: "Articulating the product offering…",
+  },
+  {
+    id: "marketing_strategy",
+    title: "Marketing & Sales Strategy",
+    icon: Megaphone,
+    focus: "Describe go-to-market approach, sales channels, customer acquisition tactics, partnerships, and pricing strategy.",
+    research: "Structuring go-to-market strategy…",
+  },
+  {
+    id: "operations",
+    title: "Operations Plan",
+    icon: Settings,
+    focus: "Explain how the business operates day-to-day: supply chain, technology infrastructure, key processes, and scalability.",
+    research: "Modeling operational infrastructure…",
+  },
+  {
+    id: "management_team",
+    title: "Management & Team",
+    icon: Users,
+    focus: "Introduce key executives and advisors, their relevant experience, and how the team is uniquely positioned to execute.",
+    research: "Assessing leadership and team credentials…",
+  },
+  {
+    id: "financial_projections",
+    title: "Financial Projections",
+    icon: DollarSign,
+    focus: "Present 3-5 year revenue forecasts, key assumptions, unit economics, path to profitability, and key financial metrics.",
+    research: "Modelling financial projections…",
+  },
+  {
+    id: "funding",
+    title: "Funding Requirements",
+    icon: PieChart,
+    focus: "State the total raise, the use of proceeds broken down by category, expected runway, and key milestones it will achieve.",
+    research: "Structuring funding requirements…",
+  },
+  {
+    id: "risk_analysis",
+    title: "Risk Analysis & Mitigation",
+    icon: AlertTriangle,
+    focus: "Identify the top operational, market, regulatory, and financial risks, and explain mitigation strategies for each.",
+    research: "Identifying and mitigating key risks…",
+  },
 ];
 
 type DocType = "business_plan" | "prospectus";
 type Phase = "input" | "generating" | "plan";
+type SectionStatus = "pending" | "building" | "done" | "error";
 
 interface Config {
   docType: DocType;
@@ -39,6 +112,11 @@ interface Config {
   industry: string;
   keyIdeas: string;
   fundingTarget: string;
+}
+
+interface SectionState {
+  status: SectionStatus;
+  content: string;
 }
 
 interface FollowupQuestion {
@@ -59,10 +137,7 @@ function InputPhase({ onBuild }: { onBuild: (config: Config) => void }) {
     keyIdeas: "",
     fundingTarget: "",
   });
-
-  const canBuild =
-    config.companyName.trim() && config.industry.trim() && config.keyIdeas.trim();
-
+  const canBuild = config.companyName.trim() && config.industry.trim() && config.keyIdeas.trim();
   const set = (patch: Partial<Config>) => setConfig(c => ({ ...c, ...patch }));
 
   return (
@@ -70,19 +145,18 @@ function InputPhase({ onBuild }: { onBuild: (config: Config) => void }) {
       <div>
         <h1 className="text-4xl font-bold mb-3">Business Plan Builder</h1>
         <p className="text-xl text-muted-foreground leading-relaxed">
-          Enter your key ideas and the AI will build a complete, professional document
-          across all 12 sections instantly. You can then answer follow-up questions
-          or revise any section individually.
+          Enter your key ideas. The AI researches and writes all 12 sections
+          systematically — you watch it happen in real time. Afterwards, answer
+          targeted follow-up questions or revise any section individually.
         </p>
       </div>
 
       <Card>
         <CardContent className="pt-6 space-y-6">
-          {/* Doc type */}
           <div className="grid grid-cols-2 gap-3">
             {([
-              { value: "business_plan", label: "Business Plan",      desc: "For investors, lenders & internal use" },
-              { value: "prospectus",    label: "Public Prospectus",  desc: "For public offerings & token sales"    },
+              { value: "business_plan", label: "Business Plan",     desc: "For investors, lenders & internal use" },
+              { value: "prospectus",    label: "Public Prospectus", desc: "For public offerings & token sales"    },
             ] as const).map(opt => (
               <button
                 key={opt.value}
@@ -137,9 +211,8 @@ function InputPhase({ onBuild }: { onBuild: (config: Config) => void }) {
           <div className="space-y-2">
             <Label className="text-base font-semibold">Key Ideas *</Label>
             <p className="text-sm text-muted-foreground">
-              Describe your business, the problem you solve, your solution, any
-              traction, competitors, financials, and team. The more detail you
-              provide here, the stronger every section of the plan will be.
+              Describe your business: the problem, the solution, any traction,
+              competitors, financials, and team. More detail means stronger sections.
             </p>
             <Textarea
               placeholder={`Example:\n\nWe are building an AI-powered authentication platform for luxury goods — handbags, watches, and fine art. Our three-tier AI system achieves 94% accuracy identifying counterfeits. We have 500 beta users and 2 signed enterprise pilots with insurers. Competitors like Entrupy only cover 1-2 categories; we cover 50+. We are targeting customs agencies ($500K–$2M contracts), art insurers, and auction houses. Our proprietary dataset of 2M+ authenticated items is our moat. The founding team has 30 years combined in AI and luxury retail. We are raising $2M to hire 3 enterprise sales reps and expand brand coverage.`}
@@ -152,9 +225,9 @@ function InputPhase({ onBuild }: { onBuild: (config: Config) => void }) {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <p className="text-base text-muted-foreground">
-          Builds all 12 sections at once · 30–60 seconds
+          Builds 12 sections sequentially · watch each one complete
         </p>
         <Button
           size="lg"
@@ -172,27 +245,101 @@ function InputPhase({ onBuild }: { onBuild: (config: Config) => void }) {
 
 // ── Generating Phase ─────────────────────────────────────────────────────────
 
-function GeneratingPhase({ config }: { config: Config }) {
+function GeneratingPhase({
+  config,
+  sectionStates,
+  currentIndex,
+}: {
+  config: Config;
+  sectionStates: Record<string, SectionState>;
+  currentIndex: number;
+}) {
+  const doneCount = Object.values(sectionStates).filter(s => s.status === "done").length;
+  const pct = Math.round((doneCount / SECTIONS.length) * 100);
+
   return (
-    <div className="max-w-xl mx-auto text-center space-y-8 py-24">
-      <div className="flex justify-center">
-        <div className="p-6 rounded-full bg-muted">
-          <Loader2 className="h-10 w-10 animate-spin text-foreground" />
-        </div>
-      </div>
+    <div className="max-w-2xl mx-auto space-y-8">
+      {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold mb-2">Building your plan…</h2>
+        <h2 className="text-3xl font-bold mb-1">Building your plan…</h2>
         <p className="text-lg text-muted-foreground">
-          Writing all 12 sections for <strong>{config.companyName}</strong>.
-          This takes about 30–60 seconds.
+          Researching and writing each section for{" "}
+          <span className="font-semibold text-foreground">{config.companyName}</span>
         </p>
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
-        {SECTIONS.map(s => (
-          <Badge key={s.id} variant="outline" className="text-sm">
-            {s.title}
-          </Badge>
-        ))}
+
+      {/* Progress bar */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">
+            {doneCount} of {SECTIONS.length} sections complete
+          </span>
+          <span className="font-semibold tabular-nums">{pct}%</span>
+        </div>
+        <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden">
+          <div
+            className="h-full bg-foreground rounded-full transition-all duration-700 ease-out"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Section list */}
+      <div className="space-y-2">
+        {SECTIONS.map((section, idx) => {
+          const state = sectionStates[section.id];
+          const status = state?.status ?? "pending";
+          const Icon = section.icon;
+
+          return (
+            <div
+              key={section.id}
+              className={`flex items-start gap-4 rounded-md p-3 transition-colors ${
+                status === "building" ? "bg-muted" : ""
+              }`}
+              data-testid={`section-status-${section.id}`}
+            >
+              {/* Status icon */}
+              <div className="mt-0.5 shrink-0">
+                {status === "done" && (
+                  <div className="h-5 w-5 rounded-full bg-foreground flex items-center justify-center">
+                    <Check className="h-3 w-3 text-background" />
+                  </div>
+                )}
+                {status === "building" && (
+                  <Loader2 className="h-5 w-5 animate-spin text-foreground" />
+                )}
+                {status === "pending" && (
+                  <div className="h-5 w-5 rounded-full border-2 border-muted-foreground/30" />
+                )}
+                {status === "error" && (
+                  <div className="h-5 w-5 rounded-full bg-destructive flex items-center justify-center">
+                    <span className="text-destructive-foreground text-xs font-bold">!</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Section info */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className={`font-semibold text-base ${status === "pending" ? "text-muted-foreground" : "text-foreground"}`}>
+                    {section.title}
+                  </span>
+                  {status === "building" && (
+                    <span className="text-sm text-muted-foreground italic">{section.research}</span>
+                  )}
+                </div>
+                {/* Preview snippet when done */}
+                {status === "done" && state?.content && (
+                  <p className="text-sm text-muted-foreground mt-0.5 line-clamp-1">
+                    {state.content}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -217,10 +364,10 @@ function PlanPhase({
   const [isImproving, setIsImproving] = useState(false);
   const [improved, setImproved] = useState(false);
   const [questionsOpen, setQuestionsOpen] = useState(true);
-
   const [revisingId, setRevisingId] = useState<string | null>(null);
   const [revisionText, setRevisionText] = useState("");
   const [isRevising, setIsRevising] = useState(false);
+  const [localPlan, setLocalPlan] = useState(plan);
 
   const handleImprove = async () => {
     setIsImproving(true);
@@ -239,11 +386,13 @@ function PlanPhase({
     setRevisionText("");
   };
 
+  // Sync when parent updates plan (after improve)
+  useEffect(() => { setLocalPlan(plan); }, [plan]);
+
   const answeredCount = questions.filter(q => answers[q.id]?.trim()).length;
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
-
       {/* Document header */}
       <div>
         <Badge variant="outline" className="mb-3">
@@ -268,24 +417,22 @@ function PlanPhase({
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-md bg-muted">
-                  <MessageSquare className="h-5 w-5 text-foreground" />
+                  <MessageSquare className="h-5 w-5" />
                 </div>
                 <div>
                   <CardTitle className="text-xl">
-                    {improved ? "Plan Improved" : "Help us improve this plan"}
+                    {improved ? "Plan strengthened" : "Help us sharpen this plan"}
                   </CardTitle>
                   <p className="text-base text-muted-foreground mt-0.5 font-normal">
                     {improved
-                      ? "Your answers have been incorporated into the relevant sections."
-                      : `${questions.length} targeted questions — answer any or all to strengthen the weakest sections`}
+                      ? "Your answers have been woven into the relevant sections."
+                      : `${questions.length} questions — answer any to fill the gaps the AI identified`}
                   </p>
                 </div>
               </div>
-              {questionsOpen ? (
-                <ChevronUp className="h-5 w-5 text-muted-foreground shrink-0" />
-              ) : (
-                <ChevronDown className="h-5 w-5 text-muted-foreground shrink-0" />
-              )}
+              {questionsOpen
+                ? <ChevronUp className="h-5 w-5 text-muted-foreground shrink-0" />
+                : <ChevronDown className="h-5 w-5 text-muted-foreground shrink-0" />}
             </button>
           </CardHeader>
 
@@ -294,9 +441,7 @@ function PlanPhase({
               {questions.map(q => (
                 <div key={q.id} className="space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <Label className="text-base font-semibold leading-snug">
-                      {q.question}
-                    </Label>
+                    <Label className="text-base font-semibold leading-snug">{q.question}</Label>
                     <Badge variant="outline">{q.sectionTitle}</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">{q.why}</p>
@@ -309,18 +454,15 @@ function PlanPhase({
                   />
                 </div>
               ))}
-
               <Button
                 onClick={handleImprove}
                 disabled={isImproving || answeredCount === 0}
                 data-testid="button-improve-plan"
               >
-                {isImproving ? (
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                ) : (
-                  <RefreshCw className="h-4 w-4 mr-2" />
-                )}
-                Improve Plan
+                {isImproving
+                  ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  : <RefreshCw className="h-4 w-4 mr-2" />}
+                Strengthen Plan
                 {answeredCount > 0 && ` (${answeredCount} answer${answeredCount > 1 ? "s" : ""})`}
               </Button>
             </CardContent>
@@ -328,9 +470,9 @@ function PlanPhase({
         </Card>
       )}
 
-      {/* Full plan */}
+      {/* Full plan sections */}
       {SECTIONS.map(section => {
-        const content = plan[section.id];
+        const content = localPlan[section.id];
         if (!content) return null;
         const Icon = section.icon;
         const isOpen = revisingId === section.id;
@@ -342,7 +484,7 @@ function PlanPhase({
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-md bg-muted">
-                      <Icon className="h-5 w-5 text-foreground" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <CardTitle className="text-2xl">{section.title}</CardTitle>
                   </div>
@@ -367,18 +509,16 @@ function PlanPhase({
               </CardContent>
             </Card>
 
-            {/* Inline revision panel */}
             {isOpen && (
-              <Card className="border-t-0 rounded-t-none mt-0">
+              <Card className="border-t-0 rounded-t-none">
                 <CardContent className="pt-5 space-y-4">
                   <div>
                     <p className="text-base font-semibold mb-1">Revision Instructions</p>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Describe specifically what to change. Only the requested areas will
-                      be updated — the rest of the section stays intact.
+                      Describe specifically what to change. Only the requested areas will update.
                     </p>
                     <Textarea
-                      placeholder="e.g. Make the financial numbers more conservative. Add a reference to our 3 signed LOIs. Remove the mention of Series B and replace with Series A."
+                      placeholder="e.g. Make the financial figures more conservative. Add a mention of our 3 signed LOIs."
                       value={revisionText}
                       onChange={e => setRevisionText(e.target.value)}
                       className="min-h-24 text-base"
@@ -390,11 +530,9 @@ function PlanPhase({
                     disabled={isRevising || !revisionText.trim()}
                     data-testid={`button-apply-revision-${section.id}`}
                   >
-                    {isRevising ? (
-                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    ) : (
-                      <Check className="h-4 w-4 mr-2" />
-                    )}
+                    {isRevising
+                      ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      : <Check className="h-4 w-4 mr-2" />}
                     Apply Revision
                   </Button>
                 </CardContent>
@@ -418,49 +556,78 @@ export default function BusinessPlanBuilderPage() {
     keyIdeas: "",
     fundingTarget: "",
   });
+  const [sectionStates, setSectionStates] = useState<Record<string, SectionState>>({});
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [plan, setPlan] = useState<Record<string, string>>({});
   const [questions, setQuestions] = useState<FollowupQuestion[]>([]);
 
+  const updateSection = (id: string, patch: Partial<SectionState>) =>
+    setSectionStates(prev => ({
+      ...prev,
+      [id]: { ...prev[id], ...patch },
+    }));
+
   const handleBuild = async (cfg: Config) => {
     setConfig(cfg);
+    // Initialize all sections as pending
+    const initial: Record<string, SectionState> = {};
+    SECTIONS.forEach(s => { initial[s.id] = { status: "pending", content: "" }; });
+    setSectionStates(initial);
+    setCurrentIndex(0);
     setPhase("generating");
+
+    const builtPlan: Record<string, string> = {};
+
+    // Generate each section sequentially
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const section = SECTIONS[i];
+      setCurrentIndex(i);
+      updateSection(section.id, { status: "building" });
+
+      try {
+        const res = await apiRequest("POST", "/api/business-plan/generate-section-single", {
+          sectionId: section.id,
+          sectionTitle: section.title,
+          sectionFocus: section.focus,
+          config: {
+            companyName: cfg.companyName,
+            industry: cfg.industry,
+            docType: cfg.docType,
+            keyIdeas: cfg.keyIdeas,
+            fundingTarget: cfg.fundingTarget,
+          },
+        });
+        const data = await res.json();
+        const content = data.content || "";
+        builtPlan[section.id] = content;
+        updateSection(section.id, { status: "done", content });
+      } catch {
+        updateSection(section.id, { status: "error", content: "" });
+      }
+    }
+
+    setPlan(builtPlan);
+
+    // Fetch follow-up questions
     try {
-      const res = await apiRequest("POST", "/api/business-plan/generate-full", {
+      const qRes = await apiRequest("POST", "/api/business-plan/followup-questions", {
         companyName: cfg.companyName,
         industry: cfg.industry,
         docType: cfg.docType,
         keyIdeas: cfg.keyIdeas,
-        fundingTarget: cfg.fundingTarget,
+        plan: builtPlan,
       });
-      const data = await res.json();
-      setPlan(data.plan || {});
-
-      // Fetch follow-up questions in parallel
-      try {
-        const qRes = await apiRequest("POST", "/api/business-plan/followup-questions", {
-          companyName: cfg.companyName,
-          industry: cfg.industry,
-          docType: cfg.docType,
-          keyIdeas: cfg.keyIdeas,
-          plan: data.plan || {},
-        });
-        const qData = await qRes.json();
-        setQuestions(qData.questions || []);
-      } catch {
-        // questions are optional, don't block
-      }
-
-      setPhase("plan");
-    } catch (err) {
-      console.error("Build error:", err);
-      setPhase("input");
+      const qData = await qRes.json();
+      setQuestions(qData.questions || []);
+    } catch {
+      // questions optional
     }
+
+    setPhase("plan");
   };
 
   const handleAnswerQuestions = async (answers: Record<string, string>) => {
-    // For each answered question, revise the relevant section
     const updates: Record<string, string> = { ...plan };
-
     await Promise.all(
       questions
         .filter(q => answers[q.id]?.trim())
@@ -469,17 +636,14 @@ export default function BusinessPlanBuilderPage() {
             const res = await apiRequest("POST", "/api/business-plan/revise-section", {
               sectionTitle: q.sectionTitle,
               currentContent: plan[q.sectionId] || "",
-              revisionNotes: `Additional information from the founder: ${answers[q.id]}`,
+              revisionNotes: `Additional founder input: ${answers[q.id]}`,
               config,
             });
             const data = await res.json();
             updates[q.sectionId] = data.content;
-          } catch {
-            // keep existing if it fails
-          }
+          } catch {}
         })
     );
-
     setPlan(updates);
   };
 
@@ -502,7 +666,13 @@ export default function BusinessPlanBuilderPage() {
     <div className="min-h-screen bg-background">
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {phase === "input" && <InputPhase onBuild={handleBuild} />}
-        {phase === "generating" && <GeneratingPhase config={config} />}
+        {phase === "generating" && (
+          <GeneratingPhase
+            config={config}
+            sectionStates={sectionStates}
+            currentIndex={currentIndex}
+          />
+        )}
         {phase === "plan" && (
           <PlanPhase
             config={config}

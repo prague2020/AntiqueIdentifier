@@ -5656,6 +5656,42 @@ Return ONLY a valid JSON object with exactly these 12 keys. No markdown, no code
     }
   });
 
+  app.post('/api/business-plan/generate-section-single', async (req, res) => {
+    try {
+      const { sectionId, sectionTitle, sectionFocus, config } = req.body;
+      const { companyName, industry, docType, keyIdeas, fundingTarget } = config || {};
+      const docLabel = docType === 'prospectus' ? 'public company prospectus' : 'business plan';
+
+      const prompt = `You are a senior investment banker and strategy consultant writing the "${sectionTitle}" section of a professional ${docLabel} for "${companyName}" (${industry} industry).
+
+Key ideas from the founder:
+${keyIdeas}
+${fundingTarget ? `Funding target: ${fundingTarget}` : ''}
+
+Section focus: ${sectionFocus}
+
+Write 150–250 words of clear, professional, investor-grade prose. No bullet points, no headers, no section title — just paragraphs. Be specific where figures are provided. For missing data, write credibly using language like "the company expects" or "management projects".`;
+
+      const OpenAI = (await import('openai')).default;
+      const client = new OpenAI({
+        apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY!,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
+      });
+
+      const completion = await client.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7,
+        max_tokens: 500,
+      });
+
+      res.json({ sectionId, content: completion.choices[0].message.content });
+    } catch (error: any) {
+      console.error('Business plan section error:', error);
+      res.status(500).json({ message: 'Failed to generate section', error: error.message });
+    }
+  });
+
   app.post('/api/business-plan/followup-questions', async (req, res) => {
     try {
       const { companyName, industry, docType, keyIdeas, plan } = req.body;
