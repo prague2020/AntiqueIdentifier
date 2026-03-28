@@ -55,6 +55,7 @@ import WeeklyProgressPage from "@/pages/weekly-progress";
 import EventsPage from "@/pages/events";
 import RealEstateInvestorsPage from "@/pages/real-estate-investors";
 import AuthSalesPlanPage from "@/pages/auth-sales-plan";
+import BusinessPlanBuilderPage from "@/pages/business-plan-builder";
 
 function Router() {
   return (
@@ -113,6 +114,7 @@ function Router() {
       <Route path="/events" component={EventsPage} />
       <Route path="/real-estate" component={RealEstateInvestorsPage} />
       <Route path="/sales-plan" component={AuthSalesPlanPage} />
+      <Route path="/business-plan-builder" component={BusinessPlanBuilderPage} />
       <Route component={NotFound} />
     </Switch>
   );

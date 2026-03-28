@@ -5603,6 +5603,87 @@ ${html}
     }
   });
 
+  // ── Business Plan Builder ──────────────────────────────────────────────────
+  app.post('/api/business-plan/generate-section', async (req, res) => {
+    try {
+      const { sectionId, sectionTitle, sectionDescription, config, answers } = req.body;
+      const { companyName, industry, docType, keyIdeas, fundingTarget } = config || {};
+
+      const answersText = Object.entries(answers || {})
+        .map(([k, v]) => `${k}: ${v}`)
+        .join('\n');
+
+      const prompt = `You are writing a section of a professional ${docType === 'prospectus' ? 'public company prospectus' : 'business plan'} for a company called "${companyName}" operating in the ${industry} industry.
+
+Key ideas and context provided by the founder:
+${keyIdeas}
+${fundingTarget ? `Funding target: ${fundingTarget}` : ''}
+
+You are now writing the "${sectionTitle}" section.
+Section description: ${sectionDescription}
+
+The founder has provided these answers to guide this section:
+${answersText}
+
+Write this section in clear, professional, investor-grade prose. Use paragraphs (no bullet points or headers inside the section — those will be added by the document). Be specific and data-driven where the founder has provided figures. Where data is missing, write in a way that is credible and forward-looking without fabricating specifics. Keep it between 200–400 words. Do not include the section title in your output.`;
+
+      const OpenAI = (await import('openai')).default;
+      const client = new OpenAI({
+        apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY!,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
+      });
+
+      const completion = await client.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7,
+        max_tokens: 600,
+      });
+
+      res.json({ content: completion.choices[0].message.content });
+    } catch (error: any) {
+      console.error('Business plan generate error:', error);
+      res.status(500).json({ message: 'Failed to generate section', error: error.message });
+    }
+  });
+
+  app.post('/api/business-plan/revise-section', async (req, res) => {
+    try {
+      const { sectionTitle, currentContent, revisionNotes, config } = req.body;
+      const { companyName, industry, docType } = config || {};
+
+      const prompt = `You are revising a section of a professional ${docType === 'prospectus' ? 'public company prospectus' : 'business plan'} for "${companyName}" (${industry} industry).
+
+Section: "${sectionTitle}"
+
+Current content:
+${currentContent}
+
+Revision instructions from the author:
+${revisionNotes}
+
+Apply the requested revision carefully. Only change the aspects mentioned in the revision instructions — preserve the rest of the content as-is. Keep the same professional tone and approximate length. Do not include the section title in your output.`;
+
+      const OpenAI = (await import('openai')).default;
+      const client = new OpenAI({
+        apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY!,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
+      });
+
+      const completion = await client.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.5,
+        max_tokens: 600,
+      });
+
+      res.json({ content: completion.choices[0].message.content });
+    } catch (error: any) {
+      console.error('Business plan revise error:', error);
+      res.status(500).json({ message: 'Failed to revise section', error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
