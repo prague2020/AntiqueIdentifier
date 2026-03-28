@@ -5604,28 +5604,34 @@ ${html}
   });
 
   // ── Business Plan Builder ──────────────────────────────────────────────────
-  app.post('/api/business-plan/generate-section', async (req, res) => {
+  app.post('/api/business-plan/generate-full', async (req, res) => {
     try {
-      const { sectionId, sectionTitle, sectionDescription, config, answers } = req.body;
-      const { companyName, industry, docType, keyIdeas, fundingTarget } = config || {};
+      const { companyName, industry, docType, keyIdeas, fundingTarget } = req.body;
+      const docLabel = docType === 'prospectus' ? 'public company prospectus' : 'business plan';
 
-      const answersText = Object.entries(answers || {})
-        .map(([k, v]) => `${k}: ${v}`)
-        .join('\n');
+      const prompt = `You are a senior investment banker and strategy consultant. Generate a complete, professional ${docLabel} for a company called "${companyName}" in the ${industry} industry.
 
-      const prompt = `You are writing a section of a professional ${docType === 'prospectus' ? 'public company prospectus' : 'business plan'} for a company called "${companyName}" operating in the ${industry} industry.
-
-Key ideas and context provided by the founder:
+Key ideas and context from the founder:
 ${keyIdeas}
 ${fundingTarget ? `Funding target: ${fundingTarget}` : ''}
 
-You are now writing the "${sectionTitle}" section.
-Section description: ${sectionDescription}
+Write all 12 sections as clear, professional, investor-grade prose. Be specific and data-driven where figures are provided. Where figures are not provided, write credibly and forward-looking without fabricating specific numbers — use phrases like "the company expects" or "management projects" to signal forward-looking statements.
 
-The founder has provided these answers to guide this section:
-${answersText}
-
-Write this section in clear, professional, investor-grade prose. Use paragraphs (no bullet points or headers inside the section — those will be added by the document). Be specific and data-driven where the founder has provided figures. Where data is missing, write in a way that is credible and forward-looking without fabricating specifics. Keep it between 200–400 words. Do not include the section title in your output.`;
+Return ONLY a valid JSON object with exactly these 12 keys. No markdown, no code fences, no extra text:
+{
+  "executive_summary": "150-250 words of prose",
+  "business_overview": "150-250 words of prose",
+  "market_analysis": "150-250 words of prose",
+  "target_market": "150-250 words of prose",
+  "competitive_analysis": "150-250 words of prose",
+  "products_services": "150-250 words of prose",
+  "marketing_strategy": "150-250 words of prose",
+  "operations": "150-250 words of prose",
+  "management_team": "150-250 words of prose",
+  "financial_projections": "150-250 words of prose",
+  "funding": "150-250 words of prose",
+  "risk_analysis": "150-250 words of prose"
+}`;
 
       const OpenAI = (await import('openai')).default;
       const client = new OpenAI({
@@ -5637,13 +5643,65 @@ Write this section in clear, professional, investor-grade prose. Use paragraphs 
         model: 'gpt-4o',
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.7,
-        max_tokens: 600,
+        max_tokens: 4000,
+        response_format: { type: 'json_object' },
       });
 
-      res.json({ content: completion.choices[0].message.content });
+      const raw = completion.choices[0].message.content || '{}';
+      const plan = JSON.parse(raw);
+      res.json({ plan });
     } catch (error: any) {
-      console.error('Business plan generate error:', error);
-      res.status(500).json({ message: 'Failed to generate section', error: error.message });
+      console.error('Business plan generate-full error:', error);
+      res.status(500).json({ message: 'Failed to generate plan', error: error.message });
+    }
+  });
+
+  app.post('/api/business-plan/followup-questions', async (req, res) => {
+    try {
+      const { companyName, industry, docType, keyIdeas, plan } = req.body;
+      const docLabel = docType === 'prospectus' ? 'public company prospectus' : 'business plan';
+
+      const planSummary = Object.entries(plan || {})
+        .map(([k, v]) => `${k}: ${String(v).slice(0, 200)}`)
+        .join('\n\n');
+
+      const prompt = `You have generated a ${docLabel} for "${companyName}" (${industry}). Review the plan and identify exactly 4 targeted questions that, if answered, would most meaningfully improve the document. Focus on sections that are vague, lack specific data, or contain forward-looking statements that could be made more credible with founder input.
+
+Plan summary:
+${planSummary}
+
+Return ONLY a valid JSON array with exactly 4 items. No markdown, no code fences:
+[
+  {
+    "id": "q1",
+    "sectionId": "exact_section_key",
+    "sectionTitle": "Human-readable section title",
+    "question": "The specific question to ask the founder",
+    "why": "One sentence: why this answer would strengthen the plan"
+  }
+]`;
+
+      const OpenAI = (await import('openai')).default;
+      const client = new OpenAI({
+        apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY!,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
+      });
+
+      const completion = await client.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.5,
+        max_tokens: 800,
+        response_format: { type: 'json_object' },
+      });
+
+      const raw = completion.choices[0].message.content || '{"questions":[]}';
+      const parsed = JSON.parse(raw);
+      const questions = Array.isArray(parsed) ? parsed : parsed.questions || [];
+      res.json({ questions });
+    } catch (error: any) {
+      console.error('Business plan followup error:', error);
+      res.status(500).json({ message: 'Failed to generate questions', error: error.message });
     }
   });
 
