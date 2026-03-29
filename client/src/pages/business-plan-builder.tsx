@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +9,7 @@ import {
   FileText, Building2, TrendingUp, Users, Target, BarChart3,
   Briefcase, Megaphone, Settings, DollarSign, PieChart,
   AlertTriangle, Loader2, ArrowRight, Edit3, Check, RefreshCw,
-  MessageSquare, ChevronDown, ChevronUp, CircleDot,
+  MessageSquare, ChevronDown, ChevronUp,
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -365,9 +365,8 @@ function PlanPhase({
   const [improved, setImproved] = useState(false);
   const [questionsOpen, setQuestionsOpen] = useState(true);
   const [revisingId, setRevisingId] = useState<string | null>(null);
-  const [revisionText, setRevisionText] = useState("");
-  const [isRevising, setIsRevising] = useState(false);
-  const [localPlan, setLocalPlan] = useState(plan);
+  const [revisionTexts, setRevisionTexts] = useState<Record<string, string>>({});
+  const [revisingSectionId, setRevisingSectionId] = useState<string | null>(null);
 
   const handleImprove = async () => {
     setIsImproving(true);
@@ -378,16 +377,14 @@ function PlanPhase({
   };
 
   const handleRevise = async (sectionId: string, sectionTitle: string) => {
-    if (!revisionText.trim()) return;
-    setIsRevising(true);
-    await onRevise(sectionId, sectionTitle, revisionText);
-    setIsRevising(false);
+    const text = revisionTexts[sectionId] || "";
+    if (!text.trim()) return;
+    setRevisingSectionId(sectionId);
+    await onRevise(sectionId, sectionTitle, text);
+    setRevisingSectionId(null);
     setRevisingId(null);
-    setRevisionText("");
+    setRevisionTexts(prev => ({ ...prev, [sectionId]: "" }));
   };
-
-  // Sync when parent updates plan (after improve)
-  useEffect(() => { setLocalPlan(plan); }, [plan]);
 
   const answeredCount = questions.filter(q => answers[q.id]?.trim()).length;
 
@@ -472,10 +469,12 @@ function PlanPhase({
 
       {/* Full plan sections */}
       {SECTIONS.map(section => {
-        const content = localPlan[section.id];
+        const content = plan[section.id];
         if (!content) return null;
         const Icon = section.icon;
         const isOpen = revisingId === section.id;
+        const thisRevisionText = revisionTexts[section.id] || "";
+        const isThisRevising = revisingSectionId === section.id;
 
         return (
           <div key={section.id}>
@@ -491,10 +490,7 @@ function PlanPhase({
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      setRevisingId(isOpen ? null : section.id);
-                      setRevisionText("");
-                    }}
+                    onClick={() => setRevisingId(isOpen ? null : section.id)}
                     data-testid={`button-revise-${section.id}`}
                   >
                     <Edit3 className="h-3.5 w-3.5 mr-1.5" />
@@ -519,18 +515,20 @@ function PlanPhase({
                     </p>
                     <Textarea
                       placeholder="e.g. Make the financial figures more conservative. Add a mention of our 3 signed LOIs."
-                      value={revisionText}
-                      onChange={e => setRevisionText(e.target.value)}
+                      value={thisRevisionText}
+                      onChange={e =>
+                        setRevisionTexts(prev => ({ ...prev, [section.id]: e.target.value }))
+                      }
                       className="min-h-24 text-base"
                       data-testid={`textarea-revision-${section.id}`}
                     />
                   </div>
                   <Button
                     onClick={() => handleRevise(section.id, section.title)}
-                    disabled={isRevising || !revisionText.trim()}
+                    disabled={isThisRevising || !thisRevisionText.trim()}
                     data-testid={`button-apply-revision-${section.id}`}
                   >
-                    {isRevising
+                    {isThisRevising
                       ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       : <Check className="h-4 w-4 mr-2" />}
                     Apply Revision
