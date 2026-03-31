@@ -41,7 +41,8 @@ export function setupAuth(app: Express) {
       secure: isProduction,
       httpOnly: true,
       maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-      sameSite: 'lax',
+      // 'none' required for Capacitor/WKWebView cross-context requests in production
+      sameSite: isProduction ? 'none' : 'lax',
     },
   };
 
@@ -78,20 +79,35 @@ export function setupAuth(app: Express) {
   });
 
   app.post("/api/register", async (req, res, next) => {
-    const existingUser = await storage.getUserByUsername(req.body.username);
-    if (existingUser) {
-      return res.status(400).send("Username already exists");
+    try {
+      const { confirmPassword, ...userData } = req.body;
+
+      if (!userData.username || !userData.password) {
+        return res.status(400).json({ message: "Username and password are required" });
+      }
+
+      const existingUser = await storage.getUserByUsername(userData.username);
+      if (existingUser) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+
+      const user = await storage.createUser({
+        ...userData,
+        password: await hashPassword(userData.password),
+      });
+
+      req.login(user, (err) => {
+        if (err) {
+          console.error("❌ Session error after registration:", err);
+          // Account was created — still return success so user can log in manually
+          return res.status(201).json(user);
+        }
+        res.status(201).json(user);
+      });
+    } catch (error: any) {
+      console.error("❌ Registration error:", error);
+      res.status(500).json({ message: "Failed to create account. Please try again." });
     }
-
-    const user = await storage.createUser({
-      ...req.body,
-      password: await hashPassword(req.body.password),
-    });
-
-    req.login(user, (err) => {
-      if (err) return next(err);
-      res.status(201).json(user);
-    });
   });
 
   app.post("/api/login", (req, res, next) => {

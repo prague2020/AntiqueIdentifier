@@ -134,6 +134,34 @@ app.use((req, res, next) => {
           log(`⚠️ ONFA seed error (non-fatal): ${error.message || error}`);
         }
         
+        // Ensure the Apple review demo account always exists with the correct password
+        try {
+          const { users } = await import("@shared/schema");
+          const { eq } = await import("drizzle-orm");
+          const { scrypt, randomBytes } = await import('crypto');
+          const { promisify } = await import('util');
+          const scryptAsync = promisify(scrypt);
+          const salt = randomBytes(16).toString('hex');
+          const buf = await scryptAsync('test65432!', salt, 64) as Buffer;
+          const hashedPassword = `${buf.toString('hex')}.${salt}`;
+          const existing = await db.select({ id: users.id }).from(users).where(eq(users.username, 'test_account')).limit(1);
+          if (existing.length > 0) {
+            await db.update(users).set({ password: hashedPassword, updatedAt: new Date() }).where(eq(users.username, 'test_account'));
+          } else {
+            await db.insert(users).values({
+              username: 'test_account',
+              password: hashedPassword,
+              email: 'reviewer@mettiart.test',
+              firstName: 'Demo',
+              lastName: 'Account',
+              accountType: 'individual',
+            });
+          }
+          log('👤 Demo account ready: test_account / test65432!');
+        } catch (error: any) {
+          log(`⚠️ Demo account setup error (non-fatal): ${error.message || error}`);
+        }
+
         // Check and seed brand categories for fake detection training
         try {
           const { brandCategories } = await import("@shared/schema");
