@@ -323,12 +323,15 @@ export default function EventManagementPage() {
           <h1 className="text-5xl md:text-6xl font-bold text-white tracking-tight mb-3">
             METTI ART
           </h1>
-          <p className="text-xl md:text-2xl font-light text-white/50 mb-4">
-            Event Project Management — 2026 Series
+          <p className="text-xl md:text-2xl font-light text-white/60 mb-1">
+            Honoring America's Best Artists
           </p>
-          <p className="max-w-2xl text-white/60 text-base leading-relaxed">
-            Four-city fractional art auction series. This page is your operations hub — 
-            event schedule, process guide, artist call list, and links to every tool you need.
+          <p className="text-sm text-white/35 uppercase tracking-wide mb-5">
+            Event Project Management · 2026 Series
+          </p>
+          <p className="max-w-2xl text-white/55 text-base leading-relaxed">
+            Four-city fractional art auction series celebrating America's finest artists.
+            This page is your operations hub — event schedule, process guide, artist call list, and links to every tool you need.
           </p>
         </div>
       </div>

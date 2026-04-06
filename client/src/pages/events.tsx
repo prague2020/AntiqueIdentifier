@@ -214,9 +214,12 @@ export default function EventsPage() {
           <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight" data-testid="text-hero-title">
             METTI ART
           </h1>
-          <h2 className="text-2xl md:text-3xl font-light text-white/60 mb-5">
-            Fractional Art Auction Event Series
+          <h2 className="text-2xl md:text-3xl font-light text-white/60 mb-3">
+            Honoring America's Best Artists
           </h2>
+          <p className="text-base text-white/40 mb-5 tracking-wide uppercase text-sm">
+            Fractional Art Auction Event Series · 2026
+          </p>
           <p className="text-lg text-white/50 italic mb-10">
             "The Metti Collection" — Live Auction &amp; Wine Experience across four cities
           </p>
