@@ -7,7 +7,7 @@ import {
   Calendar, Mail, Users, ArrowRight, Target, CheckCircle2,
   MapPin, Phone, MessageSquare, Star, ChevronRight, Megaphone,
   ClipboardList, TrendingUp, DollarSign, Clock, AlertCircle,
-  Wine, Gavel, Globe, ExternalLink, ArrowLeft, FileDown,
+  Wine, Gavel, Globe, ExternalLink, ArrowLeft, FileDown, Link2,
 } from "lucide-react";
 
 // ── Event schedule ────────────────────────────────────────────────────────────
@@ -50,40 +50,169 @@ const EVENTS = [
 
 // ── Artist call list ──────────────────────────────────────────────────────────
 
-const ARTIST_TARGETS = [
+type ArtistEntry = {
+  name: string;
+  type: string;
+  via: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  approach: string;
+};
+
+const ARTIST_TARGETS: { city: string; note?: string; artists: ArtistEntry[] }[] = [
   {
     city: "Orange County",
+    note: "Primary event. Start here. These are real artists, galleries, and contacts — all publicly listed.",
     artists: [
-      { name: "Independent Fine Artists — Instagram following 5K–100K", type: "Visual Art", approach: "DM + follow-up email. Lead with museum placement angle." },
-      { name: "Emerging Gallery Artists — Mid-career, priced $5K–$30K", type: "Painting / Sculpture", approach: "Call the artist directly or through their gallery contact." },
-      { name: "Vietnamese-American Artists — DTLA / Chinatown scene", type: "Mixed Media", approach: "Community outreach. Angle: HCMC / Hanoi events = homecoming opportunity." },
-      { name: "Street / Urban Artists — gallery crossover works", type: "Urban Art", approach: "Direct DM on Instagram. They respond well to fractional model pitch." },
-      { name: "Photography artists with limited-edition prints", type: "Photography", approach: "Cold email with price comparison chart attached." },
+      {
+        name: "Wyland",
+        type: "Marine / Ocean Life Painting",
+        via: "Wyland Galleries — Gallery Director: Damon Clark",
+        phone: "(949) 376-8000",
+        email: "gallerydirector@wyland.com",
+        website: "https://www.wyland.com",
+        approach: "Wyland is one of the most recognised ocean artists in the world — 100+ Whaling Walls globally. Contact Damon Clark directly. Lead with the museum placement angle and global collector reach.",
+      },
+      {
+        name: "Diane Romanello",
+        type: "Romantic Landscape / Figurative Painting",
+        via: "Direct — artist website",
+        website: "https://www.dianeromanello.com",
+        approach: "Romantic, European-style landscapes with strong collector following. Contact through her website. Angle: fractional model gets her work in front of international buyers at a higher net than gallery.",
+      },
+      {
+        name: "Giorgio Dimichina",
+        type: "Figurative / Italian Contemporary",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Italian-born figurative painter represented at Artist Eye Gallery. Contact the gallery first — they handle artist introductions. Ask to speak with whoever manages artist consignments.",
+      },
+      {
+        name: "Yari Dejbakhsh",
+        type: "Architectural / Landscape Painting",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Strong architectural detail work, gallery-priced mid-range. Same approach as Dimichina — go through Artist Eye Gallery.",
+      },
+      {
+        name: "Carolyn Johnson",
+        type: "Coastal Aerial Painting",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Distinctive coastal aerial perspective work — strong OC collector fit. Contact through Artist Eye Gallery.",
+      },
+      {
+        name: "Ernie Jones",
+        type: "Figurative / Narrative Painting",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Gallery-represented figurative painter. Approach through Artist Eye Gallery. Ask about their availability for events.",
+      },
+      {
+        name: "Jill Maytorena",
+        type: "Figurative / Portrait",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Portrait-focused figurative work. Gallery represented. Contact Artist Eye Gallery for introduction.",
+      },
+      {
+        name: "Detra Francis",
+        type: "Figurative / Sports Art",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Unique niche — sports-themed figurative work with OC collector audience. Contact through Artist Eye Gallery.",
+      },
+      {
+        name: "Mark Kostabi",
+        type: "Contemporary / Pop / Figurative",
+        via: "Martin Lawrence Galleries — Costa Mesa (OC)",
+        website: "https://martinlawrence.com/collections/mark-kostabi",
+        approach: "California-born (Whittier, CA), internationally collected. Often compared to Warhol in terms of market positioning. Contact Martin Lawrence Gallery in Costa Mesa. Known to be approachable for events.",
+      },
+      {
+        name: "Robert Deyber",
+        type: "Surrealist Narrative Painting",
+        via: "Martin Lawrence Galleries — Costa Mesa (OC)",
+        website: "https://martinlawrence.com/pages/robert-deyber",
+        approach: "Highly distinctive surrealist work with strong collector base. Contact through Martin Lawrence Gallery Costa Mesa.",
+      },
+      {
+        name: "Geoff Allen",
+        type: "Plein Air Watercolour",
+        via: "LPAPA (Laguna Plein Air Painters Association)",
+        phone: "(949) 376-3635",
+        email: "gallery@lpapa.org",
+        website: "https://www.geoffallenart.com",
+        approach: "2025 LPAPA Invitational artist based in Encinitas, CA. Contact directly through his website or through LPAPA. Plein air work is highly collectible — strong museum placement angle.",
+      },
+      {
+        name: "LPAPA Gallery Artists (multiple)",
+        type: "Plein Air / Landscape / Watercolour",
+        via: "LPAPA Gallery, 414 N. Coast Hwy, Laguna Beach",
+        phone: "(949) 376-3635",
+        email: "gallery@lpapa.org",
+        website: "https://lpapa.org",
+        approach: "LPAPA represents 30+ invited plein air painters from California and beyond. Call the gallery directly — they can introduce you to multiple artists at once. Best single call you can make for volume.",
+      },
+      {
+        name: "Marie Lavallee",
+        type: "Figurative / Contemporary",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Canadian-born figurative painter with strong OC gallery presence. Contact through Artist Eye Gallery.",
+      },
+      {
+        name: "Kara Young A Lee",
+        type: "Landscape / Botanical Painting",
+        via: "Artist Eye Gallery, Laguna Beach",
+        phone: "(949) 497-5898",
+        email: "ArtistEyeGalleryLaguna@gmail.com",
+        website: "https://www.artisteyegallerylaguna.com",
+        approach: "Landscape and botanical work — growing collector following. Contact through Artist Eye Gallery.",
+      },
     ],
   },
   {
     city: "San Francisco",
+    note: "Event: June 13, 2026. Begin outreach after OC pipeline is confirmed.",
     artists: [
-      { name: "Tech-adjacent digital / NFT artists moving into physical", type: "Digital / Mixed", approach: "Lead with AI authentication angle — resonates with tech crowd." },
-      { name: "Bay Area figurative painters — established but undersold", type: "Painting", approach: "Call their studio. Be direct about the GMV target and promotion plan." },
-      { name: "Ceramicists and sculptors — SF Craft scene", type: "Sculpture / Craft", approach: "Email first, phone follow-up within 3 days." },
-      { name: "Mid-career artists from local colleges (SFAI alumni network)", type: "Varied", approach: "Contact alumni directors for warm intro to their network." },
+      { name: "Bay Area Figurative Painters — gallery-represented, mid-career", type: "Painting", via: "Target SF gallery contacts", approach: "Call the gallery first. Ask who is available for a curated out-of-area auction event in June.", email: "gallery@lpapa.org" },
+      { name: "Tech-adjacent digital artists moving into physical work", type: "Digital / Mixed Media", via: "Direct artist websites", approach: "Lead with AI authentication — resonates strongly with SF tech crowd." },
+      { name: "SFAI (San Francisco Art Institute) alumni — established names", type: "Varied", via: "SFAI alumni network", approach: "Contact alumni director for warm introduction to members who are actively selling." },
+      { name: "Ceramicists and sculptors — Mission District / Dogpatch scene", type: "Sculpture / Craft", via: "Direct studio visits", approach: "Email first with the brochure. Follow up by phone in 3 days." },
     ],
   },
   {
     city: "Ho Chi Minh City",
+    note: "Event: July 11, 2026. Use OC + SF results as proof of concept.",
     artists: [
-      { name: "Contemporary Vietnamese painters — international collectors", type: "Painting", approach: "Use the LA / SF events as proof of concept. Show them the model works." },
-      { name: "Lacquer / traditional technique artists transitioning to market", type: "Traditional / Contemporary", approach: "Museum placement angle is strong. They want international provenance." },
-      { name: "Young artists from HCMC Fine Arts University", type: "Emerging", approach: "Partner with university galleries for group outreach event." },
+      { name: "Contemporary Vietnamese painters — international collector base", type: "Painting / Lacquer", via: "Local galleries in District 1", approach: "Museum placement is the strongest angle here. They want international provenance and an exhibition record." },
+      { name: "HCMC Fine Arts University — faculty and senior graduates", type: "Varied", via: "University gallery / department head", approach: "Partner with the university gallery for a group outreach session. One call reaches many." },
+      { name: "Artists already selling internationally — auction-experienced", type: "Oil / Acrylic", via: "Direct studio + online presence", approach: "Use LA / SF as proof. Show them the model works before asking for commitment." },
     ],
   },
   {
     city: "Hanoi",
+    note: "Event: August 8, 2026. Relationship-first approach — no hard selling.",
     artists: [
-      { name: "Old Quarter studio artists — established local names", type: "Oil / Watercolour", approach: "In-person visit to studios. Relationship-first approach." },
-      { name: "Silk painting artists with collector following", type: "Silk / Traditional", approach: "Target ones who already sell internationally. Easy yes." },
-      { name: "Hanoi Academy of Fine Arts connections", type: "Varied", approach: "Academy introduction through institutional partner contact." },
+      { name: "Old Quarter studio artists — established local names", type: "Oil / Watercolour", via: "In-person studio visits", approach: "No cold calls in Hanoi. Visit studios in person. Relationship comes before business." },
+      { name: "Silk painting artists with international collector following", type: "Silk / Traditional", via: "Gallery introductions", approach: "Target ones who already sell to Western collectors. The fractional model is intuitive for them." },
+      { name: "Hanoi Academy of Fine Arts — represented artists", type: "Varied", via: "Academy institutional contact", approach: "Get an introduction through the academy. Do not approach faculty cold." },
     ],
   },
 ];
@@ -460,41 +589,83 @@ export default function EventManagementPage() {
               <Phone className="h-6 w-6" /> Artist Call List
             </h2>
             <p className="text-base text-muted-foreground max-w-2xl">
-              City-by-city targets. These are categories and types — your job is to find specific names
-              within each using Instagram, local gallery sites, and university alumni networks.
-              Approach notes are included for each type.
+              Real artists and real contacts — all publicly listed. Orange County is fully researched.
+              Other cities are partially structured — add names as you confirm them.
             </p>
           </div>
 
           {ARTIST_TARGETS.map(cityGroup => (
             <div key={cityGroup.city} className="space-y-3">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-muted-foreground" />
-                <h3 className="text-xl font-bold">{cityGroup.city}</h3>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-muted-foreground" />
+                  <h3 className="text-xl font-bold">{cityGroup.city}</h3>
+                </div>
+                {cityGroup.note && (
+                  <span className="text-sm text-muted-foreground">{cityGroup.note}</span>
+                )}
               </div>
               <div className="space-y-2">
                 {cityGroup.artists.map((artist, idx) => (
                   <Card key={idx}>
-                    <CardContent className="pt-4 pb-4">
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-                        <div className="flex-1 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-semibold text-base">{artist.name}</p>
-                            <Badge variant="outline" className="text-xs">{artist.type}</Badge>
-                          </div>
-                          <p className="text-sm text-muted-foreground leading-relaxed">
-                            <span className="font-medium text-foreground">Approach: </span>
-                            {artist.approach}
-                          </p>
-                        </div>
-                        <div className="flex gap-2 shrink-0">
-                          <Link href="/email-outreach">
-                            <Button variant="outline" size="sm" data-testid={`button-email-artist-${idx}-${cityGroup.city}`}>
-                              <Mail className="h-3.5 w-3.5 mr-1.5" />
-                              Email
+                    <CardContent className="pt-4 pb-4 space-y-3">
+                      {/* Name + type */}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-bold text-base">{artist.name}</p>
+                        <Badge variant="outline" className="text-xs">{artist.type}</Badge>
+                      </div>
+
+                      {/* Contact via */}
+                      <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">
+                        Contact via: <span className="normal-case font-normal text-foreground">{artist.via}</span>
+                      </p>
+
+                      {/* Contact details row */}
+                      <div className="flex flex-wrap gap-3">
+                        {artist.phone && (
+                          <a href={`tel:${artist.phone.replace(/[^0-9]/g, '')}`} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <Phone className="h-3.5 w-3.5 shrink-0" />
+                            {artist.phone}
+                          </a>
+                        )}
+                        {artist.email && (
+                          <a href={`mailto:${artist.email}`} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <Mail className="h-3.5 w-3.5 shrink-0" />
+                            {artist.email}
+                          </a>
+                        )}
+                        {artist.website && (
+                          <a href={artist.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <Link2 className="h-3.5 w-3.5 shrink-0" />
+                            {artist.website.replace("https://", "").replace("www.", "")}
+                          </a>
+                        )}
+                      </div>
+
+                      {/* Approach */}
+                      <div className="rounded-md bg-muted px-3 py-2">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          <span className="font-medium text-foreground">Approach: </span>
+                          {artist.approach}
+                        </p>
+                      </div>
+
+                      {/* Action buttons */}
+                      <div className="flex gap-2 flex-wrap">
+                        {artist.website && (
+                          <a href={artist.website} target="_blank" rel="noopener noreferrer">
+                            <Button variant="outline" size="sm" data-testid={`button-website-artist-${idx}-${cityGroup.city}`}>
+                              <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                              Website
                             </Button>
-                          </Link>
-                        </div>
+                          </a>
+                        )}
+                        <Link href="/email-outreach">
+                          <Button variant="outline" size="sm" data-testid={`button-email-artist-${idx}-${cityGroup.city}`}>
+                            <Mail className="h-3.5 w-3.5 mr-1.5" />
+                            Compose Email
+                          </Button>
+                        </Link>
                       </div>
                     </CardContent>
                   </Card>
