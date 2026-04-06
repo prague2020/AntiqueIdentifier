@@ -93,27 +93,27 @@ const ARTIST_TARGETS = [
 const PROCESS_STEPS = [
   {
     num: "01",
-    title: "Send the Event Page",
-    icon: Globe,
+    title: "Intro Phone Call",
+    icon: Phone,
     timing: "First contact",
-    detail: "Share the /events link immediately. It does the heavy lifting — explains fractional model, museum placement, promotion, and the price advantage over traditional galleries. Don't pitch verbally before they've seen this.",
-    tip: "Say: 'Take a look at this — it explains everything better than I can in a call. Happy to talk through it afterwards.'",
+    detail: "Call the artist directly. Introduce yourself and Metti Art in under 2 minutes — you're reaching out because you've seen their work and think they'd be a strong fit for an upcoming auction event in their city. The goal of this call is not to close them — it's to get them interested enough to review the event page and brochure you'll send right after.",
+    tip: "Say: 'I'm not going to take up much of your time — I just wanted to introduce myself before I send you something. We're putting together a curated auction event in [city] and your work caught our attention.'",
   },
   {
     num: "02",
-    title: "Follow Up with Email Campaign",
-    icon: Mail,
-    timing: "24–48 hrs after first contact",
-    detail: "Use the Email Outreach tool to send a personalised follow-up. Reference the specific city event they'd be involved in. Attach the Artist Event Brochure (PDF available at the top of this page) and include the price comparison ($10K gallery vs $12K+ Metti).",
-    tip: "Keep it to 4 short paragraphs. Busy artists don't read long emails. End with one clear CTA: 'Can we schedule a 15-minute call this week?'",
+    title: "Send Event Page & Brochure",
+    icon: Globe,
+    timing: "Immediately after the call",
+    detail: "Right after the call, send the artist the /events link and attach the Artist Event Brochure (PDF at the top of this page). Reference what you discussed — the city, the date, and why their work is a good fit. Keep the message short. The page and brochure do the heavy lifting.",
+    tip: "Say: 'As promised — here's the event page and our brochure. It explains everything about how the fractional model works and what we do for artists. Happy to answer any questions when you've had a look.'",
   },
   {
     num: "03",
-    title: "Qualification Call",
-    icon: Phone,
-    timing: "Within 1 week of first contact",
-    detail: "Goal: understand what they have available, what price range they're working in, and whether they've sold at auction before. You're looking for 3–5 pieces per event minimum at $5K–$30K each. Do not commit to a slot until you've seen the work.",
-    tip: "Ask: 'What's the most expensive piece you've sold to date?' — this tells you immediately if they're the right fit.",
+    title: "Email Fallback & Follow-Up",
+    icon: Mail,
+    timing: "If unreachable by phone — or 48 hrs after call",
+    detail: "If you can't reach the artist by phone after two attempts, switch to email. Use the Email Outreach tool to send a short intro email with the event page link and brochure attached. Also use email as a follow-up 48 hours after a call if you haven't heard back. Keep it to 3–4 short paragraphs — one clear ask at the end.",
+    tip: "Keep it to 4 short paragraphs. End with one clear CTA: 'Happy to jump on a quick call this week if you'd like to learn more.'",
   },
   {
     num: "04",
@@ -403,9 +403,9 @@ export default function EventManagementPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               {
-                icon: AlertCircle,
-                title: "Lead with the page, not the pitch",
-                body: "Artists are busy and skeptical of sales calls. Send the /events link first and let it do the work. Your job on the follow-up call is to answer questions, not re-explain everything.",
+                icon: Phone,
+                title: "Call first — don't waste time on cold emails",
+                body: "A 90-second phone call is worth ten emails. Call first, introduce yourself, and get permission to send the info. Artists who take a call are far more likely to actually read the brochure. Email is your fallback — not your opening move.",
               },
               {
                 icon: DollarSign,
