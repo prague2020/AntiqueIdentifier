@@ -53,6 +53,7 @@ import TermsOfServicePage from "@/pages/terms-of-service";
 import BugsPage from "@/pages/bugs";
 import WeeklyProgressPage from "@/pages/weekly-progress";
 import EventsPage from "@/pages/events";
+import EventManagementPage from "@/pages/event-management";
 import RealEstateInvestorsPage from "@/pages/real-estate-investors";
 import AuthSalesPlanPage from "@/pages/auth-sales-plan";
 import BusinessPlanBuilderPage from "@/pages/business-plan-builder";
@@ -112,6 +113,7 @@ function Router() {
       <Route path="/bugs" component={BugsPage} />
       <Route path="/progress" component={WeeklyProgressPage} />
       <Route path="/events" component={EventsPage} />
+      <Route path="/event-management" component={EventManagementPage} />
       <Route path="/real-estate" component={RealEstateInvestorsPage} />
       <Route path="/sales-plan" component={AuthSalesPlanPage} />
       <Route path="/business-plan-builder" component={BusinessPlanBuilderPage} />
