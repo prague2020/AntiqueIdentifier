@@ -7,7 +7,7 @@ import {
   Calendar, Mail, Users, ArrowRight, Target, CheckCircle2,
   MapPin, Phone, MessageSquare, Star, ChevronRight, Megaphone,
   ClipboardList, TrendingUp, DollarSign, Clock, AlertCircle,
-  Wine, Gavel, Globe, ExternalLink, ArrowLeft,
+  Wine, Gavel, Globe, ExternalLink, ArrowLeft, FileDown,
 } from "lucide-react";
 
 // ── Event schedule ────────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ const PROCESS_STEPS = [
     title: "Follow Up with Email Campaign",
     icon: Mail,
     timing: "24–48 hrs after first contact",
-    detail: "Use the Email Outreach tool to send a personalised follow-up. Reference the specific city event they'd be involved in. Include the price comparison ($10K gallery vs $12K+ Metti). Attach any press or photos from prior events if available.",
+    detail: "Use the Email Outreach tool to send a personalised follow-up. Reference the specific city event they'd be involved in. Attach the Artist Event Brochure (PDF available at the top of this page) and include the price comparison ($10K gallery vs $12K+ Metti).",
     tip: "Keep it to 4 short paragraphs. Busy artists don't read long emails. End with one clear CTA: 'Can we schedule a 15-minute call this week?'",
   },
   {
@@ -221,6 +221,37 @@ export default function EventManagementPage() {
               </Card>
             );
           })}
+        </div>
+
+        {/* Artist Brochure */}
+        <div className="rounded-md border bg-muted/40 px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between flex-wrap">
+          <div className="flex items-start gap-4">
+            <div className="p-3 rounded-md bg-background border">
+              <FileDown className="h-6 w-6 text-foreground" />
+            </div>
+            <div>
+              <p className="font-bold text-lg">Artist Event Brochure</p>
+              <p className="text-sm text-muted-foreground max-w-lg">
+                The official brochure to send to artists. Covers the event format, fractional model,
+                museum placement, and what artists can expect. Share this alongside the event page link
+                in your outreach.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3 shrink-0 flex-wrap">
+            <a href="/Event.pdf" target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" data-testid="button-view-brochure">
+                <ExternalLink className="h-4 w-4 mr-2" />
+                View Brochure
+              </Button>
+            </a>
+            <a href="/Event.pdf" download="Metti-Art-Event-Brochure.pdf">
+              <Button data-testid="button-download-brochure">
+                <FileDown className="h-4 w-4 mr-2" />
+                Download PDF
+              </Button>
+            </a>
+          </div>
         </div>
 
         {/* Event schedule */}
