@@ -2,23 +2,25 @@ import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import {
   Calendar, Mail, Users, ArrowRight, Target, CheckCircle2,
   MapPin, Phone, MessageSquare, Star, ChevronRight, Megaphone,
   ClipboardList, TrendingUp, DollarSign, Clock, AlertCircle,
-  Wine, Gavel, Globe,
+  Wine, Gavel, Globe, ExternalLink, ArrowLeft,
 } from "lucide-react";
 
 // ── Event schedule ────────────────────────────────────────────────────────────
 
 const EVENTS = [
   {
-    city: "Los Angeles, CA",
+    city: "Orange County, CA",
     date: "Saturday, April 18, 2026",
-    venue: "Arts District Gallery / Loft Space",
+    venue: "TBD — venue to be confirmed",
     flag: "🇺🇸",
     weeksOut: 2,
     status: "urgent",
+    eventbrite: "https://www.eventbrite.com",
   },
   {
     city: "San Francisco, CA",
@@ -50,7 +52,7 @@ const EVENTS = [
 
 const ARTIST_TARGETS = [
   {
-    city: "Los Angeles",
+    city: "Orange County",
     artists: [
       { name: "Independent Fine Artists — Instagram following 5K–100K", type: "Visual Art", approach: "DM + follow-up email. Lead with museum placement angle." },
       { name: "Emerging Gallery Artists — Mid-career, priced $5K–$30K", type: "Painting / Sculpture", approach: "Call the artist directly or through their gallery contact." },
@@ -161,17 +163,48 @@ function StatusBadge({ status }: { status: string }) {
 export default function EventManagementPage() {
   return (
     <div className="min-h-screen bg-background">
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
 
-        {/* Header */}
-        <div>
-          <Badge variant="outline" className="mb-3">Internal · Rep Use Only</Badge>
-          <h1 className="text-4xl font-bold mb-2">Event Project Management</h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-            Four-city fractional art auction series, 2026. This page is your operations hub —
-            process, goals, artist targets, and links to every tool you need.
+      {/* Branded Metti Art header */}
+      <div className="relative overflow-hidden" style={{ backgroundColor: "#020617" }}>
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse at 10% 50%, rgba(124,58,237,0.2) 0%, transparent 55%), radial-gradient(ellipse at 90% 30%, rgba(190,24,93,0.15) 0%, transparent 55%)",
+          }}
+        />
+        {/* Top nav */}
+        <div className="relative border-b border-white/10 backdrop-blur-sm">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4">
+            <Link href="/">
+              <Button variant="ghost" size="sm" className="text-white/60 hover:text-white" data-testid="button-back-home">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <Separator orientation="vertical" className="h-5 bg-white/20" />
+            <span className="text-sm text-white/40">Metti Art — Internal Operations</span>
+          </div>
+        </div>
+        {/* Hero content */}
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <Badge className="mb-4 bg-white/10 text-white/70 border-white/20 text-xs px-3 py-1">
+            Internal · Rep Use Only
+          </Badge>
+          <h1 className="text-5xl md:text-6xl font-bold text-white tracking-tight mb-3">
+            METTI ART
+          </h1>
+          <p className="text-xl md:text-2xl font-light text-white/50 mb-4">
+            Event Project Management — 2026 Series
+          </p>
+          <p className="max-w-2xl text-white/60 text-base leading-relaxed">
+            Four-city fractional art auction series. This page is your operations hub — 
+            event schedule, process guide, artist call list, and links to every tool you need.
           </p>
         </div>
+      </div>
+
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
 
         {/* Goals strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -207,6 +240,14 @@ export default function EventManagementPage() {
                     </div>
                     <StatusBadge status={e.status} />
                   </div>
+                  {"eventbrite" in e && e.eventbrite && (
+                    <a href={e.eventbrite} target="_blank" rel="noopener noreferrer">
+                      <Button variant="outline" size="sm" className="w-full" data-testid={`button-eventbrite-${e.city.replace(/\s+/g, '-')}`}>
+                        <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                        View on Eventbrite
+                      </Button>
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}
@@ -358,7 +399,7 @@ export default function EventManagementPage() {
               {
                 icon: TrendingUp,
                 title: "Track your pipeline",
-                body: "Use the Email Outreach tool to track who you've contacted and what stage they're at. For each event, you need 15–20 artists approached to close 8–12 consignors. Start pipeline early — LA should already be fully closed.",
+                body: "Use the Email Outreach tool to track who you've contacted and what stage they're at. For each event, you need 15–20 artists approached to close 8–12 consignors. Start pipeline early — Orange County should already be fully closed.",
               },
             ].map(p => {
               const Icon = p.icon;
