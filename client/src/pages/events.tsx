@@ -28,9 +28,9 @@ import {
 const events = [
   {
     id: 1,
-    city: "Los Angeles, CA",
-    date: "Saturday, April 18, 2026",
-    venue: "Arts District Gallery / Loft Space",
+    city: "Orange County, CA",
+    date: "Saturday, May 16, 2026",
+    venue: "TBD — venue to be confirmed",
     flag: "🇺🇸",
     border: "border-rose-500/30",
     dot: "bg-rose-400",
@@ -38,7 +38,7 @@ const events = [
   {
     id: 2,
     city: "San Francisco, CA",
-    date: "Saturday, May 16, 2026",
+    date: "Saturday, June 13, 2026",
     venue: "SoMa Gallery / Nob Hill Venue",
     flag: "🇺🇸",
     border: "border-amber-500/30",
@@ -47,7 +47,7 @@ const events = [
   {
     id: 3,
     city: "Ho Chi Minh City, Vietnam",
-    date: "Saturday, June 13, 2026",
+    date: "Saturday, July 11, 2026",
     venue: "District 1 Art Space / Rooftop Venue",
     flag: "🇻🇳",
     border: "border-emerald-500/30",
@@ -56,7 +56,7 @@ const events = [
   {
     id: 4,
     city: "Hanoi, Vietnam",
-    date: "Saturday, July 11, 2026",
+    date: "Saturday, August 8, 2026",
     venue: "Old Quarter / French Quarter Gallery",
     flag: "🇻🇳",
     border: "border-violet-500/30",
