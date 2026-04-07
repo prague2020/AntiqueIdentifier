@@ -18,11 +18,9 @@ import {
   PieChart,
   Globe,
   Megaphone,
-  Star,
   DollarSign,
   RefreshCw,
   ShieldCheck,
-  Ticket,
 } from "lucide-react";
 
 const events = [
@@ -156,29 +154,6 @@ const promotionActivities = [
   "Targeted ads to luxury buyers and art collectors in each event city",
 ];
 
-const ticketTiers = [
-  {
-    name: "General Admission",
-    price: "$75",
-    icon: Ticket,
-    perks: ["Wine reception", "Bidding paddle", "Full auction access", "Artist meet & greet"],
-    highlight: false,
-  },
-  {
-    name: "VIP",
-    price: "$150",
-    icon: Award,
-    perks: ["Premium wine selection", "Reserved seating", "Early lot preview", "Priority bidding", "Private artist introduction"],
-    highlight: true,
-  },
-  {
-    name: "Artist / Consignor",
-    price: "Free",
-    icon: Star,
-    perks: ["Complimentary entry", "Catalog placement", "Platform profile setup", "Dedicated promotion kit"],
-    highlight: false,
-  },
-];
 
 export default function EventsPage() {
   return (
@@ -222,16 +197,16 @@ export default function EventsPage() {
           <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight" data-testid="text-hero-title">
             METTI ART
           </h1>
-          <h2 className="text-2xl md:text-3xl font-light text-white/60 mb-3">
+          <h2 className="text-2xl md:text-3xl font-light text-white/85 mb-3">
             Honoring America's Best Artists
           </h2>
-          <p className="text-base text-white/40 mb-5 tracking-wide uppercase text-sm">
+          <p className="text-base text-white/60 mb-5 tracking-wide uppercase text-sm">
             Fractional Art Auction Event Series · 2026
           </p>
-          <p className="text-lg text-white/50 italic mb-10">
+          <p className="text-lg text-white/70 italic mb-10">
             "The Metti Collection" — Live Auction &amp; Wine Experience across four cities
           </p>
-          <p className="max-w-2xl mx-auto text-white/70 text-base leading-relaxed mb-12">
+          <p className="max-w-2xl mx-auto text-white/80 text-base leading-relaxed mb-12">
             Metti Art is redefining how artists sell. We combine live event auctions with fractional online bidding, AI authentication, museum placement, and active artist promotion — so your work sells for more, reaches more buyers, and continues to generate income long after the hammer falls.
           </p>
           <div className="flex flex-wrap justify-center gap-8 mb-14">
@@ -243,7 +218,7 @@ export default function EventsPage() {
             ].map((stat, i) => (
               <div key={i} data-testid={`stat-${i}`}>
                 <p className="text-3xl font-bold text-white">{stat.value}</p>
-                <p className="text-sm text-white/40 mt-1">{stat.label}</p>
+                <p className="text-sm text-white/65 mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -251,27 +226,23 @@ export default function EventsPage() {
       </div>
 
       {/* Art mosaic strip */}
-      <div className="w-full overflow-hidden" style={{ height: "280px" }}>
-        <div className="flex h-full gap-1">
+      <div className="w-full overflow-hidden" style={{ height: "260px" }}>
+        <div className="h-full" style={{ display: "grid", gridTemplateColumns: "2fr 1.5fr 1.5fr 2fr 1.2fr", gap: "2px" }}>
           {[
-            { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80&auto=format&fit=crop", alt: "Impressionist painting", flex: 2 },
-            { src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80&auto=format&fit=crop", alt: "Fine art painting", flex: 1.5 },
-            { src: "https://images.unsplash.com/photo-1549277513-f1b32fe1f8f5?w=600&q=80&auto=format&fit=crop", alt: "Abstract art", flex: 1.5 },
-            { src: "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80&auto=format&fit=crop", alt: "Abstract painting", flex: 2 },
-            { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop", alt: "Artist studio", flex: 1.2 },
+            { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80&auto=format&fit=crop", alt: "Impressionist painting" },
+            { src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80&auto=format&fit=crop", alt: "Fine art painting" },
+            { src: "https://images.unsplash.com/photo-1549277513-f1b32fe1f8f5?w=600&q=80&auto=format&fit=crop", alt: "Abstract art" },
+            { src: "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80&auto=format&fit=crop", alt: "Abstract painting" },
+            { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop", alt: "Artist studio" },
           ].map((img, i) => (
-            <div
-              key={i}
-              className="relative overflow-hidden"
-              style={{ flex: img.flex }}
-            >
+            <div key={i} className="relative overflow-hidden">
               <img
                 src={img.src}
                 alt={img.alt}
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.55) saturate(0.8)" }}
+                style={{ filter: "brightness(0.7) saturate(0.85)" }}
               />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 60%, rgba(2,6,23,0.8) 100%)" }} />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(2,6,23,0.7) 100%)" }} />
             </div>
           ))}
         </div>
@@ -283,7 +254,7 @@ export default function EventsPage() {
         <section>
           <div className="text-center mb-10">
             <h2 className="text-2xl font-bold mb-2" data-testid="text-schedule-heading">2026 Event Schedule</h2>
-            <p className="text-white/50">Four cities. Four live auction evenings. One growing collection.</p>
+            <p className="text-white/75">Four cities. Four live auction evenings. One growing collection.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             {events.map((event) => (
@@ -303,7 +274,7 @@ export default function EventsPage() {
                     Event {event.id}
                   </Badge>
                 </div>
-                <div className="space-y-1.5 text-sm text-white/50">
+                <div className="space-y-1.5 text-sm text-white/70">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>{event.date}</span>
@@ -325,7 +296,7 @@ export default function EventsPage() {
             <h2 className="text-3xl font-bold mb-4" data-testid="text-fractional-heading">
               Why Fractional Sells Your Work for More
             </h2>
-            <p className="text-white/50 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-white/75 max-w-2xl mx-auto leading-relaxed">
               Traditional art sales rely on finding a single buyer willing to pay a single price. Fractional ownership opens your work to hundreds of buyers competing simultaneously — in the room and online worldwide. More competition means higher final prices.
             </p>
           </div>
@@ -341,9 +312,9 @@ export default function EventsPage() {
                 {item.highlight && (
                   <Badge className="mb-3 bg-white/20 text-white border-white/30 text-xs">Best Outcome</Badge>
                 )}
-                <p className={`text-sm mb-2 ${item.highlight ? "text-white/70" : "text-white/40"}`}>{item.scenario}</p>
-                <p className={`text-4xl font-bold mb-3 ${item.highlight ? "text-white" : "text-white/50"}`}>{item.price}</p>
-                <p className={`text-xs leading-relaxed ${item.highlight ? "text-white/60" : "text-white/30"}`}>{item.note}</p>
+                <p className={`text-sm mb-2 ${item.highlight ? "text-white/85" : "text-white/65"}`}>{item.scenario}</p>
+                <p className={`text-4xl font-bold mb-3 ${item.highlight ? "text-white" : "text-white/70"}`}>{item.price}</p>
+                <p className={`text-xs leading-relaxed ${item.highlight ? "text-white/75" : "text-white/55"}`}>{item.note}</p>
               </div>
             ))}
           </div>
@@ -355,7 +326,7 @@ export default function EventsPage() {
               </div>
               <div>
                 <p className="font-semibold text-white">The Math That Matters</p>
-                <p className="text-sm text-white/50">Metti charges 13%. Your work sells for 20%+ more. You net more than in any traditional channel.</p>
+                <p className="text-sm text-white/75">Metti charges 13%. Your work sells for 20%+ more. You net more than in any traditional channel.</p>
               </div>
             </div>
             <div className="grid sm:grid-cols-3 gap-4 text-center mt-6">
@@ -365,9 +336,9 @@ export default function EventsPage() {
                 { label: "Metti Fractional", net: "87% of a higher price", note: "13% commission, 20%+ better price = more money in your pocket" },
               ].map((col, i) => (
                 <div key={i} className={`p-4 rounded-md ${i === 2 ? "border border-white/20 bg-white/10" : "border border-white/10"}`} data-testid={`col-math-${i}`}>
-                  <p className="text-xs text-white/40 mb-1">{col.label}</p>
-                  <p className={`text-xl font-bold mb-1 ${i === 2 ? "text-white" : "text-white/40"}`}>{col.net}</p>
-                  <p className="text-xs text-white/30">{col.note}</p>
+                  <p className="text-xs text-white/65 mb-1">{col.label}</p>
+                  <p className={`text-xl font-bold mb-1 ${i === 2 ? "text-white" : "text-white/65"}`}>{col.net}</p>
+                  <p className="text-xs text-white/55">{col.note}</p>
                 </div>
               ))}
             </div>
@@ -391,7 +362,7 @@ export default function EventsPage() {
                     </div>
                     <p className="font-semibold text-white">{step.title}</p>
                   </div>
-                  <p className="text-sm text-white/50 leading-relaxed">{step.desc}</p>
+                  <p className="text-sm text-white/75 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -415,7 +386,7 @@ export default function EventsPage() {
               </h2>
             </div>
           </div>
-          <p className="text-white/50 max-w-2xl mx-auto leading-relaxed text-center mb-10">
+          <p className="text-white/75 max-w-2xl mx-auto leading-relaxed text-center mb-10">
             Sold works don't disappear into a private home. Metti places each piece in a partner museum or curated exhibition space. This builds your reputation, generates income for holders, and sets up a future resale at a significantly higher price.
           </p>
 
@@ -431,7 +402,7 @@ export default function EventsPage() {
                 </div>
                 <div>
                   <p className="font-semibold text-white text-sm mb-1">{item.title}</p>
-                  <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-white/75 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -450,7 +421,7 @@ export default function EventsPage() {
                 <div key={i} className="flex items-center gap-3">
                   <div className="rounded-md border border-white/20 bg-white/10 px-4 py-3 min-w-[130px]" data-testid={`flow-step-${i}`}>
                     <p className="text-sm font-semibold text-white mb-1">{step.label}</p>
-                    <p className="text-xs text-white/40">{step.sub}</p>
+                    <p className="text-xs text-white/65">{step.sub}</p>
                   </div>
                   {i < arr.length - 1 && (
                     <ChevronRight className="w-4 h-4 text-white/30 flex-shrink-0" />
@@ -468,7 +439,7 @@ export default function EventsPage() {
             <h2 className="text-3xl font-bold mb-4" data-testid="text-promotion-heading">
               We Pick You. We Promote You. We Make Sure You Grow.
             </h2>
-            <p className="text-white/50 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-white/75 max-w-2xl mx-auto leading-relaxed">
               Metti doesn't list any work that comes through the door. We select artists whose work we believe will appreciate in value — and then we actively make that happen. Our business model only works if your value grows, so we have every incentive to promote you aggressively.
             </p>
           </div>
@@ -481,7 +452,7 @@ export default function EventsPage() {
                 data-testid={`promo-activity-${i}`}
               >
                 <ChevronRight className="w-4 h-4 text-white/40 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-white/60 leading-relaxed">{activity}</p>
+                <p className="text-sm text-white/80 leading-relaxed">{activity}</p>
               </div>
             ))}
           </div>
@@ -501,56 +472,21 @@ export default function EventsPage() {
               ].map((crit, i) => (
                 <div key={i} className="rounded-md border border-white/10 p-4" data-testid={`criteria-${i}`}>
                   <p className="text-sm font-semibold text-white mb-2">{crit.label}</p>
-                  <p className="text-xs text-white/40 leading-relaxed">{crit.desc}</p>
+                  <p className="text-xs text-white/70 leading-relaxed">{crit.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Ticket Tiers */}
-        <section>
-          <div className="text-center mb-10">
-            <h2 className="text-2xl font-bold mb-2">Attend an Event</h2>
-            <p className="text-white/50">Each evening includes a curated wine reception, professional live auctioneer, and artist meet & greet</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {ticketTiers.map((tier, i) => (
-              <div
-                key={i}
-                className={`rounded-md border p-6 ${tier.highlight ? "border-white/30 bg-white/10" : "border-white/10 bg-white/5"}`}
-                data-testid={`card-ticket-${i}`}
-              >
-                {tier.highlight && (
-                  <Badge className="mb-3 bg-white/20 text-white border-white/30 text-xs">Most Popular</Badge>
-                )}
-                <div className="flex items-center gap-3 mb-1">
-                  <div className="p-1.5 rounded-md bg-white/10">
-                    <tier.icon className="w-4 h-4 text-white/60" />
-                  </div>
-                  <p className="font-semibold text-white">{tier.name}</p>
-                </div>
-                <p className="text-3xl font-bold text-white mb-4">{tier.price}</p>
-                <ul className="space-y-2">
-                  {tier.perks.map((perk, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm text-white/50">
-                      <ChevronRight className="w-3 h-3 text-white/30 flex-shrink-0" />
-                      {perk}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
 
       </div>
 
       {/* Footer */}
       <div className="border-t border-white/10 mt-8">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-white/30">© 2026 Metti Art. All rights reserved.</p>
-          <p className="text-xs text-white/20">Projections are estimates. Results may vary. See White Paper for full risk disclosures.</p>
+          <p className="text-sm text-white/50">© 2026 Metti Art. All rights reserved.</p>
+          <p className="text-xs text-white/40">Projections are estimates. Results may vary. See White Paper for full risk disclosures.</p>
         </div>
       </div>
 
