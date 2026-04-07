@@ -13,6 +13,9 @@ app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 import path from "path";
 app.use('/attached_assets', express.static(path.resolve(import.meta.dirname, '../attached_assets')));
 
+// Serve public directory (PDFs, brochures, etc)
+app.use(express.static(path.resolve(import.meta.dirname, '../public')));
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;

@@ -200,14 +200,22 @@ export default function EventsPage() {
 
       {/* Hero */}
       <div className="relative overflow-hidden">
+        {/* Real art background image */}
+        <img
+          src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1600&q=80&auto=format&fit=crop"
+          alt="Fine art gallery"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ opacity: 0.18 }}
+        />
+        {/* Gradient overlays */}
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse at 15% 40%, rgba(124,58,237,0.25) 0%, transparent 55%), radial-gradient(ellipse at 85% 20%, rgba(190,24,93,0.2) 0%, transparent 55%), radial-gradient(ellipse at 50% 90%, rgba(5,150,105,0.15) 0%, transparent 60%)",
+              "linear-gradient(to bottom, rgba(2,6,23,0.6) 0%, rgba(2,6,23,0.3) 40%, rgba(2,6,23,0.7) 100%), radial-gradient(ellipse at 15% 40%, rgba(124,58,237,0.2) 0%, transparent 55%), radial-gradient(ellipse at 85% 20%, rgba(190,24,93,0.15) 0%, transparent 55%)",
           }}
         />
-        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24 text-center">
+        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 text-center">
           <Badge className="mb-6 bg-white/10 text-white/80 border-white/20 text-sm px-4 py-1" data-testid="badge-series">
             2026 Event Series — Open to Artists Now
           </Badge>
@@ -226,7 +234,7 @@ export default function EventsPage() {
           <p className="max-w-2xl mx-auto text-white/70 text-base leading-relaxed mb-12">
             Metti Art is redefining how artists sell. We combine live event auctions with fractional online bidding, AI authentication, museum placement, and active artist promotion — so your work sells for more, reaches more buyers, and continues to generate income long after the hammer falls.
           </p>
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="flex flex-wrap justify-center gap-8 mb-14">
             {[
               { value: "$1M", label: "GMV Target / Event" },
               { value: "13%", label: "Metti Commission" },
@@ -239,6 +247,33 @@ export default function EventsPage() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Art mosaic strip */}
+      <div className="w-full overflow-hidden" style={{ height: "280px" }}>
+        <div className="flex h-full gap-1">
+          {[
+            { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80&auto=format&fit=crop", alt: "Impressionist painting", flex: 2 },
+            { src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80&auto=format&fit=crop", alt: "Fine art painting", flex: 1.5 },
+            { src: "https://images.unsplash.com/photo-1549277513-f1b32fe1f8f5?w=600&q=80&auto=format&fit=crop", alt: "Abstract art", flex: 1.5 },
+            { src: "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80&auto=format&fit=crop", alt: "Abstract painting", flex: 2 },
+            { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop", alt: "Artist studio", flex: 1.2 },
+          ].map((img, i) => (
+            <div
+              key={i}
+              className="relative overflow-hidden"
+              style={{ flex: img.flex }}
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover"
+                style={{ filter: "brightness(0.55) saturate(0.8)" }}
+              />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 60%, rgba(2,6,23,0.8) 100%)" }} />
+            </div>
+          ))}
         </div>
       </div>
 
@@ -365,15 +400,24 @@ export default function EventsPage() {
 
         {/* Museum Strategy */}
         <section>
-          <div className="text-center mb-10">
-            <Badge className="mb-4 bg-white/10 text-white/60 border-white/20">After the Auction</Badge>
-            <h2 className="text-3xl font-bold mb-4" data-testid="text-museum-heading">
-              Museum Placement & Long-Term Value
-            </h2>
-            <p className="text-white/50 max-w-2xl mx-auto leading-relaxed">
-              Sold works don't disappear into a private home. Metti places each piece in a partner museum or curated exhibition space. This builds your reputation, generates income for holders, and sets up a future resale at a significantly higher price.
-            </p>
+          {/* Museum image banner */}
+          <div className="rounded-md overflow-hidden mb-10 relative" style={{ height: "200px" }}>
+            <img
+              src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=1200&q=80&auto=format&fit=crop"
+              alt="Art gallery interior"
+              className="w-full h-full object-cover"
+              style={{ filter: "brightness(0.45) saturate(0.7)" }}
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+              <Badge className="mb-3 bg-white/10 text-white/60 border-white/20">After the Auction</Badge>
+              <h2 className="text-3xl font-bold text-white" data-testid="text-museum-heading">
+                Museum Placement &amp; Long-Term Value
+              </h2>
+            </div>
           </div>
+          <p className="text-white/50 max-w-2xl mx-auto leading-relaxed text-center mb-10">
+            Sold works don't disappear into a private home. Metti places each piece in a partner museum or curated exhibition space. This builds your reputation, generates income for holders, and sets up a future resale at a significantly higher price.
+          </p>
 
           <div className="grid md:grid-cols-2 gap-4 mb-10">
             {museumBenefits.map((item, i) => (
