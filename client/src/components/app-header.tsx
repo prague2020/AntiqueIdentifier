@@ -215,6 +215,12 @@ export function AppHeader() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <Link href="/account">
+                    <DropdownMenuItem data-testid="menu-account-settings">
+                      <User className="h-4 w-4 mr-2" />
+                      Account Settings
+                    </DropdownMenuItem>
+                  </Link>
                   <Link href="/seller/dashboard">
                     <DropdownMenuItem data-testid="menu-dashboard">
                       <LayoutDashboard className="h-4 w-4 mr-2" />
@@ -224,7 +230,7 @@ export function AppHeader() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} data-testid="menu-logout">
                     <LogOut className="h-4 w-4 mr-2" />
-                    Log Out
+                    Sign Out
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -357,6 +363,12 @@ export function AppHeader() {
                     <div className="px-2 py-1 text-sm font-medium text-muted-foreground">
                       {user?.firstName || 'Account'}
                     </div>
+                    <Link href="/account">
+                      <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-menu-account-settings">
+                        <User className="h-4 w-4 mr-2" />
+                        Account Settings
+                      </Button>
+                    </Link>
                     <Link href="/seller/dashboard">
                       <Button variant="ghost" className="w-full justify-start" onClick={closeMobileMenu} data-testid="mobile-menu-dashboard">
                         <LayoutDashboard className="h-4 w-4 mr-2" />
@@ -365,7 +377,7 @@ export function AppHeader() {
                     </Link>
                     <Button variant="ghost" className="w-full justify-start" onClick={() => { closeMobileMenu(); handleLogout(); }} data-testid="mobile-menu-logout">
                       <LogOut className="h-4 w-4 mr-2" />
-                      Log Out
+                      Sign Out
                     </Button>
                     <Button
                       variant="ghost"

@@ -117,6 +117,9 @@ export default function ONFAMarketplace() {
   const [selectedListing, setSelectedListing] = useState<ONFAListing | null>(null);
   const [bidAmount, setBidAmount] = useState("");
 
+  // Detect native iOS app (Capacitor) — NFT purchases must use Apple IAP on iOS
+  const isNativeApp = typeof (window as any).Capacitor !== 'undefined';
+
   const { data: collections } = useQuery<ONFACollection[]>({
     queryKey: ['/api/onfa/collections'],
   });
@@ -648,6 +651,16 @@ export default function ONFAMarketplace() {
                               <X className="h-3 w-3 mr-1" />
                               Cancel Listing
                             </Button>
+                          ) : isNativeApp ? (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="w-full"
+                              onClick={() => window.open('https://mettiart.live/onfa', '_blank')}
+                              data-testid={`button-list-web-${asset.serialNumber}`}
+                            >
+                              List on Web
+                            </Button>
                           ) : (
                             <Button
                               size="sm"
@@ -858,11 +871,27 @@ export default function ONFAMarketplace() {
               )}
             </div>
           )}
+          {isNativeApp && (
+            <div className="p-3 bg-muted rounded-md text-sm text-muted-foreground" data-testid="notice-web-only">
+              NFT transactions are available through our website. Tap "Open in Browser" to continue.
+            </div>
+          )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setBuyDialogOpen(false)}>
               Cancel
             </Button>
-            {selectedListing?.listingType === 'auction' ? (
+            {isNativeApp ? (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setBuyDialogOpen(false);
+                  window.open('https://mettiart.live/onfa', '_blank');
+                }}
+                data-testid="button-open-web"
+              >
+                Open in Browser
+              </Button>
+            ) : selectedListing?.listingType === 'auction' ? (
               <Button
                 className="bg-purple-600 hover:bg-purple-700 text-white"
                 onClick={() => bidMutation.mutate({ 

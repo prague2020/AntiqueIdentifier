@@ -86,9 +86,28 @@ export function setupAuth(app: Express) {
         return res.status(400).json({ message: "Username and password are required" });
       }
 
+      // Normalize empty strings to null to avoid unique constraint violations
+      if (!userData.email || userData.email.trim() === '') {
+        userData.email = null;
+      }
+      if (!userData.firstName || userData.firstName.trim() === '') {
+        userData.firstName = null;
+      }
+      if (!userData.lastName || userData.lastName.trim() === '') {
+        userData.lastName = null;
+      }
+
       const existingUser = await storage.getUserByUsername(userData.username);
       if (existingUser) {
-        return res.status(400).json({ message: "Username already exists" });
+        return res.status(400).json({ message: "Username already taken. Please choose a different username." });
+      }
+
+      // Check email uniqueness if provided
+      if (userData.email) {
+        const existingEmail = await storage.getUserByEmail(userData.email);
+        if (existingEmail) {
+          return res.status(400).json({ message: "An account with this email already exists." });
+        }
       }
 
       const user = await storage.createUser({
