@@ -25,16 +25,6 @@ export default function MettitechHoldings() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/onfa">
-              <Button 
-                className="bg-green-600 hover:bg-green-700 text-white border border-green-700" 
-                size="sm"
-                data-testid="button-onfa-header"
-              >
-                <TrendingUp className="h-4 w-4 mr-2" />
-                ONFA
-              </Button>
-            </Link>
             {!user && (
               <Link href="/auth">
                 <Button variant="default" size="sm" data-testid="button-login-header">
@@ -71,15 +61,25 @@ export default function MettitechHoldings() {
               businesses and promote innovation worldwide.
             </p>
 
-            <div className="pt-8">
-              <Link href="/onfa">
+            <div className="pt-8 flex flex-wrap justify-center gap-4">
+              <Link href="/">
                 <Button 
                   size="lg" 
-                  className="bg-green-600 hover:bg-green-700 text-white border border-green-700 text-lg px-12 py-6 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
-                  data-testid="button-onfa-invest"
+                  className="text-lg px-12 py-6 h-auto font-semibold"
+                  data-testid="button-explore-marketplace"
+                >
+                  Explore Metti Art
+                </Button>
+              </Link>
+              <Link href="/invest">
+                <Button 
+                  size="lg"
+                  variant="outline"
+                  className="text-lg px-12 py-6 h-auto font-semibold"
+                  data-testid="button-invest"
                 >
                   <TrendingUp className="mr-3 h-6 w-6" />
-                  ONFA - INVEST NOW
+                  Invest
                 </Button>
               </Link>
             </div>
@@ -275,17 +275,17 @@ export default function MettitechHoldings() {
             Ready to Explore Investment Opportunities?
           </h3>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Access our internal marketplace featuring premium fractional assets, 
-            NFT-based ownership, and exclusive investment opportunities.
+            Access the Metti Art marketplace featuring authenticated antiques, 
+            fractional ownership, and live auction opportunities.
           </p>
-          <div className="pt-4">
-            <Link href="/onfa">
+          <div className="pt-4 flex flex-wrap justify-center gap-4">
+            <Link href="/">
               <Button 
                 size="lg"
-                className="bg-green-600 hover:bg-green-700 text-white border border-green-700 text-lg px-10 py-6 h-auto font-semibold"
+                className="text-lg px-10 py-6 h-auto font-semibold"
                 data-testid="button-enter-marketplace"
               >
-                Enter Marketplace
+                Enter Metti Art
               </Button>
             </Link>
           </div>
@@ -359,8 +359,11 @@ export default function MettitechHoldings() {
                 <Link href="/">
                   <Button variant="ghost" size="sm">Metti Art</Button>
                 </Link>
-                <Link href="/onfa">
-                  <Button variant="ghost" size="sm">ONFA Marketplace</Button>
+                <Link href="/catalog">
+                  <Button variant="ghost" size="sm">Catalog</Button>
+                </Link>
+                <Link href="/invest">
+                  <Button variant="ghost" size="sm">Invest</Button>
                 </Link>
                 <Link href="/email-outreach">
                   <Button variant="ghost" size="sm">Contact</Button>

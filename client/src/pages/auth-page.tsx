@@ -1,7 +1,7 @@
 // Referenced from blueprint:javascript_auth_all_persistance
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { Redirect, useSearch } from "wouter";
+import { Redirect, useSearch, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { insertUserSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Loader2, Sparkles, Shield, TrendingUp } from "lucide-react";
+import { Loader2, Sparkles, Shield, TrendingUp, ArrowLeft } from "lucide-react";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -92,6 +92,14 @@ export default function AuthPage() {
       {/* Left side - Forms */}
       <div className="flex items-center justify-center p-8">
         <div className="w-full max-w-md">
+          <div className="mb-4">
+            <Link href="/">
+              <Button variant="ghost" size="sm" className="gap-2" data-testid="button-back-home">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Home
+              </Button>
+            </Link>
+          </div>
           <div className="mb-8 text-center">
             <h1 className="text-3xl font-bold mb-2">Welcome to Metti Art</h1>
             <p className="text-muted-foreground">AI-powered antique marketplace</p>
