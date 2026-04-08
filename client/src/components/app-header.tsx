@@ -264,11 +264,11 @@ export function AppHeader() {
               <Menu className="!h-10 !w-10 text-muted-foreground" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-72">
+          <SheetContent side="right" className="w-72 flex flex-col">
             <SheetHeader>
               <SheetTitle>Menu</SheetTitle>
             </SheetHeader>
-            <div className="flex flex-col gap-4 mt-6">
+            <div className="flex flex-col gap-4 mt-6 overflow-y-auto flex-1 pb-4">
               {/* Main Navigation */}
               <div className="flex flex-col gap-2">
                 <Link href="/catalog">

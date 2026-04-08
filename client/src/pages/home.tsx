@@ -582,6 +582,12 @@ export default function Home() {
                             <p className="text-xs text-muted-foreground">{user?.email || ''}</p>
                           </div>
                         </div>
+                        <Link href="/account" className="block w-full mb-2">
+                          <Button variant="outline" className="w-full" onClick={closeMenu} data-testid="menu-account-settings">
+                            <User className="h-4 w-4 mr-2" />
+                            Account Settings
+                          </Button>
+                        </Link>
                         <Button variant="outline" className="w-full" onClick={handleLogout} data-testid="menu-logout">
                           <LogOut className="h-4 w-4 mr-2" />
                           Log Out
