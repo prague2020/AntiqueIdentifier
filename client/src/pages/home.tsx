@@ -251,12 +251,6 @@ export default function Home() {
 
             <Separator className="my-2" />
             <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
-            <Link href="/">
-              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-about">
-                <Sparkles className="h-4 w-4 mr-3" />
-                About Metti Art
-              </Button>
-            </Link>
             <Link href="/metti-ai">
               <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
                 <FileText className="h-4 w-4 mr-3" />
@@ -455,7 +449,7 @@ export default function Home() {
                 <ScrollArea className="h-[calc(100vh-60px)]">
                   <div className="p-4 pt-2 space-y-1">
                     <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Identify</p>
-                    <Link href="/">
+                    <Link href="/identify">
                       <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-identify">
                         <Search className="h-4 w-4 mr-3" />
                         AI Identifier
@@ -550,12 +544,6 @@ export default function Home() {
 
                     <Separator className="my-2" />
                     <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
-                    <Link href="/">
-                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-about">
-                        <Sparkles className="h-4 w-4 mr-3" />
-                        About Metti Art
-                      </Button>
-                    </Link>
                     <Link href="/metti-ai">
                       <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
                         <FileText className="h-4 w-4 mr-3" />
