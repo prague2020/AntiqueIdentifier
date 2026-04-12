@@ -44,7 +44,6 @@ import NFTDetailPage from "@/pages/nft-detail";
 import BrandManagementPage from "@/pages/brand-management";
 import BrandInstructionsPage from "@/pages/brand-instructions";
 import LabelManagementPage from "@/pages/label-management";
-import MettiAIPage from "@/pages/metti-ai";
 import RoadmapPage from "@/pages/roadmap";
 import WhitePaperPage from "@/pages/white-paper";
 import ONFAApiDocsPage from "@/pages/onfa-api-docs";
@@ -103,8 +102,6 @@ function Router() {
       <Route path="/seed-demo" component={SeedDemo} />
       <Route path="/pos" component={PosPage} />
       <Route path="/email-outreach" component={EmailOutreachPage} />
-      <Route path="/metti-ai" component={MettiAIPage} />
-      <Route path="/nft-offering" component={MettiAIPage} />
       <Route path="/roadmap" component={RoadmapPage} />
       <Route path="/white-paper" component={WhitePaperPage} />
       <Route path="/privacy" component={PrivacyPolicyPage} />

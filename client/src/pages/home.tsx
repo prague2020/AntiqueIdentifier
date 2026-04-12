@@ -251,12 +251,6 @@ export default function Home() {
 
             <Separator className="my-2" />
             <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
-            <Link href="/metti-ai">
-              <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
-                <FileText className="h-4 w-4 mr-3" />
-                Metti AI / NFT
-              </Button>
-            </Link>
             <Link href="/roadmap">
               <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-roadmap">
                 <Map className="h-4 w-4 mr-3" />
@@ -544,12 +538,6 @@ export default function Home() {
 
                     <Separator className="my-2" />
                     <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider px-3 py-2">Company</p>
-                    <Link href="/metti-ai">
-                      <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-metti-ai">
-                        <FileText className="h-4 w-4 mr-3" />
-                        Metti AI / NFT
-                      </Button>
-                    </Link>
                     <Link href="/roadmap">
                       <Button variant="ghost" className="w-full justify-start" onClick={closeMenu} data-testid="menu-roadmap">
                         <Map className="h-4 w-4 mr-3" />

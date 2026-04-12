@@ -1,0 +1,56 @@
+Hello,
+
+Thank you for your reply. During our review, we found that the app Your app displayed an error message when we tapped on "Create account". While we cannot provide technical assistance with the reported issues, we have put together the following resources which discuss common issues seen in apps during review.
+
+To start, please see Testing a Release Build, which gives an overview of how to test the app to minimize the chances of issues occurring during review.
+
+You may also want to review Designing for Real-World Networks, as all apps are reviewed on-device and in an environment that replicates real-world use of the app.
+
+If the app has been geo-restricted so that it is only accessible in certain locations or when connected to certain IP addresses, reply to this message with additional information about the geo-restrictions currently in place. Include this information on future submissions in the Review Notes section of App Store Connect. Note that all apps submitted for review, including those with geographical or IP restrictions, must provide full access to the app's features and functionality to allow for a complete review.
+
+Regarding 5.1.1, we still find that the app supports account creation but does not include an option to initiate account deletion. Apps that support account creation must also offer account deletion to give users more control of the data they've shared while using an app.
+
+Follow these requirements when updating an app to support account deletion:
+
+- Only offering to temporarily deactivate or disable an account is insufficient.
+- If users need to visit a website to finish deleting their account, include a link directly to the website page where they can complete the process.
+- Apps may include confirmation steps to prevent users from accidentally deleting their account. However, only apps in highly-regulated industries may require users to use customer service resources, such as making a phone call or sending an email, to complete account deletion.
+
+To resolve this issue, it would be appropriate to update the app to support account deletion. Once account deletion has been added, or if it is already in place, reply to this message with a screen recording captured on a physical device that demonstrates:
+
+- Creating a new account or signing in with the demo account
+- Navigating to the account deletion option
+- The complete account deletion flow from initiation to confirmation
+
+Upon further review, we've identified additional issues that require your attention:
+
+Guideline 3.1.1 - Business - Payments - In-App Purchase
+
+Issue Description
+
+We noticed that the app includes or accesses paid digital content, services, or functionality by means other than In-App Purchase, which is not appropriate for the App Store. Specifically: 
+
+- The app includes or accesses paid services for buying and selling non-fungible tokens (NFTs), or related paid services, such as minting, listing, or transferring, with mechanisms other than In-App Purchase.
+
+Next Steps
+
+The paid digital content, services, or subscriptions included in or accessed by the app must be available for purchase in the app using In-App Purchase. 
+
+If you have any additional information to provide regarding the digital content and services in the app and how the guidelines apply to them, please reply to this message in App Store Connect and let us know. If there is information you'd like us to consider in our review of future submissions, please feel free to include it in the App Review Information section of App Store Connect. 
+
+Resources
+
+- See how to implement In-App Purchase with the StoreKit framework.
+- Review step-by-step instructions for creating In-App Purchases in App Store Connect. 
+- Learn more about business requirements in guideline 3.1.1.
+- Learn more about submitting In-App Purchases and subscriptions to App Review.
+
+We hope that the above is useful in your revision process, and we look forward to reviewing your revised and resubmitted app.
+
+Best regards,
+
+App Review
+
+Message Attachments:
+Screenshot-0405-143815.pngDownload
+Screenshot-0405-144446.pngDownload

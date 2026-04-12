@@ -5588,6 +5588,34 @@ ${html}
     }
   });
 
+  // PATCH /api/user/profile — update profile info and/or photo
+  app.patch('/api/user/profile', isAuthenticated, upload.single('photo'), async (req: any, res) => {
+    try {
+      const userId = req.user?.id || req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+      const updates: { profileImageUrl?: string; firstName?: string; lastName?: string; email?: string } = {};
+
+      if (req.body.firstName !== undefined) updates.firstName = req.body.firstName || null;
+      if (req.body.lastName !== undefined) updates.lastName = req.body.lastName || null;
+      if (req.body.email !== undefined) updates.email = req.body.email || null;
+
+      // Handle file upload: convert buffer to base64 data URI
+      if (req.file) {
+        const base64 = req.file.buffer.toString('base64');
+        updates.profileImageUrl = `data:${req.file.mimetype};base64,${base64}`;
+      } else if (req.body.profileImageUrl !== undefined) {
+        updates.profileImageUrl = req.body.profileImageUrl || null;
+      }
+
+      const user = await storage.updateUser(userId, updates);
+      res.json(user);
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      res.status(500).json({ message: 'Failed to update profile' });
+    }
+  });
+
   // DELETE /api/user — permanently deletes the authenticated user's account and all data
   app.delete('/api/user', isAuthenticated, async (req: any, res) => {
     try {

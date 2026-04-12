@@ -82,6 +82,7 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
+  updateUser(userId: string, updates: { profileImageUrl?: string; firstName?: string; lastName?: string; email?: string }): Promise<User>;
   
   // Antique operations
   getAntique(id: number): Promise<AntiqueWithDetails | undefined>;
@@ -267,6 +268,15 @@ export class DatabaseStorage implements IStorage {
           updatedAt: new Date(),
         },
       })
+      .returning();
+    return user;
+  }
+
+  async updateUser(userId: string, updates: { profileImageUrl?: string; firstName?: string; lastName?: string; email?: string }): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(users.id, userId))
       .returning();
     return user;
   }
