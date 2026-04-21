@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
         <Card>
           <CardHeader>
             <CardTitle className="text-3xl font-bold text-center">Privacy Policy</CardTitle>
-            <p className="text-center text-muted-foreground">Last updated: January 28, 2026</p>
+            <p className="text-center text-muted-foreground">Last updated: April 21, 2026</p>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none space-y-6">
             <section>
@@ -43,16 +43,22 @@ export default function PrivacyPolicy() {
 
             <section>
               <h2 className="text-xl font-semibold mb-3">4. AI and Image Processing</h2>
-              <p className="text-muted-foreground">
-                Our app uses artificial intelligence to identify and analyze antiques from photos you provide. Images may be processed by our AI systems and third-party AI services to provide accurate identification and valuation. We do not sell or share your images for advertising purposes.
+              <p className="text-muted-foreground mb-2">
+                Our app uses artificial intelligence to identify and analyze antiques from photos you provide. To deliver accurate identification results, photos you submit may be sent to AI third-party services for processing.
               </p>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-1">
+                <li><strong>Purpose:</strong> Images are used solely for antique identification and valuation — never for advertising or unrelated purposes.</li>
+                <li><strong>No retention by third parties:</strong> AI third-party services that receive your images do not retain them beyond completing the identification request. They provide data protection standards equivalent to or greater than those described in this policy.</li>
+                <li><strong>Metti Art retention:</strong> Metti Art may retain anonymized identification data (such as item category and confidence scores, without personally identifying information) to improve the accuracy of future identifications.</li>
+              </ul>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold mb-3">5. Data Sharing</h2>
               <p className="text-muted-foreground mb-2">We may share your information with:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-1">
-                <li><strong>Service Providers:</strong> Third-party companies that help us operate our services (payment processors, cloud hosting, AI services).</li>
+                <li><strong>AI Third-Party Services:</strong> Photos you submit for identification may be sent to AI third-party services solely for the purpose of antique identification. These services do not retain your images and provide equivalent data protection.</li>
+                <li><strong>Service Providers:</strong> Third-party companies that help us operate our services (payment processors, cloud hosting).</li>
                 <li><strong>Legal Requirements:</strong> When required by law or to protect our rights.</li>
                 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets.</li>
               </ul>

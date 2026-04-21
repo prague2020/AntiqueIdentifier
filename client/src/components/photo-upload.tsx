@@ -1,8 +1,9 @@
 import { useState, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Camera, Upload, X, Loader2 } from "lucide-react";
+import { Camera, Upload, X, Loader2, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
 
 interface PhotoUploadProps {
   onPhotoSelected: (file: File) => void;
@@ -129,6 +130,17 @@ export function PhotoUpload({ onPhotoSelected, isAnalyzing }: PhotoUploadProps) 
                     <Camera className="h-6 w-6 mr-3" />
                     Take Photo
                   </Button>
+                </div>
+
+                {/* Apple-required data-use disclosure */}
+                <div className="flex items-start gap-2 mt-1 text-xs text-muted-foreground text-left max-w-xs" data-testid="text-privacy-notice">
+                  <ShieldCheck className="h-3.5 w-3.5 mt-0.5 shrink-0 text-muted-foreground" />
+                  <span>
+                    Your photo may be sent to AI third-party services for identification. Those services do not store your images. Metti Art may retain anonymized data to improve accuracy.{" "}
+                    <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-foreground transition-colors">
+                      Privacy Policy
+                    </Link>
+                  </span>
                 </div>
               </div>
             </div>
