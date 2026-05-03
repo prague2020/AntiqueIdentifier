@@ -84,3 +84,9 @@ id = "4t9pcYZa0mnl2iRfzmv7m"
 uri = "file://attached_assets/screenshots/08_identify_1290x2796.png"
 type = "image"
 title = "08 — Identify / Upload (1290×2796)"
+
+[[outputs]]
+id = "vvMp1KU-sLv8ANF7xmQvC"
+uri = "file://public/app-store-icon-1024.png"
+type = "image"
+title = "App Store Icon — 1024×1024"
