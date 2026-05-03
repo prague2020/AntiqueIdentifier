@@ -1,0 +1,48 @@
+
+== Gathering artifacts ==
+
+== Publishing artifacts ==
+
+Publishing artifact App.ipa
+Publishing App.ipa to App Store Connect
+> app-store-connect publish --path /Users/builder/clone/mobile/ios/App/build/ipa/App.ipa
+
+Publish "/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa" to App Store Connect
+App name: Collector AI
+Bundle identifier: com.mettiart.app
+Certificate expires: 2027-03-16T01:13:48.000+0000
+Distribution type: App Store
+Min OS version: 16.0
+Provisioned devices: N/A
+Provisions all devices: No
+Supported platforms: iPhoneOS
+Version code: 86
+Version: 1.0
+
+Upload "/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa" to App Store Connect
+Running altool at path '/Applications/Xcode-16.3.app/Contents/SharedFrameworks/ContentDeliveryServices.framework/Frameworks/AppStoreService.framework/Support/altool'...
+Running altool at path '/Applications/Xcode-16.3.app/Contents/SharedFrameworks/ContentDeliveryServices.framework/Frameworks/AppStoreService.framework/Support/altool'...
+2026-05-03 08:52:11.445 ERROR: [altool.600000A04180] [ContentDelivery.Uploader.600000A04180] Validation failed (409) SDK version issue. This app was built with the iOS 18.4 SDK. All iOS and iPadOS apps must be built with the iOS 26 SDK or later, included in Xcode 26 or later, in order to be uploaded to App Store Connect or submitted for distribution. (ID: bcd572e3-ad83-4fe2-bd0d-8a9e6870520c)
+2026-05-03 08:52:11.446 ERROR: [altool.600000A04180] [ContentDelivery.Uploader.600000A04180] Validation failed (409) Invalid Pre-Release Train. The train version '1.0' is closed for new build submissions (ID: 0f3882cf-3b7d-4f12-a839-fc2ddbfe879e)
+2026-05-03 08:52:11.447 ERROR: [altool.600000A04180] [ContentDelivery.Uploader.600000A04180] Validation failed (409) This bundle is invalid. The value for key CFBundleShortVersionString [1.0] in the Info.plist file must contain a higher version than that of the previously approved version [1.0]. Please find more information about CFBundleShortVersionString at https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleshortversionstring (ID: 2a7d70f3-0f13-47b4-a14f-6771bce0c556)
+2026-05-03 08:52:22.407  INFO: [altool.600000A04180] [ContentDelivery.Uploader.600000A04180] 
+=======================================
+UPLOAD FAILED with 3 errors, 0 warnings, 0 messages
+=======================================
+{"tool-version":"8.303.16303","tool-path":"\/Applications\/Xcode-16.3.app\/Contents\/SharedFrameworks\/ContentDeliveryServices.framework\/Versions\/A\/Frameworks\/AppStoreService.framework","os-version":"15.4.0","product-errors":[{"message":"Validation failed","userInfo":{"NSUnderlyingError":"Error Domain=IrisAPI Code=-19241 \"Validation failed\" UserInfo={status=409, detail=SDK version issue. This app was built with the iOS 18.4 SDK. All iOS and iPadOS apps must be built with the iOS 26 SDK or later, included in Xcode 26 or later, in order to be uploaded to App Store Connect or submitted for distribution., id=bcd572e3-ad83-4fe2-bd0d-8a9e6870520c, code=STATE_ERROR.VALIDATION_ERROR, title=Validation failed, NSLocalizedFailureReason=SDK version issue. This app was built with the iOS 18.4 SDK. All iOS and iPadOS apps must be built with the iOS 26 SDK or later, included in Xcode 26 or later, in order to be uploaded to App Store Connect or submitted for distribution., NSLocalizedDescription=Validation failed}","NSLocalizedDescription":"Validation failed","iris-code":"STATE_ERROR.VALIDATION_ERROR","NSLocalizedFailureReason":"SDK version issue. This app was built with the iOS 18.4 SDK. All iOS and iPadOS apps must be built with the iOS 26 SDK or later, included in Xcode 26 or later, in order to be uploaded to App Store Connect or submitted for distribution. (ID: bcd572e3-ad83-4fe2-bd0d-8a9e6870520c)"},"code":409},{"message":"Validation failed","userInfo":{"NSUnderlyingError":"Error Domain=IrisAPI Code=-19241 \"Validation failed\" UserInfo={status=409, detail=Invalid Pre-Release Train. The train version '1.0' is closed for new build submissions, id=0f3882cf-3b7d-4f12-a839-fc2ddbfe879e, code=STATE_ERROR.VALIDATION_ERROR, title=Validation failed, NSLocalizedFailureReason=Invalid Pre-Release Train. The train version '1.0' is closed for new build submissions, NSLocalizedDescription=Validation failed}","NSLocalizedDescription":"Validation failed","iris-code":"STATE_ERROR.VALIDATION_ERROR","NSLocalizedFailureReason":"Invalid Pre-Release Train. The train version '1.0' is closed for new build submissions (ID: 0f3882cf-3b7d-4f12-a839-fc2ddbfe879e)"},"code":409},{"message":"Validation failed","userInfo":{"NSUnderlyingError":"Error Domain=IrisAPI Code=-19241 \"Validation failed\" UserInfo={status=409, detail=This bundle is invalid. The value for key CFBundleShortVersionString [1.0] in the Info.plist file must contain a higher version than that of the previously approved version [1.0]. Please find more information about CFBundleShortVersionString at https:\/\/developer.apple.com\/documentation\/bundleresources\/information_property_list\/cfbundleshortversionstring, id=2a7d70f3-0f13-47b4-a14f-6771bce0c556, code=STATE_ERROR.VALIDATION_ERROR, title=Validation failed, NSLocalizedFailureReason=This bundle is invalid. The value for key CFBundleShortVersionString [1.0] in the Info.plist file must contain a higher version than that of the previously approved version [1.0]. Please find more information about CFBundleShortVersionString at https:\/\/developer.apple.com\/documentation\/bundleresources\/information_property_list\/cfbundleshortversionstring, NSLocalizedDescription=Validation failed}","NSLocalizedDescription":"Validation failed","iris-code":"STATE_ERROR.VALIDATION_ERROR","NSLocalizedFailureReason":"This bundle is invalid. The value for key CFBundleShortVersionString [1.0] in the Info.plist file must contain a higher version than that of the previously approved version [1.0]. Please find more information about CFBundleShortVersionString at https:\/\/developer.apple.com\/documentation\/bundleresources\/information_property_list\/cfbundleshortversionstring (ID: 2a7d70f3-0f13-47b4-a14f-6771bce0c556)"},"code":409}]}
+
+
+Failed to upload archive at "/Users/builder/clone/mobile/ios/App/build/ipa/App.ipa":
+Validation failed
+Validation failed
+Validation failed
+Failed to publish /Users/builder/clone/mobile/ios/App/build/ipa/App.ipa
+
+Failed to publish App.ipa to App Store Connect.
+
+Build failed :|
+
+
+Publishing failed :|
+Failed to publish App.ipa to App Store Connect.
+
