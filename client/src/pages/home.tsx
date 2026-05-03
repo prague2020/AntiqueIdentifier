@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import logoImage from "@assets/METTI-ART-01.png";
+import logoImage from "@assets/image_1777795172491.png";
 
 // ─── PAYMENTS TOGGLE ───────────────────────────────────────────────────────────
 // false = all logged-in users get free access (soft-launch / paywall disabled).

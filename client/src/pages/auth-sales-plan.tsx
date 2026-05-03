@@ -1,4 +1,4 @@
-import logoImage from "@assets/METTI-ART-01.png";
+import logoImage from "@assets/image_1777795172491.png";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
