@@ -41,7 +41,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useState } from "react";
-import logoImage from "@assets/image_1777795172491.png";
+import logoImage from "@assets/METTI-ART-01.png";
 import { LanguageSelector } from "@/components/language-selector";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
