@@ -57,6 +57,7 @@ import RealEstateInvestorsPage from "@/pages/real-estate-investors";
 import AuthSalesPlanPage from "@/pages/auth-sales-plan";
 import BusinessPlanBuilderPage from "@/pages/business-plan-builder";
 import AccountSettingsPage from "@/pages/account-settings";
+import ResetPasswordPage from "@/pages/reset-password";
 
 function Router() {
   return (
@@ -116,6 +117,7 @@ function Router() {
       <Route path="/sales-plan" component={AuthSalesPlanPage} />
       <Route path="/business-plan-builder" component={BusinessPlanBuilderPage} />
       <Route path="/account" component={AccountSettingsPage} />
+      <Route path="/reset-password" component={ResetPasswordPage} />
       <Route component={NotFound} />
     </Switch>
   );

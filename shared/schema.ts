@@ -41,6 +41,8 @@ export const users = pgTable("users", {
   isAdmin: boolean("is_admin").default(false),
   subscriptionTier: varchar("subscription_tier", { length: 50 }).default('none'),
   subscriptionExpiresAt: timestamp("subscription_expires_at"),
+  resetPasswordToken: varchar("reset_password_token", { length: 255 }),
+  resetPasswordExpires: timestamp("reset_password_expires"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

@@ -11,7 +11,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { insertUserSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Loader2, Sparkles, Shield, TrendingUp, ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
+import { Loader2, Sparkles, Shield, TrendingUp, ArrowLeft, CheckCircle2, XCircle, Mail } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -90,8 +93,27 @@ export default function AuthPage() {
   const searchParams = new URLSearchParams(searchString);
   const redirectTo = searchParams.get("redirect") || "/identify";
   const tabParam = searchParams.get("tab");
+  const { toast } = useToast();
 
   const [activeTab, setActiveTab] = useState(tabParam === "register" ? "register" : "login");
+  const [showForgot, setShowForgot] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotSent, setForgotSent] = useState(false);
+
+  const forgotMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const res = await apiRequest("POST", "/api/auth/forgot-password", { email });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || "Failed to send reset email");
+      }
+      return res.json();
+    },
+    onSuccess: () => setForgotSent(true),
+    onError: (err: Error) => {
+      toast({ title: "Error", description: err.message, variant: "destructive" });
+    },
+  });
 
   const loginForm = useForm({
     resolver: zodResolver(loginSchema),
@@ -175,46 +197,116 @@ export default function AuthPage() {
                   <CardDescription>Enter your credentials to access your account</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Form {...loginForm}>
-                    <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
-                      <FormField
-                        control={loginForm.control}
-                        name="username"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Username</FormLabel>
-                            <FormControl>
-                              <Input {...field} data-testid="input-login-username" />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={loginForm.control}
-                        name="password"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Password</FormLabel>
-                            <FormControl>
-                              <Input type="password" {...field} data-testid="input-login-password" />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Button
-                        type="submit"
-                        className="w-full"
-                        disabled={loginMutation.isPending}
-                        data-testid="button-login"
-                      >
-                        {loginMutation.isPending ? (
-                          <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Logging in...</>
-                        ) : "Login"}
-                      </Button>
-                    </form>
-                  </Form>
+                  {!showForgot ? (
+                    <Form {...loginForm}>
+                      <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
+                        <FormField
+                          control={loginForm.control}
+                          name="username"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Username</FormLabel>
+                              <FormControl>
+                                <Input {...field} data-testid="input-login-username" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={loginForm.control}
+                          name="password"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Password</FormLabel>
+                              <FormControl>
+                                <Input type="password" {...field} data-testid="input-login-password" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            onClick={() => { setShowForgot(true); setForgotSent(false); setForgotEmail(""); }}
+                            data-testid="button-forgot-password"
+                          >
+                            Forgot password?
+                          </button>
+                        </div>
+                        <Button
+                          type="submit"
+                          className="w-full"
+                          disabled={loginMutation.isPending}
+                          data-testid="button-login"
+                        >
+                          {loginMutation.isPending ? (
+                            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Logging in...</>
+                          ) : "Login"}
+                        </Button>
+                      </form>
+                    </Form>
+                  ) : (
+                    <div className="space-y-4">
+                      {forgotSent ? (
+                        <div className="text-center space-y-3 py-2">
+                          <div className="flex justify-center">
+                            <div className="p-3 bg-primary/10 rounded-full">
+                              <Mail className="h-6 w-6 text-primary" />
+                            </div>
+                          </div>
+                          <p className="font-medium">Check your inbox</p>
+                          <p className="text-sm text-muted-foreground">
+                            If an account with that email exists, a reset link has been sent. Check your spam folder if you don't see it.
+                          </p>
+                          <Button
+                            variant="ghost"
+                            className="w-full"
+                            onClick={() => { setShowForgot(false); setForgotSent(false); }}
+                            data-testid="button-back-to-login"
+                          >
+                            Back to Login
+                          </Button>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="text-sm text-muted-foreground">
+                            Enter your email address and we'll send you a link to reset your password.
+                          </p>
+                          <div className="space-y-2">
+                            <label className="text-sm font-medium">Email</label>
+                            <Input
+                              type="email"
+                              placeholder="you@example.com"
+                              value={forgotEmail}
+                              onChange={(e) => setForgotEmail(e.target.value)}
+                              data-testid="input-forgot-email"
+                            />
+                          </div>
+                          <Button
+                            className="w-full"
+                            disabled={forgotMutation.isPending || !forgotEmail}
+                            onClick={() => forgotMutation.mutate(forgotEmail)}
+                            data-testid="button-send-reset"
+                          >
+                            {forgotMutation.isPending
+                              ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sending...</>
+                              : "Send Reset Link"}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            className="w-full"
+                            onClick={() => setShowForgot(false)}
+                            data-testid="button-cancel-forgot"
+                          >
+                            Back to Login
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

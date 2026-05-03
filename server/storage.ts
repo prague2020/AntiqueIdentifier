@@ -83,7 +83,9 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
   updateUser(userId: string, updates: { profileImageUrl?: string; firstName?: string; lastName?: string; email?: string }): Promise<User>;
-  
+  setPasswordResetToken(email: string, token: string, expires: Date): Promise<boolean>;
+  resetPasswordByToken(token: string, hashedPassword: string): Promise<boolean>;
+
   // Antique operations
   getAntique(id: number): Promise<AntiqueWithDetails | undefined>;
   getAntiqueByCategory(category: string): Promise<Antique[]>;
@@ -279,6 +281,27 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, userId))
       .returning();
     return user;
+  }
+
+  async setPasswordResetToken(email: string, token: string, expires: Date): Promise<boolean> {
+    const result = await db
+      .update(users)
+      .set({ resetPasswordToken: token, resetPasswordExpires: expires, updatedAt: new Date() })
+      .where(eq(users.email, email))
+      .returning();
+    return result.length > 0;
+  }
+
+  async resetPasswordByToken(token: string, hashedPassword: string): Promise<boolean> {
+    const [user] = await db.select().from(users).where(eq(users.resetPasswordToken, token));
+    if (!user || !user.resetPasswordExpires || user.resetPasswordExpires < new Date()) {
+      return false;
+    }
+    await db
+      .update(users)
+      .set({ password: hashedPassword, resetPasswordToken: null, resetPasswordExpires: null, updatedAt: new Date() })
+      .where(eq(users.id, user.id));
+    return true;
   }
 
   // Antique operations

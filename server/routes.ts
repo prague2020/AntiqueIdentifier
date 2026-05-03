@@ -5588,6 +5588,72 @@ ${html}
     }
   });
 
+  // POST /api/auth/forgot-password
+  app.post('/api/auth/forgot-password', async (req, res) => {
+    try {
+      const { email } = req.body;
+      if (!email) return res.status(400).json({ message: 'Email is required' });
+
+      const { randomBytes } = await import('crypto');
+      const token = randomBytes(32).toString('hex');
+      const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+      const found = await storage.setPasswordResetToken(email, token, expires);
+
+      // Always respond the same to avoid email enumeration
+      if (found) {
+        try {
+          const { getUncachableResendClient } = await import('./resend-client');
+          const { client, fromEmail } = await getUncachableResendClient();
+          const resetUrl = `${process.env.APP_URL || 'https://mettiart.live'}/reset-password?token=${token}`;
+          await client.emails.send({
+            from: fromEmail,
+            to: email,
+            subject: 'Reset your Metti Art password',
+            html: `
+              <div style="font-family:sans-serif;max-width:480px;margin:0 auto">
+                <h2 style="color:#c0392b">Reset your password</h2>
+                <p>We received a request to reset your Metti Art password. Click the button below to choose a new one.</p>
+                <a href="${resetUrl}" style="display:inline-block;background:#c0392b;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;margin:16px 0">Reset Password</a>
+                <p style="color:#888;font-size:13px">This link expires in 1 hour. If you didn't request a reset, you can ignore this email.</p>
+              </div>
+            `,
+          });
+        } catch (emailErr) {
+          console.error('Password reset email error:', emailErr);
+        }
+      }
+
+      res.json({ message: 'If an account with that email exists, a reset link has been sent.' });
+    } catch (error) {
+      console.error('Forgot password error:', error);
+      res.status(500).json({ message: 'Failed to process request' });
+    }
+  });
+
+  // POST /api/auth/reset-password
+  app.post('/api/auth/reset-password', async (req, res) => {
+    try {
+      const { token, password } = req.body;
+      if (!token || !password) return res.status(400).json({ message: 'Token and password are required' });
+
+      const { scrypt, randomBytes } = await import('crypto');
+      const { promisify } = await import('util');
+      const scryptAsync = promisify(scrypt);
+      const salt = randomBytes(16).toString('hex');
+      const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+      const hashedPassword = `${buf.toString('hex')}.${salt}`;
+
+      const success = await storage.resetPasswordByToken(token, hashedPassword);
+      if (!success) return res.status(400).json({ message: 'Invalid or expired reset link.' });
+
+      res.json({ message: 'Password reset successfully. You can now log in.' });
+    } catch (error) {
+      console.error('Reset password error:', error);
+      res.status(500).json({ message: 'Failed to reset password' });
+    }
+  });
+
   // PATCH /api/user/profile — update profile info and/or photo
   app.patch('/api/user/profile', isAuthenticated, upload.single('photo'), async (req: any, res) => {
     try {
