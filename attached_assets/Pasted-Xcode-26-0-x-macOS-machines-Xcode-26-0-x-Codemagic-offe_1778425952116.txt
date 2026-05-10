@@ -1,0 +1,102 @@
+Xcode 26.0.x
+macOS machines
+Xcode 26.0.x
+Codemagic offers multiple build machines with different specifications and pre-installed tools. You can choose between them by specifying the required Xcode version.
+
+Hardware
+Mac mini M2 8-Core CPU / 12GB
+Mac mini M4 10-Core CPU / 16GB
+Mac Studio M4 Max available on request.
+System
+System version macOS 15.7 (24G222)
+Kernel version Darwin 24.6.0
+Disk 294GB (Free Space: 153GB)
+Xcode versions
+26.0.1 (17A400) /Applications/Xcode-26.0.app, also selected when specifying 26 or 26.0 in Xcode version settings
+Runtimes and Devices
+iOS 18.5
+iOS 26.0
+tvOS 26.0
+visionOS 26.0
+watchOS 26.0
+Android Studio
+Android Studio 2024.3 installed at ~/programs/android-studio
+
+Android SDK
+SDK Manager at /usr/local/share/android-sdk/cmdline-tools/latest/bin/sdkmanager
+
+Installed SDK packages
+Android NDK
+Version	Path
+29.0.13113456	/usr/local/share/android-sdk/ndk/29.0.13113456
+27.3.13750724	/usr/local/share/android-sdk/ndk/27.3.13750724
+25.1.8937393	/usr/local/share/android-sdk/ndk/25.1.8937393
+Android emulators
+Android emulators are unavailable on Apple silicon machines due to the Apple Virtualization Framework not supporting nested virtualization. Please use a Linux instance.
+
+Java versions
+Version	Path
+25	/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home
+21.0.8	/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home
+17.0.16 (default)	/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
+11.0.28	/Library/Java/JavaVirtualMachines/zulu-11.jdk/Contents/Home
+1.8.0_462	/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home
+1.7.0_352	/Library/Java/JavaVirtualMachines/zulu-7.jdk/Contents/Home
+Gradle versions
+Version	Path
+8.14.1	/Users/builder/programs/gradle-8.14.1
+Other pre-installed tools
+appium 2.19.0
+aws 2.31.3
+azure-cli 2.77.0
+carthage 0.40.0
+cocoapods 1.16.2
+cordova 12.0.0
+curl 8.7.1
+ew-cli 0.12.5
+fastlane 2.228.0
+firebase 14.12.1
+gem 3.7.2
+gh 2.80.0
+git 2.51.0
+Google Cloud SDK 502.0.0
+gsutil 5.31
+homebrew 4.6.14
+ionic 7.2.1
+jq 1.8.1
+ktlint 1.7.1
+node 24.7.0
+npm 11.5.1
+python 3.12.7
+python3 3.12.7
+ruby 3.4.5
+ssh 9.9p2
+sudo 1.9.13p2
+swiftgen 6.6.3
+tar 3.5.3
+ucd 0.11.10
+unzip 6.00
+wget 1.25.0
+yarn 4.9.2
+yq 4.47.2
+zip 3.0
+Table of contents
+Hardware
+System
+Xcode versions
+Runtimes and Devices
+Android Studio
+Android SDK
+Android NDK
+Android emulators
+Java versions
+Gradle versions
+Other pre-installed tools
+Getting help and support
+If you have a technical question or need help with some particular issue, you can get help in our GitHub Discussions community here.
+
+Alternatively, join the Codemagic Community Discord Server here.
+
+If you're a paying customer, use the in-app chat widget to get support. You have to be logged in to see the chat icon at the bottom right corner (please note that some ad blockers might block the chat widget).
+
+Page last updated on April 8, 2026. Improve this page 
